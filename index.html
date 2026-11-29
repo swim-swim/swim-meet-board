@@ -3650,7 +3650,7 @@ function fitFields(root) {
 }
 // 選択欄・表の入力欄: 選んでいる文字・入っている文字が入る幅にする（表は横にスクロールできるので、列を広げる）。レイアウトを読まずに文字幅だけ測る
 function fitSelects(root) {
-  const sels = root.querySelectorAll('select, table.t:not(.pt) input:not([type]), table.t:not(.pt) input[type=text]'); if (!sels.length) return;
+  const sels = root.querySelectorAll('select, table.t:not(.pt) input:not([type]), table.t:not(.pt) input[type=text]');
   const cx = document.createElement('canvas').getContext('2d'), memo = new Map(), st = new Map();
   sels.forEach(s => {
     if (s.closest('.fields, .progbar, .cert, #pv-body')) return;    // 入力欄の並び・記録入力のバーは別に合わせている
@@ -3661,6 +3661,14 @@ function fitSelects(root) {
     let w = memo.get(c.font + t); if (w === undefined) { w = cx.measureText(t).width; memo.set(c.font + t, w); }
     const need = Math.ceil(w + c.pad), cur = parseFloat(s.style.minWidth) || c.min;
     if (need > cur) s.style.minWidth = need + 'px';
+  });
+  // 記録入力のタイム欄（幅が決まっている）: 全角や長い値で入りきらないときだけ文字を小さく（60% まで）
+  root.querySelectorAll('table.pt input.tin').forEach(inp => {
+    const v = inp.value; inp.style.fontSize = '';
+    if (!v || (v.length <= 6 && !/[^\x20-\x7e]/.test(v))) return;
+    const cs = getComputedStyle(inp), base = parseFloat(cs.fontSize); cx.font = cs.fontWeight + ' ' + base + 'px ' + cs.fontFamily;
+    const avail = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2, w = cx.measureText(v).width;
+    if (avail > 0 && w > avail) inp.style.fontSize = Math.max(base * 0.6, base * avail / w * 0.97).toFixed(1) + 'px';
   });
 }
 function fitMeet(b) {      // 大会名: 切らずに全文が入るまで文字を小さく（11px まで）
