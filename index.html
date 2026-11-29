@@ -1855,6 +1855,14 @@ table.pt td.ev .sub { color: var(--muted); font-size: 12.5px; }
 }
 .progbar.tighter > .btn.rb.short { width: 44px !important; min-width: 44px !important; flex: 0 0 44px !important; }
 .pvf-page > .pvf-item { position: absolute; left: 0; top: 0; transform-origin: top left; box-shadow: none; }
+/* クラブごとのメダル数（本部ボードのクラブ表） */
+.t td.md { white-space: nowrap; text-align: center; }
+.t th.md { text-align: center; }
+.mc { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; margin: 0 1px; border-radius: 999px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; box-sizing: border-box; color: #3b2a00; }
+.mc.g { background: linear-gradient(145deg, #ffe680, #e8b923); }
+.mc.s { background: linear-gradient(145deg, #f2f4f7, #b9c0ca); color: #2c3440; }
+.mc.b { background: linear-gradient(145deg, #f3c59a, #c27a3e); color: #3d1f05; }
+.mc.z { opacity: .35; }
 </style>
 <style id="page-style">@page { size: A4 portrait; margin: 15.5mm 7mm }</style>
 </head>
@@ -4224,12 +4232,12 @@ function homeBoard() {
     '<div class="rchips">' + rd.map(x => '<button class="rchip ' + (x.ok ? 'ok' : x.soft ? 'soft' : 'ng') + '" ' + (x.go ? 'data-act="go" data-v="' + x.go + '"' : 'data-act="' + x.act + '"') + ' title="' + esc(x.t) + '">' + (x.ok ? '✓ ' : '! ') + esc(x.s || x.t) + '</button>').join('') + '</div></div>';
   const chip = x => '<button type="button" class="evchip ' + x.state + (cur && x === cur ? ' cur' : '') + '" data-act="openprog" data-p="' + esc(x.r.name) + '" title="' + esc(x.r.name + '　' + x.done + '/' + x.n) + '"><b>' + x.r.no + '<small>' + (x.r.start !== null && x.r.start !== undefined ? C.fmtClock(x.r.start) : '') + '</small></b><span>' + esc(x.r.name.replace(/^(男子|女子|混合)\s*/, m => m.trim().slice(0, 1) + ' ')) + '</span><i>' + (x.state === 'empty' ? '—' : x.done + '/' + x.n) + '</i></button>';
   const cs = clubSums(), part = PART ? '2部' : '1部';
-  const clubRows = cs.rows.map(r => { const c = d.clubs.find(x => x.name === r.name) || {}; return '<tr><td class="num"><span class="rkn r' + Math.min(r.rank, 4) + '">' + r.rank + '</span></td><td>' + esc(r.name) + '</td><td class="num">' + (c.actual === undefined ? '' : c.actual + (c.target ? '<small class="muted">/' + c.target + '</small>' : '')) + '</td>' + (cs.hasOther ? '<td class="num">' + r.a + '</td><td class="num">' + r.b + '</td>' : '') + '<td class="num"><b>' + r.sum + '</b></td></tr>'; }).join('');
+  const clubRows = cs.rows.map(r => { const c = d.clubs.find(x => x.name === r.name) || {}; return '<tr><td class="num"><span class="rkn r' + Math.min(r.rank, 4) + '">' + r.rank + '</span></td><td>' + esc(r.name) + '</td><td class="num">' + (c.actual === undefined ? '' : c.actual + (c.target ? '<small class="muted">/' + c.target + '</small>' : '')) + '</td>' + (cs.hasOther ? '<td class="num">' + r.a + '</td><td class="num">' + r.b + '</td>' : '') + '<td class="num"><b>' + r.sum + '</b></td>' + medalCell(r) + '</tr>'; }).join('');
   const lower = '<div class="hrow fill" data-fill-id="home">' +
     '<div class="card hpanel"><div class="hp-h"><h2>進行・入力状況</h2><span class="muted small">押すと記録入力へ・青枠がいまの種目</span></div><div class="hp-b"><div class="evgrid">' + P.rows.map(chip).join('') + '</div></div></div>' +
     '<div class="card hpanel"><div class="hp-h"><h2>クラブ</h2><span class="muted small">' + (cs.hasOther ? '得点は1部・2部合算' : '得点は' + part + 'のみ') + '</span><span class="grow"></span><button class="btn sm" data-act="printClubSum">' + icon('print', 'ic sm') + '印刷</button></div>' +
       (d.otherClubs.length ? '<div class="notice warn small"><span class="grow">リストにないチーム: ' + esc(d.otherClubs.join('、')) + '</span><button class="btn sm" data-act="fix" data-f="clubs">追加</button></div>' : '') +
-      '<div class="hp-b">' + (cs.rows.length ? '<table class="t pts"><thead><tr><th class="num">順位</th><th>クラブ</th><th class="num">申込</th>' + (cs.hasOther ? '<th class="num">1部</th><th class="num">2部</th>' : '') + '<th class="num">得点</th></tr></thead><tbody>' + clubRows + '</tbody></table>' : '<p class="small muted">大会設定でクラブを登録すると、申込と得点が出ます。</p>') + '</div></div>' +
+      '<div class="hp-b">' + (cs.rows.length ? '<table class="t pts"><thead><tr><th class="num">順位</th><th>クラブ</th><th class="num">申込</th>' + (cs.hasOther ? '<th class="num">1部</th><th class="num">2部</th>' : '') + '<th class="num">得点</th>' + MEDAL_TH + '</tr></thead><tbody>' + clubRows + '</tbody></table>' : '<p class="small muted">大会設定でクラブを登録すると、申込と得点が出ます。</p>') + '</div></div>' +
     '</div>';
   const sd = d.salesDiff, med = (cls, n, l) => '<div class="medal ' + cls + '"><i>' + l + '</i><b>' + n + '</b><span>個</span></div>';
   const extra = '<details class="card hextra"' + (ui.homeExtra ? ' open' : '') + ' data-det="homeExtra"><summary>売上・集客・メダル・クラブの目標</summary><div class="hx">' +
@@ -4308,12 +4316,23 @@ function judgeTable() {
     JUDGE_KINDS.map(k => '<tr class="j-' + k + '"><th>' + k + '</th>' + td(J.p1, k) + td(J.p2, k) + td(sum(k), k) + '</tr>').join('') + '</tbody></table>' +
     (J.p1 && J.p2 ? '' : '<p class="small muted">' + (J.p1 ? '2部' : '1部') + 'のデータがまだこのブラウザにありません（上部の「' + (J.p1 ? '2' : '1') + '部」に切り替えて読み込むと合算されます）。</p>');
 }
+// チームごとのメダル: 種目・区分ごとの公式順位 1位=金・2位=銀・3位=銅（完泳のみ。同順位はそれぞれ）。リレーは1チーム1個で数える
+const MEDAL_TH = '<th class="c md" title="メダルの数（金・銀・銅）。種目・区分ごとの1〜3位。リレーは1チーム1個。1部・2部があれば合算">金・銀・銅</th>';
+const medalCell = r => '<td class="md"><span class="mc g' + (r.g ? '' : ' z') + '" title="金メダル ' + r.g + '個">' + r.g + '</span><span class="mc s' + (r.sv ? '' : ' z') + '" title="銀メダル ' + r.sv + '個">' + r.sv + '</span><span class="mc b' + (r.bz ? '' : ' z') + '" title="銅メダル ' + r.bz + '個">' + r.bz + '</span></td>';
+function medalTally(ind, rel, m) {
+  m = m || new Map();
+  const add = (club, rk) => { if (!club || !(rk >= 1 && rk <= 3)) return; const o = m.get(club) || { g: 0, s: 0, b: 0 }; o['gsb'[rk - 1]]++; m.set(club, o); };
+  ind.forEach(it => { if (it.status === '完泳') add(it.club, it.rank); });
+  rel.forEach(it => { if (it.status === '完泳') add(it.team, it.rank); });
+  return m;
+}
 function clubSums() {
-  const o = otherPartState();
-  const mine = D.dash.clubs, other = o ? C.computeDashboard(o, C.computeIndividuals(o), C.computeRelays(o)).clubs : [];
+  const o = otherPartState(), oi = o ? C.computeIndividuals(o) : [], orl = o ? C.computeRelays(o) : [];
+  const mine = D.dash.clubs, other = o ? C.computeDashboard(o, oi, orl).clubs : [];
+  const med = medalTally(D.ind, D.rel); if (o) medalTally(oi, orl, med);   // 1部・2部 合算
   const names = [...new Set(mine.map(c => c.name).concat(other.map(c => c.name)))].filter(Boolean);
   const p1 = PART ? other : mine, p2 = PART ? mine : other;
-  const rows = names.map(n => { const a = (p1.find(c => c.name === n) || {}).score || 0, b = (p2.find(c => c.name === n) || {}).score || 0; return { name: n, a, b, sum: a + b }; }).sort((x, y) => y.sum - x.sum);
+  const rows = names.map(n => { const a = (p1.find(c => c.name === n) || {}).score || 0, b = (p2.find(c => c.name === n) || {}).score || 0, md = med.get(n) || { g: 0, s: 0, b: 0 }; return { name: n, a, b, sum: a + b, g: md.g, sv: md.s, bz: md.b }; }).sort((x, y) => y.sum - x.sum);
   let prev = null, rk = 0; rows.forEach((r, i) => { if (r.sum !== prev) rk = i + 1; r.rank = rk; prev = r.sum; });
   return { rows, hasOther: !!o };
 }
@@ -5761,8 +5780,8 @@ const rubyOr = (name, club) => { const np = npFor(name, club); return np ? rubyN
 function docClubSum() {
   const cs = clubSums();
   return { key: 'clubsum', group: '表彰', title: 'クラブ総合得点（1部・2部 合算）', pages: 1, html() {
-    return pPage(this.title, cs.hasOther ? '' : '※もう一方の部のデータがないため、この部だけの得点です', '<div class="blk"><table class="pp fx">' + colg(['18mm', '52%', '22mm', '22mm', '26mm']) + '<thead><tr><th class="c">順位</th><th>クラブ名</th><th class="c">1部</th><th class="c">2部</th><th class="c">合計</th></tr></thead><tbody>' +
-      cs.rows.map(r => '<tr>' + rkCell(r.rank) + '<td class="nm">' + esc(r.name) + '</td><td class="tm c">' + r.a + '</td><td class="tm c">' + r.b + '</td><td class="tm c">' + r.sum + '</td></tr>').join('') + '</tbody></table></div>');
+    return pPage(this.title, (cs.hasOther ? '' : '※もう一方の部のデータがないため、この部だけの得点です　') + 'メダル: 種目・区分ごとの1〜3位（リレーは1チーム1個）', '<div class="blk"><table class="pp fx">' + colg(['16mm', '40%', '18mm', '18mm', '20mm', '13mm', '13mm', '13mm']) + '<thead><tr><th class="c">順位</th><th>クラブ名</th><th class="c">1部</th><th class="c">2部</th><th class="c">合計</th><th class="c">金</th><th class="c">銀</th><th class="c">銅</th></tr></thead><tbody>' +
+      cs.rows.map(r => '<tr>' + rkCell(r.rank) + '<td class="nm">' + esc(r.name) + '</td><td class="tm c">' + r.a + '</td><td class="tm c">' + r.b + '</td><td class="tm c">' + r.sum + '</td><td class="tm c">' + r.g + '</td><td class="tm c">' + r.sv + '</td><td class="tm c">' + r.bz + '</td></tr>').join('') + '</tbody></table></div>');
   } };
 }
 function docFlash(name) {
