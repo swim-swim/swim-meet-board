@@ -1863,6 +1863,34 @@ table.pt td.ev .sub { color: var(--muted); font-size: 12.5px; }
 .mc.s { background: linear-gradient(145deg, #f2f4f7, #b9c0ca); color: #2c3440; }
 .mc.b { background: linear-gradient(145deg, #f3c59a, #c27a3e); color: #3d1f05; }
 .mc.z { opacity: .35; }
+/* 本部ボードのクラブ: 1クラブ2段（狭くても名前を折り返さない） */
+.cl2h { display: grid; grid-template-columns: minmax(0, 1fr) auto 64px; gap: 8px; padding: 0 6px 4px; font-size: 11.5px; color: var(--muted); border-bottom: 1px solid var(--hairline); }
+.cl2h span:nth-child(2), .cl2h span:nth-child(3) { text-align: right; }
+.cl2list { display: flex; flex-direction: column; }
+.cl2 { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 64px; grid-template-areas: "rk nm md sc" "rk dt dt sc"; align-items: center; column-gap: 8px; row-gap: 1px; padding: 6px; border-bottom: 1px solid var(--hairline); }
+.cl2:last-child { border-bottom: 0; }
+.cl2 > .rkn { grid-area: rk; }
+.cl2n { grid-area: nm; min-width: 0; font-size: 15px; white-space: nowrap; overflow-wrap: anywhere; }
+.cl2n.wrap { white-space: normal; line-height: 1.25; }
+.cl2 > .md { grid-area: md; white-space: nowrap; }
+.cl2s { grid-area: sc; text-align: right; font-size: 20px; font-variant-numeric: tabular-nums; }
+.cl2s small { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.cl2d { grid-area: dt; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cl2d small { font-size: 11px; }
+.hpanel .hp-b:has(> .cl2list), .hpanel .hp-b:has(> .cl2h) { container-type: inline-size; }
+.mc { min-width: 21px; height: 21px; }
+.cl2 { padding: 5px 6px; }
+/* 欄が広いときは1段（申込・1部・2部を名前の右に） */
+@container (min-width: 540px) {
+  .cl2 { grid-template-columns: 28px minmax(0, 1fr) auto auto 64px; grid-template-areas: "rk nm dt md sc"; }
+  .cl2h { grid-template-columns: minmax(0, 1fr) auto 64px; }
+  .cl2d { flex-wrap: nowrap; white-space: nowrap; }
+}
+.cl2 { padding: 4px 6px; row-gap: 0; }
+.cl2n { line-height: 1.25; }
+.cl2d { line-height: 1.35; }
+.cl2 > .rkn { width: 24px; height: 24px; font-size: 12px; }
+.cl2s { font-size: 19px; line-height: 1.1; }
 </style>
 <style id="page-style">@page { size: A4 portrait; margin: 15.5mm 7mm }</style>
 </head>
@@ -3576,6 +3604,7 @@ function render() {
   alignBars($('#main'));
   { const aw = $('#main .arr-wrap'); if (aw) bindArrPinch(aw); }
   fitFields($('#main')); fitSelects($('#main'));
+  $('#main').querySelectorAll('.cl2n').forEach(n => { n.classList.remove('wrap'); n.style.fontSize = ''; let f = 15; while (n.scrollWidth > n.clientWidth + 1 && f > 12) { f -= 1; n.style.fontSize = f + 'px'; } if (n.scrollWidth > n.clientWidth + 1) n.classList.add('wrap'); });   // クラブ名: 入りきらないときだけ小さく、それでも無理なら折り返す（…で切らない）
   { const rc = $('#main .rchips'); if (rc) { rc.classList.remove('tight'); const c = rc.firstElementChild; if (c && rc.scrollHeight > c.offsetHeight * 1.6 + 8) rc.classList.add('tight'); } }   // 開催前の確認: 1行に入らないときは札を小さく
   markPrintButtons();
   document.documentElement.classList.toggle('final', isFinal());
@@ -4232,12 +4261,15 @@ function homeBoard() {
     '<div class="rchips">' + rd.map(x => '<button class="rchip ' + (x.ok ? 'ok' : x.soft ? 'soft' : 'ng') + '" ' + (x.go ? 'data-act="go" data-v="' + x.go + '"' : 'data-act="' + x.act + '"') + ' title="' + esc(x.t) + '">' + (x.ok ? '✓ ' : '! ') + esc(x.s || x.t) + '</button>').join('') + '</div></div>';
   const chip = x => '<button type="button" class="evchip ' + x.state + (cur && x === cur ? ' cur' : '') + '" data-act="openprog" data-p="' + esc(x.r.name) + '" title="' + esc(x.r.name + '　' + x.done + '/' + x.n) + '"><b>' + x.r.no + '<small>' + (x.r.start !== null && x.r.start !== undefined ? C.fmtClock(x.r.start) : '') + '</small></b><span>' + esc(x.r.name.replace(/^(男子|女子|混合)\s*/, m => m.trim().slice(0, 1) + ' ')) + '</span><i>' + (x.state === 'empty' ? '—' : x.done + '/' + x.n) + '</i></button>';
   const cs = clubSums(), part = PART ? '2部' : '1部';
-  const clubRows = cs.rows.map(r => { const c = d.clubs.find(x => x.name === r.name) || {}; return '<tr><td class="num"><span class="rkn r' + Math.min(r.rank, 4) + '">' + r.rank + '</span></td><td>' + esc(r.name) + '</td><td class="num">' + (c.actual === undefined ? '' : c.actual + (c.target ? '<small class="muted">/' + c.target + '</small>' : '')) + '</td>' + (cs.hasOther ? '<td class="num">' + r.a + '</td><td class="num">' + r.b + '</td>' : '') + '<td class="num"><b>' + r.sum + '</b></td>' + medalCell(r) + '</tr>'; }).join('');
+  // クラブ: 1クラブ2段（上: 順位・クラブ名・メダル・得点、下: 申込・1部・2部）。画面一覧を常に表示して狭くても、名前を折り返さず全部の数字が見える
+  const clubRows = cs.rows.map(r => { const c = d.clubs.find(x => x.name === r.name) || {};
+    return '<div class="cl2"><span class="rkn r' + Math.min(r.rank, 4) + '">' + r.rank + '</span><b class="cl2n">' + esc(r.name) + '</b>' + medalChips(r) + '<b class="cl2s">' + r.sum + '<small>点</small></b>' +
+      '<span class="cl2d">' + (c.actual === undefined ? '' : '申込 ' + c.actual + (c.target ? '<small>/' + c.target + '</small>' : '')) + (cs.hasOther ? '<span>1部 ' + r.a + '</span><span>2部 ' + r.b + '</span>' : '') + '</span></div>'; }).join('');
   const lower = '<div class="hrow fill" data-fill-id="home">' +
     '<div class="card hpanel"><div class="hp-h"><h2>進行・入力状況</h2><span class="muted small">押すと記録入力へ・青枠がいまの種目</span></div><div class="hp-b"><div class="evgrid">' + P.rows.map(chip).join('') + '</div></div></div>' +
     '<div class="card hpanel"><div class="hp-h"><h2>クラブ</h2><span class="muted small">' + (cs.hasOther ? '得点は1部・2部合算' : '得点は' + part + 'のみ') + '</span><span class="grow"></span><button class="btn sm" data-act="printClubSum">' + icon('print', 'ic sm') + '印刷</button></div>' +
       (d.otherClubs.length ? '<div class="notice warn small"><span class="grow">リストにないチーム: ' + esc(d.otherClubs.join('、')) + '</span><button class="btn sm" data-act="fix" data-f="clubs">追加</button></div>' : '') +
-      '<div class="hp-b">' + (cs.rows.length ? '<table class="t pts"><thead><tr><th class="num">順位</th><th>クラブ</th><th class="num">申込</th>' + (cs.hasOther ? '<th class="num">1部</th><th class="num">2部</th>' : '') + '<th class="num">得点</th>' + MEDAL_TH + '</tr></thead><tbody>' + clubRows + '</tbody></table>' : '<p class="small muted">大会設定でクラブを登録すると、申込と得点が出ます。</p>') + '</div></div>' +
+      '<div class="hp-b">' + (cs.rows.length ? '<div class="cl2h"><span>順位・クラブ</span><span>メダル（金・銀・銅）</span><span>得点</span></div><div class="cl2list">' + clubRows + '</div>' : '<p class="small muted">大会設定でクラブを登録すると、申込と得点が出ます。</p>') + '</div></div>' +
     '</div>';
   const sd = d.salesDiff, med = (cls, n, l) => '<div class="medal ' + cls + '"><i>' + l + '</i><b>' + n + '</b><span>個</span></div>';
   const extra = '<details class="card hextra"' + (ui.homeExtra ? ' open' : '') + ' data-det="homeExtra"><summary>売上・集客・メダル・クラブの目標</summary><div class="hx">' +
@@ -4318,6 +4350,7 @@ function judgeTable() {
 }
 // チームごとのメダル: 種目・区分ごとの公式順位 1位=金・2位=銀・3位=銅（完泳のみ。同順位はそれぞれ）。リレーは1チーム1個で数える
 const MEDAL_TH = '<th class="c md" title="メダルの数（金・銀・銅）。種目・区分ごとの1〜3位。リレーは1チーム1個。1部・2部があれば合算">金・銀・銅</th>';
+const medalChips = r => '<span class="md">' + medalCell(r).slice('<td class="md">'.length, -'</td>'.length) + '</span>';
 const medalCell = r => '<td class="md"><span class="mc g' + (r.g ? '' : ' z') + '" title="金メダル ' + r.g + '個">' + r.g + '</span><span class="mc s' + (r.sv ? '' : ' z') + '" title="銀メダル ' + r.sv + '個">' + r.sv + '</span><span class="mc b' + (r.bz ? '' : ' z') + '" title="銅メダル ' + r.bz + '個">' + r.bz + '</span></td>';
 function medalTally(ind, rel, m) {
   m = m || new Map();
