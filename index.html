@@ -6131,18 +6131,24 @@ function importJSON(file) {
   fr.readAsText(file);
 }
 let xlsxLoading = null;
+// Excel 用の部品（SheetJS 0.18.5）: まず同じ場所の xlsx.full.min.js（オフラインでも使える・端末に保存される）、だめなら cdnjs。
+// どちらも改ざん検出（SRI）付き。中身が1文字でも違えば実行しない（cdnjs が公開しているハッシュと同じ値）
+const XLSX_SRI = 'sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==';
 function loadXLSX() {
   if (window.XLSX) return Promise.resolve(window.XLSX);
   if (xlsxLoading) return xlsxLoading;
-  xlsxLoading = new Promise((res, rej) => {
+  const tryLoad = src => new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    // 改ざん検出（SRI）: 中身が1文字でも違えば実行しない（cdnjs が公開しているハッシュと同じ値）
-    s.integrity = 'sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==';
-    s.crossOrigin = 'anonymous'; s.referrerPolicy = 'no-referrer';
+    s.src = src;
+    if (/^https?:/.test(location.protocol) || /^https?:/.test(src)) { s.integrity = XLSX_SRI; s.crossOrigin = 'anonymous'; }   // ファイルを直接開いたとき（file://）は SRI を使えないので付けない
+    s.referrerPolicy = 'no-referrer';
     s.onload = () => window.XLSX ? res(window.XLSX) : rej(new Error('読み込み失敗'));
-    s.onerror = () => { xlsxLoading = null; rej(new Error('表計算ライブラリを読み込めませんでした。インターネット接続を確認してください（バックアップ・CSVはオフラインでも使えます）')); };
+    s.onerror = () => { s.remove(); rej(new Error('load')); };
     document.head.appendChild(s);
+  });
+  xlsxLoading = tryLoad('xlsx.full.min.js').catch(() => tryLoad('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')).catch(() => {
+    xlsxLoading = null;
+    throw new Error('Excel を読み書きする部品を読み込めませんでした。アプリと同じ場所に xlsx.full.min.js があるか、インターネット接続を確認してください（バックアップ・CSV・エントリー用Excelの作成はオフラインでも使えます）');
   });
   return xlsxLoading;
 }
@@ -7938,7 +7944,7 @@ function makeSample() {
   load();
   if (TIMER_MODE) {
     Timer.start();
-    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
     return;
   }
   applyFit();
@@ -7948,7 +7954,7 @@ function makeSample() {
   render();
   if (state.entries.length) snapshot('起動時');
   // ホーム画面・デスクトップに追加したアプリとして、オフラインでも開けるようにする
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
 </body>
