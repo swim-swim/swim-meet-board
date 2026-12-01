@@ -1853,6 +1853,7 @@ table.pt td.ev .sub { color: var(--muted); font-size: 12.5px; }
   .tm-lanes .tm-lbtn { min-height: 56px; }
   .tm-lh small { display: none; }
 }
+.progbar.wrapx { flex-wrap: wrap; row-gap: 6px; overflow-x: visible; } .progbar.wrapx > .grow { display: none; }
 .progbar.tighter > .btn.rb.short { width: 44px !important; min-width: 44px !important; flex: 0 0 44px !important; }
 .pvf-page > .pvf-item { position: absolute; left: 0; top: 0; transform-origin: top left; box-shadow: none; }
 /* クラブごとのメダル数（本部ボードのクラブ表） */
@@ -3515,7 +3516,7 @@ function markPrintButtons() {
 }
 function fitProgBar() {     // 記録入力の列が入りきらないとき（画面一覧の固定＋プレビューなど）だけ詰める: 丸を小さく・「入力 x/y」を隠す（種目欄と組タブに ✓ が出る）。種目名は切らない
   const pb = document.querySelector('#main .progbar'); if (!pb) return;
-  pb.classList.remove('tight', 'tighter'); pb.style.removeProperty('--selneed');
+  pb.classList.remove('tight', 'tighter', 'wrapx'); pb.style.removeProperty('--selneed');
   const sel = pb.querySelector('select.progsel'); let need = 0;
   if (sel && sel.selectedOptions[0]) { const cs = getComputedStyle(sel), cv = fitProgBar.c || (fitProgBar.c = document.createElement('canvas').getContext('2d')); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; need = Math.ceil(cv.measureText(sel.selectedOptions[0].text).width + 64); }
   if (pb.scrollWidth <= pb.clientWidth + 1 && (!sel || sel.offsetWidth >= need)) return;
@@ -3525,7 +3526,7 @@ function fitProgBar() {     // 記録入力の列が入りきらないとき（�
     pb.querySelectorAll(':scope > .btn.rb').forEach(b => { const l = b.querySelector('.rbl'); b.classList.toggle('short', !!l && l.textContent.trim().length <= 2); });
     pb.classList.add('tighter');
   }
-  if (pb.scrollWidth > pb.clientWidth + 1) pb.style.removeProperty('--selneed');
+  if (pb.scrollWidth > pb.clientWidth + 1) pb.classList.add('wrapx');   // それでも入らない（狭い画面で一覧の固定＋プレビュー）→ 2段にして、種目名は切らない
 }
 function alignBars(root) {
   (root || document).querySelectorAll('.bar').forEach(bar => {
