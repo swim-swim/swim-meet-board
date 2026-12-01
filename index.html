@@ -3278,6 +3278,7 @@ function modal(html, onMount) {
   bg.addEventListener('click', e => { if (e.target === bg) close(); });
   bg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
   if (onMount) onMount(bg.querySelector('.modal'), close);
+  try { fitFields(bg); fitSelects(bg); } catch (e) { /* なくてもよい */ }   // ダイアログの選択欄・表の欄も、選んだ文字が入る幅に
   const f = bg.querySelector('[autofocus]') || bg.querySelector('button.primary');
   if (f) f.focus();
   return close;
@@ -3703,9 +3704,9 @@ function fitSelects(root) {
   root.querySelectorAll('table.pt input.tin').forEach(inp => {
     const v = inp.value; inp.style.fontSize = '';
     if (!v || (v.length <= 6 && !/[^\x20-\x7e]/.test(v))) return;
-    const cs = getComputedStyle(inp), base = parseFloat(cs.fontSize); cx.font = cs.fontWeight + ' ' + base + 'px ' + cs.fontFamily;
-    const avail = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2, w = cx.measureText(v).width;
-    if (avail > 0 && w > avail) inp.style.fontSize = Math.max(base * 0.6, base * avail / w * 0.97).toFixed(1) + 'px';
+    if (inp.scrollWidth <= inp.clientWidth + 1) return;            // 実際にはみ出しているときだけ（ブラウザで幅の数え方が違うので、はみ出しで判断）
+    const base = parseFloat(getComputedStyle(inp).fontSize); let f = base;
+    while (inp.scrollWidth > inp.clientWidth + 1 && f > base * 0.6) { f = Math.max(base * 0.6, f - 1); inp.style.fontSize = f.toFixed(1) + 'px'; }
   });
 }
 function fitMeet(b) {      // 大会名: 切らずに全文が入るまで文字を小さく（11px まで）
