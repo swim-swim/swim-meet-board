@@ -1954,7 +1954,7 @@ html.tmode { --tm-g1: var(--glass-strong); --tm-g2: var(--glass); --tm-edge: var
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .tm-stepbar { padding: 4px 10px; } .tm-hint { display: none; }
-  .tm-stepbar, .tm-wrap.run > .tm-top { display: none; }
+  .tm-stepbar { display: none; }   /* 見出しは残す（計測中も「設定・記録」→ スタート取消・計測を終える を使うため） */
   .tm-pk { min-height: 52px; } .tm-pickh span { display: none; }
   .tm-wrap:not(.run) .tm-start { min-height: 44px; padding: 2px; font-size: 24px; } .tm-start small { font-size: 12px; } .tm-foot .tm-btn.big { min-height: 42px !important; } .tm-wrap { gap: 5px; }   /* 横向きの低い画面: 計測中は見出しと手順を外して、レーンを大きく（状態は時計の色・下の「次の組へ」で分かる） */
   .tm-turn { min-height: 40px; flex-direction: row; gap: 8px; } .tm-turn b { font-size: 18px; } .tm-pk { gap: 0; }
@@ -1971,6 +1971,73 @@ html.tmode { --tm-g1: var(--glass-strong); --tm-g2: var(--glass); --tm-edge: var
   .tm-btn, .tm-nav, .tm-pk, .tm-start, .tm-turn, .tm-lbtn, .tm-x { transition: none; }
 }
 @media (prefers-reduced-transparency: reduce) { html.tmode { --tm-blur: none; --tm-g2: var(--glass-strong); } }
+
+/* ===== 計時画面 v5（2026-12-02）: タイムを大きく・組はカードをスライドで切り替え・操作を邪魔するものは「設定・記録」へ ===== */
+.tm-evbar, .tm-race[data-swipe] { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.tm-evname { position: relative; transition: transform .32s var(--tm-spring), opacity .2s ease-out; will-change: transform; }
+.tm-swh { flex-basis: 100%; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.run:not(.alldone) .tm-swh { color: var(--warn); }
+.tm-evname.sln { animation: tmSlideN .34s var(--tm-spring); } .tm-evname.slp { animation: tmSlideP .34s var(--tm-spring); }
+@keyframes tmSlideN { from { transform: translateX(46%); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes tmSlideP { from { transform: translateX(-46%); opacity: .2; } to { transform: none; opacity: 1; } }
+.tm-nav { width: 44px; font-size: 30px; }
+/* 時計: 大きく。下に状態（計測前・計測中・計測おわり） */
+.tm-clockw { padding: 4px 12px 8px; border-radius: 26px; text-align: center; background: linear-gradient(180deg, var(--tm-g1), var(--tm-g2)); border: 1px solid var(--tm-edge);
+  -webkit-backdrop-filter: var(--tm-blur); backdrop-filter: var(--tm-blur); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 6px 20px var(--tm-sh); }
+.tm-clockw .tm-clock { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; border-radius: 0;
+  font-size: clamp(64px, min(21vw, 15vh), 190px); line-height: 1.05; letter-spacing: -.03em; }
+.tm-cap { font-size: 14px; font-weight: 700; color: var(--muted); }
+.run .tm-cap { color: var(--err); } .alldone .tm-cap { color: var(--ok); } .guard .tm-cap { color: var(--warn); }
+.alldone .tm-clockw { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.tm-donemsg { text-align: center; font-size: 15px; font-weight: 700; color: var(--ok); padding: 4px; }
+/* 「設定・記録」ボタンと未送信の数 */
+.tm-setb { position: relative; white-space: nowrap; }
+.tm-badge { display: inline-grid !important; vertical-align: 1px; margin-left: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--err); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+/* レーン選び: 選手あり＝色つき、空き＝灰色。計るレーンは濃い色＋✓ */
+.tm-pk:not(.empty):not(.on) { border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, var(--tm-g1)), color-mix(in srgb, var(--accent) 20%, var(--tm-g2))); }
+.tm-pk.empty, .tm-pk.empty.on { border: 1.5px dashed rgba(120, 130, 145, .5); background: rgba(150, 158, 170, .22); color: #7b8492; box-shadow: none; }
+.tm-pk.empty.on .tm-ck { background: #8a93a0; color: #fff; }
+.tm-pk.empty:not(.on) { opacity: 1; }
+/* 計測中のレーン: 選手ありは色（ストップ＝青、ラップ＝琥珀）、空きは灰色 */
+.tm-lane:not(.off) .tm-lh { color: var(--accent); }
+.tm-lane.off .tm-lh { color: #9aa2ad; }
+.tm-lane.off .tm-lbtn { background: rgba(150, 158, 170, .18); border-color: rgba(120, 130, 145, .35); opacity: 1; }
+.tm-lanes .tm-lane:not(.done):not(.off) .tm-lbtn:not(:disabled) { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, var(--tm-g1)), color-mix(in srgb, var(--accent) 22%, var(--tm-g2))); }
+.tm-lanes .tm-lane:not(.done):not(.off) .tm-lt { font-size: clamp(12px, calc(var(--w) / 5.2), 30px); }
+.tm-turn b { font-size: clamp(13px, calc(var(--w) / 5.6), 22px); }
+.tm-start { min-height: 104px; font-size: 38px; }
+/* 「設定・記録」画面: 上に固定（中身が変わっても動かない）、中だけスクロール、後ろは動かさない */
+html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
+.tm-set { justify-content: flex-start; align-items: center; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); overscroll-behavior: contain; touch-action: pan-y; }
+.tm-setbox { display: flex; flex-direction: column; height: 100%; max-height: none; width: min(620px, 100%); padding: 0; overflow: hidden; }
+.tm-sethead { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px 10px; border-bottom: 1px solid #e3e8ef; }
+.tm-sethead h2 { margin: 0; font-size: 20px; }
+.tm-setbody { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 18px 22px; }
+.tm-set .tm-btn, .tm-set .tm-seg button { transition: none !important; transform: none !important; animation: none !important; }
+.tm-set .tm-btn { background: #f1f3f6; color: #000; border-color: #dde3ea; }
+.tm-set .tm-btn.primary { background: var(--accent); color: #fff; border-color: transparent; box-shadow: none; }
+.tm-set .tm-btn:disabled { opacity: .45; }
+.tm-set .tm-btn.big small { display: block; font-size: 12px; font-weight: 600; color: #555; }
+.tm-set .tm-btn.tm-cancel { color: var(--err); }
+.tm-set .tm-btn.arm { background: var(--err) !important; color: #fff !important; }
+.tm-setrow.tm-col { flex-direction: column; align-items: stretch; }
+.tm-setrow.tm-col p { font-size: 13px; color: #444; margin: 2px 0; }
+.tm-hlist { max-height: 36vh; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e3e8ef; border-radius: 12px; padding: 0 8px; }
+.tm-set .tm-hrow { color: #000; border-bottom-color: #e3e8ef; }
+.tm-sid { font-family: var(--font-num); letter-spacing: .08em; }
+.tm-set .tm-sendb .ic { width: 26px; height: 26px; }
+@media (max-width: 520px) {
+  .tm-clockw .tm-clock { font-size: clamp(56px, min(22vw, 11vh), 96px); }
+  .tm-setb { padding: 8px 12px !important; font-size: 14px; }
+  .tm-start { min-height: 84px; font-size: 32px; }
+  .tm-swh { font-size: 11px; }
+}
+@media (max-height: 700px) and (orientation: portrait) { .tm-clockw .tm-clock { font-size: clamp(48px, min(20vw, 10vh), 80px); } .tm-start { min-height: 70px; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .tm-swh { display: none; } .tm-clockw { padding: 0 10px 2px; } .tm-clockw .tm-clock { font-size: clamp(38px, 12vh, 56px); } .tm-cap { font-size: 12px; }
+  .tm-start { min-height: 48px; font-size: 24px; } .tm-donemsg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tm-evname, .tm-evname.sln, .tm-evname.slp { transition: none; animation: none; } }
 .progbar.wrapx { flex-wrap: wrap; row-gap: 6px; overflow-x: visible; } .progbar.wrapx > .grow { display: none; }
 .progbar.tighter > .btn.rb.short { width: 44px !important; min-width: 44px !important; flex: 0 0 44px !important; }
 .pvf-page > .pvf-item { position: absolute; left: 0; top: 0; transform-origin: top left; box-shadow: none; }
@@ -2010,6 +2077,9 @@ html.tmode { --tm-g1: var(--glass-strong); --tm-g2: var(--glass); --tm-edge: var
 .cl2d { line-height: 1.35; }
 .cl2 > .rkn { width: 24px; height: 24px; font-size: 12px; }
 .cl2s { font-size: 19px; line-height: 1.1; }
+.tm-set .tm-hrow { flex-wrap: wrap; row-gap: 0; column-gap: 12px; }
+.tm-set .tm-hrow .tm-hnm { order: 9; flex: 1 1 100%; font-size: 13px; overflow-wrap: normal; }
+@media (max-height: 520px) and (orientation: landscape) { .tm-cap { display: none; } .tm-lanes .tm-lbtn { min-height: 50px; } }   /* 状態は上の札（計測中・記録済み）と時計の色で分かる */
 </style>
 <style id="page-style">@page { size: A4 portrait; margin: 15.5mm 7mm }</style>
 </head>
@@ -7139,7 +7209,7 @@ function qrCamera(video, onText, onMsg, opt) {
 // 使い方: ① ゴール側から見た向き（1レーンが左か右か）を最初に1回選ぶ → ② 自分が計るレーンを選ぶ → ③ スタート →
 //        ターン（ラップ）・ゴールでそのレーンを押す → ④ 次の組へ。パソコンへは「パソコンへ送る」でまとめて QR に
 const Timer = (function () {
-  let S, root, raf = 0, wake = null, armed = {}, flash = null, flashT = 0, justL = null, justT = 0, guardT = 0;
+  let S, root, raf = 0, wake = null, armed = {}, flash = null, flashT = 0, justL = null, justT = 0, guardT = 0, slide = 0, setOv = null, backToSet = false;
   const GUARD = 3000;     // スタート直後 3秒はゴール・ターンを受け付けない（スタートの二度押しが、同じ場所に出たゴールに入るのを防ぐ）
   function loadS() {
     let s = null;
@@ -7150,7 +7220,7 @@ const Timer = (function () {
       times: s.times && typeof s.times === 'object' ? s.times : {}, laps: s.laps && typeof s.laps === 'object' ? s.laps : {},
       hist: Array.isArray(s.hist) ? s.hist.map(h => Object.assign({ sent: h.sent !== false }, h)) : [], set,
       sel: Array.isArray(s.sel) ? s.sel.filter(l => l >= 0 && l <= 10) : null,
-      order: s.order === 'L' || s.order === 'R' ? s.order : (s.flip ? 'R' : ''), pool: s.pool === 50 ? 50 : 25, dist: s.dist > 0 ? s.dist : 25 };
+      order: s.order === 'L' || s.order === 'R' ? s.order : (s.flip ? 'R' : ''), pool: s.pool === 50 ? 50 : 25, dist: s.dist > 0 ? s.dist : 25, fin: !!s.fin };
   }
   function saveS() { try { localStorage.setItem(TM_KEY, JSON.stringify(S)); } catch (e) { /* 保存できなくても計測は続ける */ } }
   // レーン: プール全体（組分けにあるレーン、なければ設定の範囲）→ 自分が計るレーン（選んだもの、未選択なら全部）
@@ -7180,80 +7250,66 @@ const Timer = (function () {
       '<div class="tm-ask tm-panel"><h2>ゴール側に立って、プールを見てください</h2><p>1レーンは、左右どちら側ですか？ ボタンが同じ並びになります（あとで「設定」で変えられます）。</p>' +
       '<div class="tm-askb"><button type="button" class="tm-btn big" data-t="ord" data-v="L">' + poolPic('L') + '<b>左が 1レーン</b></button><button type="button" class="tm-btn big" data-t="ord" data-v="R">' + poolPic('R') + '<b>右が 1レーン</b></button></div></div></div>';
   }
+  // 計測の状態: 計測前（t0 なし）→ 計測中 → 終わり（計る人のレーンが全部ストップ、または「計測を終える」）。終わると時計が止まる
+  const allStopped = () => { const a = mine().filter(isActive); return a.length > 0 && a.every(l => S.times[l] !== undefined); };
+  const isDone = () => !!S.t0 && (S.fin || allStopped());
+  const finalCs = () => { const v = Object.values(S.times); return v.length ? Math.max(...v) : 0; };
   function draw() {
     if (!S.order) { drawAsk(); return; }
-    const run = !!S.t0, n = nTimes(), my = mine(), act = my.filter(isActive), e = ev(), o = order(), p = pos(), nT = turns(), d = dist();
-    const us = unsent().length, cnt = us + (n && !sameAsSaved() ? 1 : 0);
+    const run = !!S.t0, done = isDone(), live = run && !done, my = mine(), act = my.filter(isActive), e = ev(), o = order(), p = pos(), d = dist();
+    const guard = live && tmNow() - S.t0 < GUARD, saved = S.hist.find(h => h.no === S.no && h.heat === S.heat);
+    const canPrev = S.set ? p > 0 : S.heat > 1, canNext = S.set ? p >= 0 && p < o.length - 1 : true;
+    // 競技・組のカード: 左右にスライドで組を切り替える（‹ › でも）。計測中は切り替えない
     const race = S.set
-      ? '<div class="tm-race tm-evbar"><button type="button" class="tm-nav" data-t="mv" data-d="-1"' + (run || p <= 0 ? ' disabled' : '') + ' aria-label="前の組">‹</button>' +
-        '<div class="tm-evname">' + (e ? '<small>No.' + e.no + '</small><b>' + esc(e.name) + '</b><span class="tm-hn">第' + S.heat + '組<small> / 全' + e.heats.length + '組</small></span>' : '<b>組分けにない競技です</b>') +
-          (nT ? '<span class="tm-lapinfo">ターン ' + nT + '回（' + S.pool + 'mごとにラップ）</span>' : '') + '</div>' +
-        '<button type="button" class="tm-nav" data-t="mv" data-d="1"' + (run || p < 0 || p >= o.length - 1 ? ' disabled' : '') + ' aria-label="次の組">›</button></div>'
-      : '<div class="tm-race">' +
+      ? '<div class="tm-race tm-evbar" data-swipe="1"><button type="button" class="tm-nav" data-t="mv" data-d="-1"' + (live || !canPrev ? ' disabled' : '') + ' aria-label="前の組">‹</button>' +
+        '<div class="tm-evname' + (slide ? ' sl' + (slide > 0 ? 'n' : 'p') : '') + '">' + (e ? '<small>No.' + e.no + '</small><b>' + esc(e.name) + '</b><span class="tm-hn">第' + S.heat + '組<small> / 全' + e.heats.length + '組</small></span>' : '<b>組分けにない競技です</b>') +
+          '<span class="tm-swh">' + (live ? '計測中は組を切り替えられません' : '← 左右にスライドで組を切り替え →') + '</span></div>' +
+        '<button type="button" class="tm-nav" data-t="mv" data-d="1"' + (live || !canNext ? ' disabled' : '') + ' aria-label="次の組">›</button></div>'
+      : '<div class="tm-race" data-swipe="1">' +
         '<div class="tm-step"><small>No.</small><button type="button" data-t="no" data-d="-1"' + (run || S.no <= 1 ? ' disabled' : '') + ' aria-label="競技No.を減らす">−</button><b>' + S.no + '</b><button type="button" data-t="no" data-d="1"' + (run ? ' disabled' : '') + ' aria-label="競技No.を増やす">＋</button></div>' +
-        '<div class="tm-step"><small>組</small><button type="button" data-t="heat" data-d="-1"' + (run || S.heat <= 1 ? ' disabled' : '') + ' aria-label="組を減らす">−</button><b>' + S.heat + '</b><button type="button" data-t="heat" data-d="1"' + (run ? ' disabled' : '') + ' aria-label="組を増やす">＋</button></div>' +
+        '<div class="tm-step"><small>組</small><button type="button" data-t="mv" data-d="-1"' + (live || S.heat <= 1 ? ' disabled' : '') + ' aria-label="組を減らす">−</button><b>' + S.heat + '</b><button type="button" data-t="mv" data-d="1"' + (live ? ' disabled' : '') + ' aria-label="組を増やす">＋</button></div>' +
         '<div class="tm-step"><small>距離</small><button type="button" data-t="dist" data-d="-1"' + (run || S.dist <= 25 ? ' disabled' : '') + ' aria-label="距離を減らす">−</button><b>' + S.dist + '<small>m</small></b><button type="button" data-t="dist" data-d="1"' + (run || S.dist >= 400 ? ' disabled' : '') + ' aria-label="距離を増やす">＋</button></div>' +
       '</div>';
-    const allDone = run && act.length > 0 && act.every(l => S.times[l] !== undefined);
-    const guard = run && tmNow() - S.t0 < GUARD;
-    // いまの手順（① レーンを選ぶ → ② スタート → ③ ゴールを押す → ④ 次の組へ）と、その手順で何をするか
-    const step = !run ? (my.length && act.length ? 2 : 1) : allDone ? 4 : 3;
-    const STEPS = ['レーンを選ぶ', 'スタート', 'ゴールを押す', '次の組へ'];
-    const hint = step === 1 ? (my.length ? 'この組は、選んだレーンに選手がいません。「次の組へ」で進みます' : '自分が計るレーンを押して選びます（もう一度押すと外れます）')
-      : step === 2 ? '合図（ピストル・笛）と同時に「スタート」を押します'
-      : step === 3 ? (guard ? 'スタートしました。3秒たつとゴールを押せます' : '壁にタッチした瞬間に、そのレーンの「ゴール」を押します' + (nT ? '（ターンは上の「ターン」）' : ''))
-      : 'すべてのレーンが入りました。「保存して次の組へ」を押します';
-    const steps = '<div class="tm-stepbar tm-panel"><ol class="tm-steps" aria-label="いまの手順">' + STEPS.map((t, i) => { const k = i + 1, c = k < step ? 'done' : k === step ? 'now' : '';
-      return '<li class="' + c + '"' + (k === step ? ' aria-current="step"' : '') + '><i>' + (k < step ? '✓' : k) + '</i><span>' + t + '</span></li>'; }).join('') + '</ol>' +
-      '<p class="tm-hint">' + hint + '</p></div>';
+    const cap = !run ? (saved ? '記録済みの組です（計り直すと上書き）' : '計測前') : done ? '✓ 計測おわり・記録しました' : guard ? 'スタート！（3秒たつとストップを押せます）' : '計測中';
     let body;
-    if (!run) {     // スタート前: 自分が計るレーンを選ぶ（ゴールから見た並び）
+    if (!run) {     // スタート前: 自分が計るレーンを選ぶ（ゴール側から見た並び）。選手ありは色つき、空きは灰色
       const pl = ordr(pool());
-      body = '<div class="tm-pickh"><b>計るレーン</b><span>ゴール側から見た並び</span><button type="button" class="tm-btn sm" data-t="all">すべて</button></div>' +
+      body = '<div class="tm-pickh"><b>計るレーンを選ぶ</b><span>ゴール側から見た並び</span><button type="button" class="tm-btn sm" data-t="all">すべて</button></div>' +
         '<div class="tm-lanes tm-pickl" style="--n:' + Math.max(1, pl.length) + '">' + pl.map(l => { const on = my.indexOf(l) >= 0, a = isActive(l);
-          return '<button type="button" class="tm-pk' + (on ? ' on' : '') + (a ? '' : ' empty') + (justL === 'p' + l ? ' just' : '') + '" data-t="pk" data-l="' + l + '" aria-pressed="' + on + '" aria-label="' + l + 'レーンを' + (on ? '計る' : '計らない') + '"><span class="tm-ck" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="tm-ln">' + l + '</span><small class="tm-pks">' + (on ? '計る' : '計らない') + '</small><small class="tm-pke">' + (a ? '選手あり' : '空き') + '</small></button>'; }).join('') + '</div>' +
-        (!my.length ? '<button type="button" class="tm-start" disabled>レーンを選んでください</button>'
-          : !act.length ? '<div class="tm-none">この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。「次の組へ」で進んでください。</div>'
+          return '<button type="button" class="tm-pk' + (on ? ' on' : '') + (a ? '' : ' empty') + (justL === 'p' + l ? ' just' : '') + '" data-t="pk" data-l="' + l + '" aria-pressed="' + on + '" aria-label="' + l + 'レーンを' + (on ? '計る' : '計らない') + '（' + (a ? '選手あり' : '空き') + '）"><span class="tm-ck" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="tm-ln">' + l + '</span><small class="tm-pks">' + (on ? '計る' : '計らない') + '</small><small class="tm-pke">' + (a ? '選手あり' : '空き') + '</small></button>'; }).join('') + '</div>' +
+        (!my.length ? '<button type="button" class="tm-start" disabled>計るレーンを選んでください</button>'
+          : !act.length ? '<div class="tm-none">この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。上を左にスライドして次の組へ。</div>'
           : '<button type="button" class="tm-start" data-t="start"><span>スタート</span><small>' + tmRange(act) + '・合図と同時に押す</small></button>');
     } else {
       const lane = l => {
         if (!isActive(l)) return '<div class="tm-lane off"><div class="tm-lh">' + l + '<small>レーン</small></div><button type="button" class="tm-lbtn" disabled aria-label="' + l + 'レーン（空き）"><span class="tm-lt">空き</span></button></div>';
-        const t = S.times[l], lp = S.laps[l] || [], done = t !== undefined;
-        const turnB = nT ? '<button type="button" class="tm-turn' + (justL === 't' + l ? ' just' : '') + '" data-turn="' + l + '"' + (done || lp.length >= nT ? ' disabled' : '') + ' aria-label="' + l + 'レーンのターン">' + (lp.length ? '<small>' + S.pool * lp.length + 'm</small><b>' + tmFmt(lp[lp.length - 1]) + '</b>' : '<small><i class="tm-ra">↻ </i>ターン</small><b>' + S.pool + 'm</b>') + '</button>' : '';
-        return '<div class="tm-lane' + (done ? ' done' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + turnB +
-          '<button type="button" class="tm-lbtn" data-lane="' + l + '"' + (done ? ' disabled' : '') + ' aria-label="' + l + 'レーンのゴール">' + (done ? '<small class="tm-lok">✓<span> ゴール</span></small>' : '') + '<span class="tm-lt">' + (done ? tmFmt(t) : 'ゴール') + '</span>' + (nT && !done ? '<small class="tm-lsub">ターン ' + lp.length + '/' + nT + '</small>' : '') + '</button>' +
-          (done || lp.length ? '<button type="button" class="tm-x' + (armed['x' + l] ? ' arm' : '') + '" data-t="x" data-l="' + l + '">' + (armed['x' + l] ? 'もう一度で取消' : done ? '取消' : 'ターン取消') + '</button>' : '<span class="tm-x0"></span>') + '</div>';
+        const t = S.times[l], lp = S.laps[l] || [], stop = t !== undefined;
+        const lapB = '<button type="button" class="tm-turn' + (justL === 't' + l ? ' just' : '') + '" data-turn="' + l + '"' + (stop || done ? ' disabled' : '') + ' aria-label="' + l + 'レーンのラップ">' + (lp.length ? '<small>ラップ' + lp.length + '</small><b>' + tmFmt(lp[lp.length - 1]) + '</b>' : '<small>ラップ</small><b>＋</b>') + '</button>';
+        return '<div class="tm-lane' + (stop ? ' done' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + lapB +
+          '<button type="button" class="tm-lbtn" data-lane="' + l + '"' + (stop || done ? ' disabled' : '') + ' aria-label="' + l + 'レーンのストップ">' + (stop ? '<small class="tm-lok">✓<span> ストップ</span></small>' : '') + '<span class="tm-lt">' + (stop ? tmFmt(t) : 'ストップ') + '</span>' + (!stop && lp.length ? '<small class="tm-lsub">ラップ ' + lp.length + '</small>' : '') + '</button>' +
+          (stop || lp.length ? '<button type="button" class="tm-x' + (armed['x' + l] ? ' arm' : '') + '" data-t="x" data-l="' + l + '">' + (armed['x' + l] ? 'もう一度で取消' : stop ? '取消' : 'ラップ取消') + '</button>' : '<span class="tm-x0"></span>') + '</div>';
       };
       const rl = ordr(my);
-      body = '<div class="tm-lanes tm-runl" style="--n:' + Math.max(1, rl.length) + '">' + rl.map(lane).join('') + '</div>';
+      body = '<div class="tm-lanes tm-runl" style="--n:' + Math.max(1, rl.length) + '">' + rl.map(lane).join('') + '</div>' +
+        (done ? '<div class="tm-donemsg">次の組は、上のカードを左にスライド</div>' : '');
     }
-    // 下の操作: スタート前は「次の組へ」「パソコンへ送る」、計測中は「スタート取消」「次の組へ」（全員ゴールで光る）。計測中は送らない（途中のタイムを送らない）
-    const nextB = '<button type="button" class="tm-btn big tm-next' + (allDone || (!run && my.length && !act.length) ? ' primary' : '') + (armed.next ? ' arm' : '') + '" data-t="next">' +
-      (armed.next ? 'まだのレーンあり。もう一度で次へ' : n ? '保存して次の組へ →' : '次の組へ →') + '</button>';
-    const foot = run
-      ? '<button type="button" class="tm-btn big tm-cancel' + (armed.cancel ? ' arm' : '') + '" data-t="cancel">' + (armed.cancel ? 'もう一度で取消' : 'スタート取消<small>フライングなど</small>') + '</button>' + nextB
-      : nextB + '<button type="button" class="tm-btn big tm-sendb" data-t="send"' + (cnt ? '' : ' disabled') + '>' + icon('tmQr') + '<span>パソコンへ送る' + (cnt ? '<small>' + cnt + '組</small>' : '') + '</span></button>';
-    root.innerHTML = '<div class="tm-wrap' + (run ? ' run' : '') + (allDone ? ' alldone' : '') + (guard ? ' guard' : '') + '">' +
+    const us = unsent().length;
+    root.innerHTML = '<div class="tm-wrap' + (run ? ' run' : '') + (done ? ' alldone' : '') + (guard ? ' guard' : '') + '">' +
       '<header class="tm-top"><b>スイム計時</b><span class="tm-sub">' +
-        (run ? (allDone ? '<span class="tm-chip ok">✓ 全員ゴール</span>' : '<span class="tm-chip live"><i></i>計測中</span>') : '') +
-        (S.set ? '<span class="tm-chip ok tm-cset">組分け ' + S.set.id + '（' + S.set.part + '部）</span>' : '<span class="tm-chip warn">組分けなし</span>') +
-        (d ? '<span class="tm-chip tm-cdist">' + d + 'm' + (nT ? '・ラップ' : '') + '</span>' : '') + '</span>' +
-        '<button type="button" class="tm-btn" data-t="set"' + (run ? ' disabled' : '') + '>設定</button></header>' +
+        (live ? '<span class="tm-chip live"><i></i>計測中</span>' : done ? '<span class="tm-chip ok">✓ 記録済み</span>' : '') +
+        (S.set ? '<span class="tm-chip ok tm-cset">組分け読込済（' + S.set.part + '部）</span>' : '<span class="tm-chip warn tm-cset">組分けなし（手で合わせる）</span>') + '</span>' +
+        '<button type="button" class="tm-btn tm-setb" data-t="set">設定・記録' + (us ? '<i class="tm-badge">' + us + '</i>' : '') + '</button></header>' +
       (flash ? '<div class="tm-flash ' + flash.cls + '">' + esc(flash.t) + '</div>' : '') +
-      race + steps +
-      '<div class="tm-clock" id="tm-clock">' + (run ? tmFmt(tmCs(tmNow() - S.t0)) : '0.00') + '</div>' +
-      body +
-      '<div class="tm-foot' + (run ? ' run' : '') + '">' + foot + '</div>' +
-      (S.hist.length ? '<details class="tm-hist tm-panel"><summary>これまでの組（' + S.hist.length + '組' + (us ? '・未送信 ' + us : '') + '）— 1組ずつQRを出し直せます</summary>' +
-        S.hist.slice().reverse().map((h, i) => '<button type="button" class="tm-hrow" data-t="hq" data-i="' + (S.hist.length - 1 - i) + '"><b>No.' + h.no + ' 第' + h.heat + '組</b><span class="tm-hnm">' + esc(h.name || '') + '</span><span>' + Object.keys(h.times).length + 'レーン</span>' + (h.sent ? '<span class="tm-sent">送信済み</span>' : '<span class="tm-unsent">未送信</span>') + '<span class="tm-hat">' + new Date(h.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) + '</span></button>').join('') +
-        '<button type="button" class="tm-btn sm" data-t="hclear">' + (armed.hclear ? 'もう一度押すと消します' : 'この一覧を消す') + '</button></details>' : '') +
-      '</div>';
+      race +
+      '<div class="tm-clockw"><div class="tm-clock" id="tm-clock">' + (run ? tmFmt(done ? finalCs() : tmCs(tmNow() - S.t0)) : '0.00') + '</div><div class="tm-cap">' + cap + '</div></div>' +
+      body + '</div>';
+    slide = 0;
     clearTimeout(guardT); if (guard) guardT = setTimeout(draw, GUARD - (tmNow() - S.t0) + 20);
     tick();
   }
   function tick() {
     cancelAnimationFrame(raf);
-    if (!S.t0) return;
+    if (!S.t0 || isDone()) return;     // 全員ストップで時計は止まる
     const el = document.getElementById('tm-clock');
     if (el) el.textContent = tmFmt(tmCs(tmNow() - S.t0));
     raf = requestAnimationFrame(tick);
@@ -7271,12 +7327,16 @@ const Timer = (function () {
     return h;
   }
   function moveTo(i) { const o = order(); if (!o || !o.length) return; const x = o[Math.max(0, Math.min(o.length - 1, i))]; S.no = x.no; S.heat = x.heat; }
-  function next() {
-    record();
-    S.t0 = null; S.times = {}; S.laps = {}; armed = {};
-    if (S.set) { const o = order(), p = pos(); if (p >= o.length - 1) note('最後の組です。おつかれさまでした。「パソコンへ送る」で残りを送ってください'); else moveTo(p + 1); }
-    else S.heat++;
-    keepAwake(false); saveS(); draw();
+  function reset() { S.t0 = null; S.times = {}; S.laps = {}; S.fin = false; armed = {}; keepAwake(false); }
+  function go(d) {     // 組を切り替える（スライド・‹ ›）。計測が終わった組は記録してから
+    if (S.t0 && !isDone()) { note('計測中は組を切り替えられません（やめるときは「設定・記録」→「計測を終える」）'); draw(); return false; }
+    if (S.t0) { record(); reset(); }
+    if (S.set) { const o = order(), p = pos(), i2 = p + d; if (i2 < 0 || i2 >= o.length) { if (d > 0) note('最後の組です。おつかれさまでした。「設定・記録」から残りをパソコンへ送れます'); saveS(); draw(); return false; } moveTo(i2); }
+    else S.heat = Math.max(1, S.heat + d);
+    slide = d; saveS(); draw(); return true;
+  }
+  function finishNow() {     // 押していないレーンを残して計測を終える（棄権・失格・押し忘れなど）
+    if (!S.t0) return; S.fin = true; record(); keepAwake(false); saveS(); note('計測を終えました（押していないレーンは記録なし）', 'ok'); draw();
   }
   function sendQR(list, single) {
     if (!list.length) return;
@@ -7297,14 +7357,15 @@ const Timer = (function () {
     ov.addEventListener('click', ev2 => {
       const b = ev2.target.closest('[data-o]'); if (!b) return;
       if (b.dataset.o === 'sent') { list.forEach(h => { h.sent = true; }); saveS(); note(list.length + '組を送信済みにしました', 'ok'); }
-      ov.remove(); draw();
+      ov.remove(); draw(); if (backToSet) { backToSet = false; settings(); }
     });
   }
   function send() {
-    const cur = record();       // いまの組も（タイムがあれば）入れる
+    if (S.t0 && !isDone()) { note('計測中は送れません。計測が終わってから送ってください'); draw(); return; }
+    const cur = record();       // いまの組も（記録があれば）入れる
     if (cur) saveS();
     const list = unsent();
-    if (!list.length) { note('未送信の組はありません。「これまでの組」から1組ずつQRを出せます'); draw(); return; }
+    if (!list.length) { note('未送信の組はありません。「これまでの記録」から1組ずつQRを出せます'); draw(); if (backToSet) { backToSet = false; settings(); } return; }
     sendQR(list.slice().sort((a, b) => a.no - b.no || a.heat - b.heat), false);
   }
   function scanSet(after) {
@@ -7337,47 +7398,72 @@ const Timer = (function () {
     ov.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; ctl.stop(); ov.remove(); if (after) after(); else draw(); });
   }
   const o2n = st => st.ev.reduce((a, e) => a + e.heats.length, 0);
+  // 「設定・記録」: 計測中の操作（スタート取消・計測を終える）／パソコンへ送る（主任がまとめて）／これまでの記録／組分け／並び／プール
   function settings() {
+    if (setOv) return;
     const ov = document.createElement('div');
     ov.className = 'tm-ov tm-set';
-    document.body.appendChild(ov);
-    const seg = (k, v, list) => '<span class="tm-seg">' + list.map(([val, lab]) => '<button type="button" data-o="' + k + '" data-v="' + val + '" class="' + (String(v) === String(val) ? 'on' : '') + '">' + lab + '</button>').join('') + '</span>';
-    const paint = () => {
-      const opt = (v, cur) => '<option' + (v === cur ? ' selected' : '') + '>' + v + '</option>';
-      const r = []; for (let i = 0; i <= 10; i++) r.push(i);
-      ov.innerHTML = '<div class="tm-setbox"><h2>設定</h2>' +
-        '<h3>① 組分け（パソコンから）</h3>' +
-        (S.set ? '<p class="tm-ok">読み込み済み: <b>' + S.set.id + '</b>（' + S.set.part + '部・' + S.set.ev.length + '種目・' + o2n(S.set) + '組' + (S.set.at ? '・' + new Date(S.set.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }) : '') + '）</p>' : '<p class="tm-ng">まだ読み込んでいません。読み込むと、競技No.・種目名・組と、選手のいるレーンが自動で出ます（打ち間違いを防げます）。</p>') +
-        '<div class="tm-setrow"><button type="button" class="tm-btn primary" data-o="scan">' + (S.set ? '組分けを読み込み直す' : '組分けを読み込む（カメラ）') + '</button>' + (S.set ? '<button type="button" class="tm-btn" data-o="unset">組分けを使わない</button>' : '') + '</div>' +
-        '<h3>② レーンの並び（ゴール側から見て）</h3>' +
-        '<div class="tm-setrow">' + seg('ord', S.order || 'L', [['L', poolPic('L') + ' 左が1レーン'], ['R', poolPic('R') + ' 右が1レーン']]) + '</div>' +
-        '<h3>③ プールの長さ（ラップの間隔）</h3>' +
-        '<div class="tm-setrow">' + seg('pool', S.pool, [[25, '25m'], [50, '50m']]) + '</div><p>種目の距離がプールより長いと、ターンごとにラップを取れます（例: 25mプールの50m＝ターン1回）。</p>' +
-        (S.set ? '' : '<h3>使うレーン（組分けがないとき）</h3><label>レーン <select id="tm-l0">' + r.map(v => opt(v, S.l0)).join('') + '</select> 〜 <select id="tm-l1">' + r.slice(1).map(v => opt(v, S.l1)).join('') + '</select></label>') +
-        '<h3>計り方のこつ</h3>' +
-        '<p>・ゴール側に立ち、計るレーンを選んでから「スタート」を待ちます。合図（ピストル・笛。光や旗が見えるならそれ）で「スタート」、ゴールのタッチでそのレーンの「ゴール」を押します。押した瞬間（指が触れた時）のタイムが入ります。</p>' +
-        '<p>・ターンのある種目は、壁にタッチした瞬間に上の「ターン」を押すとラップが入ります。押し忘れてもゴールのタイムは正しく入ります。</p>' +
-        '<p>・1人で押すのは3〜4レーンくらいまでがおすすめです。2人以上で計るときは、それぞれのスマホ・タブレットで自分のレーンだけを選びます（同じ組分けを読み込みます）。パソコンは全員のQRを順に読めば1つの組にまとまります。</p>' +
-        '<p>・パソコンへは毎組でなく、種目の終わりや休憩のときにまとめて送れます。プールサイドは走らず、端末は防水ケースやストラップで落とさないようにしてください。</p>' +
-        '<p>・手動計時なので、押す人の反応の分だけずれます。念のため紙の記録用紙にも控えると安心です。この画面はインターネットがなくても動き、選手の名前は入りません。</p>' +
-        '<div class="tm-ovbtns"><button type="button" class="tm-btn big primary" data-o="ok">閉じる</button></div></div>';
-    };
-    paint();
+    document.body.appendChild(ov); setOv = ov;
+    document.documentElement.classList.add('tm-lock');     // 後ろの画面を動かさない（設定画面が揺れないように）
     ov.addEventListener('change', e => {
       if (!e.target.closest('#tm-l0, #tm-l1')) return;
       const a = +ov.querySelector('#tm-l0').value, b = +ov.querySelector('#tm-l1').value;
-      S.l0 = Math.min(a, b); S.l1 = Math.max(a, b); saveS(); paint();
+      S.l0 = Math.min(a, b); S.l1 = Math.max(a, b); saveS(); paintSet();
     });
     ov.addEventListener('click', e => {
+      if (e.target === ov) { closeSet(); return; }
       const b = e.target.closest('[data-o]'); if (!b) return;
       const o = b.dataset.o, v = b.dataset.v;
-      if (o === 'ok') { ov.remove(); draw(); return; }
-      if (o === 'scan') { ov.remove(); scanSet(() => { draw(); settings(); }); return; }
+      if (o === 'ok') { closeSet(); return; }
+      if (o === 'scan') { closeSet(); scanSet(() => { draw(); settings(); }); return; }
+      if (o === 'send') { closeSet(); backToSet = true; send(); return; }     // QR は画面いっぱいに出す（閉じたら「設定・記録」へ戻る）
+      if (o === 'hq') { const h = S.hist[+b.dataset.i]; if (h) { closeSet(); backToSet = true; sendQR([h], true); } return; }
+      if (o === 'hclear') { if (!armed.hclear) { armed = { hclear: 1 }; paintSet(); setTimeout(() => { if (armed.hclear) { armed = {}; if (setOv) paintSet(); } }, 3000); return; } armed = {}; S.hist = []; }
+      if (o === 'cancel') { if (!armed.cancel) { armed = { cancel: 1 }; paintSet(); setTimeout(() => { if (armed.cancel) { armed = {}; if (setOv) paintSet(); } }, 3000); return; } armed = {}; reset(); saveS(); closeSet(); note('スタートを取り消しました'); draw(); return; }
+      if (o === 'fin') { closeSet(); finishNow(); return; }
       if (o === 'unset') S.set = null;
       if (o === 'ord') S.order = v === 'R' ? 'R' : 'L';
       if (o === 'pool') S.pool = +v === 50 ? 50 : 25;
-      saveS(); paint();
+      saveS(); paintSet(); draw();
     });
+    paintSet();
+  }
+  function closeSet() { if (setOv) setOv.remove(); setOv = null; armed = {}; document.documentElement.classList.remove('tm-lock'); draw(); }
+  function paintSet() {
+    const ov = setOv; if (!ov) return;
+    const box0 = ov.querySelector('.tm-setbody'), keep = box0 ? box0.scrollTop : 0;     // 描き直してもスクロールの位置を保つ（上に飛ばない）
+    const seg = (k, v, list) => '<span class="tm-seg">' + list.map(([val, lab]) => '<button type="button" data-o="' + k + '" data-v="' + val + '" class="' + (String(v) === String(val) ? 'on' : '') + '">' + lab + '</button>').join('') + '</span>';
+    const opt = (v, cur) => '<option' + (v === cur ? ' selected' : '') + '>' + v + '</option>';
+    const r = []; for (let i = 0; i <= 10; i++) r.push(i);
+    const live = S.t0 && !isDone(), us = unsent(), hm = h => new Date(h.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+    ov.innerHTML = '<div class="tm-setbox"><div class="tm-sethead"><h2>設定・記録</h2><button type="button" class="tm-btn primary" data-o="ok">閉じる</button></div><div class="tm-setbody">' +
+      (live ? '<h3>計測中の操作</h3><div class="tm-setrow tm-col">' +
+        '<button type="button" class="tm-btn big tm-cancel' + (armed.cancel ? ' arm' : '') + '" data-o="cancel">' + (armed.cancel ? 'もう一度押すとスタートを取り消します' : 'スタートを取り消す（フライングなど）') + '</button>' +
+        '<button type="button" class="tm-btn big" data-o="fin">この組の計測を終える<small>押していないレーンは記録なし（棄権・失格など）</small></button></div>' : '') +
+      '<h3>① パソコンへ送る（主任がまとめて）</h3>' +
+      '<div class="tm-setrow tm-col"><button type="button" class="tm-btn big primary tm-sendb" data-o="send"' + (us.length && !live ? '' : ' disabled') + '>' + icon('tmQr') + '<span>' + (us.length ? '未送信 ' + us.length + '組をQRで送る' : '未送信の組はありません') + '</span></button>' +
+        '<p>パソコンの「組・記録」→「タイム読込」で、出てくるQRを読み取ります。種目の終わりや休憩のときに、まとめて送れます。' + (live ? '（計測中は送れません）' : '') + '</p></div>' +
+      '<h3>② これまでの記録（' + S.hist.length + '組' + (us.length ? '・未送信 ' + us.length : '') + '）</h3>' +
+      (S.hist.length ? '<div class="tm-hlist">' + S.hist.slice().reverse().map((h, i) => '<button type="button" class="tm-hrow" data-o="hq" data-i="' + (S.hist.length - 1 - i) + '"><b>No.' + h.no + ' 第' + h.heat + '組</b><span class="tm-hnm">' + esc(h.name || '') + '</span><span>' + Object.keys(h.times).length + 'レーン</span>' + (h.sent ? '<span class="tm-sent">送信済み</span>' : '<span class="tm-unsent">未送信</span>') + '<span class="tm-hat">' + hm(h) + '</span></button>').join('') + '</div>' +
+        '<p>押すと、その組だけのQRをもう一度出せます。</p><button type="button" class="tm-btn sm" data-o="hclear">' + (armed.hclear ? 'もう一度押すと消します' : 'この一覧を消す') + '</button>'
+        : '<p class="tm-ng">まだありません。計測が終わった組がここにたまります。</p>') +
+      '<h3>③ 組分け（パソコンから読み込む）</h3>' +
+      (S.set ? '<p class="tm-ok">読み込み済み: ' + S.set.part + '部・' + S.set.ev.length + '種目・' + o2n(S.set) + '組' + (S.set.at ? '（' + hm(S.set) + '）' : '') + '</p><p>照合記号 <b class="tm-sid">' + S.set.id + '</b>… パソコンの「計時の準備」に出る記号と同じなら、同じ組分けです。組・レーンを入れ替えたら記号が変わるので、読み込み直してください。</p>'
+        : '<p class="tm-ng">まだ読み込んでいません。読み込むと、競技No.・種目名・組と、選手のいるレーンが自動で出ます（打ち間違いを防げます）。</p>') +
+      '<div class="tm-setrow"><button type="button" class="tm-btn primary" data-o="scan"' + (live ? ' disabled' : '') + '>' + (S.set ? '組分けを読み込み直す' : '組分けを読み込む（カメラ）') + '</button>' + (S.set && !live ? '<button type="button" class="tm-btn" data-o="unset">組分けを使わない</button>' : '') + '</div>' +
+      '<h3>④ レーンの並び（ゴール側から見て）</h3>' +
+      '<div class="tm-setrow">' + seg('ord', S.order || 'L', [['L', poolPic('L') + ' 左が1レーン'], ['R', poolPic('R') + ' 右が1レーン']]) + '</div>' +
+      '<h3>⑤ プールの長さ</h3>' +
+      '<div class="tm-setrow">' + seg('pool', S.pool, [[25, '25m'], [50, '50m']]) + '</div>' +
+      (S.set ? '' : '<h3>使うレーン（組分けがないとき）</h3><label>レーン <select id="tm-l0">' + r.map(v => opt(v, S.l0)).join('') + '</select> 〜 <select id="tm-l1">' + r.slice(1).map(v => opt(v, S.l1)).join('') + '</select></label>') +
+      '<h3>計り方のこつ</h3>' +
+      '<p>・ゴール側に立ち、計るレーンを選んで「スタート」を待ちます。合図（ピストル・笛・光）で「スタート」、タッチの瞬間にそのレーンの「ストップ」。指が触れた瞬間のタイムが入ります。</p>' +
+      '<p>・途中のタイムは各レーンの「ラップ」で何回でも取れます。押し忘れてもストップのタイムは正しく入ります。</p>' +
+      '<p>・計るレーンが全部ストップすると時計が止まり、自動で記録されます。次の組は上のカードを左にスライド。</p>' +
+      '<p>・1人で押すのは3〜4レーンくらいまでがおすすめ。何人かで計るときは、全員の端末で同じ組分けを読み込み、それぞれ自分のレーンだけを選びます。</p>' +
+      '<p>・手動計時なので押す人の反応の分だけずれます。念のため紙にも控えると安心です。この画面はインターネットがなくても動き、選手の名前は入りません。</p>' +
+      '</div></div>';
+    const box = ov.querySelector('.tm-setbody'); if (box) box.scrollTop = keep;
   }
   function onDown(e) {
     // ゴール・ターンは押した瞬間（指が触れた時）に記録する
@@ -7388,50 +7474,63 @@ const Timer = (function () {
     }
     const g = e.target.closest('.tm-lbtn[data-lane], .tm-turn[data-turn]');
     if (!g || g.disabled) return;
-    if (tmNow() - S.t0 < GUARD) { e.preventDefault(); note('スタート直後（3秒以内）の押しは数えません'); draw(); return; }
+    if (tmNow() - S.t0 < GUARD) { e.preventDefault(); note('スタート直後（3秒以内）のストップ・ラップは数えません'); draw(); return; }
     const t = tmCs(tmNow() - S.t0);
     if (g.dataset.turn) {
       const l = +g.dataset.turn, lp = S.laps[l] || (S.laps[l] = []);
-      if (S.times[l] !== undefined || lp.length >= turns()) return;
+      if (S.times[l] !== undefined || isDone()) return;
       lp.push(t); justL = 't' + l;
     } else {
       const l = +g.dataset.lane;
-      if (S.times[l] !== undefined) return;
+      if (S.times[l] !== undefined || isDone()) return;
       S.times[l] = t; justL = 'g' + l;
     }
+    if (allStopped()) { record(); keepAwake(false); note('全員ストップ。記録しました（次の組は上を左にスライド）', 'ok'); }
     clearTimeout(justT); justT = setTimeout(() => { justL = null; }, 700);
     e.preventDefault(); armed = {}; saveS();
     if (navigator.vibrate) try { navigator.vibrate(30); } catch (er) { /* なし */ }
     draw();
   }
+  // 組の切り替え: 競技のカードを指で左右にスライド（指について動き、離すと次・前の組へ）
+  let sw = null, swiped = false;
+  function swDown(e) {
+    const bar = e.target.closest('[data-swipe]'); if (!bar || e.button > 0) return;
+    sw = { x: e.clientX, y: e.clientY, id: e.pointerId, card: bar.querySelector('.tm-evname') || bar, dx: 0, on: false };
+  }
+  function swMove(e) {
+    if (!sw || e.pointerId !== sw.id) return;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (!sw.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return; sw.on = true; }
+    const live = S.t0 && !isDone();
+    sw.dx = dx; sw.card.style.transition = 'none';
+    sw.card.style.transform = 'translateX(' + (live ? dx * 0.15 : dx * 0.85) + 'px)'; sw.card.style.opacity = live ? '' : String(Math.max(0.35, 1 - Math.abs(dx) / 500));
+  }
+  function swUp(e) {
+    if (!sw || e.pointerId !== sw.id) return;
+    const s0 = sw; sw = null; if (!s0.on) return;
+    swiped = true; setTimeout(() => { swiped = false; }, 350);
+    s0.card.style.transition = ''; s0.card.style.transform = ''; s0.card.style.opacity = '';
+    if (Math.abs(s0.dx) > 60) go(s0.dx < 0 ? 1 : -1);
+  }
   function startNow() {
     if (S.t0 || !mine().filter(isActive).length) return;
-    S.t0 = tmNow(); S.times = {}; S.laps = {}; armed = {}; keepAwake(true); saveS(); draw();
+    S.t0 = tmNow(); S.times = {}; S.laps = {}; S.fin = false; armed = {}; keepAwake(true); saveS(); draw();
     if (navigator.vibrate) try { navigator.vibrate(40); } catch (er) { /* なし */ }
   }
   function onClick(e) {
+    if (swiped) { swiped = false; return; }     // スライドした直後のクリックは無視
     const b = e.target.closest('[data-t]');
     if (!b || b.disabled) return;
     const t = b.dataset.t, d = +b.dataset.d || 0;
     if (t === 'ord') { S.order = b.dataset.v === 'R' ? 'R' : 'L'; saveS(); draw(); }
     else if (t === 'start') startNow();
-    else if (t === 'cancel') { if (arm('cancel')) { S.t0 = null; S.times = {}; S.laps = {}; keepAwake(false); saveS(); draw(); } }
-    else if (t === 'x') { const l = b.dataset.l; if (arm('x' + l)) { if (S.times[l] !== undefined) delete S.times[l]; else if (S.laps[l]) S.laps[l].pop(); saveS(); draw(); } }
+    else if (t === 'x') { const l = b.dataset.l; if (arm('x' + l)) { if (S.times[l] !== undefined) delete S.times[l]; else if (S.laps[l]) S.laps[l].pop(); if (isDone()) record(); saveS(); draw(); } }
     else if (t === 'pk') { if (S.t0) return; const l = +b.dataset.l, cur = mine(); S.sel = cur.indexOf(l) >= 0 ? cur.filter(x => x !== l) : cur.concat(l); justL = 'p' + l; clearTimeout(justT); justT = setTimeout(() => { justL = null; }, 500); saveS(); draw(); }
     else if (t === 'all') { if (S.t0) return; S.sel = null; saveS(); draw(); }
-    else if (t === 'no') { S.no = Math.max(1, S.no + d); S.heat = 1; saveS(); draw(); }
-    else if (t === 'heat') { S.heat = Math.max(1, S.heat + d); saveS(); draw(); }
+    else if (t === 'no') { if (S.t0) return; S.no = Math.max(1, S.no + d); S.heat = 1; saveS(); draw(); }
     else if (t === 'dist') { const L = [25, 50, 100, 200, 400], i = L.indexOf(S.dist); S.dist = L[Math.max(0, Math.min(L.length - 1, (i < 0 ? 0 : i) + d))]; saveS(); draw(); }
-    else if (t === 'mv') { if (S.t0) return; moveTo(pos() + d); armed = {}; saveS(); draw(); }
-    else if (t === 'next') {
-      const left = S.t0 ? mine().filter(l => isActive(l) && S.times[l] === undefined).length : 0;
-      if (left && !arm('next')) return;     // 押していないレーンがあるときは、もう一度押して確かめる
-      next();
-    }
-    else if (t === 'send') send();
+    else if (t === 'mv') go(d);
     else if (t === 'set') settings();
-    else if (t === 'hq') { const h = S.hist[+b.dataset.i]; if (h) sendQR([h], true); }
-    else if (t === 'hclear') { if (arm('hclear')) { S.hist = []; saveS(); draw(); } }
   }
   function start() {
     document.documentElement.classList.add('tmode');
@@ -7442,12 +7541,13 @@ const Timer = (function () {
     S = loadS();
     if (S.set && pos() < 0) moveTo(0);
     root.addEventListener('pointerdown', onDown);
+    root.addEventListener('pointerdown', swDown); window.addEventListener('pointermove', swMove); window.addEventListener('pointerup', swUp); window.addEventListener('pointercancel', swUp);
     root.addEventListener('click', onClick);
     window.addEventListener('beforeunload', e => { if (S && S.t0) { e.preventDefault(); e.returnValue = ''; } });   // 計測中にページを閉じる・戻るのを止める（タイムは保存済みなので開き直しても続く）
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.t0) { wake = null; keepAwake(true); tick(); } });
     draw();
   }
-  return { start, _s: () => S, _draw: () => draw(), _mine: () => mine() };
+  return { start, _s: () => S, _draw: () => draw(), _mine: () => mine(), _go: d => go(d), _done: () => isDone() };
 })();
 
 // ---------------------------------------------------------------- パソコン: 組分けを渡す／カメラで読む → 確認 → 公式タイムへ
@@ -7477,7 +7577,8 @@ function tabletMatch(P) {
     const cur = it ? String((relay ? it.r : it.e).officialTime || '') : '';
     const pc = cur ? C.parseTime(cur, opt) : null;
     const same = !!(pc && pc.kind === 'time' && Math.abs(pc.sec - cs / 100) < 0.005);
-    const lapTxt = laps && laps.length ? laps.map((c, k) => (P.pool || 25) * (k + 1) + 'm ' + C.fmtTime(c / 100)).join('・') : '';
+    const nT = Math.max(0, Math.round((tmDist(name) || 0) / (P.pool || 25)) - 1), byWall = laps && laps.length === nT;     // ターンごとに1回ずつなら距離、途中で自由に取ったラップは番号で
+    const lapTxt = laps && laps.length ? laps.map((c, k) => (byWall ? (P.pool || 25) * (k + 1) + 'm ' : 'ラップ' + (k + 1) + ' ') + C.fmtTime(c / 100)).join('・') : '';
     return { ln, cs, txt: C.fmtTime(cs / 100), lapTxt, it, cur, same, on: !!it && !cur };
   });
   const mineL = it => !P.lanes || P.lanes.indexOf(it.lane) >= 0;
@@ -7500,7 +7601,7 @@ function openTabletReader(tab) {
   modal('<h2>スマホ・タブレット計時</h2>' +
     '<div class="tr-tabs" role="tablist"><button type="button" data-tab="set" role="tab">' + icon('tmSend') + '計時の準備（組分けを送る）</button><button type="button" data-tab="read" role="tab">' + icon('tmRead') + 'タイム読込</button></div>' +
     '<div class="tr-pane" data-pane="set" hidden><div class="tr-set"><div class="tr-setqr"></div><div class="tr-setinfo">' +
-      (SET.ev.length ? '<p class="tr-head"><b>組分け ' + SET.id + '</b><span class="pill info">' + SET.part + '部・' + SET.ev.length + '種目・' + nHeats + '組</span></p><p class="tr-qn small muted"></p>' +
+      (SET.ev.length ? '<p class="tr-head"><b>計時用の組分け</b><span class="pill mute" title="スマホ・タブレットの「設定・記録」に出る記号と同じなら、同じ組分けです">照合記号 ' + SET.id + '</span><span class="pill info">' + SET.part + '部・' + SET.ev.length + '種目・' + nHeats + '組</span></p><p class="tr-qn small muted"></p>' +
         '<ol class="small"><li>スマホ・タブレットで計時画面を開き、「設定」→「組分けを読み込む」を押します。</li><li>このQRにカメラを向けます。QRが ' + setParts.length + '枚、自動で切り替わり、全部読めるとスマホ・タブレットの画面が閉じます。</li><li>2人以上で計るときは、全員の端末で読み込み、それぞれ計るレーンを選びます。</li><li>組・レーンを入れ替えたら、もう一度読み込みます（違う組分けで計ったタイムは、読み込むときに注意が出ます）。</li></ol>' +
         '<p class="small muted">渡すのは、競技No.・種目名・組ごとの使うレーンだけです。選手の名前は渡しません。</p>'
         : '<p class="small">組・レーンがまだありません。進行スケジュールとエントリーを入れると、ここに組分けのQRが出ます。</p>') +
@@ -7553,8 +7654,8 @@ function openTabletReader(tab) {
         if (nt.length) rows.push('<tr class="gm"><td colspan="5" class="small muted">' + nt.join('<br>') + '</td></tr>');
       });
       const label = R.groups.length === 1 ? 'No.' + R.groups[0].no + ' 第' + R.groups[0].heat + '組' : R.groups.length + '組';
-      res.innerHTML = '<p class="tr-head"><b>タブレットの計測　' + label + '</b>' + (P.ppl === 2 ? '<span class="pill info">担当 ' + tmRange(P.lanes) + '</span>' : '') + (P.set ? '<span class="pill ' + (R.stale ? 'warn' : 'ok') + '">組分け ' + P.set + '</span>' : P.v === 2 ? '<span class="pill mute">組分けなし（手で合わせた No.・組）</span>' : '') + '</p>' +
-        (R.stale ? '<div class="notice warn">このタブレットの組分け（' + P.set + '）は、いまの組・レーン（' + R.cur + '）と違います。組・レーンを入れ替えた後に、タブレットで読み込み直していない可能性があります。氏名とレーンが合っているか確かめてから入れてください。</div>' : '') +
+      res.innerHTML = '<p class="tr-head"><b>タブレットの計測　' + label + '</b>' + (P.ppl === 2 ? '<span class="pill info">担当 ' + tmRange(P.lanes) + '</span>' : '') + (P.set ? '<span class="pill ' + (R.stale ? 'warn' : 'ok') + '">組分けの照合記号 ' + P.set + '</span>' : P.v === 2 ? '<span class="pill mute">組分けなし（手で合わせた No.・組）</span>' : '') + '</p>' +
+        (R.stale ? '<div class="notice warn">このタブレットの組分け（照合記号 ' + P.set + '）は、いまの組・レーン（照合記号 ' + R.cur + '）と違います。組・レーンを入れ替えた後に、タブレットで読み込み直していない可能性があります。氏名とレーンが合っているか確かめてから入れてください。</div>' : '') +
         '<div class="tr-tw"><table class="t tr-t"><thead><tr><th class="c">入れる</th><th class="c">レーン</th><th>氏名・チーム</th><th class="c">いまの公式タイム</th><th class="c">タブレット</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
         (R.groups.some(g => !g.err && g.rows.some(r => r.cur && r.it && !r.same)) ? '<p class="small">「上書き」は、もう公式タイムが入っているレーンです。入れ替えるときだけ印を付けてください。</p>' : '') +
         '<p class="small muted">タブレットのタイムは手動計時です。おかしな値がないか確かめてから入れてください。</p>' +
