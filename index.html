@@ -2135,21 +2135,8 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 @container (max-width: 112px) { .tm-runl .tm-x { white-space: nowrap !important; } }
 .tm-runl .tm-lane .tm-lt, .tm-runl .tm-turn b { letter-spacing: -.03em; }
 @container (max-width: 112px) { .tm-runl .tm-x.tm-x2 { white-space: normal !important; line-height: 1.05 !important; font-size: min(11px, max(9px, calc((100cqi - 6px) / 5.6))) !important; } }
-/* v5.4: 1レーン＝1つのボタン（スタート・ストップ・解除・取消）／下の帯／横向きは2列 */
+/* v5.4: 1レーン＝1つのボタン（ストップ・解除・取消）／横向きは2列（v5.5: 説明の帯をなくし、スタート前は前の形に） */
 .tm-side, .tm-main { display: contents; }
-.tm-strip { flex: 0 0 auto; height: 60px; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.tm-stl { flex: 0 0 auto; font-size: 12px; font-weight: 800; line-height: 1.2; color: var(--muted); text-align: center; }
-.tm-strip .tm-pickl { flex: 1 1 auto; height: 100%; min-width: 0; gap: 6px; }
-.tm-strip .tm-pk { min-height: 0 !important; height: 100%; padding: 2px !important; gap: 0 !important; border-radius: 14px; flex-direction: row; }
-.tm-strip .tm-pk .tm-ln { font-size: clamp(16px, 5vw, 26px) !important; }
-.tm-strip .tm-pk .tm-ck { font-size: 12px; width: auto; height: auto; background: none; box-shadow: none; }
-.tm-strip .tm-btn.sm { flex: 0 0 auto; margin: 0; }
-.tm-help { justify-content: center; flex-wrap: wrap; gap: 2px 14px; padding: 4px 10px; border-radius: 16px; background: color-mix(in srgb, var(--muted) 8%, transparent); font-size: 13px; color: var(--muted); line-height: 1.35; text-align: center; overflow: hidden; }
-.tm-help span { white-space: nowrap; }
-.tm-help b { color: var(--ink); margin-right: 4px; }
-.tm-lanes .tm-lane.pre .tm-lbtn:not(:disabled), .tm-lane.pre .tm-lbtn { border: 2px solid color-mix(in srgb, var(--ok) 80%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--ok) 82%, #fff), var(--ok)) !important; color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--ok) 30%, transparent); }
-.tm-runl .tm-lane.pre .tm-lt { color: #fff !important; font-weight: 800; }
-.tm-lane.pre .tm-lsub { color: rgba(255, 255, 255, .9); }
 .tm-pendh { color: var(--warn) !important; font-weight: 800; }
 .tm-holdh { color: var(--muted); }
 .tm-nol { display: flex; align-items: center; justify-content: center; }
@@ -2159,7 +2146,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 .tm-runl .tm-lane .tm-lbtn { gap: 2px; }
 /* 横向き（高さが低い）: 左に競技と時計、右にレーンのボタン。スクロールなしで1画面 */
 @media (orientation: landscape) and (max-height: 560px) {
-  .tm-wrap { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 0 !important; gap: 6px 10px !important; overflow: hidden; }
+  .tm-wrap:not(.tm-askw) { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 0 !important; gap: 6px 10px !important; overflow: hidden; }
   .tm-top { grid-column: 1 / -1; }
   .tm-side, .tm-main { display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; }
   .tm-side .tm-race:not(.tm-evbar) { flex-direction: column; flex-wrap: nowrap !important; gap: 4px; }
@@ -2169,17 +2156,29 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
   .tm-wrap .tm-side .tm-clockw .tm-clock { font-size: clamp(34px, min(8.5vw, 16vh), 84px); }
   .tm-cap { display: block !important; font-size: 12px; }
   .tm-swh { display: none; }
-  .tm-strip { height: 44px; }
-  .tm-help { font-size: 11.5px; gap: 0 10px; padding: 2px 8px; }
   .tm-main .tm-runl { flex: 1 1 0; min-height: 0 !important; }
   .tm-main .tm-lanes .tm-lbtn { min-height: 0 !important; }
+  .tm-main .tm-pickl { flex: 1 1 0; min-height: 0 !important; }
+  .tm-main .tm-pk { min-height: 0 !important; }
+  .tm-main .tm-start { flex: 0 0 auto; }
 }
-.tm-strip .tm-pk.on .tm-ck { color: #fff; }
 .tm-runl .tm-lsub { white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.2; }   /* 狭いレーンでは「全レーン一斉」などを折り返す */
 .tm-runl .tm-lt, .tm-runl .tm-turn b { white-space: normal !important; text-align: center; line-height: 1.05; }
 .tm-tw { white-space: nowrap; }
 @container (max-width: 56px) { .tm-runl .tm-lbtn, .tm-runl .tm-turn { padding-left: 1px !important; padding-right: 1px !important; } }
 .tm-runl .tm-turn small { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.1; }
+/* v5.5: レーンを選ぶ札は、細いときは「選手あり・空き」→「計る・計らない」の順に省く（✓と色で分かる。文字が切れない） */
+.tm-pickl .tm-pk { container-type: inline-size; }
+@container (max-width: 78px) { .tm-pk .tm-pke { display: none; } .tm-pk.empty .tm-pks::after { content: none; } }
+@container (max-width: 54px) { .tm-pk .tm-pks { display: none; } }
+/* v5.5: 横向きの最初の画面（1レーンの向き）は2列の対象外。低い画面でも1画面に収まるよう詰める（はみ出してもスクロールできる） */
+@media (orientation: landscape) and (max-height: 560px) {
+  .tm-ask { padding: 8px 12px; }
+  .tm-ask h2 { font-size: 20px; margin: 2px 0; }
+  .tm-ask p { font-size: 13px; margin: 2px 0; }
+  .tm-askb { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .tm-askb .tm-btn { min-height: 0; padding: 10px 8px; gap: 6px; }
+}
 </style>
 <style id="page-style">@page { size: A4 portrait; margin: 15.5mm 7mm }</style>
 </head>
@@ -7382,14 +7381,15 @@ const Timer = (function () {
         '<div class="tm-step"><small>距離</small><button type="button" data-t="dist" data-d="-1"' + (run || S.dist <= 25 ? ' disabled' : '') + ' aria-label="距離を減らす">−</button><b>' + S.dist + '<small>m</small></b><button type="button" data-t="dist" data-d="1"' + (run || S.dist >= 400 ? ' disabled' : '') + ' aria-label="距離を増やす">＋</button></div>' +
       '</div>';
     const cap = !run ? (saved ? '記録済みの組です（計り直すと上書き）' : '計測前') : done ? '✓ 記録しました・次の組は上を左へスライド' : allStopped() ? '全員ストップ・まもなく確定（解除できます）' : guard ? 'スタート直後の3秒はロック中' : '計測中';
-    // 下の帯: スタート前は「計るレーン」を選ぶ札、計測中は使い方。帯の高さは同じ（スタートしてもボタンの大きさ・位置が変わらない）
+    // スタート前: 計るレーンを選ぶ（ゴール側から見た並び）＋大きな「スタート」1つ。スタート後は計るレーンだけのボタン
     const pl = ordr(pool()), rl = ordr(act);
-    const strip = !run
-      ? '<div class="tm-strip"><span class="tm-stl">計る<br>レーン</span><div class="tm-lanes tm-pickl" style="--n:' + Math.max(1, pl.length) + '">' + pl.map(l => { const on = my.indexOf(l) >= 0, a = isActive(l);
-          return '<button type="button" class="tm-pk' + (on ? ' on' : '') + (a ? '' : ' empty') + (justL === 'p' + l ? ' just' : '') + '" data-t="pk" data-l="' + l + '" aria-pressed="' + on + '" aria-label="' + l + 'レーンを' + (on ? '計る' : '計らない') + '（' + (a ? '選手あり' : '空き') + '）"><span class="tm-ck" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="tm-ln">' + l + '</span></button>'; }).join('') + '</div>' +
-        '<button type="button" class="tm-btn sm" data-t="all">すべて</button></div>'
-      : '<div class="tm-strip tm-help"><span><b>ストップ</b>タップ</span><span><b>解除</b>5秒以内にタップ</span><span><b>取消</b>2秒長押し</span></div>';
-    // 1レーン＝1つの大きなボタン: スタート → ストップ →（5秒以内にもう一度で）解除 →（確定後）2秒長押しで取消
+    const pre = '<div class="tm-pickh"><b>計るレーンを選ぶ</b><span>ゴール側から見た並び</span><button type="button" class="tm-btn sm" data-t="all">すべて</button></div>' +
+      '<div class="tm-lanes tm-pickl" style="--n:' + Math.max(1, pl.length) + '">' + pl.map(l => { const on = my.indexOf(l) >= 0, a = isActive(l);
+        return '<button type="button" class="tm-pk' + (on ? ' on' : '') + (a ? '' : ' empty') + (justL === 'p' + l ? ' just' : '') + '" data-t="pk" data-l="' + l + '" aria-pressed="' + on + '" aria-label="' + l + 'レーンを' + (on ? '計る' : '計らない') + '（' + (a ? '選手あり' : '空き') + '）"><span class="tm-ck" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="tm-ln">' + l + '</span><small class="tm-pks">' + (on ? '計る' : '計らない') + '</small><small class="tm-pke">' + (a ? '選手あり' : '空き') + '</small></button>'; }).join('') + '</div>' +
+      (!my.length ? '<button type="button" class="tm-start" disabled>計るレーンを選んでください</button>'
+        : !act.length ? '<div class="tm-none">この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。上を左にスライドして次の組へ。</div>'
+        : '<button type="button" class="tm-start" data-t="start"><span>スタート</span><small>' + tmRange(act) + '・合図と同時に押す</small></button>');
+    // 1レーン＝1つの大きなボタン: ストップ →（5秒以内にもう一度で）解除 →（確定後）2秒長押しで取消
     const tfH = cs => { const x = tmFmt(cs), i = x.lastIndexOf(':'); return i < 0 ? x : '<span class="tm-tw">' + x.slice(0, i + 1) + '</span><wbr><span class="tm-tw">' + x.slice(i + 1) + '</span>'; };     // 細いレーンでは「10:」「05.14」の2行に
     const hv = k => hold && hold.k === k ? { c: ' hold', s: ' style="--hd:-' + Math.round(tmNow() - hold.at) + 'ms"' } : { c: '', s: '' };
     const lane = l => {
@@ -7398,16 +7398,15 @@ const Timer = (function () {
       const lapB = '<button type="button" class="tm-turn' + (justL === 't' + l ? ' just' : '') + lh.c + '"' + lh.s + ' data-turn="' + l + '"' + (lapOn ? ' data-hold="' + lk + '"' : '') + (live && !stop ? '' : ' disabled') + ' aria-label="' + l + 'レーンのラップ（2秒長押しで最後のラップを取消）">' +
         (!run ? '<small>ラップ</small><b>—</b>' : lock ? '<small>ラップ</small><b class="tm-lockt">ロック</b>' : lp.length ? '<small>ラップ' + lp.length + '</small><b>' + tfH(lp[lp.length - 1]) + '</b>' : '<small>ラップ</small><b>＋</b>') + '</button>';
       let cls = 'tm-lbtn', attr = '', inner, aria = l + 'レーン';
-      if (!run) { attr = ' data-t="start"'; inner = '<span class="tm-lt">スタート</span><small class="tm-lsub">全レーン一斉</small>'; aria = 'スタート（' + tmRange(act) + 'を一斉に）'; }
-      else if (lock) { inner = '<small class="tm-lok tm-lockh">ロック</small><span class="tm-lt">あと<b class="tm-lockc">' + Math.max(1, Math.ceil((GUARD - (tmNow() - S.t0)) / 1000)) + '</b>秒</span>'; aria += '（スタート直後のロック中）'; }
+      if (lock) { inner = '<small class="tm-lok tm-lockh">ロック</small><span class="tm-lt">あと<b class="tm-lockc">' + Math.max(1, Math.ceil((GUARD - (tmNow() - S.t0)) / 1000)) + '</b>秒</span>'; aria += '（スタート直後のロック中）'; }
       else if (pend) { inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-pendh">タップで解除 <b class="tm-undoc" data-until="' + (S.pend[l] + UNDO) + '">' + Math.max(1, Math.ceil((S.pend[l] + UNDO - tmNow()) / 1000)) + '</b></small>'; aria += ' ' + tmFmt(t) + '（もう一度押すとストップ解除）'; }
       else if (stop) { const h = hv(hk); cls += h.c; attr = ' data-hold="' + hk + '"' + h.s; inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-holdh">' + (armed[hk] ? 'もう一度で取消' : '長押しで取消') + '</small>'; aria += ' ' + tmFmt(t) + '（2秒長押しで取消）'; }
       else if (done) { attr = ' disabled'; inner = '<span class="tm-lt">記録なし</span>'; }
       else { inner = '<span class="tm-lt">ストップ</span>' + (lp.length ? '<small class="tm-lsub">ラップ ' + lp.length + '</small>' : ''); aria += 'のストップ'; }
-      return '<div class="tm-lane' + (!run ? ' pre' : '') + (stop ? ' done' : '') + (pend ? ' pend' : '') + (lock ? ' lock' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + lapB +
+      return '<div class="tm-lane' + (stop ? ' done' : '') + (pend ? ' pend' : '') + (lock ? ' lock' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + lapB +
         '<button type="button" class="' + cls + '" data-lane="' + l + '"' + attr + ' aria-label="' + aria + '">' + inner + '</button></div>';
     };
-    const body = strip + (rl.length ? '<div class="tm-lanes tm-runl" style="--n:' + rl.length + '">' + rl.map(lane).join('') + '</div>'
+    const body = !run ? pre : (rl.length ? '<div class="tm-lanes tm-runl" style="--n:' + rl.length + '">' + rl.map(lane).join('') + '</div>'
       : '<div class="tm-lanes tm-runl tm-nol"><div class="tm-none">' + (!my.length ? '計るレーンを上で選んでください' : 'この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。上を左にスライドして次の組へ。') + '</div></div>');
     const us = unsent().length;
     root.innerHTML = '<div class="tm-wrap' + (run ? ' run' : '') + (done ? ' alldone' : '') + (guard ? ' guard' : '') + '">' +
