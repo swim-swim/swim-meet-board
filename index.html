@@ -2145,7 +2145,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 .tm-runl .tm-lbtn, .tm-runl .tm-turn { touch-action: none; }   /* 2本指で同時に押しても拡大しない（ボタンの外は普通に動かせる） */
 .tm-runl .tm-lane .tm-lbtn { gap: 2px; }
 /* 横向き（高さが低い）: 左に競技と時計、右にレーンのボタン。スクロールなしで1画面 */
-@media (orientation: landscape) and (max-height: 560px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .tm-wrap:not(.tm-askw) { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 0 !important; gap: 6px 10px !important; overflow: hidden; }
   .tm-top { grid-column: 1 / -1; }
   .tm-side, .tm-main { display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; }
@@ -2172,7 +2172,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 @container (max-width: 78px) { .tm-pk .tm-pke { display: none; } .tm-pk.empty .tm-pks::after { content: none; } }
 @container (max-width: 54px) { .tm-pk .tm-pks { display: none; } }
 /* v5.5: 横向きの最初の画面（1レーンの向き）は2列の対象外。低い画面でも1画面に収まるよう詰める（はみ出してもスクロールできる） */
-@media (orientation: landscape) and (max-height: 560px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .tm-ask { padding: 8px 12px; }
   .tm-ask h2 { font-size: 20px; margin: 2px 0; }
   .tm-ask p { font-size: 13px; margin: 2px 0; }
@@ -2188,7 +2188,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 .tm-lno { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-family: var(--font-num); font-weight: 800; font-size: min(22px, max(12px, 30cqi)); line-height: 1; opacity: .55; pointer-events: none; }
 .tm-runl .tm-lane { gap: 8px; }
 .tm-runl .tm-lbtn.det { outline: 3px solid var(--accent); outline-offset: -3px; }
-@media (orientation: landscape) and (max-height: 560px) {
+@media (orientation: landscape) and (max-height: 640px) {
   .tm-runl .tm-lh { padding: 2px; font-size: min(26px, max(16px, 40cqi)); }
   .tm-runl .tm-lane { gap: 5px; }
   .tm-lno { top: 4px; font-size: min(16px, max(11px, 24cqi)); }
@@ -2211,7 +2211,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 .tm-detr td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 .tm-detr .tm-detg th, .tm-detr .tm-detg td { font-weight: 800; border-bottom: 0; }
 .tm-deto { margin: 6px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
-@media (orientation: landscape) and (max-height: 560px) { .tm-det { padding: 6px 10px; gap: 4px; } .tm-dett b { font-size: clamp(26px, 6vw, 40px); } .tm-detr { font-size: 14px; } .tm-detx { width: 36px; height: 36px; } }
+@media (orientation: landscape) and (max-height: 640px) { .tm-det { padding: 6px 10px; gap: 4px; } .tm-dett b { font-size: clamp(26px, 6vw, 40px); } .tm-detr { font-size: 14px; } .tm-detx { width: 36px; height: 36px; } }
 @media (prefers-color-scheme: dark) { .tm-det { background: #1b2330; color: #eef2f7; } .tm-detl, .tm-runl .tm-lh { background: #eef2f7; color: #0f1b2a !important; } .tm-detl small, .tm-runl .tm-lh small { color: #0f1b2a; } }
 .tm-detr tfoot th, .tm-detr tfoot td { position: sticky; bottom: 0; background: var(--card, #fff); border-top: 2px solid var(--hairline, #e3e8ef); }
 .tm-detr th, .tm-detr td { padding: 3px 6px; }
@@ -2219,6 +2219,38 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 .tm-dett b { font-size: clamp(30px, 9vw, 50px); }
 .tm-detx { width: 40px; height: 40px; }
 @media (prefers-color-scheme: dark) { .tm-detr tfoot th, .tm-detr tfoot td { background: #1b2330; } }
+/* v5.7: 結果内容の見出し（競技No.・種目・組・レーンの順に1行、狭いときは折り返す） */
+.tm-deti { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 800; font-size: 16px; line-height: 1.2; }
+.tm-detn, .tm-deth2 { white-space: nowrap; }
+.tm-deti .tm-dete { flex: 0 1 auto; font-size: 16px; color: inherit; }
+.tm-deti .tm-detl { font-size: 22px; padding: 3px 9px; }
+.tm-detr thead th { white-space: normal; line-height: 1.15; }
+.tm-lnum { align-items: center; gap: 10px; flex-wrap: wrap; }
+.tm-lnum .tm-btn { width: 52px; height: 52px; padding: 0; font-size: 24px; flex: 0 0 auto; }
+.tm-lnum b { font-family: var(--font-num); font-size: 28px; min-width: 2.6em; text-align: center; }
+.tm-lnum b small { font-size: 13px; font-family: var(--font-ui); margin-left: 2px; }
+.tm-lnh { color: var(--muted); font-size: 13px; }
+/* レーンの増減ボタンは横に並べる */
+.field.lanepm { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; }
+.field.lanepm > span:first-child { display: none; }
+/* 細いレーン（7・8レーン）の「ストップ」は縦書きで大きく（「ストッ／プ」と折れない） */
+@container (max-width: 64px) {
+  .tm-runl .tm-lane:not(.done):not(.lock):not(.pend) .tm-lt { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .05em; font-size: min(26px, max(14px, 55cqi)) !important; line-height: 1; }
+}
+/* 記録入力: 「レーンで絞り込み」と組のタブを1行に（入りきらなければ折り返す）。1組ずつのときは表の中の「第n組」の行を省く（タブに出ている）→ 表を大きく */
+.lhrow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; margin: -2px 0 8px; min-width: 0; }
+.lhrow > .lanebar, .lhrow > .heattabs { margin: 0; }
+.lhrow:empty { display: none; }
+.heats.prog-h.paged .pw.cur tr.ph { display: none; }
+.lhrow .lanebar .segbtn { padding-left: 10px; padding-right: 10px; min-width: 0; }
+.lhrow .heattabs .segbtn { padding-left: 13px; padding-right: 13px; }
+.rkshow { display: inline-flex; align-items: center; gap: 6px; }
+/* スケジュール画面: 時刻の項目名もその場で書きかえられる（枠は控えめ、押すと入力欄） */
+.schtimes .stime .stlab { height: 24px; padding: 0 6px; border: 1px dashed transparent; background: transparent; box-shadow: none; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; max-width: 220px; }
+.schtimes .stime .stlab:hover, .schtimes .stime .stlab:focus { border-color: var(--hairline-strong, #c5cfdb); background: var(--fill, rgba(0,0,0,.04)); color: var(--ink); }
+.schlh { margin: 14px 0 6px; font-size: 14px; }
+.schlh small { font-weight: 500; margin-left: 6px; }
+/* v5.8: 横向きの2列レイアウトを高さ640pxまで（1024×600 などの7インチタブレットでスタートが下にはみ出さない） */
 </style>
 <style id="page-style">@page { size: A4 portrait; margin: 15.5mm 7mm }</style>
 </head>
@@ -2384,6 +2416,7 @@ const Core = (() => {
       schedule: {
         title: '競技進行スケジュール',
         doorOpen: '7:30', warmup: '7:55 ～ 8:25', opening: '8:30', start: '8:45', closing: '10:50 (予定)', exit: '11:15',
+        labels: {},     // 時刻の項目名（入館開始 など）を変えたとき。空なら SCH_LABELS の名前
         cycleSec: 0, intervalMin: 2, breakMin: 45,
         heat25: 60, heat50: 90, heat100: 120, heat200: 210, heatRelay: 120
       },
@@ -2392,7 +2425,8 @@ const Core = (() => {
       maxEventsPerPerson: 2,
       cert: { title: '記　録　証', lines: ['あなたは本大会において', '最後まで力強い泳ぎを見せ', '見事完泳されました', 'よってその健闘を讃えこれを証します'], date: '', organizer: '大会主催者名　印', printRecord: true },
       award: { title: '賞　状', lines: ['あなたは本大会において', '極めて優秀な成績を収められました', 'よってその健闘と栄誉を讃え', 'これを賞します'], date: '', organizer: '大会主催者名　印' },
-      print: { scale: 100, offsetTop: 0, offsetLeft: 0, progMode: 'blank', certKana: true },   // progMode: blank = 記録欄を空けて手書き用 / result = 記録入り
+      print: { scale: 100, offsetTop: 0, offsetLeft: 0, progMode: 'blank', certKana: true, rankShow: 0 },   // rankShow: ランキングに出す順位（0 = 全員、n = n位まで。同順位は全員）
+        // progMode: blank = 記録欄を空けて手書き用 / result = 記録入り
       dashboard: { capacity: 90, target: 80, price: 3000, tax: 10 }
     };
   }
@@ -2416,9 +2450,13 @@ const Core = (() => {
 
   // ---------------------------------------------------------------- 共通
   const isRelayName = s => str(s).indexOf('リレー') >= 0;
+  // 進行スケジュールの時刻の項目（並び順）と、もとの名前。名前は設定・スケジュール画面で変えられる（settings.schedule.labels）
+  const SCH_LABELS = [['doorOpen', '入館開始'], ['warmup', 'W-up'], ['opening', '開会式'], ['start', '競技開始'], ['end', '競技終了'], ['closing', '閉会式'], ['exit', '最終退館']];
+  function schLabel(S, k) { const L = S && S.schedule && S.schedule.labels, v = L && typeof L[k] === 'string' ? L[k].trim() : ''; const d = SCH_LABELS.find(x => x[0] === k); return v || (d ? d[1] : k); }
+  const MAX_LANES = 8;     // レーンは 1〜8（計時タブレットと同じ）
   function laneList(S) {
     const out = [];
-    (S.lanes || []).forEach(v => { const n = parseInt(toHalf(str(v)), 10); if (n > 0 && out.indexOf(n) < 0) out.push(n); });
+    (S.lanes || []).forEach(v => { const t = toHalf(str(v)).trim(), n = /^\d+$/.test(t) ? +t : 0; if (n >= 1 && n <= MAX_LANES && out.indexOf(n) < 0 && out.length < MAX_LANES) out.push(n); });
     return out.length ? out : [1];
   }
   function combinedOf(S, event, cat) {
@@ -2866,7 +2904,7 @@ const Core = (() => {
     dup(S.events, '種目'); dup(S.categories, '区分'); dup(S.clubs.map(c => c.name), 'クラブ');
     const lanesRaw = (S.lanes || []).map(v => str(v)).filter(Boolean);
     const lanes = laneList(S);
-    if (lanesRaw.length !== lanes.length) add('error', '設定', '使用レーンの番号が重複しているか、数字ではありません', { type: 'view', view: 'settings' });
+    if (lanesRaw.length !== lanes.length) add('error', '設定', '使用レーンの番号が重複しているか、1〜' + MAX_LANES + 'の数字ではありません（レーンは最大' + MAX_LANES + 'つ）', { type: 'view', view: 'settings' });
     if (!lanesRaw.length) add('error', '設定', '使用レーンが1つも設定されていません', { type: 'view', view: 'settings' });
     if ((parseInt(S.minPerHeatInd, 10) || 0) > lanes.length) add('warn', '設定', '個人の1組最低人数（' + S.minPerHeatInd + '）がレーン数（' + lanes.length + '）を超えています。レーン数に合わせて計算します', { type: 'view', view: 'settings' });
     if ((parseInt(S.minPerHeatRelay, 10) || 0) > lanes.length) add('warn', '設定', 'リレーの1組最低チーム数がレーン数を超えています。レーン数に合わせて計算します', { type: 'view', view: 'settings' });
@@ -3119,7 +3157,7 @@ const Core = (() => {
 
   return {
     toHalf, normKey, str, parseTime, fmtTime, fmtTimeJa, fmtClock, parseClock, parseDuration, fmtDuration, num,
-    defaultSettings, defaultAward, emptyState, isRelayName, laneList, combinedOf, evSex,
+    defaultSettings, defaultAward, emptyState, isRelayName, laneList, MAX_LANES, SCH_LABELS, schLabel, combinedOf, evSex,
     computeIndividuals, computeRelays, computeSchedule, programNames, flashList, computeDashboard, certTargets, reiwa,
     validate, fixName, fixTimeText, kanaConv, splitName, normName, computeAwards, awardMaster, awardKey, awardImportFromResults, isMark, SEX
   };
@@ -3684,6 +3722,7 @@ const ICON_SVG = {
   docOut: { m: IC_DOC, b: [17.8, 18, 'M17.8 20.6v-5M15.7 17.7l2.1-2.1 2.1 2.1'] },       // 書類↑ = CSV に書き出す
   paste: { m: '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="8.5" y="2.8" width="7" height="3.4" rx="1"/><path d="M8.5 11h7M8.5 14.5h7M10 18h4"/>' },
   plus: { m: '<path d="M12 4.5v15M4.5 12h15"/>' },
+  minus: { m: '<path d="M4.5 12h15"/>' },
   prev: { m: '<path d="M15 4.5 7.5 12l7.5 7.5"/>' },
   next: { m: '<path d="M9 4.5l7.5 7.5L9 19.5"/>' },
   eye: { m: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' },
@@ -3770,7 +3809,7 @@ const RB_ACT = {
   tabletRead: ['tmRead', 'タイム読込'],
   printClubSum: ['print', '印刷'], printSched: ['print', '印刷'], printFlash: ['print', '印刷'], printRank: ['print', '印刷'], printAwards: ['print', '印刷'], printProg: ['print', '印刷'],
   printCert: b => /テスト|1枚/.test(b.textContent) ? ['sheetEye', '試し印刷'] : ['printAll', '全部印刷'],
-  addlane: ['plus', 'レーン追加'], addEntry: ['plus', '追加'], addRelay: ['plus', '追加'],
+  addlane: ['plus', 'レーン追加'], dellane: ['minus', 'レーン減らす'], addEntry: ['plus', '追加'], addRelay: ['plus', '追加'],
   addSched: b => b.dataset.n ? ['plus', '休憩追加'] : ['plus', '行追加'],
   entryForm: ['table', '記入用作成'], pasteEntries: ['paste', '貼り付け'],
   pvToggle: ['eye', 'プレビュー'],
@@ -3989,7 +4028,8 @@ function fitProgram() {
   el.classList.remove('paged');
   fitProgCells(el);
   el.classList.remove('paged'); if (tabs) tabs.hidden = true;
-  if (!tabs || el.classList.contains('lanef')) return;     // レーンで絞り込み中は全部の組を縦に並べる
+  el.querySelectorAll('.pw table').forEach(t => { t.style.zoom = ''; });
+  if (!tabs || el.classList.contains('lanef')) { fitHeatZoom(el); return; }     // レーンで絞り込み中は全部の組を縦に並べる
   const avail = () => (parseFloat(el.style.maxHeight) || (viewH() - rectL(el).top - window.scrollY / FITZR - 16));
   const before = rectL(el).top;
   if (el.scrollHeight <= avail() + 2) return;
@@ -3997,6 +4037,17 @@ function fitProgram() {
   el.classList.add('paged');
   const shift = rectL(el).top - before;        // タブの分だけ表が下がるので高さを合わせる
   if (el.style.maxHeight) el.style.maxHeight = Math.max(240, parseFloat(el.style.maxHeight) - shift) + 'px';
+  fitHeatZoom(el);
+}
+// 1組を1画面に（8レーンでもスクロールなし）: 表をまるごと同じ割合で縮める（文字も枠もボタンも一緒に縮むので、切れたり…になったりしない）。読みやすさのため 0.5 倍まで
+function fitHeatZoom(el) {
+  const avail = parseFloat(el.style.maxHeight);
+  if (!avail || el.classList.contains('lanef')) return;
+  const tables = [...el.querySelectorAll(el.classList.contains('paged') ? '.pw.cur table' : '.pw table')];
+  if (!tables.length) return;
+  let s = 1;
+  for (let i = 0; i < 5 && el.scrollHeight > avail + 1 && s > 0.5; i++) { s = Math.max(0.5, s * (avail - 2) / el.scrollHeight); tables.forEach(t => { t.style.zoom = s.toFixed(3); }); }
+  el.classList.toggle('zoomed', s < 1);
 }
 // 各画面の名前と説明は上部のバーに出す（画面の中はその分だけ広く使う）
 // 上部の画面名: 長い名前（プログラム作成・記録入力 など）は、切らずに文字を少し小さくして全部見せる
@@ -4712,7 +4763,7 @@ const yen = n => (Math.round(n) || 0).toLocaleString('ja-JP') + ' 円';
 VIEWS.settings = () => {
   const S = state.settings, sc = S.schedule, L = lockAttr();
   const events = S.events, cats = S.categories;
-  const lanes = S.lanes.slice(); while (lanes.length < 5) lanes.push('');
+  const lanes = S.lanes.slice(); if (!lanes.length) lanes.push('');     // 欄の数＝レーン数（最大 C.MAX_LANES）
   const comb = (S.combined || []).slice(); while (comb.length < Math.max(3, (S.combined || []).length + 1)) comb.push({ name: '', pairs: [{}, {}, {}] });
   const T = ui.setTab || 'basic';
   const top = '<div class="vhead"><div><h1 class="view">大会設定</h1><p class="lead">ここで決めた種目・区分・クラブがエントリーの選択肢になります。名前を変えるときは「名前の一括変更」を使うと、入力済みのエントリーやスケジュールもまとめて書き換わります。</p></div>' +
@@ -4730,10 +4781,12 @@ VIEWS.settings = () => {
     field('レーンの割り当て', sel('set:laneOrder', S.laneOrder, [['excel', '従来のExcelと同じ'], ['fast', '組内で速い順に優先レーン']], L)) +
     field('1人の上限種目数（注意）', inp('set:maxEventsPerPerson', S.maxEventsPerPerson, 'inputmode="numeric" ' + L)) +
     field('賞状の対象（何位まで）', inp('set:prizeMaxRank', S.prizeMaxRank, 'inputmode="numeric" ' + L)) +
+    field('ランキングの表示人数', sel('set:print.rankShow', String(rankShow()), RANK_SHOW_OPTS)) +
     '</div></div>' +
-    '<div class="card"><h2>使用レーン・組分け</h2><p class="small muted">優先順にレーン番号を入れます。使わない欄は空欄にします。組の中で優先①から順に割り当てます。</p><div class="fields">' +
-    lanes.map((v, i) => field('優先' + '①②③④⑤⑥⑦⑧⑨⑩'[i], inp('set:lanes.' + i, v, 'inputmode="numeric" ' + L))).join('') +
-    (lanes.length < 10 ? '<div class="field"><span>&nbsp;</span><button class="btn sm" data-act="addlane" ' + L + '>＋ レーンを増やす</button></div>' : '') +
+    '<div class="card"><h2>使用レーン・組分け</h2><p class="small muted">優先順にレーン番号（1〜' + C.MAX_LANES + '）を選びます。組の中で優先①から順に割り当てます。「＋」「−」でレーン数を増減（最大' + C.MAX_LANES + 'レーン）。</p><div class="fields">' +
+    lanes.map((v, i) => field('優先' + ('①②③④⑤⑥⑦⑧⑨⑩'[i] || (i + 1)), sel('set:lanes.' + i, C.toHalf(String(v === null || v === undefined ? '' : v)).trim(), [['', '—']].concat(Array.from({ length: C.MAX_LANES }, (_, k) => [String(k + 1), (k + 1) + 'レーン'])), L))).join('') +
+    '<div class="field lanepm"><span>&nbsp;</span>' + (lanes.length < C.MAX_LANES ? '<button class="btn sm" data-act="addlane" ' + L + '>＋ レーンを増やす</button>' : '') +
+      (lanes.length > 1 ? '<button class="btn sm" data-act="dellane" ' + L + '>− レーンを減らす</button>' : '') + '</div>' +
     '</div><div class="fields" style="margin-top:10px">' +
     field('使用レーン数', '<input value="' + C.laneList(S).length + '" disabled>') +
     field('個人 1組最低人数', inp('set:minPerHeatInd', S.minPerHeatInd, 'inputmode="numeric" ' + L)) +
@@ -4762,9 +4815,10 @@ VIEWS.settings = () => {
     '<div class="grid g2">' +
     '<div class="card"><h2>進行スケジュールの時間</h2><div class="fields">' +
     field('スケジュール表の題名', inp('set:schedule.title', sc.title, L)) +
-    field('入館開始', inp('set:schedule.doorOpen', sc.doorOpen, L)) + field('W-up', inp('set:schedule.warmup', sc.warmup, L)) +
-    field('開会式', inp('set:schedule.opening', sc.opening, L)) + field('競技開始（例 8:45）', inp('set:schedule.start', sc.start, L)) +
-    field('閉会式', inp('set:schedule.closing', sc.closing, L)) + field('最終退館', inp('set:schedule.exit', sc.exit, L)) +
+    C.SCH_LABELS.filter(([k]) => k !== 'end').map(([k]) => field(esc(C.schLabel(S, k)) + (k === 'start' ? '（例 8:45）' : ''), inp('set:schedule.' + k, sc[k], L))).join('') +
+    '</div><h3 class="schlh">時刻の項目名<small class="muted">（スケジュール画面・印刷に出る名前。空欄でもとの名前）</small></h3><div class="fields">' +
+    C.SCH_LABELS.map(([k, d]) => field(d + ' の名前', inp('set:schedule.labels.' + k, (sc.labels && sc.labels[k]) || '', 'placeholder="' + d + '" ' + L))).join('') +
+    '</div><div class="fields" style="margin-top:10px">' +
     field('種目間インターバル（分）', inp('set:schedule.intervalMin', sc.intervalMin, 'inputmode="decimal" ' + L)) +
     field('休憩時間（分）', inp('set:schedule.breakMin', sc.breakMin, 'inputmode="decimal" ' + L)) +
     field('1組ごとの余裕時間（秒）', inp('set:schedule.cycleSec', sc.cycleSec, 'inputmode="numeric" ' + L)) +
@@ -4879,8 +4933,8 @@ VIEWS.schedule = () => {
   const missing = [...used].filter(p => !inSched.has(p));
   return '<h1 class="view">進行スケジュール</h1><p class="lead">競技の順番を並べると、参加数・組数・所要時間・開始時刻が自動で出ます。開始時刻は直接書きかえられます（その時刻に固定、↺で自動に戻す）。「調整（分）」で種目ごとに時間を足し引きできます。</p>' +
     '<div class="card schtimes">' +
-    [['入館開始', 'doorOpen'], ['W-up', 'warmup'], ['開会式', 'opening'], ['競技開始', 'start'], ['競技終了', null], ['閉会式', 'closing'], ['最終退館', 'exit']]
-      .map(([a, k]) => '<label class="stime' + (k ? '' : ' ro') + '"><span>' + a + '</span>' + (k ? inp('set:schedule.' + k, clockShow(sc[k]), 'class="num" inputmode="numeric" placeholder="8:45"') : '<b class="num">' + (D.sched.end !== null ? C.fmtClock(D.sched.end) : '—') + '</b>') + '</label>').join('') +
+    C.SCH_LABELS.map(([k0]) => [C.schLabel(state.settings, k0), k0 === 'end' ? null : k0, k0])     // 項目名はその場で書きかえられる（設定の「時刻の項目名」と同じ）
+      .map(([a, k, k0]) => '<div class="stime' + (k ? '' : ' ro') + '">' + '<input class="stlab" data-k="set:schedule.labels.' + k0 + '" value="' + esc(a) + '" aria-label="項目名（' + esc(a) + '）" style="width:' + Math.max(84, (a.length + 1) * 13) + 'px">' + (k ? inp('set:schedule.' + k, clockShow(sc[k]), 'class="num" inputmode="numeric" placeholder="8:45" aria-label="' + esc(a) + 'の時刻"') : '<b class="num">' + (D.sched.end !== null ? C.fmtClock(D.sched.end) : '—') + '</b>') + '</div>').join('') +
     [['種目間(分)', 'intervalMin', 'decimal'], ['休憩(分)', 'breakMin', 'decimal'], ['1組の余裕(秒)', 'cycleSec', 'numeric']]
       .map(([a, k, im]) => '<label class="stime"><span>' + a + '</span>' + inp('set:schedule.' + k, sc[k], 'class="num" inputmode="' + im + '"') + '</label>').join('') + '</div>' +
     (missing.length ? '<div class="notice err"><span class="grow">エントリーがあるのにスケジュールにない種目: <b>' + esc(missing.join('、')) + '</b></span><button class="btn sm" data-act="fix" data-f="sched" ' + L + '>末尾に追加する</button></div>' : '') +
@@ -4929,7 +4983,7 @@ VIEWS.program = () => {
   if (curHeat === null) { const h0 = p.heats.find(h => h.items.some(it => it.status === '未入力')) || p.heats[0]; curHeat = h0 ? h0.heat : null; }
   // レーンで絞り込み（記録の確かめ用）: この種目の各組のそのレーンだけ、または全種目を通してそのレーンを泳ぐ全員
   const fl = lanes.indexOf(+ui.progLane) >= 0 ? +ui.progLane : 0, flAll = !!fl && ui.progLaneAll === '1', shownLanes = fl ? [fl] : lanes;
-  const laneBar = ui.prog && p.items.length && !ui.progArrange ? '<div class="lanebar"><span class="lb-t">レーンで絞り込み</span>' + seg('progLane', [[0, 'すべて']].concat(lanes.map(l => [l, l])), fl, 'aria-label="レーン"') +
+  const laneBar = ui.prog && p.items.length && !ui.progArrange ? '<div class="lanebar"><span class="lb-t" title="レーンで絞り込み">レーン</span>' + seg('progLane', [[0, 'すべて']].concat(lanes.map(l => [l, l])), fl, 'aria-label="レーン"') +
     (fl ? seg('progLaneAll', [['0', 'この種目だけ'], ['1', '全種目を通して']], flAll ? '1' : '0') + '<span class="small muted lb-n">' + (flAll ? 'No.順に、' + fl + 'レーンを泳ぐ全員' : '各組の ' + fl + 'レーンだけ') + '</span>' : '') + '</div>' : '';
   return '<div class="vhead"><div><h1 class="view">プログラム作成・記録入力</h1><p class="lead">組・レーンを決めてプログラムを作り（「入れ替え」で手直し・「印刷」で配布用）、当日はここで記録を入力します。公式タイムを入れて Enter で次のレーンへ進みます。棄権・失格は「判定」で選びます（失格でも泳いだタイムは入れられます）。黄色の行は打ち間違いの可能性があります。当日モード中でも入力できます。</p></div></div>' +
     '<div class="bar progbar' + (ui.progArrange ? ' arr' : '') + '"><button class="btn" data-act="progStep" data-d="-1" ' + (idx <= 0 ? 'disabled' : '') + ' aria-label="前の種目">' + '←' + '</button>' +
@@ -4943,9 +4997,8 @@ VIEWS.program = () => {
     (ui.prog && p.items.length ? '<div class="prog" style="margin:-4px 0 10px"><i style="width:' + pct + '%"></i></div>' : '') +
     (allDone && ui._doneNote !== ui.prog ? (ui._doneNote = ui.prog, setTimeout(() => toast('「' + ui.prog + '」の記録入力が終わりました', null, 10000, idx < opts.length - 1 ? { label: '次の種目へ', fn: () => ACTIONS.progStep({ dataset: { d: '1' } }) } : null), 0), '') : '') +
     (false ? '<div class="notice ok"><span class="grow">この種目の記録入力が終わりました。</span><button class="btn sm" data-act="printFlash1" data-p="' + esc(ui.prog) + '">速報を印刷</button>' + (idx < opts.length - 1 ? '<button class="btn sm primary" data-act="progStep" data-d="1">次の種目へ →</button>' : '') + '</div>' : '') +
-    laneBar +
-    (ui.progArrange && ui.prog && p.items.length ? arrangePanel(p, lanes) : flAll ? laneAllTable(fl) :
-    (p.heats.length > 1 ? '<div class="heattabs" hidden><span class="small muted">組</span>' + seg('progHeat', p.heats.map(h => [h.heat, '第' + h.heat + '組' + (h.items.every(it => it.status !== '未入力') ? ' ✓' : '')]), curHeat) + '</div>' : '') +
+    (ui.progArrange && ui.prog && p.items.length ? laneBar + arrangePanel(p, lanes) : flAll ? laneBar + laneAllTable(fl) :
+    '<div class="lhrow">' + laneBar + (p.heats.length > 1 ? '<div class="heattabs" hidden><span class="small muted">組</span>' + seg('progHeat', p.heats.map(h => [h.heat, '第' + h.heat + '組' + (h.items.every(it => it.status !== '未入力') ? ' ✓' : '')]), curHeat) + '</div>' : '') + '</div>' +
     (!ui.prog ? '<div class="card empty">種目がありません。大会設定で種目を登録してください。</div>' :
       (p.items.length ? '<div class="heats prog-h fill' + (fl ? ' lanef' : '') + '" data-fill-id="prog">' + p.heats.map(h => {
         const byLane = new Map(h.items.map(it => [it.lane, it]));
@@ -5074,14 +5127,16 @@ VIEWS.ranking = () => {
   if (!ui.rankEv || evs.indexOf(ui.rankEv) < 0) ui.rankEv = evs[0] || '';
   const relay = C.isRelayName(ui.rankEv), src = relay ? D.rel : D.ind;
   const cats = ui.rankCat ? [ui.rankCat] : S.categories.filter(c => src.some(it => it.event === ui.rankEv && it.cat === c));
+  const RN = rankShow();
   const body = cats.map(c => {
-    const list = src.filter(it => it.event === ui.rankEv && it.cat === c && it.rank).sort((a, b) => a.rankOrder - b.rankOrder);
+    const list = src.filter(it => it.event === ui.rankEv && it.cat === c && it.rank && (!RN || it.rank <= RN)).sort((a, b) => a.rankOrder - b.rankOrder);
     return '<div class="tablewrap" style="margin-bottom:10px"><table class="t"><thead><tr><th colspan="5" style="color:var(--ink);font-size:13px">' + esc(ui.rankEv) + '　' + esc(c) + '</th></tr><tr><th class="c">順位</th><th>' + (relay ? 'チーム名' : '氏名') + '</th><th>' + (relay ? '出場メンバー' : 'チーム名') + '</th><th>区分</th><th class="num">公式タイム</th></tr></thead><tbody>' +
       (list.length ? list.map(it => '<tr><td class="c"><b>' + it.rank + '</b></td><td>' + (relay ? esc(it.teamDisp) : rubyName(it.np)) + (it.combined ? ' <span class="ctag" title="合同レース「' + esc(it.combined) + '」で泳ぐ（記録証・順位はエントリー種目のまま）">合同</span>' : '') + '</td><td>' + (relay ? relayGrid(it, true) : esc(it.club)) + '</td><td>' + esc(it.cat) + '</td><td class="num">' + esc(it.officialText) + '</td></tr>').join('') : '<tr><td colspan="5" class="muted">記録がまだありません</td></tr>') +
       '</tbody></table></div>';
   }).join('');
   return '<h1 class="view">公式ランキング</h1><p class="lead">種目・区分ごとの公式順位です。同タイムは同順位になります。</p>' +
-    '<div class="bar">' + sel('ui:rankEv', ui.rankEv, evs) + sel('ui:rankCat', ui.rankCat || '', blankOpt('記録のある全区分').concat(S.categories.filter(Boolean))) + '<span class="grow"></span><button class="btn" data-act="printRank">ランキングを印刷</button></div>' +
+    '<div class="bar">' + sel('ui:rankEv', ui.rankEv, evs) + sel('ui:rankCat', ui.rankCat || '', blankOpt('記録のある全区分').concat(S.categories.filter(Boolean))) +
+      '<label class="rkshow"><span class="small muted">表示</span>' + sel('set:print.rankShow', String(RN), RANK_SHOW_OPTS, 'aria-label="ランキングの表示人数"') + '</label>' + '<span class="grow"></span><button class="btn" data-act="printRank">ランキングを印刷</button></div>' +
     (body ? '<div class="heats fill" data-fill-id="rank">' + body + '</div>' : '<div class="card empty">この種目のエントリーはありません。</div>');
 };
 
@@ -5685,7 +5740,14 @@ const ACTIONS = {
   addSched: t => commit('スケジュール行の追加', s => { s.schedule.push({ id: uid(), name: t.dataset.n || '', adj: '' }); }),
   delSched: t => { const i = +t.dataset.i, n = state.schedule[i].name; commit('スケジュール行の削除', s => { s.schedule.splice(i, 1); }); toast('「' + (n || '空の行') + '」をスケジュールから外しました', null, 7000, { label: '元に戻す', fn: undo }); },
   mvSched: t => { const i = +t.dataset.i, j = i + (+t.dataset.d); if (j < 0 || j >= state.schedule.length) return; commit('順番の入れ替え', s => { const a = s.schedule; [a[i], a[j]] = [a[j], a[i]]; }); },
-  addlane: () => commit('レーンの追加', s => { s.settings.lanes.push(''); }),
+  addlane: () => {     // 最大8レーン。増やした欄には、まだ使っていないいちばん小さい番号を入れる
+    if (state.settings.lanes.length >= C.MAX_LANES) { toast('レーンは最大' + C.MAX_LANES + 'つまでです'); return; }
+    commit('レーンの追加', s => { const used = C.laneList(s.settings).concat((s.settings.lanes || []).map(v => +v)), n = Array.from({ length: C.MAX_LANES }, (_, k) => k + 1).find(k => used.indexOf(k) < 0); s.settings.lanes.push(n ? String(n) : ''); });
+  },
+  dellane: () => {     // 最後（優先順位のいちばん低い）欄を消す。そのレーンにいた選手は残りのレーンへ自動で組み直す
+    if (state.settings.lanes.length <= 1) return;
+    commit('レーンを減らす', s => { s.settings.lanes.pop(); });
+  },
   delcomb: t => commit('合同レースの削除', s => { s.settings.combined.splice(+t.dataset.i, 1); }),
   rename: () => {
     const kind = ui.renKind || 'events', from = ui.renFrom || '', to = (ui.renTo || '').trim();
@@ -5849,7 +5911,7 @@ const ACTIONS = {
     const opt = (k, v, list) => '<div class="seg pick" role="radiogroup">' + list.map(([val, lab, sub]) => '<button type="button" class="' + (v === val ? 'on' : '') + '" data-k2="' + k + '" data-v="' + val + '"><b>' + lab + '</b><small>' + sub + '</small></button>').join('') + '</div>';
     modal('<h2>' + (all ? 'プログラムを印刷' : 'この種目を印刷') + '</h2>' +
       '<p class="small muted">記録欄</p>' + opt('progMode', P.progMode || 'blank', [['blank', '手書き用', '記録欄を空欄で'], ['result', '記録入り', '入力した記録を印字']]) +
-      '<p class="small muted">4組に満たないページ</p>' + opt('progFill', P.progFill || 'blank', [['blank', '空白のまま', '種目ごとに新しいページ'], ['pack', '次の種目を詰める', '紙を節約']]) +
+      '<p class="small muted">' + progPerPage() + '組に満たないページ</p>' + opt('progFill', P.progFill || 'blank', [['blank', '空白のまま', '種目ごとに新しいページ'], ['pack', '次の種目を詰める', '紙を節約']]) +
       '<div class="actions"><button class="btn" data-close>やめる</button><button class="btn primary" id="pp-go">印刷する</button></div>', (m, close) => {
       m.classList.add('ppick');
       m.querySelectorAll('[data-k2]').forEach(b => b.addEventListener('click', () => {
@@ -6074,7 +6136,7 @@ function halfAlnum(root) {
 function docSchedule() {
   const S = state.settings, sc = S.schedule;
   return { key: 'sched', group: '進行', title: sc.title || '競技進行スケジュール', pages: 1, html() {
-    const info = [['入館開始', sc.doorOpen], ['W-up', sc.warmup], ['開会式', sc.opening], ['競技開始', sc.start], ['競技終了', D.sched.end !== null ? C.fmtClock(D.sched.end) : ''], ['閉会式', sc.closing], ['最終退館', sc.exit]];
+    const info = C.SCH_LABELS.map(([k]) => [esc(C.schLabel(S, k)), k === 'end' ? (D.sched.end !== null ? C.fmtClock(D.sched.end) : '') : sc[k]]);
     const body = '<div class="pinfo">' + info.map(([k, v]) => '<span><i>' + k + '</i><b>' + esc(v) + '</b></span>').join('') + '</div>' +
       '<table class="pp split"><thead><tr><th class="c">No</th><th>種目</th><th class="c">参加</th><th class="c">組</th><th class="c">開始</th><th class="c">終了</th></tr></thead><tbody>' +
       D.sched.rows.filter(o => o.name).map(o => '<tr class="' + (o.isBreak ? 'brk' : '') + '"><td class="c">' + o.no + '</td><td class="nm">' + esc(o.name) + '</td><td class="c">' + (o.n === undefined ? '' : o.n) + '</td><td class="c">' + (o.heats === undefined ? '' : o.heats) + '</td><td class="c tm">' + (o.start !== undefined && o.start !== null ? C.fmtClock(o.start) : '') + '</td><td class="c tm sm">' + (o.end !== undefined && o.end !== null ? C.fmtClock(o.end) : '') + '</td></tr>').join('') + '</tbody></table>';
@@ -6083,19 +6145,21 @@ function docSchedule() {
 }
 function progPrintMode() { return state.settings.print.progMode === 'result' ? 'result' : 'blank'; }
 // プログラム: 組ごとの表。左端の列は「第n組」の下にレーン番号。記録・順位は 手書き用（空の記入欄）か 記録入り
-// プログラム: 1枚に4組ずつ。行の高さ・文字の大きさはどのページも同じ。
+// プログラム: 1枚に4組ずつ（7・8レーンは3組）。行の高さ・文字の大きさはどのページも同じ。
 //  4組に満たないページは「空白のまま」か「次の種目を詰める」（印刷の設定 print.progFill）を選べる
+// 1枚に何組: 7・8レーンは3組（行の高さに余裕を持たせ、フリガナ・記入欄が見切れないように）、6レーンまでは4組
+function progPerPage() { return C.laneList(state.settings).length >= 7 ? 3 : 4; }
 function progFill() { return state.settings.print.progFill === 'pack' ? 'pack' : 'blank'; }
 function docProgramSet(names, mode, fill, meta) {
   const res = (mode || progPrintMode()) === 'result';
   fill = fill || progFill();
-  const lanes = C.laneList(state.settings).slice().sort((a, b) => a - b), L = Math.max(1, lanes.length);
+  const lanes = C.laneList(state.settings).slice().sort((a, b) => a - b), L = Math.max(1, lanes.length), per = progPerPage();
   const blocks = [];
   names.forEach(n => { const p = programData(n); p.heats.forEach(h => blocks.push({ name: n, p, h })); });
   const pages = [];
-  if (fill === 'pack') for (let i = 0; i < blocks.length; i += 4) pages.push(blocks.slice(i, i + 4));
-  else names.forEach(n => { const bs = blocks.filter(b => b.name === n); for (let i = 0; i < bs.length; i += 4) pages.push(bs.slice(i, i + 4)); });
-  const rowh = Math.max(5.2, Math.min(9, (226 / 4 - 14) / L)).toFixed(2) + 'mm';
+  if (fill === 'pack') for (let i = 0; i < blocks.length; i += per) pages.push(blocks.slice(i, i + per));
+  else names.forEach(n => { const bs = blocks.filter(b => b.name === n); for (let i = 0; i < bs.length; i += per) pages.push(bs.slice(i, i + per)); });
+  const rowh = Math.max(5.2, Math.min(9, (226 / per - 14) / L)).toFixed(2) + 'mm';
   const done = blocks.reduce((a, b) => a + b.h.items.filter(it => it.status !== '未入力').length, 0);
   const heat = b => {
     const p = b.p, byLane = new Map(b.h.items.map(it => [it.lane, it]));
@@ -6158,18 +6222,21 @@ function docFlash(name) {
     return pPage('【速報】' + name, (sch ? '競技No.' + sch.no + '　' : '') + list.length + (relay ? 'チーム' : '名'), body);
   } };
 }
+// ランキングの表示人数（画面と印刷で同じ）: 0 = 全員、n = n位まで（同順位は全員出す）
+const RANK_SHOW_OPTS = [['0', '全員']].concat([3, 5, 6, 8, 10, 12, 15, 20, 30].map(n => [String(n), n + '位まで']));
+function rankShow() { const n = parseInt(state.settings.print && state.settings.print.rankShow, 10); return n > 0 ? n : 0; }
 function docRanking(ev, cat) {
   const S = state.settings, relay = C.isRelayName(ev), src = relay ? D.rel : D.ind;
   const cats = cat ? [cat] : S.categories.filter(c => src.some(it => it.event === ev && it.cat === c));
-  const n = src.filter(it => it.event === ev && it.rank).length;
+  const RN = rankShow(), n = src.filter(it => it.event === ev && it.rank && (!RN || it.rank <= RN)).length;
   return { key: 'rank:' + ev + (cat ? '|' + cat : ''), group: 'ランキング', title: ev + (cat ? '　' + cat : ''), pages: 1, sub: n + '件の記録', n, html() {
     const body = cats.map(c => {
-      const list = src.filter(it => it.event === ev && it.cat === c && it.rank).sort((a, b) => a.rankOrder - b.rankOrder);
+      const list = src.filter(it => it.event === ev && it.cat === c && it.rank && (!RN || it.rank <= RN)).sort((a, b) => a.rankOrder - b.rankOrder);
       const cols = relay ? ['14mm', '22%', '55%', '30mm'] : ['14mm', '44%', '33%', '30mm'];
       return '<div class="blk"><div class="blk-h">' + esc(c) + '</div><table class="pp fx">' + colg(cols) + '<thead><tr><th class="c">順位</th><th>' + (relay ? 'チーム' : '氏名') + '</th><th>' + (relay ? '泳者' : 'クラブ') + '</th><th class="c">記録</th></tr></thead><tbody>' +
         (list.length ? list.map(it => '<tr>' + rkCell(it.rank) + '<td class="nm">' + (relay ? esc(it.teamDisp) : rubyName(it.np)) + '</td><td class="' + (relay ? 'mem' : 'sm') + '">' + (relay ? rubyMembers(it, '<span class="sep">/</span>') : esc(it.club)) + '</td><td class="tm">' + esc(it.officialText) + '</td></tr>').join('') : '<tr><td colspan="4" class="sm">記録がまだありません</td></tr>') + '</tbody></table></div>';
     }).join('');
-    return pPage('公式' + (relay ? 'リレー' : '') + 'ランキング　' + ev, cat || '', body || '<p>記録がありません。</p>');
+    return pPage('公式' + (relay ? 'リレー' : '') + 'ランキング　' + ev, (cat || '') + (RN ? (cat ? '　' : '') + RN + '位まで' : ''), body || '<p>記録がありません。</p>');
   } };
 }
 function docAwards() {
@@ -6235,7 +6302,7 @@ function printProgram(all) {
   const names = all ? programOptions().filter(n => programData(n).items.length) : [ui.prog];
   const m = progPrintMode() === 'result' ? '記録入りの' : '手書き用の';
   const d = all ? docProgramSet(names) : docProgram(ui.prog);
-  printDocs([d], (all ? names.length + '種目の' : 'この種目の') + m + 'プログラムを印刷します（1枚に4組' + (all && progFill() === 'pack' ? '・次の種目を詰める' : '') + '）');
+  printDocs([d], (all ? names.length + '種目の' : 'この種目の') + m + 'プログラムを印刷します（1枚に' + progPerPage() + '組' + (all && progFill() === 'pack' ? '・次の種目を詰める' : '') + '）');
 }
 function printFlash() { printDocs([docFlash(ui.flash)], '速報を印刷します'); }
 function printRanking() { printDocs([docRanking(ui.rankEv, ui.rankCat || '')], 'ランキングを印刷します'); }
@@ -7349,6 +7416,7 @@ function qrCamera(video, onText, onMsg, opt) {
 //        ターン（ラップ）・ゴールでそのレーンを押す → ④ 次の組へ。パソコンへは「パソコンへ送る」でまとめて QR に
 const Timer = (function () {
   let S, root, raf = 0, wake = null, armed = {}, flash = null, flashT = 0, justL = null, justT = 0, guardT = 0, slide = 0, setOv = null, backToSet = false, pendT = 0, hold = null, lapPress = null, clkLen = 0, det = null;     // det: 詳しく見ているレーン（確定したタイムをタップ）
+  const MAXL = 8;        // レーン数の上限（アプリ本体と同じ）
   const UNDO = 5000;      // ストップしてから 5秒は、同じボタンをもう一度押すと「ストップ解除」（時計は進み続け、5秒たつと確定）
   const BOUNCE = 800;     // ストップ直後 0.8秒の2度押し（指のはね返り）では解除しない
   const HOLD = 2000;      // タイムの取消は 2秒の長押し
@@ -7358,7 +7426,8 @@ const Timer = (function () {
     try { s = JSON.parse(localStorage.getItem(TM_KEY) || 'null'); } catch (e) { s = null; }
     s = s && typeof s === 'object' ? s : {};
     const set = s.set && Array.isArray(s.set.ev) && s.set.ev.length ? s.set : null;
-    return { no: s.no > 0 ? s.no : 1, heat: s.heat > 0 ? s.heat : 1, l0: s.l0 >= 0 ? s.l0 : 1, l1: s.l1 > 0 ? s.l1 : 6, t0: s.t0 || null,
+    return { no: s.no > 0 ? s.no : 1, heat: s.heat > 0 ? s.heat : 1, l0: 1, l1: Math.min(MAXL, Math.max(1, Math.floor(s.l1) || 6)),     // 組分けがないとき: 1〜l1 レーン（最大8）
+      t0: s.t0 || null,
       times: s.times && typeof s.times === 'object' ? s.times : {}, laps: s.laps && typeof s.laps === 'object' ? s.laps : {},
       hist: Array.isArray(s.hist) ? s.hist.map(h => Object.assign({ sent: h.sent !== false }, h)) : [], set,
       sel: Array.isArray(s.sel) ? s.sel.filter(l => l >= 0 && l <= 10) : null,
@@ -7440,7 +7509,7 @@ const Timer = (function () {
       let cls = 'tm-lbtn', attr = '', inner, aria = l + 'レーン';
       if (lock) { inner = '<small class="tm-lok tm-lockh">ロック</small><span class="tm-lt">あと<b class="tm-lockc">' + Math.max(1, Math.ceil((GUARD - (tmNow() - S.t0)) / 1000)) + '</b>秒</span>'; aria += '（スタート直後のロック中）'; }
       else if (pend) { inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-pendh">タップで解除 <b class="tm-undoc" data-until="' + (S.pend[l] + UNDO) + '">' + Math.max(1, Math.ceil((S.pend[l] + UNDO - tmNow()) / 1000)) + '</b></small>'; aria += ' ' + tmFmt(t) + '（もう一度押すとストップ解除）'; }
-      else if (stop) { const h = hv(hk); cls += h.c; attr = ' data-hold="' + hk + '"' + h.s; inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-holdh">' + (armed[hk] ? 'もう一度で取消' : 'タップで詳しく') + '</small>'; aria += ' ' + tmFmt(t) + '（タップで詳しく・2秒長押しで取消）'; }
+      else if (stop) { const h = hv(hk); cls += h.c; attr = ' data-hold="' + hk + '"' + h.s; inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-holdh">' + (armed[hk] ? 'もう一度で取消' : 'タップで結果内容') + '</small>'; aria += ' ' + tmFmt(t) + '（タップで結果内容・2秒長押しで取消）'; }
       else if (done) { attr = ' disabled'; inner = '<span class="tm-lt">記録なし</span>'; }
       else { inner = '<span class="tm-lt">ストップ</span>' + (lp.length ? '<small class="tm-lsub">ラップ ' + lp.length + '</small>' : ''); aria += 'のストップ'; }
       return '<div class="tm-lane' + (stop ? ' done' : '') + (pend ? ' pend' : '') + (lock ? ' lock' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + lapB +
@@ -7572,11 +7641,6 @@ const Timer = (function () {
     ov.className = 'tm-ov tm-set';
     document.body.appendChild(ov); setOv = ov;
     document.documentElement.classList.add('tm-lock');     // 後ろの画面を動かさない（設定画面が揺れないように）
-    ov.addEventListener('change', e => {
-      if (!e.target.closest('#tm-l0, #tm-l1')) return;
-      const a = +ov.querySelector('#tm-l0').value, b = +ov.querySelector('#tm-l1').value;
-      S.l0 = Math.min(a, b); S.l1 = Math.max(a, b); saveS(); paintSet();
-    });
     ov.addEventListener('click', e => {
       if (e.target === ov) { closeSet(); return; }
       const b = e.target.closest('[data-o]'); if (!b) return;
@@ -7593,6 +7657,12 @@ const Timer = (function () {
       if (o === 'unset') S.set = null;
       if (o === 'ord') S.order = v === 'R' ? 'R' : 'L';
       if (o === 'pool') S.pool = +v === 50 ? 50 : 25;
+      if (o === 'nl') {     // レーン数を増減（1〜8）。全部選んでいたら、増えたレーンも選ぶ
+        if (S.t0 || S.set) return;
+        const was = pool(), all = !S.sel || was.every(l => S.sel.indexOf(l) >= 0);
+        S.l1 = Math.max(1, Math.min(MAXL, S.l1 + (+b.dataset.d || 0)));
+        if (S.sel) S.sel = all ? pool() : S.sel.filter(l => l <= S.l1);
+      }
       saveS(); paintSet(); draw();
     });
     paintSet();
@@ -7602,8 +7672,6 @@ const Timer = (function () {
     const ov = setOv; if (!ov) return;
     const box0 = ov.querySelector('.tm-setbody'), keep = box0 ? box0.scrollTop : 0;     // 描き直してもスクロールの位置を保つ（上に飛ばない）
     const seg = (k, v, list) => '<span class="tm-seg">' + list.map(([val, lab]) => '<button type="button" data-o="' + k + '" data-v="' + val + '" class="' + (String(v) === String(val) ? 'on' : '') + '">' + lab + '</button>').join('') + '</span>';
-    const opt = (v, cur) => '<option' + (v === cur ? ' selected' : '') + '>' + v + '</option>';
-    const r = []; for (let i = 0; i <= 10; i++) r.push(i);
     const live = S.t0 && !isDone(), us = unsent(), hm = h => new Date(h.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
     ov.innerHTML = '<div class="tm-setbox"><div class="tm-sethead"><h2>設定・記録</h2><button type="button" class="tm-btn primary" data-o="ok">閉じる</button></div><div class="tm-setbody">' +
       (live ? '<h3>計測中の操作</h3><div class="tm-setrow tm-col">' +
@@ -7625,7 +7693,7 @@ const Timer = (function () {
       '<div class="tm-setrow">' + seg('ord', S.order || 'L', [['L', poolPic('L') + ' 左が1レーン'], ['R', poolPic('R') + ' 右が1レーン']]) + '</div>' +
       '<h3>⑤ プールの長さ</h3>' +
       '<div class="tm-setrow">' + seg('pool', S.pool, [[25, '25m'], [50, '50m']]) + '</div>' +
-      (S.set ? '' : '<h3>使うレーン（組分けがないとき）</h3><label>レーン <select id="tm-l0">' + r.map(v => opt(v, S.l0)).join('') + '</select> 〜 <select id="tm-l1">' + r.slice(1).map(v => opt(v, S.l1)).join('') + '</select></label>') +
+      (S.set ? '' : '<h3>レーン数（組分けがないとき）</h3><div class="tm-setrow tm-lnum"><button type="button" class="tm-btn" data-o="nl" data-d="-1"' + (S.t0 || S.l1 <= 1 ? ' disabled' : '') + ' aria-label="レーンを減らす">−</button><b>' + S.l1 + '<small>レーン</small></b><button type="button" class="tm-btn" data-o="nl" data-d="1"' + (S.t0 || S.l1 >= MAXL ? ' disabled' : '') + ' aria-label="レーンを増やす">＋</button><span class="tm-lnh">1〜' + S.l1 + 'レーン（最大' + MAXL + '）' + (S.t0 ? '・計測中は変えられません' : '') + '</span></div>') +
       '<h3>計り方のこつ</h3>' +
       '<p>・ゴール側に立ち、計るレーンを選んで「スタート」を待ちます。合図（ピストル・笛・光）で「スタート」、タッチの瞬間にそのレーンの「ストップ」。指が触れた瞬間のタイムが入ります。</p>' +
       '<p>・途中のタイムは各レーンの「ラップ」で何回でも取れます。押し忘れてもストップのタイムは正しく入ります。</p>' +
@@ -7691,10 +7759,10 @@ const Timer = (function () {
     if (l === null || !S.t0 || S.times[l] === undefined || pendL(l)) { det = null; return ''; }
     const t = S.times[l], e = ev(), D = dist(), P = S.pool || 25, lp = (S.laps[l] || []).filter(c => c < t), wall = lp.length === Math.round(D / P) - 1;
     const rows = lp.map((c, k) => [wall ? P * (k + 1) + 'm' : 'ラップ' + (k + 1), c, c - (k ? lp[k - 1] : 0)]).concat([['ゴール' + (D ? '（' + D + 'm）' : ''), t, t - (lp.length ? lp[lp.length - 1] : 0)]]);
-    return '<div class="tm-det" id="tm-det" role="dialog" aria-label="' + l + 'レーンの記録">' +
-      '<div class="tm-deth"><b class="tm-detl">' + l + '<small>レーン</small></b><span class="tm-dete">No.' + S.no + ' 第' + S.heat + '組' + (e ? '・' + esc(e.name) : '・' + S.dist + 'm') + '</span><button type="button" class="tm-detx" data-t="detx" aria-label="閉じる">✕</button></div>' +
+    return '<div class="tm-det" id="tm-det" role="dialog" aria-label="' + l + 'レーンの結果内容">' +     // 見出しは 競技No.・種目・組・レーン の順
+      '<div class="tm-deth"><div class="tm-deti"><span class="tm-detn">No.' + S.no + '</span><span class="tm-dete">' + (e ? esc(e.name) : D + 'm') + '</span><span class="tm-deth2">第' + S.heat + '組</span><b class="tm-detl">' + l + '<small>レーン</small></b></div><button type="button" class="tm-detx" data-t="detx" aria-label="閉じる">✕</button></div>' +
       '<div class="tm-dett"><b>' + tmFmt(t) + '</b><small>' + (isDone() ? '✓ 記録済み' : '✓ 確定') + '</small></div>' +
-      '<div class="tm-detb"><table class="tm-detr"><thead><tr><th></th><th>通算</th><th>区間</th></tr></thead><tbody>' +
+      '<div class="tm-detb"><table class="tm-detr"><thead><tr><th></th><th>ゴールタイム</th><th>ラップタイム</th></tr></thead><tbody>' +
         rows.map((r, i) => (i === rows.length - 1 ? '</tbody><tfoot>' : '') + '<tr' + (i === rows.length - 1 ? ' class="tm-detg"' : '') + '><th>' + r[0] + '</th><td>' + tmFmt(r[1]) + '</td><td>' + tmFmt(r[2]) + '</td></tr>').join('') + '</tfoot></table>' +     // ゴールの行は下に固定（ラップが多くても見える）
       '<p class="tm-deto">取り消すときは、ボタンを2秒長押し</p></div></div>';
   }
