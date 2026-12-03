@@ -7289,7 +7289,7 @@ const Timer = (function () {
           '<button type="button" class="tm-lbtn" data-lane="' + l + '"' + (stop || done ? ' disabled' : '') + ' aria-label="' + l + 'レーンのストップ">' + (stop ? '<small class="tm-lok">✓<span> ストップ</span></small>' : '') + '<span class="tm-lt">' + (stop ? tmFmt(t) : 'ストップ') + '</span>' + (!stop && lp.length ? '<small class="tm-lsub">ラップ ' + lp.length + '</small>' : '') + '</button>' +
           (stop || lp.length ? '<button type="button" class="tm-x' + (armed['x' + l] ? ' arm' : '') + '" data-t="x" data-l="' + l + '">' + (armed['x' + l] ? 'もう一度で取消' : stop ? '取消' : 'ラップ取消') + '</button>' : '<span class="tm-x0"></span>') + '</div>';
       };
-      const rl = ordr(my);
+      const rl = ordr(act);     // 計測を始めたら、計るレーン（選んだうち選手のいるレーン）だけを出す
       body = '<div class="tm-lanes tm-runl" style="--n:' + Math.max(1, rl.length) + '">' + rl.map(lane).join('') + '</div>' +
         (done ? '<div class="tm-donemsg">次の組は、上のカードを左にスライド</div>' : '');
     }
