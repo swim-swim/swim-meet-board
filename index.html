@@ -2761,9 +2761,6 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
   .hpanel .cl2 { padding: 2px 6px; }
   .hpanel .evchip { padding: 2px 8px; min-height: 40px; font-size: 13px; }
 }
-/* 計時: 背景のにじみとぼかしをやめて、動きを軽く・レーンの札をはっきり */
-html.tmode body::before { display: none; }
-html.tmode { --tm-blur: none; --tm-g2: var(--glass-strong); }
 #app .topbar .brand #toptitle { text-overflow: clip !important; }
 .rchip.rchip { overflow: visible; text-overflow: clip; }
 
@@ -2854,6 +2851,493 @@ table.pt tbody tr:focus-within td.ln { background: var(--led); } table.pt tbody 
 .lhrow { flex-wrap: nowrap; } .lhrow > .lanebar { margin-left: auto; flex: 0 0 auto; } .lhrow > .lanebar:has(> .seg) { margin-left: 0; }
 .lhrow .lanebar select { height: 38px; min-height: 38px; width: 116px; padding: 0 22px 0 10px; font-size: 13px; }
 table.pt.plane th.c { padding-left: 2px; padding-right: 2px; }   /* 800px 幅で「レーン」が切れないように */
+
+/* ================= 計時（?timer）v7.1: 本部画面と同じ言葉で ================= */
+/* T1: 平たい背景・トークン・ぼかしと大きな影をやめる */
+html.tmode { --font-num: "Bahnschrift", "DIN Alternate", "sans-serif-condensed", "Roboto Condensed", system-ui, sans-serif; --frame: #0c2f47; --frame-2: #164763; --frame-line: rgba(255, 255, 255, .16); --tm-plate: #0c2f47; --tm-led-ok: #62dc97; --tm-hatch-a: var(--fill); --tm-hatch-b: var(--track); --tm-blur: none; --tm-g1: var(--glass); --tm-g2: var(--glass); --tm-edge: var(--glass-edge); --tm-sh: transparent; --tm-pl: max(10px, env(safe-area-inset-left)); --tm-pr: max(10px, env(safe-area-inset-right)); --tm-pb: max(10px, env(safe-area-inset-bottom)); }
+@media not print {
+  html.tmode[data-theme="dark"] { --font-num: "Bahnschrift", "DIN Alternate", "sans-serif-condensed", "Roboto Condensed", system-ui, sans-serif; --frame: #05141e; --frame-2: #12303f; --frame-line: #25404f; --tm-plate: #1d4a66; --tm-hatch-a: var(--fill); --tm-hatch-b: var(--glass-edge); }
+}
+html.tmode body { background: var(--bg); color: var(--ink); }
+html.tmode body::before { display: none; }
+html.tmode .tm-panel, html.tmode .tm-evname, html.tmode .tm-step, html.tmode .tm-clock, html.tmode .tm-clockw, html.tmode .tm-btn, html.tmode .tm-nav, html.tmode .tm-pk, html.tmode .tm-start, html.tmode .tm-lbtn, html.tmode .tm-turn, html.tmode .tm-x, html.tmode .tm-flash, html.tmode .tm-det, html.tmode .tm-setbox, html.tmode .tm-hist { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; background-image: none; }
+html.tmode .tm-btn, html.tmode .tm-nav, html.tmode .tm-pk, html.tmode .tm-start, html.tmode .tm-turn, html.tmode .tm-lbtn, html.tmode .tm-x, html.tmode .tm-step button, html.tmode .tm-seg button { transition: background-color .08s linear, border-color .08s linear, color .08s linear; }
+html.tmode .tm-btn:not(:disabled):active, html.tmode .tm-nav:not(:disabled):active, html.tmode .tm-pk:active, html.tmode .tm-start:not(:disabled):active, html.tmode .tm-lbtn:not(:disabled):active, html.tmode .tm-turn:not(:disabled):active, html.tmode .tm-x:active, html.tmode .tm-step button:not(:disabled):active, html.tmode .tm-seg button:active { transform: none; filter: none; }
+html.tmode .tm-pk.just, html.tmode .tm-lane.just .tm-lbtn, html.tmode .tm-turn.just, html.tmode .tm-chip.live i, html.tmode .tm-steps li.now i, html.tmode .alldone .tm-next.primary, html.tmode .tm-flash { animation: none; }
+html.tmode .tm-wrap { gap: 8px; padding: 0 var(--tm-pr) var(--tm-pb) var(--tm-pl); }
+html.tmode .tm-wrap:not(.tm-askw) { height: 100vh; height: 100dvh; min-height: 0; }
+html.tmode .tm-top, html.tmode .tm-race, html.tmode .tm-clockw, html.tmode .tm-pickh, html.tmode .tm-start { flex: 0 0 auto; }
+html.tmode .tm-pickl { flex: 1 1 0; min-height: 64px; }
+html.tmode .tm-runl { flex: 1 1 0; min-height: 0; }
+html.tmode :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: none !important; }
+/* T2: 上部の紺バー・設定ボタン・状態の札 */
+html.tmode .tm-top { margin: 0 calc(var(--tm-pr) * -1) 0 calc(var(--tm-pl) * -1); padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); min-height: calc(46px + env(safe-area-inset-top)); box-sizing: border-box; background: var(--frame); color: #ffffff; border-bottom: 1px solid var(--frame-line); gap: 8px; }
+html.tmode .tm-top b { font-size: 17px; line-height: 1.2; color: #ffffff; white-space: nowrap; flex: 0 0 auto; letter-spacing: .01em; }
+html.tmode .tm-top .tm-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; color: #f0f7fb; }
+html.tmode .tm-top .tm-chip { border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 18px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .14); color: #f0f7fb; }
+html.tmode .tm-top .tm-chip.live { background: var(--err-fill); border-color: var(--err-fill); color: #ffffff; }
+html.tmode .tm-top .tm-chip.live i { background: #ffffff; }
+html.tmode .tm-top .tm-chip.ok { background: var(--ok-fill); border-color: var(--ok-fill); color: #ffffff; }
+html.tmode .tm-top .tm-chip.tm-cset { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .2); color: #f0f7fb; }
+html.tmode .tm-top .tm-chip.warn.tm-cset { background: transparent; border: 1px solid var(--led); color: var(--led); }
+html.tmode .tm-top .tm-setb { position: relative; box-sizing: border-box; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .3); color: #f0f7fb; border-radius: 6px; min-height: 36px; height: 36px; padding: 0 26px !important; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+@media (hover: hover) {
+  html.tmode .tm-top .tm-setb:hover { background: rgba(255, 255, 255, .2); }
+}
+html.tmode .tm-top .tm-setb:active { background: rgba(255, 255, 255, .26); }
+html.tmode .tm-top .tm-setb:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-wrap.lasth .tm-top .tm-setb { background: var(--led); border-color: var(--led); color: var(--led-bg); }
+@media (hover: hover) {
+  html.tmode .tm-wrap.lasth .tm-top .tm-setb:hover { background: color-mix(in srgb, var(--led) 86%, var(--accent-ink)); }
+}
+html.tmode .tm-wrap.lasth .tm-top .tm-setb:active { background: color-mix(in srgb, var(--led) 84%, var(--led-bg)); }
+html.tmode .tm-wrap.lasth .tm-top .tm-setb:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+html.tmode .tm-top .tm-setb .tm-badge { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); margin: 0; min-width: 18px; height: 18px; line-height: 18px; padding: 0 4px; box-sizing: border-box; font-size: 11px; background: var(--err-fill); color: #ffffff; box-shadow: none; pointer-events: none; }
+/* T3: 競技・組の電光板（組分けあり）と 3つの増減欄（組分けなし） */
+html.tmode .tm-race.tm-evbar { background: var(--led-bg); border: 1px solid var(--led-bg); border-radius: 6px; padding: 4px; gap: 4px; align-items: stretch; flex-wrap: nowrap; }
+@media not print {
+  html.tmode[data-theme="dark"] .tm-race.tm-evbar { border-color: var(--glass-edge); }
+}
+html.tmode .tm-race.tm-evbar .tm-evname { background: transparent; border: 0; border-radius: 0; padding: 4px 8px; align-items: baseline; align-content: center; column-gap: 10px; row-gap: 2px; }
+html.tmode .tm-race.tm-evbar .tm-evname small { color: var(--led); font-family: var(--font-num), var(--font-ui); font-size: 16px; font-weight: 700; }
+html.tmode .tm-race.tm-evbar .tm-evname b { color: #ffffff; font-size: clamp(18px, 4.4vw, 26px); line-height: 1.2; }
+html.tmode .tm-race.tm-evbar .tm-hn { color: var(--led); font-family: var(--font-num), var(--font-ui); font-size: clamp(19px, 4.6vw, 26px); font-weight: 800; }
+html.tmode .tm-race.tm-evbar .tm-hn small { color: var(--led-mut); font-size: 14px; font-weight: 600; }
+html.tmode .tm-race.tm-evbar .tm-nav { width: 48px; min-width: 48px; min-height: 44px; height: auto; align-self: stretch; display: grid; place-items: center; padding: 0; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .12); color: #ffffff; font-size: 28px; font-weight: 700; line-height: 1; }
+@media (hover: hover) {
+  html.tmode .tm-race.tm-evbar .tm-nav:not(:disabled):hover { background: rgba(255, 255, 255, .22); }
+}
+html.tmode .tm-race.tm-evbar .tm-nav:not(:disabled):active { background: rgba(255, 255, 255, .28); }
+html.tmode .tm-race.tm-evbar .tm-nav:disabled { opacity: 1; background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .48); }
+html.tmode .tm-race.tm-evbar .tm-nav:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-wrap:is(.alldone, .noact) .tm-race.tm-evbar .tm-nav[data-d="1"]:not(:disabled) { background: var(--led); border-color: var(--led); color: var(--led-bg); }
+@media (hover: hover) {
+  html.tmode .tm-wrap:is(.alldone, .noact) .tm-race.tm-evbar .tm-nav[data-d="1"]:not(:disabled):hover { background: color-mix(in srgb, var(--led) 86%, var(--accent-ink)); }
+}
+html.tmode .tm-wrap:is(.alldone, .noact) .tm-race.tm-evbar .tm-nav[data-d="1"]:not(:disabled):active { background: color-mix(in srgb, var(--led) 84%, var(--led-bg)); }
+html.tmode .tm-wrap:is(.alldone, .noact) .tm-race.tm-evbar .tm-nav[data-d="1"]:not(:disabled):focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -3px; }
+/* 組分けなし: 白い欄＋紺の − ＋（44px以上）。終わったら組の ＋ だけ琥珀色 */
+html.tmode .tm-race:not(.tm-evbar) { gap: 6px; }
+html.tmode .tm-step { flex: 1 1 180px; min-width: 0; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 6px; padding: 4px 6px; gap: 6px; }
+html.tmode .tm-step small { min-width: 2.2em; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+html.tmode .tm-step b { font-size: 26px; font-weight: 700; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+html.tmode .tm-step b small { min-width: 0; font-size: 13px; color: var(--muted); }
+html.tmode .tm-step button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 6px; border: 0; background: var(--tm-plate); color: #ffffff; font-size: 22px; font-weight: 700; line-height: 1; display: grid; place-items: center; padding: 0; }
+@media (hover: hover) {
+  html.tmode .tm-step button:not(:disabled):hover { background: var(--frame-2); }
+}
+html.tmode .tm-step button:not(:disabled):active { background: color-mix(in srgb, var(--tm-plate) 78%, #000000); }
+html.tmode .tm-step button:disabled { opacity: 1; background: var(--track); color: var(--muted); }
+html.tmode .tm-step button:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-wrap.alldone .tm-step button[data-t="mv"][data-d="1"]:not(:disabled) { background: var(--led); color: #05141e; }
+html.tmode .tm-wrap.alldone .tm-step button[data-t="mv"][data-d="1"]:not(:disabled):active { background: color-mix(in srgb, var(--led) 84%, #000000); }
+/* T5: 時計の電光板 */
+html.tmode .tm-clockw { background: var(--led-bg); border: 1px solid var(--led-bg); border-radius: 6px; padding: 6px 12px 6px; }
+html.tmode .tm-wrap.alldone .tm-clockw { border-color: var(--led-bg); }
+@media not print {
+  html.tmode[data-theme="dark"] .tm-clockw { border-color: var(--glass-edge); }
+  html.tmode[data-theme="dark"] .tm-wrap.alldone .tm-clockw { border-color: var(--glass-edge); }
+}
+html.tmode .tm-clockw .tm-clock { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1.02; letter-spacing: -.02em; white-space: nowrap; color: var(--led-mut); font-size: clamp(54px, min(20vw, 13.5vh), 140px); }
+html.tmode .tm-wrap.run:not(.notime) .tm-clockw .tm-clock, html.tmode .tm-wrap.alldone:not(.notime) .tm-clockw .tm-clock { color: var(--led); }
+html.tmode .tm-clockw .tm-cap, html.tmode .tm-wrap.run .tm-clockw .tm-cap, html.tmode .tm-wrap.alldone .tm-clockw .tm-cap, html.tmode .tm-wrap.guard .tm-clockw .tm-cap { color: var(--led-mut); font-size: 13px; font-weight: 700; line-height: 20px; height: auto; min-height: 20px; white-space: normal; }
+/* T6: スタート前のレーン選び＋スタートボタン */
+html.tmode .tm-pickh { gap: 6px 8px; }
+html.tmode .tm-pickh b { font-size: 15px; color: var(--ink); }
+html.tmode .tm-pickh span { font-size: 12px; color: var(--muted); }
+html.tmode .tm-pickh .tm-btn.sm { margin: 0 0 0 auto; min-height: 36px; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--btn-ink); font-size: 13px; }
+@media (hover: hover) {
+  html.tmode .tm-pickh .tm-btn.sm:hover { background: var(--btn-hover); }
+}
+html.tmode .tm-lanes { gap: 6px; }
+html.tmode .tm-pk { min-height: 0; height: 100%; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--muted); padding: 6px 2px; gap: 3px; }
+html.tmode .tm-pk:not(.empty):not(.on) { border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--muted); }
+html.tmode .tm-pk .tm-ck { width: auto; height: 1.1em; line-height: 1; border: 0; border-radius: 0; background: transparent; font-size: min(26px, 30cqi); font-weight: 900; }
+html.tmode .tm-pk:not(.on) .tm-ck { border: 0; visibility: hidden; }
+html.tmode .tm-pk .tm-ln { font-family: var(--font-num); font-size: min(52px, 60cqi); font-weight: 800; line-height: 1; }
+html.tmode .tm-pk.on:not(.empty) { background: var(--tm-plate); border-color: var(--tm-plate); color: #ffffff; }
+html.tmode .tm-pk.on:not(.empty) .tm-ck { background: transparent; color: var(--led); }
+html.tmode .tm-pk.on:not(.empty) .tm-ln { color: #ffffff; }
+html.tmode .tm-pk.on:not(.empty) .tm-pks, html.tmode .tm-pk.on:not(.empty) .tm-pke { color: rgba(255, 255, 255, .88); opacity: 1; }
+html.tmode .tm-pk.on:not(.empty):focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-pk.empty, html.tmode .tm-pk.empty.on { border: 1px solid var(--hairline); background: repeating-linear-gradient(135deg, var(--tm-hatch-a) 0 6px, var(--tm-hatch-b) 6px 12px); color: var(--muted); opacity: 1; }
+html.tmode .tm-pk.empty.on { border-color: var(--btn-edge); }
+html.tmode .tm-pk.empty.on .tm-ck { background: transparent; color: var(--ink); }
+html.tmode .tm-start { min-height: 88px; border: 0; border-radius: 8px; background: var(--ok-fill); color: #ffffff; font-size: 32px; font-weight: 800; letter-spacing: .1em; padding: 6px 12px; }
+html.tmode .tm-start small { color: rgba(255, 255, 255, .92); font-size: 13.5px; font-weight: 600; letter-spacing: .02em; opacity: 1; }
+@media (hover: hover) {
+  html.tmode .tm-start:not(:disabled):hover { background: color-mix(in srgb, var(--ok-fill) 88%, #000000); }
+}
+html.tmode .tm-start:not(:disabled):active { background: color-mix(in srgb, var(--ok-fill) 78%, #000000); }
+html.tmode .tm-start:not(:disabled):focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-start:disabled { opacity: 1; background: var(--track); color: var(--muted); border: 1px solid var(--hairline); font-size: 18px; letter-spacing: 0; }
+html.tmode .tm-none { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 15px; }
+/* T7: 計測中のレーン（番号札・ラップ・ストップ・解除待ち・確定・ロック・記録なし） */
+html.tmode .tm-runl .tm-lane { gap: 6px; }
+html.tmode:root .tm-runl .tm-lh { width: 100%; box-sizing: border-box; border-radius: 6px; padding: 5px 2px; background: var(--tm-plate); color: var(--accent-ink) !important; font-family: var(--font-num); font-size: min(36px, max(18px, 46cqi)); line-height: 1; }
+html.tmode:root .tm-runl .tm-lh small { color: var(--accent-ink) !important; }
+html.tmode:root .tm-runl .tm-lane.done:not(.pend) .tm-lh { background: var(--ok-fill); color: var(--accent-ink) !important; }
+html.tmode:root .tm-runl .tm-lane.pend .tm-lh { background: var(--tm-plate); color: var(--accent-ink) !important; }
+/* ラップ: 白い札に紺の字、高さ固定で状態変化でも動かない */
+html.tmode .tm-runl .tm-turn { flex: 0 0 auto; height: 52px; min-height: 52px; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--btn-ink); padding: 3px 2px; }
+html.tmode .tm-runl .tm-turn b { font-size: min(20px, max(9px, calc((100cqi - 10px) / 5.2))) !important; }
+@media (hover: hover) {
+  html.tmode .tm-runl .tm-turn:not(:disabled):hover { background: var(--btn-hover); }
+}
+html.tmode .tm-runl .tm-turn:not(:disabled):active { background: var(--fill-hover); }
+html.tmode .tm-runl .tm-turn:disabled { opacity: 1; background: var(--fill); border-color: var(--hairline); color: var(--muted); }
+/* ストップ: 押すボタンは青塗り（枠は3px固定で状態変化しても位置と大きさが変わらない） */
+html.tmode .tm-lanes.tm-runl .tm-lbtn { flex: 1 1 0; min-height: 0; box-sizing: border-box; border-radius: 8px; border: 3px solid var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); padding: 6px 4px !important; gap: 3px; }
+html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
+@media (hover: hover) {
+  html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled):hover { background: color-mix(in srgb, var(--accent-fill) 88%, var(--led-bg)); border-color: color-mix(in srgb, var(--accent-fill) 88%, var(--led-bg)); }
+}
+html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled):active { background: color-mix(in srgb, var(--accent-fill) 76%, var(--led-bg)); border-color: color-mix(in srgb, var(--accent-fill) 76%, var(--led-bg)); }
+html.tmode .tm-lanes.tm-runl .tm-lbtn:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lt { color: var(--accent-ink) !important; font-family: var(--font-ui); font-weight: 800; white-space: nowrap !important; font-size: min(30px, calc((100cqi - 12px) / 4.2)) !important; }
+html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lsub { color: var(--led-ink); }
+html.tmode .tm-runl .tm-lno { color: var(--accent-ink); opacity: 1; font-size: min(34px, 46cqi); }
+/* 解除待ち（5秒間）: 電光板＋3px破線琥珀＋「解除 n」琥珀ピル */
+html.tmode .tm-lanes.tm-runl .tm-lane.pend .tm-lbtn { background: var(--led-bg); border: 3px dashed var(--led); color: var(--led-ink); }
+html.tmode .tm-lanes.tm-runl .tm-lane.pend .tm-lbtn:active { background: color-mix(in srgb, var(--led-bg) 75%, var(--accent-ink)); }
+/* 確定済み: 電光板＋琥珀タイム */
+html.tmode .tm-lanes.tm-runl .tm-lane.done:not(.pend) .tm-lbtn { background: var(--led-bg); border: 3px solid var(--led-bg); color: var(--led-ink); }
+@media not print {
+  html.tmode[data-theme="dark"] .tm-lanes.tm-runl .tm-lane.done:not(.pend) .tm-lbtn { border-color: var(--glass-edge); }
+}
+html.tmode .tm-runl .tm-lane.done .tm-lt { color: var(--led) !important; font-family: var(--font-num); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: keep-all; font-size: max(12px, min(38px, calc((100cqi - 8px) / 3.5))) !important; }
+html.tmode .tm-runl .tm-lane.done .tm-lok { color: var(--tm-led-ok); }
+html.tmode .tm-runl .tm-lane.done .tm-lno { color: var(--led-mut); opacity: 1; font-size: min(18px, max(10px, 18cqi)); }
+html.tmode .tm-runl .tm-lane.done .tm-holdh { color: var(--led-mut); overflow-wrap: normal; }
+html.tmode .tm-runl .tm-lane.done .tm-holdh span { white-space: nowrap; }
+html.tmode .tm-runl .tm-lane.done .tm-lt .tm-tw, html.tmode .tm-runl .tm-lane.done .tm-holdh .tm-tw { display: inline-block; }
+html.tmode .tm-lanes.tm-runl .tm-lane.done:not(.pend) .tm-lbtn.det { border-color: var(--led); outline: none; }
+@media not print {
+  html.tmode[data-theme="dark"] .tm-lanes.tm-runl .tm-lane.done:not(.pend) .tm-lbtn.det { border-color: var(--led); outline: none; }
+}
+html.tmode .tm-lanes.tm-runl .tm-lbtn.det:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-runl .tm-lsub.tm-pendh { position: relative; padding-top: 1.35em; color: var(--led-mut) !important; display: inline-flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 0; }
+html.tmode .tm-runl .tm-pendh .tm-pendt { position: absolute; top: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; text-align: center; color: var(--led-mut); line-height: 1.15; }
+html.tmode .tm-runl .tm-pendh .tm-pendb { background: var(--led); color: var(--led-bg); border-radius: 6px 0 0 6px; padding: 2px 3px 2px 8px; font-size: min(17px, max(12px, calc((100cqi - 16px) / 4.2))); font-weight: 800; line-height: 1.3; letter-spacing: .02em; white-space: nowrap; }
+html.tmode .tm-runl .tm-pendh .tm-undoc { background: var(--led); color: var(--led-bg); border-radius: 0 6px 6px 0; padding: 2px 8px 2px 3px; font-size: min(17px, max(12px, calc((100cqi - 16px) / 4.2))); font-weight: 800; line-height: 1.3; white-space: nowrap; }
+/* 2秒長押しの赤ゲージ */
+html.tmode [data-hold]::before { background: rgba(196, 42, 35, .55); background: color-mix(in srgb, var(--err-fill) 55%, transparent); }
+/* ロック中（スタート直後3秒）: 灰色の斜線＋濃い文字 */
+html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-lbtn, html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-turn { opacity: 1; background: repeating-linear-gradient(135deg, var(--tm-hatch-a) 0 8px, var(--tm-hatch-b) 8px 16px) !important; border-style: dashed; border-color: var(--btn-edge); color: var(--ink); }
+html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-lbtn { border-width: 3px; }
+html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-turn { border-width: 1px; }
+html.tmode .tm-runl .tm-lane.lock .tm-lt, html.tmode .tm-runl .tm-lane.lock .tm-lockh, html.tmode .tm-runl .tm-lane.lock .tm-lockc, html.tmode .tm-runl .tm-lane.lock .tm-lno { color: var(--ink) !important; }
+html.tmode .tm-runl .tm-lane.lock .tm-lno { opacity: 1; font-size: min(24px, 36cqi); }
+/* 記録なし: 静かな灰色 */
+html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:disabled { opacity: 1; background: var(--fill); border-color: var(--hairline); color: var(--muted); }
+html.tmode .tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:disabled .tm-lt { color: var(--muted) !important; font-family: var(--font-ui); font-weight: 700; }
+html.tmode .tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:disabled .tm-lno { color: var(--muted); opacity: 1; font-size: min(22px, 32cqi); }
+/* 狭いレーン幅での縦書き・タイム2行・解除ピル */
+@container (max-width: 72px) {
+  html.tmode .tm-runl .tm-lsub.tm-pendh { flex-direction: column; background: var(--led); color: var(--led-bg) !important; border-radius: 6px; padding: 3px 2px; gap: 1px; }
+  html.tmode .tm-runl .tm-pendh .tm-pendt { display: none; }
+  html.tmode .tm-runl .tm-pendh .tm-pendb { writing-mode: horizontal-tb; text-orientation: mixed; background: transparent; color: var(--led-bg); border-radius: 0; padding: 0; font-size: min(13px, max(10px, calc((100cqi - 8px) / 2.2))); letter-spacing: 0; }
+  html.tmode .tm-runl .tm-pendh .tm-undoc { background: transparent; color: var(--led-bg); border-radius: 0; padding: 0; font-size: min(13px, max(10px, calc((100cqi - 8px) / 2.4))); }
+}
+@container (max-width: 64px) {
+  html.tmode .tm-lanes.tm-runl .tm-lbtn, html.tmode .tm-lanes.tm-runl .tm-turn { padding-left: 1px !important; padding-right: 1px !important; }
+  html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock):not(.pend) .tm-lbtn:not(:disabled) .tm-lt { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .04em; font-size: clamp(16px, 52cqi, 24px) !important; line-height: 1; white-space: nowrap !important; }
+  html.tmode .tm-runl .tm-lane.done .tm-holdh { font-size: max(10px, min(12px, calc((100cqi - 6px) / 4.4))) !important; line-height: 1.15; }
+}
+@container (max-width: 54px) {
+  html.tmode .tm-runl .tm-lane.done .tm-lt { font-size: max(12px, min(20px, calc((100cqi - 6px) / 2.7))) !important; line-height: 1.05; }
+}
+@container (max-width: 47px) {
+  html.tmode .tm-runl .tm-lane.done .tm-holdh span { white-space: normal; overflow-wrap: anywhere; }
+}
+@container (max-width: 40px) {
+  html.tmode .tm-runl .tm-lane.done .tm-lt { font-size: max(10px, min(20px, calc((100cqi - 6px) / 2.7))) !important; }
+}
+/* T8: 結果内容（同じ電光板） */
+html.tmode:root .tm-det { container-type: size; background: var(--led-bg); color: var(--led-ink); border: 1px solid var(--led-line); border-radius: 8px; padding: 8px 10px; gap: 4px; }
+@media not print {
+  html.tmode:root[data-theme="dark"] .tm-det { background: var(--led-bg); color: var(--led-ink); border-color: var(--glass-edge); }
+}
+html.tmode .tm-det .tm-deti { display: block; color: var(--accent-ink); line-height: 1.25; overflow: visible; }
+html.tmode .tm-det .tm-detn, html.tmode .tm-det .tm-deth2 { color: var(--led); font-family: var(--font-num), var(--font-ui); margin-right: 6px; white-space: nowrap; }
+html.tmode .tm-det .tm-dete { color: var(--accent-ink); margin-right: 6px; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+html.tmode:root .tm-det .tm-detl { display: inline-flex; align-items: baseline; vertical-align: baseline; background: var(--tm-plate); color: var(--accent-ink) !important; border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+html.tmode:root .tm-det .tm-detl small { color: var(--accent-ink) !important; }
+html.tmode .tm-det .tm-detx { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .12); color: var(--accent-ink); display: grid; place-items: center; padding: 0; font-size: 18px; }
+@media (hover: hover) {
+  html.tmode .tm-det .tm-detx:hover { background: rgba(255, 255, 255, .22); }
+}
+html.tmode .tm-det .tm-detx:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-det .tm-dett b { color: var(--led); font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+html.tmode .tm-det .tm-dett small { color: var(--tm-led-ok); }
+html.tmode .tm-det .tm-detr { width: 100%; max-width: 560px; margin-left: 0; margin-right: auto; }
+html.tmode .tm-det .tm-detr th, html.tmode .tm-det .tm-detr td { border-bottom: 1px solid var(--led-line); color: var(--led-ink); }
+html.tmode .tm-det .tm-detr thead th { position: sticky; top: 0; z-index: 1; background: var(--led-bg); color: var(--led-mut); }
+html.tmode:root .tm-det .tm-detr tfoot th, html.tmode:root .tm-det .tm-detr tfoot td { position: sticky; bottom: 0; z-index: 1; background: var(--led-bg); border-top: 1px solid var(--led-line); box-shadow: inset 0 1px 0 var(--led-line); color: var(--led); font-size: 16px; font-weight: 800; }
+html.tmode .tm-det .tm-deto { color: var(--led-mut); }
+@container (max-height: 199px) {
+  html.tmode .tm-det .tm-dett { display: none; }
+  html.tmode .tm-det .tm-deti { font-size: 15px; line-height: 1.2; }
+  html.tmode .tm-det .tm-dete { font-size: 15px; }
+  html.tmode:root .tm-det .tm-detl { font-size: 16px; padding: 2px 6px; }
+  html.tmode:root .tm-det .tm-detl small { font-size: 10.5px; }
+  html.tmode .tm-det .tm-detr { font-size: 15px; }
+  html.tmode .tm-det .tm-detr th, html.tmode .tm-det .tm-detr td { padding: 2px 4px; line-height: 1.2; height: 25px; box-sizing: border-box; }
+  html.tmode .tm-det .tm-detr thead th { font-size: 11.5px; height: auto; padding: 1px 4px; }
+  html.tmode:root .tm-det .tm-detr tfoot th, html.tmode:root .tm-det .tm-detr tfoot td { font-size: 20px; font-weight: 800; color: var(--led); padding: 3px 4px; height: auto; line-height: 1.15; }
+  html.tmode .tm-det .tm-deto { display: none; }
+}
+@container (max-height: 199px) and (max-width: 320px) {
+  html.tmode .tm-det .tm-deti { font-size: 13px; }
+  html.tmode .tm-det .tm-dete { font-size: 13px; }
+  html.tmode:root .tm-det .tm-detl { font-size: 14px; padding: 1px 5px; }
+}
+@container (max-width: 320px) {
+  html.tmode .tm-det .tm-detr { font-size: 14px; }
+  html.tmode .tm-det .tm-detr th, html.tmode .tm-det .tm-detr td { padding: 2px 3px; }
+  html.tmode .tm-det .tm-detr th:first-child { white-space: normal; overflow-wrap: anywhere; }
+  html.tmode .tm-det .tm-detr thead th { font-size: 11.5px; white-space: nowrap; }
+  html.tmode:root .tm-det .tm-detr tfoot th, html.tmode:root .tm-det .tm-detr tfoot td { font-size: 17px; }
+}
+/* T9: ダイアログ・設定・QR・通知バー */
+html.tmode .tm-ov { background: var(--glass); color: var(--ink); }
+html.tmode .tm-ov.tm-set { background: rgba(4, 18, 28, .55); }
+html.tmode .tm-ov.tm-scan { background: var(--led-bg); color: #ffffff; height: 100vh; height: 100svh; max-height: 100vh; max-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+html.tmode .tm-setbox { background: var(--glass); color: var(--ink); border: 1px solid var(--glass-edge); border-radius: 8px; }
+@media not print {
+  html.tmode[data-theme="dark"] .tm-setbox { --ok: #62dc97; --warn: #ffc65c; --err: #ffa199; --accent: #62c5f3; }
+}
+html.tmode .tm-sethead { background: var(--frame); color: #ffffff; border-bottom: 1px solid var(--frame-line); padding: 10px 14px; }
+html.tmode .tm-sethead h2 { color: #ffffff; font-size: 18px; }
+html.tmode .tm-sethead .tm-btn.primary:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+html.tmode .tm-setbody { color: var(--ink); padding: 6px 16px 20px; }
+html.tmode .tm-setbox h3 { color: var(--ink); font-size: 14px; font-weight: 700; margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--hairline); }
+html.tmode .tm-setbox p, html.tmode .tm-setrow.tm-col p { color: var(--muted); }
+html.tmode .tm-setbox .tm-ok { color: var(--ok); }
+html.tmode .tm-setbox .tm-ng { color: var(--warn); }
+html.tmode .tm-ov .tm-btn, html.tmode .tm-ov .tm-btn:not(.primary), html.tmode .tm-set .tm-btn, html.tmode .tm-set .tm-seg button { border-radius: 6px; background: var(--btn-bg); color: var(--btn-ink); border: 1px solid var(--btn-edge); }
+@media (hover: hover) {
+  html.tmode .tm-ov .tm-btn:not(.primary):not(:disabled):hover, html.tmode .tm-set .tm-seg button:not(.on):hover { background: var(--btn-hover); }
+}
+html.tmode .tm-ov .tm-btn.primary, html.tmode .tm-set .tm-btn.primary, html.tmode .tm-set .tm-seg button.on { background: var(--accent-fill); color: #ffffff; border-color: var(--accent-fill); }
+html.tmode .tm-set .tm-btn.big small { color: var(--muted); }
+html.tmode .tm-set .tm-btn.primary.big small { color: rgba(255, 255, 255, .92); }
+html.tmode .tm-set .tm-btn.tm-cancel { color: var(--err); border-color: var(--err); background: var(--btn-bg); }
+html.tmode .tm-set .tm-btn.arm { background: var(--err-fill) !important; color: #ffffff !important; border-color: var(--err-fill) !important; }
+html.tmode .tm-ov .tm-btn:disabled, html.tmode .tm-set .tm-btn:disabled { opacity: 1; background: var(--fill); color: var(--muted); border-color: var(--hairline); }
+html.tmode .tm-set .tm-hlist { border: 1px solid var(--hairline); border-radius: 6px; background: var(--fill); }
+html.tmode .tm-set .tm-hrow { color: var(--ink); border-bottom-color: var(--hairline); }
+html.tmode .tm-set .tm-hrow .tm-hnm, html.tmode .tm-set .tm-hrow .tm-hat { color: var(--muted); }
+html.tmode .tm-set .tm-sent { color: var(--ok); }
+html.tmode .tm-set .tm-unsent { color: var(--warn); }
+html.tmode .tm-set .tm-lnum .tm-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) { height: 100vh; height: 100svh; max-height: 100vh; max-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrbox { flex: 0 0 auto; width: min(calc(100vw - 20px), 56vh); width: min(calc(100vw - 20px), 56svh); height: auto; aspect-ratio: 1; background: var(--accent-ink); color: var(--led-bg); padding: 8px; border-radius: 8px; border: 1px solid var(--glass-edge); box-sizing: border-box; }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrinfo { flex: 1 1 0; min-height: 0; width: 100%; max-width: 560px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; color: var(--ink); }
+html.tmode .tm-qrinfo > b { display: block; font-size: clamp(17px, 4.5vw, 22px); line-height: 1.25; }
+html.tmode .tm-qrinfo p, html.tmode .tm-qn, html.tmode .tm-qrt small, html.tmode .tm-code { color: var(--muted); }
+html.tmode .tm-qrinfo p { font-size: 12.5px; line-height: 1.4; margin: 4px 0; }
+html.tmode .tm-qrt { font-size: clamp(14px, 4vw, 18px); margin: 4px 0; }
+html.tmode .tm-qrt.many { max-height: none; overflow: visible; }
+html.tmode .tm-qlap { color: var(--warn) !important; }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-ovbtns { flex: 0 0 auto; width: 100%; max-width: 560px; display: grid; grid-template-columns: 1fr 1.7fr; gap: 8px; margin-top: auto; }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-ovbtns:has(> :only-child) { grid-template-columns: 1fr; }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-ovbtns .tm-btn.big { min-height: 52px; padding: 6px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.2; min-width: 0; font-size: clamp(13px, min(4.2vw, 4.2vh), 17px); white-space: nowrap; }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-ovbtns .tm-btn.big span { white-space: nowrap; font-weight: 700; line-height: 1.2; }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-ovbtns .tm-btn.big small { white-space: nowrap; font-size: clamp(10.5px, min(3vw, 3vh), 12.5px); font-weight: 600; color: var(--accent-ink); opacity: .92; line-height: 1.15; }
+html.tmode .tm-ov.tm-scan .tm-cam { flex: 1 1 0; min-height: 0; width: 100%; max-width: 560px; max-height: 56vh; max-height: 56svh; aspect-ratio: auto; border-radius: 8px; background: #000000; }
+html.tmode .tm-aim { border-radius: 8px; }
+html.tmode .tm-ov.tm-scan .tm-scanmsg { flex: 0 0 auto; width: 100%; max-width: 560px; box-sizing: border-box; margin: 0; padding: 8px 12px; border-radius: 8px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .2); color: #ffffff; font-size: 14px; font-weight: 700; line-height: 1.35; text-align: center; }
+html.tmode .tm-ov.tm-scan .tm-scanmsg.ng { background: var(--err-fill); border-color: var(--err-fill); color: #ffffff; }
+html.tmode .tm-ov.tm-scan .tm-scanhelp { flex: 0 0 auto; width: 100%; max-width: 560px; margin: 0; color: var(--led-ink); opacity: 1; font-size: 13px; line-height: 1.45; text-align: center; }
+html.tmode .tm-ov.tm-scan .tm-ovbtns { flex: 0 0 auto; width: 100%; max-width: 560px; margin-top: auto; display: flex; }
+html.tmode .tm-ov.tm-scan .tm-ovbtns .tm-btn.big { width: 100%; min-height: 44px; height: 48px; padding: 6px 14px; font-size: 16px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .32); color: #ffffff; }
+@media (hover: hover) {
+  html.tmode .tm-ov.tm-scan .tm-ovbtns .tm-btn.big:hover { background: rgba(255, 255, 255, .24); }
+}
+html.tmode .tm-ov.tm-scan .tm-ovbtns .tm-btn.big:active { background: rgba(255, 255, 255, .3); }
+html.tmode .tm-ov.tm-scan .tm-ovbtns .tm-btn.big:focus-visible { outline: 3px solid var(--led); outline-offset: -3px; }
+@media (orientation: landscape) {
+  html.tmode .tm-ov:not(.tm-set):not(.tm-scan) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; justify-items: stretch; gap: 8px 14px; }
+  html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrbox { grid-column: 1; grid-row: 1 / 3; align-self: center; justify-self: center; width: min(46vw, calc(100vh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); width: min(46vw, calc(100svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
+  html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrinfo { grid-column: 2; grid-row: 1; height: 100%; max-width: none; }
+  html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-ovbtns { grid-column: 2; grid-row: 2; max-width: none; margin-top: 0; }
+  html.tmode .tm-ov.tm-scan { display: grid; grid-template-columns: auto minmax(220px, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: start; justify-items: stretch; gap: 8px 12px; }
+  html.tmode .tm-ov.tm-scan .tm-cam { grid-column: 1; grid-row: 1 / 4; align-self: center; justify-self: center; flex: none; width: min(calc(100vw - 236px - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px))), calc((100vh - max(10px, env(safe-area-inset-top, 0px)) - max(10px, env(safe-area-inset-bottom, 0px))) * 4 / 3)); width: min(calc(100vw - 236px - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px))), calc((100svh - max(10px, env(safe-area-inset-top, 0px)) - max(10px, env(safe-area-inset-bottom, 0px))) * 4 / 3)); max-width: none; max-height: 100%; height: auto; aspect-ratio: 4 / 3; }
+  html.tmode .tm-ov.tm-scan .tm-scanmsg { grid-column: 2; grid-row: 1; max-width: none; text-align: left; }
+  html.tmode .tm-ov.tm-scan .tm-scanhelp { grid-column: 2; grid-row: 2; max-width: none; text-align: left; align-self: start; }
+  html.tmode .tm-ov.tm-scan .tm-ovbtns { grid-column: 2; grid-row: 3; max-width: none; margin-top: 0; align-self: end; }
+}
+html.tmode .tm-flash { top: calc(env(safe-area-inset-top) + 52px); z-index: 40; border-radius: 8px; padding: 8px 14px; font-size: 14px; background: var(--led-bg); color: #ffffff; border: 1px solid var(--led); }
+html.tmode .tm-flash.ok { background: var(--ok-fill); color: #ffffff; border-color: var(--ok-fill); }
+/* T10: 最初の向き選び（1問のみ・紺のレーン札・大きな「左」「右」） */
+html.tmode .tm-ask { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 8px; padding: 16px 14px; }
+html.tmode .tm-ask h2 { color: var(--ink); font-size: clamp(18px, 4.8vw, 24px); margin: 0 0 12px; }
+html.tmode .tm-askb { flex: 1 1 auto; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 12px; margin-top: 0; }
+html.tmode .tm-askb .tm-btn { background: var(--btn-bg); border: 1px solid var(--btn-edge); border-radius: 8px; color: var(--ink); min-height: 128px; height: 100%; padding: 14px 12px; gap: 10px; }
+@media (hover: hover) {
+  html.tmode .tm-askb .tm-btn:hover { background: var(--btn-hover); border-color: var(--accent); }
+}
+html.tmode .tm-askd { font-size: clamp(36px, min(9vw, 13vh), 64px); font-weight: 800; line-height: 1.05; color: var(--ink); }
+html.tmode .tm-askb .tm-btn b { font-size: clamp(15px, min(2.4vw, 4vh), 20px); font-weight: 700; color: var(--muted); }
+html.tmode .tm-pic { gap: 4px; }
+html.tmode .tm-pic i { width: 28px; height: 38px; border-radius: 6px; background: var(--tm-plate); color: var(--accent-ink); font-family: var(--font-num); font-size: 17px; font-weight: 800; align-items: center; padding-bottom: 0; }
+html.tmode .tm-ask .tm-pic { gap: 6px; }
+html.tmode .tm-ask .tm-pic i { width: clamp(32px, min(6vw, 10vh), 52px); height: clamp(42px, min(7.5vw, 13vh), 68px); font-size: clamp(18px, min(3.4vw, 5.5vh), 28px); }
+@media not print {
+  html.tmode[data-theme="dark"] .tm-pic i { background: var(--ink); color: var(--led-bg); }
+}
+html.tmode .tm-seg .tm-pic i { width: 18px; height: 24px; border-radius: 4px; font-size: 11px; }
+html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: var(--led-bg); }
+@media (orientation: portrait) {
+  html.tmode .tm-askb { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  html.tmode .tm-askb .tm-btn { min-height: 150px; }
+  html.tmode .tm-askd { font-size: clamp(44px, 11vw, 64px); }
+  html.tmode .tm-askb .tm-btn b { font-size: clamp(16px, 4.2vw, 20px); }
+  html.tmode .tm-ask .tm-pic i { width: clamp(36px, 10vw, 52px); height: clamp(46px, 12.5vw, 68px); font-size: clamp(20px, 5.5vw, 28px); }
+}
+/* T11: 9つの画面サイズ（320x568〜1180x820）でスクロールなし・文字切れなし */
+@media (max-height: 560px) {
+  html.tmode .tm-top { min-height: calc(40px + env(safe-area-inset-top)); }
+  html.tmode .tm-flash { top: calc(env(safe-area-inset-top) + 46px); }
+}
+@media (max-width: 540px) {
+  html.tmode { --tm-pl: max(8px, env(safe-area-inset-left)); --tm-pr: max(8px, env(safe-area-inset-right)); --tm-pb: max(8px, env(safe-area-inset-bottom)); }
+  html.tmode .tm-wrap { gap: 6px; }
+  html.tmode .tm-lanes { gap: 4px; }
+  html.tmode .tm-top { gap: 6px; padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  html.tmode .tm-top b { font-size: 15px; }
+  html.tmode .tm-top .tm-chip { font-size: 11px; padding: 2px 6px; }
+  html.tmode .tm-top .tm-setb { padding: 0 24px !important; font-size: 12.5px; }
+  html.tmode .tm-top .tm-setb .tm-badge { right: 3px; }
+  html.tmode .tm-race:not(.tm-evbar) { gap: 5px; }
+  html.tmode .tm-step { flex: 1 1 140px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; grid-template-rows: auto auto; align-items: center; padding: 3px 4px; gap: 0 4px; }
+  html.tmode .tm-step button:first-of-type { grid-column: 1; grid-row: 1 / 3; }
+  html.tmode .tm-step > small { grid-column: 2; grid-row: 1; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.1; min-width: 0; }
+  html.tmode .tm-step b { grid-column: 2; grid-row: 2; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.1; }
+  html.tmode .tm-step button:last-of-type { grid-column: 3; grid-row: 1 / 3; }
+  html.tmode .tm-race.tm-evbar .tm-evname b { font-size: 18px; }
+  html.tmode .tm-race.tm-evbar .tm-hn { font-size: 19px; }
+  html.tmode .tm-clockw .tm-clock { font-size: clamp(44px, min(19vw, 10.5vh), 84px); }
+  html.tmode .tm-start { min-height: 88px; font-size: 28px; }
+}
+@media (max-width: 360px) {
+  html.tmode .tm-top { gap: 4px; padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); }
+  html.tmode .tm-top b { font-size: 14px; }
+  html.tmode .tm-top .tm-setb { padding: 0 22px !important; font-size: 12px; }
+  html.tmode .tm-top .tm-setb .tm-badge { right: 3px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 3px; font-size: 10px; }
+  html.tmode .tm-top .tm-chip { font-size: 10.5px; padding: 2px 4px; }
+  html.tmode .tm-race.tm-evbar .tm-evname { padding: 3px 4px; column-gap: 6px; }
+  html.tmode .tm-race.tm-evbar .tm-evname small { font-size: 13.5px; }
+  html.tmode .tm-race.tm-evbar .tm-evname b { font-size: 15px; }
+  html.tmode .tm-race.tm-evbar .tm-hn { font-size: 16px; }
+  html.tmode .tm-race.tm-evbar .tm-hn small { font-size: 12px; }
+  html.tmode .tm-pickh { gap: 4px 6px; }
+  html.tmode .tm-pickh b { font-size: 13.5px; }
+  html.tmode .tm-pickh span { font-size: 10.5px; }
+  html.tmode .tm-pickh .tm-btn.sm { padding: 4px 9px; font-size: 12px; }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  html.tmode .tm-clockw { padding: 4px 10px; }
+  html.tmode .tm-clockw .tm-clock { font-size: clamp(40px, min(16vw, 8.5vh), 60px); }
+  html.tmode .tm-runl .tm-turn { height: 46px; min-height: 46px; }
+  html.tmode .tm-start { min-height: 88px; }
+  html.tmode:root .tm-det { padding: 4px 6px; gap: 2px; }
+  html.tmode .tm-det .tm-dett b { font-size: 26px; }
+}
+@media (orientation: landscape) and (max-height: 640px) {
+  html.tmode { --tm-pl: max(8px, env(safe-area-inset-left)); --tm-pr: max(8px, env(safe-area-inset-right)); --tm-pb: max(6px, env(safe-area-inset-bottom)); }
+  html.tmode .tm-wrap:not(.tm-askw) { gap: 6px 8px !important; padding: 0 var(--tm-pr) var(--tm-pb) var(--tm-pl); }
+  html.tmode .tm-lanes { gap: 4px; }
+  html.tmode .tm-side .tm-race:not(.tm-evbar) .tm-step { display: flex; flex-direction: row; align-items: center; padding: 3px 5px; gap: 4px; }
+  html.tmode .tm-side .tm-race:not(.tm-evbar) .tm-step button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; font-size: 20px; }
+  html.tmode .tm-side .tm-race:not(.tm-evbar) .tm-step b { font-size: 20px; font-weight: 700; }
+  html.tmode .tm-side .tm-race.tm-evbar .tm-evname { padding: 3px 4px; column-gap: 6px; }
+  html.tmode .tm-side .tm-race.tm-evbar .tm-evname b { font-size: 17px; }
+  html.tmode .tm-side .tm-race.tm-evbar .tm-hn { font-size: 18px; }
+  html.tmode .tm-side .tm-clockw { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; container-type: size; }
+  html.tmode .tm-wrap .tm-side .tm-clockw .tm-clock { width: 100%; font-size: clamp(28px, min(36cqi, calc(100cqb - 26px)), 140px); }
+  html.tmode .tm-main .tm-start { min-height: 60px; font-size: 24px; padding: 4px 10px; }
+  html.tmode .tm-main .tm-start small { font-size: 12px; }
+  html.tmode:root .tm-runl .tm-lh { padding: 3px 2px; font-size: min(26px, max(16px, 40cqi)); }
+  html.tmode .tm-runl .tm-turn { height: 44px; min-height: 44px; }
+  html.tmode .tm-runl .tm-lane { gap: 4px; }
+  html.tmode:root .tm-det { padding: 6px 8px; gap: 4px; }
+  html.tmode .tm-det .tm-detx { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  html.tmode .tm-ask { padding: 10px 12px; }
+  html.tmode .tm-ask h2 { font-size: 19px; margin-bottom: 8px; }
+  html.tmode .tm-askb .tm-btn { min-height: 0; padding: 12px 10px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.tmode .tm-btn, html.tmode .tm-nav, html.tmode .tm-pk, html.tmode .tm-start, html.tmode .tm-turn, html.tmode .tm-lbtn, html.tmode .tm-x, html.tmode .tm-step button, html.tmode .tm-seg button, html.tmode .tm-evname { transition: none; }
+  html.tmode .tm-evname.sln, html.tmode .tm-evname.slp { animation: none; }
+}
+@supports not (font-size: 1cqi) {
+  html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lt { font-size: 20px !important; }
+  html.tmode .tm-runl .tm-lane.done .tm-lt { font-size: max(10px, min(20px, calc(var(--w) / 5.7))) !important; max-width: 100%; }
+  html.tmode .tm-runl .tm-lsub, html.tmode .tm-runl .tm-lok { font-size: 10px !important; line-height: 1.15; }
+  html.tmode .tm-runl .tm-pendh .tm-pendb, html.tmode .tm-runl .tm-pendh .tm-undoc { font-size: 12px; }
+  html.tmode .tm-runl .tm-lane.lock .tm-lt, html.tmode .tm-runl .tm-lane.lock .tm-lockh { font-size: 13px !important; }
+  html.tmode .tm-runl .tm-turn small, html.tmode .tm-runl .tm-turn b { font-size: 11px !important; }
+  html.tmode .tm-det .tm-detr { table-layout: fixed; font-size: 13px; }
+  html.tmode .tm-det .tm-detr th, html.tmode .tm-det .tm-detr td { padding: 2px 3px; }
+  html.tmode .tm-det .tm-detr th:first-child { width: 32%; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+  html.tmode .tm-det .tm-detr thead th { font-size: 11px; white-space: nowrap; }
+  html.tmode:root .tm-det .tm-detr tfoot th, html.tmode:root .tm-det .tm-detr tfoot td { font-size: 14px; }
+  @media (orientation: landscape) and (min-width: 901px) and (max-width: 1100px) {
+    html.tmode .tm-lanes.tm-runl[style*="--n:8"] .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lt { font-size: 16px !important; }
+  }
+  @media (orientation: landscape) and (max-width: 900px) {
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lt { font-size: 15px !important; }
+  }
+  @media (orientation: portrait) and (max-width: 540px), (orientation: landscape) and (max-width: 900px) {
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lane:not(.done):not(.lock):not(.pend) .tm-lbtn:not(:disabled) .tm-lt { writing-mode: vertical-rl; text-orientation: upright; font-size: 16px !important; line-height: 1; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lh small { display: none !important; }
+    html.tmode .tm-lanes.tm-pickl:is([style*="--n:7"], [style*="--n:8"]) .tm-pk small { display: none; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) :is(.tm-lbtn, .tm-turn) { padding-left: 1px !important; padding-right: 1px !important; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lane.lock :is(.tm-lt, .tm-lockh) { font-size: 10px !important; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-turn :is(small, b) { font-size: 10px !important; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lok span { display: none; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lsub.tm-pendh { flex-direction: column; background: var(--led); color: var(--led-bg) !important; border-radius: 6px; padding: 3px 2px; gap: 1px; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-pendh .tm-pendt { display: none; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-pendh :is(.tm-pendb, .tm-undoc) { background: transparent; color: var(--led-bg); border-radius: 0; padding: 0; font-size: 11px; letter-spacing: 0; }
+  }
+  @media (orientation: portrait) and (max-width: 540px), (orientation: landscape) and (max-width: 700px) {
+    html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lt { font-size: 15px !important; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-lane:not(.done):not(.lock):not(.pend) .tm-lbtn:not(:disabled) .tm-lt { writing-mode: vertical-rl; text-orientation: upright; font-size: 16px !important; line-height: 1; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-lh small { display: none !important; }
+    html.tmode .tm-lanes.tm-pickl[style*="--n:6"] .tm-pk small { display: none; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] :is(.tm-lbtn, .tm-turn) { padding-left: 1px !important; padding-right: 1px !important; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-lane.lock :is(.tm-lt, .tm-lockh) { font-size: 10px !important; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-turn :is(small, b) { font-size: 10px !important; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-lok span { display: none; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-lsub.tm-pendh { flex-direction: column; background: var(--led); color: var(--led-bg) !important; border-radius: 6px; padding: 3px 2px; gap: 1px; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-pendh .tm-pendt { display: none; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:6"] .tm-pendh :is(.tm-pendb, .tm-undoc) { background: transparent; color: var(--led-bg); border-radius: 0; padding: 0; font-size: 11px; letter-spacing: 0; }
+  }
+  @media (orientation: portrait) and (max-width: 360px) {
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-lane:not(.done):not(.lock):not(.pend) .tm-lbtn:not(:disabled) .tm-lt { writing-mode: vertical-rl; text-orientation: upright; font-size: 16px !important; line-height: 1; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-lh small { display: none !important; }
+    html.tmode .tm-lanes.tm-pickl[style*="--n:5"] .tm-pk small { display: none; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] :is(.tm-lbtn, .tm-turn) { padding-left: 1px !important; padding-right: 1px !important; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-lane.lock :is(.tm-lt, .tm-lockh) { font-size: 10px !important; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-turn :is(small, b) { font-size: 10px !important; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-lok span { display: none; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-lsub.tm-pendh { flex-direction: column; background: var(--led); color: var(--led-bg) !important; border-radius: 6px; padding: 3px 2px; gap: 1px; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-pendh .tm-pendt { display: none; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:5"] .tm-pendh :is(.tm-pendb, .tm-undoc) { background: transparent; color: var(--led-bg); border-radius: 0; padding: 0; font-size: 11px; letter-spacing: 0; }
+    html.tmode .tm-lanes.tm-runl[style*="--n:8"] .tm-lane.done .tm-holdh, html.tmode .tm-lanes.tm-runl[style*="--n:8"] .tm-lane.done .tm-holdh .tm-tw { font-size: 9px !important; letter-spacing: -.06em; overflow-wrap: anywhere; white-space: normal; }
+  }
+  @media (orientation: portrait) and (max-width: 540px) {
+    html.tmode .tm-runl .tm-lane.done .tm-lt { font-size: max(10px, min(15px, calc(var(--w) / 3.6))) !important; }
+  }
+  @media (orientation: portrait) {
+    html.tmode .tm-det .tm-dett, html.tmode .tm-det .tm-deto { display: none; }
+  }
+  @media (orientation: landscape) {
+    html.tmode .tm-ov.tm-scan .tm-cam { width: min(62vw, calc((100vh - 40px) * 4 / 3)); max-width: calc(100vw - 260px); }
+  }
+}
 </style>
 <style id="page-style">@page { size: A4 portrait; margin: 15.5mm 7mm }</style>
 </head>
@@ -8580,8 +9064,8 @@ const Timer = (function () {
   const poolPic = side => { const ls = [1, 2, 3, 4, 5]; return '<span class="tm-pic">' + (side === 'R' ? ls.slice().reverse() : ls).map(l => '<i>' + l + '</i>').join('') + '</span>'; };
   function drawAsk() {     // 最初に1回: ゴール側に立って見たとき 1レーンはどちらか
     root.innerHTML = '<div class="tm-wrap tm-askw"><header class="tm-top"><b>スイム計時</b></header>' +
-      '<div class="tm-ask tm-panel"><h2>ゴール側に立って、プールを見てください</h2><p>1レーンは、左右どちら側ですか？ ボタンが同じ並びになります（あとで「設定」で変えられます）。</p>' +
-      '<div class="tm-askb"><button type="button" class="tm-btn big" data-t="ord" data-v="L">' + poolPic('L') + '<b>左が 1レーン</b></button><button type="button" class="tm-btn big" data-t="ord" data-v="R">' + poolPic('R') + '<b>右が 1レーン</b></button></div></div></div>';
+      '<div class="tm-ask tm-panel"><h2>ゴール側から見て、1レーンはどちら？</h2>' +
+      '<div class="tm-askb"><button type="button" class="tm-btn big" data-t="ord" data-v="L">' + poolPic('L') + '<span class="tm-askd" aria-hidden="true">左</span><b>左が 1レーン</b></button><button type="button" class="tm-btn big" data-t="ord" data-v="R">' + poolPic('R') + '<span class="tm-askd" aria-hidden="true">右</span><b>右が 1レーン</b></button></div></div></div>';
   }
   // 計測の状態: 計測前（t0 なし）→ 計測中 → 終わり（計る人のレーンが全部ストップ、または「計測を終える」）。終わると時計が止まる
   const allStopped = () => { const a = mine().filter(isActive); return a.length > 0 && a.every(l => S.times[l] !== undefined); };
@@ -8591,7 +9075,6 @@ const Timer = (function () {
   function autoRec() {     // 全員のストップが確定したら自動で記録（描くたびに確かめる）
     if (!S.t0 || !isDone() || !nTimes() || sameAsSaved()) return;
     record(); keepAwake(false); saveS();
-    if (!S.fin) note('全員ストップ。記録しました（次の組は上を左にスライド）', 'ok');
   }
   const finalCs = () => { const v = Object.values(S.times); return v.length ? Math.max(...v) : 0; };
   function draw() {
@@ -8603,22 +9086,21 @@ const Timer = (function () {
     // 競技・組のカード: 左右にスライドで組を切り替える（‹ › でも）。計測中は切り替えない
     const race = S.set
       ? '<div class="tm-race tm-evbar" data-swipe="1"><button type="button" class="tm-nav" data-t="mv" data-d="-1"' + (live || !canPrev ? ' disabled' : '') + ' aria-label="前の組">‹</button>' +
-        '<div class="tm-evname' + (slide ? ' sl' + (slide > 0 ? 'n' : 'p') : '') + '">' + (e ? '<small>No.' + e.no + '</small><b>' + esc(e.name) + '</b><span class="tm-hn">第' + S.heat + '組<small> / 全' + e.heats.length + '組</small></span>' : '<b>組分けにない競技です</b>') +
-          '<span class="tm-swh">' + (live ? '計測中は組を切り替えられません' : '← 左右にスライドで組を切り替え →') + '</span></div>' +
+        '<div class="tm-evname' + (slide ? ' sl' + (slide > 0 ? 'n' : 'p') : '') + '">' + (e ? '<small>No.' + e.no + '</small><b>' + esc(e.name) + '</b><span class="tm-hn">第' + S.heat + '組<small> / 全' + e.heats.length + '組</small></span>' : '<b>組分けにない競技です</b>') + '</div>' +
         '<button type="button" class="tm-nav" data-t="mv" data-d="1"' + (live || !canNext ? ' disabled' : '') + ' aria-label="次の組">›</button></div>'
       : '<div class="tm-race" data-swipe="1">' +
         '<div class="tm-step"><small>No.</small><button type="button" data-t="no" data-d="-1"' + (run || S.no <= 1 ? ' disabled' : '') + ' aria-label="競技No.を減らす">−</button><b>' + S.no + '</b><button type="button" data-t="no" data-d="1"' + (run ? ' disabled' : '') + ' aria-label="競技No.を増やす">＋</button></div>' +
         '<div class="tm-step"><small>組</small><button type="button" data-t="mv" data-d="-1"' + (live || S.heat <= 1 ? ' disabled' : '') + ' aria-label="組を減らす">−</button><b>' + S.heat + '</b><button type="button" data-t="mv" data-d="1"' + (live ? ' disabled' : '') + ' aria-label="組を増やす">＋</button></div>' +
         '<div class="tm-step"><small>距離</small><button type="button" data-t="dist" data-d="-1"' + (run || S.dist <= 25 ? ' disabled' : '') + ' aria-label="距離を減らす">−</button><b>' + S.dist + '<small>m</small></b><button type="button" data-t="dist" data-d="1"' + (run || S.dist >= 400 ? ' disabled' : '') + ' aria-label="距離を増やす">＋</button></div>' +
       '</div>';
-    const cap = !run ? (saved ? '記録済みの組です（計り直すと上書き）' : '計測前') : done ? '✓ 記録しました・次の組は上を左へスライド' : allStopped() ? '全員ストップ・まもなく確定（解除できます）' : guard ? 'スタート直後の3秒はロック中' : '計測中';
+    const cap = !run ? (saved ? '記録済みの組（計り直すと上書き）' : '計測前') : done ? (!nTimes() ? '記録なし' : saved && saved.re ? '✓ 記録しました（上書き）' : '✓ 記録しました') : allStopped() ? '全員ストップ' : guard ? 'ロック中' : '計測中';
     // スタート前: 計るレーンを選ぶ（ゴール側から見た並び）＋大きな「スタート」1つ。スタート後は計るレーンだけのボタン
     const pl = ordr(pool()), rl = ordr(act);
     const pre = '<div class="tm-pickh"><b>計るレーンを選ぶ</b><span>ゴール側から見た並び</span><button type="button" class="tm-btn sm" data-t="all">すべて</button></div>' +
       '<div class="tm-lanes tm-pickl" style="--n:' + Math.max(1, pl.length) + '">' + pl.map(l => { const on = my.indexOf(l) >= 0, a = isActive(l);
         return '<button type="button" class="tm-pk' + (on ? ' on' : '') + (a ? '' : ' empty') + (justL === 'p' + l ? ' just' : '') + '" data-t="pk" data-l="' + l + '" aria-pressed="' + on + '" aria-label="' + l + 'レーンを' + (on ? '計る' : '計らない') + '（' + (a ? '選手あり' : '空き') + '）"><span class="tm-ck" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="tm-ln">' + l + '</span><small class="tm-pks">' + (on ? '計る' : '計らない') + '</small><small class="tm-pke">' + (a ? '選手あり' : '空き') + '</small></button>'; }).join('') + '</div>' +
       (!my.length ? '<button type="button" class="tm-start" disabled>計るレーンを選んでください</button>'
-        : !act.length ? '<div class="tm-none">この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。上を左にスライドして次の組へ。</div>'
+        : !act.length ? '<div class="tm-none">この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。</div>'
         : '<button type="button" class="tm-start" data-t="start"><span>スタート</span><small>' + tmRange(act) + '・合図と同時に押す</small></button>');
     // 1レーン＝1つの大きなボタン: ストップ →（5秒以内にもう一度で）解除 →（確定後）2秒長押しで取消
     const tfH = cs => { const x = tmFmt(cs), i = x.lastIndexOf(':'); return i < 0 ? x : '<span class="tm-tw">' + x.slice(0, i + 1) + '</span><wbr><span class="tm-tw">' + x.slice(i + 1) + '</span>'; };     // 細いレーンでは「10:」「05.14」の2行に
@@ -8631,18 +9113,18 @@ const Timer = (function () {
       let cls = 'tm-lbtn', attr = '', inner, aria = l + 'レーン';
       if (lock) { inner = '<small class="tm-lok tm-lockh">ロック</small><span class="tm-lt">あと<b class="tm-lockc">' + Math.max(1, Math.ceil((GUARD - (tmNow() - S.t0)) / 1000)) + '</b>秒</span>'; aria += '（スタート直後のロック中）'; }
       else if (pend) { inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-pendh"><span class="tm-pendt">タップで</span><span class="tm-pendb">解除</span><b class="tm-undoc" data-until="' + (S.pend[l] + UNDO) + '">' + Math.max(1, Math.ceil((S.pend[l] + UNDO - tmNow()) / 1000)) + '</b></small>'; aria += ' ' + tmFmt(t) + '（もう一度押すとストップ解除）'; }
-      else if (stop) { const h = hv(hk); cls += h.c; attr = ' data-hold="' + hk + '"' + h.s; inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-holdh">' + (armed[hk] ? 'もう一度で取消' : 'タップで結果内容') + '</small>'; aria += ' ' + tmFmt(t) + '（タップで結果内容・2秒長押しで取消）'; }
+      else if (stop) { const h = hv(hk); cls += h.c; attr = ' data-hold="' + hk + '"' + h.s; inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-holdh">' + (armed[hk] ? 'もう一度で取消' : '<span class="tm-tw">タップで</span><wbr><span class="tm-tw">結果内容</span>') + '</small>'; aria += ' ' + tmFmt(t) + '（タップで結果内容・2秒長押しで取消）'; }
       else if (done) { attr = ' disabled'; inner = '<span class="tm-lt">記録なし</span>'; }
       else { inner = '<span class="tm-lt">ストップ</span>' + (lp.length ? '<small class="tm-lsub">ラップ ' + lp.length + '</small>' : ''); aria += 'のストップ'; }
       return '<div class="tm-lane' + (stop ? ' done' : '') + (pend ? ' pend' : '') + (lock ? ' lock' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + lapB +
         '<button type="button" class="' + cls + (det === l ? ' det' : '') + '" data-lane="' + l + '"' + attr + ' aria-label="' + aria + '"><span class="tm-lno" aria-hidden="true">' + l + '</span>' + inner + '</button></div>';
     };
     const body = !run ? pre : (rl.length ? '<div class="tm-lanes tm-runl" style="--n:' + rl.length + '">' + rl.map(lane).join('') + '</div>'
-      : '<div class="tm-lanes tm-runl tm-nol"><div class="tm-none">' + (!my.length ? '計るレーンを上で選んでください' : 'この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。上を左にスライドして次の組へ。') + '</div></div>');
-    const us = unsent().length;
-    root.innerHTML = '<div class="tm-wrap' + (run ? ' run' : '') + (done ? ' alldone' : '') + (guard ? ' guard' : '') + '">' +
+      : '<div class="tm-lanes tm-runl tm-nol"><div class="tm-none">' + (!my.length ? '計るレーンを上で選んでください' : 'この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。') + '</div></div>');
+    const us = unsent().length, noact = !run && !!S.set && my.length > 0 && !act.length, notime = done && !nTimes(), lasth = done && !!S.set && !canNext;
+    root.innerHTML = '<div class="tm-wrap' + (run ? ' run' : '') + (done ? ' alldone' : '') + (guard ? ' guard' : '') + (noact ? ' noact' : '') + (notime ? ' notime' : '') + (lasth ? ' lasth' : '') + '">' +
       '<header class="tm-top"><b>スイム計時</b><span class="tm-sub">' +
-        (live ? '<span class="tm-chip live"><i></i>計測中</span>' : done ? '<span class="tm-chip ok">✓ 記録済み</span>' : '') +
+        (live ? '<span class="tm-chip live"><i></i>計測中</span>' : done ? (notime ? '<span class="tm-chip">記録なし</span>' : '<span class="tm-chip ok">✓ 記録済み</span>') : '') +
         (S.set ? '<span class="tm-chip ok tm-cset">組分け読込済（' + S.set.part + '部）</span>' : '<span class="tm-chip warn tm-cset">組分けなし<span class="tm-cs2">（手で合わせる）</span></span>') + '</span>' +
         '<button type="button" class="tm-btn tm-setb" data-t="set">設定・記録' + (us ? '<i class="tm-badge">' + us + '</i>' : '') + '</button></header>' +
       (flash ? '<div class="tm-flash ' + flash.cls + '">' + esc(flash.t) + '</div>' : '') + detHtml() +
@@ -8680,6 +9162,7 @@ const Timer = (function () {
     const old = S.hist.find(x => x.no === S.no && x.heat === S.heat);
     if (old && sig(old.times, old.laps || {}) === sig(S.times, S.laps)) return old;
     const e = ev(), h = { no: S.no, heat: S.heat, name: e ? e.name : '', times: Object.assign({}, S.times), laps: lapsOf(S.times, S.laps), pool: S.pool, at: Date.now(), sent: false };
+    if (old) h.re = true;
     S.hist = S.hist.filter(x => !(x.no === h.no && x.heat === h.heat));
     S.hist.push(h); if (S.hist.length > 300) S.hist = S.hist.slice(-300);
     return h;
@@ -8694,7 +9177,7 @@ const Timer = (function () {
     slide = d; saveS(); draw(); return true;
   }
   function finishNow() {     // 押していないレーンを残して計測を終える（棄権・失格・押し忘れなど）
-    if (!S.t0) return; S.fin = true; record(); keepAwake(false); saveS(); note('計測を終えました（押していないレーンは記録なし）', 'ok'); draw();
+    if (!S.t0) return; S.fin = true; S.pend = {}; record(); keepAwake(false); saveS(); note('計測を終えました（押していないレーンは記録なし）', 'ok'); draw();
   }
   function sendQR(list, single) {
     if (!list.length) return;
@@ -8709,7 +9192,7 @@ const Timer = (function () {
       '<div class="tm-qrt' + (list.length > 1 ? ' many' : '') + '">' + list.map(line).join('') + '</div>' +
       '<p>パソコンの「組・記録」→「タイム読込」で、このQRをカメラに向けてください。' + (parts.length > 1 ? 'QRが ' + parts.length + '枚、自動で切り替わります。パソコンが全部読むまでそのまま向けてください。' : '') + '</p>' +
       (parts.length === 1 ? '<code class="tm-code">' + esc(code) + '</code>' : '') + '</div>' +
-      '<div class="tm-ovbtns"><button type="button" class="tm-btn big" data-o="close">閉じる</button>' + (single ? '' : '<button type="button" class="tm-btn big primary" data-o="sent">パソコンで読めた（送信済みにする）</button>') + '</div>';
+      '<div class="tm-ovbtns"><button type="button" class="tm-btn big" data-o="close">閉じる</button>' + (single ? '' : '<button type="button" class="tm-btn big primary" data-o="sent"><span>パソコンで読めた</span><small>送信済みにする</small></button>') + '</div>';
     document.body.appendChild(ov);
     qrAnim(ov.querySelector('.tm-qrbox'), parts, ov.querySelector('.tm-qn'));
     ov.addEventListener('click', ev2 => {
@@ -8819,7 +9302,7 @@ const Timer = (function () {
       '<h3>計り方のこつ</h3>' +
       '<p>・ゴール側に立ち、計るレーンを選んで「スタート」を待ちます。合図（ピストル・笛・光）で「スタート」、タッチの瞬間にそのレーンの「ストップ」。指が触れた瞬間のタイムが入ります。</p>' +
       '<p>・途中のタイムは各レーンの「ラップ」で何回でも取れます。押し忘れてもストップのタイムは正しく入ります。</p>' +
-      '<p>・計るレーンが全部ストップすると時計が止まり、自動で記録されます。次の組は上のカードを左にスライド。</p>' +
+      '<p>・計るレーンが全部ストップすると時計が止まり、自動で記録されます。次の組は上の「›」（左にスライドでも同じ）。</p>' +
       '<p>・1人で押すのは3〜4レーンくらいまでがおすすめ。何人かで計るときは、全員の端末で同じ組分けを読み込み、それぞれ自分のレーンだけを選びます。</p>' +
       '<p>・手動計時なので押す人の反応の分だけずれます。念のため紙にも控えると安心です。この画面はインターネットがなくても動き、選手の名前は入りません。</p>' +
       '</div></div>';
