@@ -1,0 +1,33 @@
+このフォルダの部品と使用条件
+
+1. parseq.onnx / chars.txt
+   「NDLOCR-Lite」 国立国会図書館（National Diet Library, Japan）  https://github.com/ndl-lab/ndlocr-lite
+   文字認識モデル parseq-ndl-24x256-30-tiny-499epoch-261124.onnx（名前だけ変更、中身は変更なし）と、その文字の一覧（NDLmoji.yaml から文字だけを取り出した物）
+   使用条件: クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）  https://creativecommons.org/licenses/by/4.0/deed.ja
+
+2. ort.wasm.min.js / ort-wasm-simd-threaded.mjs / ort-wasm-simd-threaded.wasm
+   onnxruntime-web 1.31.1  https://github.com/microsoft/onnxruntime
+
+   MIT License
+
+   Copyright (c) Microsoft Corporation
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+3. worker.js はこのアプリの一部です。読み取りはすべて端末の中で行い、画像も結果も外へ送りません。

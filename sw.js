@@ -1,6 +1,7 @@
 // オフラインでも全部の機能が動くように、最初に開いたときに必要なものを端末に保存する。
 // 開くときは最新を取りに行くが、つながらない・遅い（3秒以上）ときは保存済みを使う（大会会場の弱い電波でも待たされない）
-const CACHE = 'swim-meet-board-v7';
+const CACHE = 'swim-meet-board-v8';
+const OCR_CACHE = 'swim-ocr-v1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'xlsx.full.min.js', 'icon.svg', 'favicon.ico', 'app-icon-192.png', 'app-icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -14,8 +15,17 @@ self.addEventListener('fetch', e => {
   const nav = req.mode === 'navigate';
   const fromCache = () => caches.match(req, { ignoreSearch: nav }).then(r => r || (nav ? caches.match('./') : undefined));
   const net = () => fetch(req).then(res => { if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; });
+  const path = new URL(req.url).pathname;
+  // 文字認識のモデル・WASM は変わらないので別のキャッシュから先に返す（200 の完全応答だけ保存）
+  if (/\/ocr\/(?:.+\.(?:onnx|wasm|mjs)|ort\.wasm\.min\.js)$/.test(path)) {
+    e.respondWith(caches.open(OCR_CACHE).then(c => c.match(req).then(r => r || fetch(req).then(res => {
+      if (res && res.status === 200 && res.type !== 'opaque') { const copy = res.clone(); c.put(req, copy).catch(() => {}); }
+      return res;
+    }))));
+    return;
+  }
   // 変わらない部品（Excel 用）は保存済みを先に使う
-  if (/xlsx\.full\.min\.js$/.test(new URL(req.url).pathname)) { e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || net())); return; }
+  if (/xlsx\.full\.min\.js$/.test(path)) { e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || net())); return; }
   e.respondWith(new Promise(resolve => {
     let done = false;
     const give = r => { if (!done && r) { done = true; resolve(r); return true; } return false; };
