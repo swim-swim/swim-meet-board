@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-PJTkCZkl9f7P4KMPj5tblffArnf6ITlAMGAQQvEcxr0=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-YXF6AMbP1NX+WHT9Mv//f6H8aVBawGCs6IFfT2o/UFo=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -123,9 +123,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 8px 10px; border-radius: 22px; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 220px; }
 .logo { width: 36px; height: 36px; border-radius: 9px; flex: 0 0 auto; box-shadow: 0 2px 8px rgba(10, 37, 64, .35); }
-.brand-t { display: flex; flex-direction: column; min-width: 0; }
-.brand small { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand strong { font: 650 17px/1.25 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pplate { display: inline-grid; grid-auto-flow: column; align-content: center; align-items: baseline; justify-content: center; gap: 2px; flex: 1 1 auto; min-width: 88px; max-width: 170px; height: 44px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 12px; box-shadow: none; background: var(--accent-fill); color: var(--accent-ink); white-space: nowrap; }
+.pplate b { font: 800 34px/1 var(--font-num); font-variant-numeric: tabular-nums; }
+.pplate i { font: 800 20px/1 var(--font-ui); font-style: normal; }
+.sronly { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .chips, .tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--hairline);
   background: var(--fill); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
@@ -157,8 +158,10 @@ main { position: relative; z-index: 0; }
 .app.nav-open .nav { transform: none !important; opacity: 1; pointer-events: auto; }
 .scrim { position: fixed; inset: 0; z-index: 55; background: rgba(8, 18, 32, .38);  opacity: 0; pointer-events: none; transition: opacity .3s; }
 .app.nav-open .scrim { opacity: 1; pointer-events: auto; }
-.navhead { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 0 8px; }
-.navhead b { font: 650 15px/1.3 var(--font-display); }
+.navhead { position: sticky; top: -10px; z-index: 5; display: flex; align-items: center; gap: 6px; margin: -10px -10px 0; padding: 10px 10px 6px; background: var(--drawer); }
+.nav-pinb { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; min-height: 40px; padding: 0 12px; border: 1px solid var(--btn-edge); border-radius: 12px; background: var(--btn-bg); color: var(--ink); font: 600 14.5px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
+.nav-pinb .ic { width: 19px; height: 19px; color: var(--accent); }
+@media (hover: hover) { .nav-pinb:hover { background: var(--btn-hover); } }
 .nav h6 { margin: 10px 12px 2px; font-size: 11px; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
 .nav .seg.v { display: block; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; max-width: none; }
 .nav a { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 12px; border-radius: 14px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
@@ -503,8 +506,7 @@ table.t th, .pill, .chip, .btn, .segbtn, .evchip span { overflow-wrap: normal; }
 .evchip { align-items: center; }
 table.t td.num, table.t th.num, table.t td.c { white-space: nowrap; }
 .clubs table.t td:first-child, [data-fill-id="awin"] td, [data-fill-id="awexc"] td, [data-fill-id="awcand"] td { white-space: nowrap; }
-/* スマホ: 大会名は省略せず2行まで、表は折り返さずに表の中で横スクロール */
-.brand small { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+/* スマホ: 表は折り返さずに表の中で横スクロール */
 @media (max-width: 600px) { table.t td, table.t th { white-space: nowrap; } }
 .nowrap { white-space: nowrap; }
 /* ---------- フレームの選択 ---------- */
@@ -672,9 +674,6 @@ table.pt tr.ph th { font-size: 16px; }
 .progbar select.progsel { font-size: 16px; }
 .heattabs .segbtn { min-height: 40px; font-size: 14.5px; padding: 6px 16px; }
 @container (max-width: 700px) { table.pt tbody tr { grid-template-columns: 44px minmax(0, 1fr) 182px !important; } }
-/* 上部バーの高さを画面によって変えない（簡易ボタンの位置を固定するため、大会名・画面名は1行） */
-.topbar .brand small, .topbar .brand strong { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; display: block; }
-.topbar .brand-t { min-width: 0; }
 
 /* ---------- 上部バーの通知（決まった枠・高さは変わらない） ---------- */
 .topbar .trow2 { position: relative; }
@@ -1231,8 +1230,6 @@ html.final #main input:disabled, html.final #main select:disabled, html.final #m
 @media (max-width: 900px) { .dgrid { grid-template-columns: minmax(0, 1fr); } .dgrid.fill { height: auto !important; max-height: none !important; } }
 /* ---- アイコン: 上部の丸 ---- */
 .tround .btn.rb.rb-s .rbc .ic { width: 19px; height: 19px; }
-#toptitle.two { font-size: 14px !important; line-height: 1.15; white-space: normal; overflow: visible; }
-.brand-t:has(#toptitle.two) small { display: none; }
 @media print { html { zoom: 1 !important; } }
 
 /* ===== 表示の設定（ドロワー下部とダイアログ共通） ===== */
@@ -1279,8 +1276,6 @@ html.final #main input:disabled, html.final #main select:disabled, html.final #m
 .bar.rbar.mixed > .seg { flex: 0 0 auto; }
 .bar.rbar.mixed > span:not(.grow) { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
 .bar.rbar.mixed > .grow { display: block !important; flex: 1 1 0; min-width: 0; }
-.brand-t small { display: none; }
-.topbar .brand-t small, .brand .brand-t small { display: none !important; }
 .bar.rbar.mixed > select { flex: 0 0 auto !important; min-width: 0; width: auto; max-width: 260px; padding-right: 34px; }
 .bar.rbar.mixed > input:not([type=checkbox]):not([type=radio]):not([type=file]) { flex: 0 1 220px !important; min-width: 150px !important; }
 .topbar .tmon { width: 0 !important; min-width: 100% !important; }
@@ -1338,7 +1333,7 @@ td.evc .ctag { display: flex; width: max-content; margin: 4px 0 0; }
 
 /* 記録入力の札: 小さな見出し（開始時刻／参加人数）の下に大きな数字。狭くても見出しは消さない */
 .progbar .pk { display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; background: var(--track); white-space: nowrap; line-height: 1.05; gap: 1px; }
-.progbar .pk .lb { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.progbar .pk .lb i { font-style: normal; } .progbar .pk .lb { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
 .progbar .pk .pkv { display: inline-flex; align-items: baseline; gap: 2px; }
 .progbar .pk .pkv b { font-size: 18px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 .progbar .pk .pkv b.sm { font-size: 13px; }
@@ -1526,6 +1521,7 @@ html.tmode .app, html.tmode #print-root { display: none !important; }
 
 /* 上部のお知らせ: 1行に入らない文は2行で全文を出す */
 .tnote .tn-msg.two { white-space: normal; text-overflow: clip; font-size: 11.5px; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.tnote .tn-msg.two.three { -webkit-line-clamp: 3; line-clamp: 3; line-height: 1.04; }
 /* 札（pill）は縮めない（文字が切れて隣と重なるのを防ぐ） */
 .bar .pill, .bar.rbar.mixed > span.pill, .bar.rbar.mixed > span.nowrap { flex-shrink: 0; }
 .rchips.tight { gap: 4px; } .rchips.tight .rchip { font-size: 11px; padding: 3px 8px; }
@@ -2284,10 +2280,6 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 /* 1部・2部の区別をはっきりさせる */
 .topbar .tl .brand { flex: 0 1 auto; min-width: 0; }
 .topbar.onebar .tl { max-width: 340px; }
-#toptitle.two { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
-.ptag { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; height: 22px; padding: 0 7px; border-radius: 999px; font-size: 12px; font-weight: 800; font-style: normal; line-height: 1; color: #fff; white-space: nowrap; }
-.ptag.p1 { background: var(--accent-fill); }
-.ptag.p2 { background: #56682a; }
 #app[data-part="2"] .tround .btn.rb.rb-s.partb.on .rbc,
 #app[data-part="2"] .tround .btn.rb.rb-s.partb.on:not(:disabled):hover .rbc,
 .tround .btn.rb.rb-s.partb[data-v="2"].on .rbc,
@@ -2409,7 +2401,6 @@ html:not(.tmode) body::before { display: none; }
 }
 #app[data-part="2"] .topbar { border-bottom: 1px solid var(--frame-line); }
 #app .topbar .notes { background: var(--glass-strong); color: var(--ink); border-color: var(--frame-line); box-shadow: 0 14px 34px rgba(70, 45, 20, .25); }
-#app .topbar .ptag, #app .topbar .ptag.p2 { background: var(--accent-fill); color: #ffffff; height: 24px; font-size: 13px; border-radius: 7px; }
 #app .topbar .logo { box-shadow: none; border-radius: 0 !important; }
 #app .topbar .bellbtn, #app .topbar .iconbtn, #app .nav .iconbtn { border-radius: var(--rc) !important; }
 #app .tnote { border-radius: var(--rc); }
@@ -2564,7 +2555,6 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
   .hpanel .cl2 { padding: 2px 6px; }
   .hpanel .evchip { padding: 2px 8px; min-height: 40px; font-size: 13px; }
 }
-#app .topbar .brand #toptitle { text-overflow: clip !important; }
 .rchip.rchip { overflow: visible; text-overflow: clip; }
 
 /* ================= v7 プールの言葉で組む: 画面いっぱいの枠・レーンの札・電光・浮き ================= */
@@ -2588,11 +2578,10 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
 @media (hover: hover) { .nextb:hover { background: var(--now-hover); border-color: var(--now-hover); } }
 .nextb:active { transform: translateY(1px); }
 .nextb:focus-visible { outline: 3px solid var(--accent-fill); outline-offset: 1px; }
-/* 上部バー: 画面名や通知件数で各枠の位置・幅が動かないように固定 */
+/* 上部バー: 画面や通知件数で各枠の位置・幅が動かないように固定 */
 #app .topbar .tl .brand { flex: 1 1 auto; }
-#app .topbar .brand-t { flex: 1 1 0; min-width: 0; }
-#app .topbar.onebar { grid-template-columns: 272px minmax(0, 1fr) auto auto !important; }
-#app .topbar.onebar .tl { width: 272px; max-width: none; }
+#app .topbar.onebar { grid-template-columns: 236px minmax(0, 1fr) auto auto !important; }
+#app .topbar.onebar .tl { width: 236px; max-width: none; }
 #app .topbar #bell { width: 72px; box-sizing: border-box; padding: 0 6px; justify-content: center; }
 
 /* 本部: 競技プログラム（紙のプログラムと同じ、上から下・つぎの列へ） */
@@ -2636,7 +2625,7 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
 .lhrow.many .hk b { font-size: 15px; } .lhrow.many .hk .fl { width: calc(100% - 4px); gap: 1px; } .lhrow.many .hk .fl u { flex-basis: 4px; border: 0; border-radius: 1px; } .lhrow.many .hk .fl u:not(.on) { height: 2px; align-self: flex-end; background: currentColor; opacity: .75; }   /* 細いボタンでは枠を描く幅がないので、低い線と塗りで */
 .lhrow.many .lanebar select { height: 38px; min-height: 38px; width: 104px; padding: 0 22px 0 8px; font-size: 13px; }
 .heats.paged .pc .hd-n { display: none; } .heats:not(.paged) .pc .hd-h { display: none; }
-.hd-h { display: inline-flex; align-items: baseline; gap: 12px; font-size: 14px; color: var(--ink); } .hd-h b { font-size: 16px; } .hd-h .num { font-family: var(--font-num), var(--font-ui); font-size: 16px; }
+.hd-h { display: flex; width: 100%; overflow: hidden; align-items: baseline; gap: .85em; font-size: 14px; color: var(--ink); white-space: nowrap; } .hd-h b { font-size: 1.143em; } .hd-h .num { font-family: var(--font-num), var(--font-ui); font-size: 1.143em; }
 #main .prog:has(~ .heats.paged) { display: none; }
 .arrjump { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 6px; } .arrjump .small { flex: 0 0 auto; margin-right: 4px; }
 .arrjump .hk { flex: 1 1 30px; min-width: 30px; max-width: 46px; height: 30px; min-height: 30px; padding: 0; }
@@ -2649,8 +2638,18 @@ table.pt tbody tr.emp td.ln { background: var(--track); } table.pt tbody tr.emp 
 table.pt tbody tr:focus-within td.ln { background: var(--now); } table.pt tbody tr:focus-within td.ln .lane { background: transparent; color: var(--now-ink); }
 /* 1組ずつ表示で下に余白があるとき: 行の高さを広げて画面の下まで使う（--rowx は fitHeatZoom が決める） */
 #main .heats.prog-h.paged .pw.cur table.pt tbody tr td:not(.ln) { height: calc(52px + var(--rowx, 0px)); }
-#main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td { height: calc(84px + var(--rowx, 0px)) !important; }
+#main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td:not(.ln) { height: calc(52px + var(--rowx, 0px)) !important; }
+/* 広い表の形をもとにして、狭い表とスマホの札では元に戻す（@container を知らない古い Safari でも広い表が崩れないように） */
+#main .heats.prog-h.paged .pw.cur table.pt tbody tr td.ln { height: 1px !important; }
+#main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td.rnm { position: relative; }
+#main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td.rnm .rfit { position: absolute; inset: 0 8px; display: flex; flex-direction: column; justify-content: center; zoom: var(--rz, 1); }
+html.phone #main .heats.prog-h.paged .pw.cur table.pt tbody tr td.ln { height: auto !important; }
+html.phone #main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td.rnm { position: static; }
+html.phone #main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td.rnm .rfit { position: static; inset: auto; display: block; zoom: 1; }
 @container (max-width: 700px) {
+  #main .heats.prog-h.paged .pw.cur table.pt tbody tr td.ln { height: auto !important; }
+  #main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td.rnm { position: static; }
+  #main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td.rnm .rfit { position: static; inset: auto; display: block; zoom: 1; }
   #main .heats.prog-h.paged .pw.cur table.pt tbody tr td:not(.ln),
   #main .heats.prog-h.paged .pw.cur table.pt.prel tbody tr td { height: auto !important; }
   #main .heats.prog-h.paged .pw.cur table.pt tbody tr { height: calc(118px + var(--rowx, 0px)); min-height: calc(118px + var(--rowx, 0px)); }
@@ -3650,15 +3649,19 @@ html.tmode .scene, html.monm .scene { display: none; } @media print { .scene { d
 .nav-hv.show { opacity: 1; }
 .navedge { position: absolute; top: 14px; right: -8px; z-index: 5; width: 22px; height: 22px; padding: 0; border: 1px solid var(--btn-edge); border-radius: 50%; display: grid; place-items: center; background: #ffffff; color: #221a13; box-shadow: 0 2px 6px rgba(70, 45, 20, .28); cursor: pointer; }
 .navedge::after { content: ""; position: absolute; inset: -9px; } .navedge svg { width: 12px; height: 12px; } .side-right .navedge { right: auto; left: -8px; } .side-right .navedge svg, .navwide .navedge svg { transform: scaleX(-1); } .side-right.navwide .navedge svg { transform: none; }
-.nav-s, .nav-n, .nsub { display: none; }
+.nav-top, .nav-s, .nav-n, .nsub { display: none; }
 #app.navwide .nav { width: 252px; z-index: 45; background: var(--navw); box-shadow: 0 2px 4px rgba(70, 45, 20, .12), 0 20px 50px rgba(70, 45, 20, .3); }
 #app.navwide .navin { padding: 8px; }
 #app.navwide .nav a, #app.navwide .nav-vp { flex-direction: row; justify-content: flex-start; gap: 11px; padding: 0 12px; text-align: left; font-size: 14.5px; font-weight: 600; min-height: 25px; max-height: 38px; }
 #app.navwide .nav a .lb { display: block; font-size: 14.5px; white-space: nowrap; } #app.navwide .nav a .sb { display: none; } #app.navwide .nav a .badge { position: static; margin-left: auto; min-width: 20px; height: 20px; line-height: 20px; font-size: 11.5px; }
 #app.navwide .nav a > span { overflow: hidden !important; }
 #app.navwide .nav .navsep { margin: 2px 12px; } @media (max-height: 672px) { #app.navwide .nsub { display: none !important; } }
+#app.navwide .nav-top { display: flex; align-items: center; gap: 6px; flex: none; margin-bottom: 5px; }
 #app.navwide .nav-s, #app.navwide .nav-n { display: flex; align-items: center; gap: 11px; flex: none; width: 100%; box-sizing: border-box; height: 36px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: 600 14.5px/1 var(--font-ui); text-align: left; cursor: pointer; }
-#app.navwide .nav-s { margin-bottom: 5px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--muted); } .nav-s kbd { margin-left: auto; padding: 2px 6px; border-radius: 6px; background: var(--fill-hover); font: 600 11px/1.4 var(--font-ui); color: var(--muted); }
+#app.navwide .nav-s { flex: 1 1 0; min-width: 0; width: auto; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--muted); } .nav-s kbd { margin-left: auto; padding: 2px 6px; border-radius: 6px; background: var(--fill-hover); font: 600 11px/1.4 var(--font-ui); color: var(--muted); }
+.nav-pinx { order: -1; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 12px; background: var(--accent-fill); color: var(--accent-ink); display: inline-grid; place-items: center; cursor: pointer; }
+.side-right .nav-pinx { order: 0; }      /* 矢印のボタンと反対の端に置く */
+.nav-pinx .ic { width: 19px; height: 19px; color: var(--accent-ink); }
 .nav-s .ic, .nav-n .ic { width: 19px; height: 19px; color: var(--accent); }
 .sw { position: relative; flex: none; width: 40px; height: 24px; margin-left: auto; border-radius: 12px; background: #9c8a77; } .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); } [aria-checked="true"] > .sw { background: var(--ok-fill); } [aria-checked="true"] > .sw::after { transform: translateX(16px); }
 #app.navwide .nsub { display: block; flex: none; margin: 1px 0 3px 21px; padding-left: 10px; border-left: 2px solid var(--glass-edge); }
@@ -3736,8 +3739,8 @@ html.tmode .scene, html.monm .scene { display: none; } @media print { .scene { d
   html:not(.nomo) #app.navrail .nav { transition: none; } html:not(.nomo) #app.navrail .nav.mv { transition: width .3s var(--spring), background-color .26s linear; } html:not(.nomo) #app.navwide .nav.mv { transition: width .3s var(--spring), background-color .05s linear; } html:not(.nomo) .navedge svg { transition: transform .3s var(--spring); }
   html:not(.nomo) .navin > *, html:not(.nomo) .navin .seg > * { transition: opacity .13s linear; } html:not(.nomo) .nav.swap .navin > *, html:not(.nomo) .nav.swap .navin .seg > * { opacity: 0; transition-duration: .06s !important; }
   html:not(.nomo) .sw { transition: background-color .2s linear; } html:not(.nomo) .sw::after { transition: transform .26s var(--spring); }
-  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .segbtn, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .lv-ok, .lv-seg button, .lv-modes button, .lv-h, .ros-tbtn, .ros-add, .ros-kb, .hko, .crow, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b:not(.pt-c), summary, .navwide .nav-n, label.btn) { transition: transform .2s var(--spring), background-color .1s linear, border-color .1s linear, color .1s linear, opacity .13s linear !important; }
-  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .lv-ok, .lv-seg button, .lv-modes button, .lv-h, .ros-tbtn, .ros-add, .ros-kb, .hko, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b:not(.pt-c), label.btn):active:not(:disabled) { transform: scale(.955) !important; transition-duration: .05s !important; }
+  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .segbtn, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .nav-pinb, .nav-pinx, .lv-ok, .lv-seg button, .lv-modes button, .lv-h, .ros-tbtn, .ros-add, .ros-kb, .hko, .crow, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b, summary, .navwide .nav-n, label.btn) { transition: transform .2s var(--spring), background-color .1s linear, border-color .1s linear, color .1s linear, opacity .13s linear !important; }
+  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .nav-pinb, .nav-pinx, .lv-ok, .lv-seg button, .lv-modes button, .lv-h, .ros-tbtn, .ros-add, .ros-kb, .hko, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b, label.btn):active:not(:disabled) { transform: scale(.955) !important; transition-duration: .05s !important; }
   html:not(.nomo) :is(.crow, summary, .navwide .nav-n):active:not(:disabled) { transform: scale(.985) !important; transition-duration: .05s !important; }
   /* レンズのない切り替え: 選んだ印を前の場所から滑らせる土台（絶対配置の印がレイアウトに影響しないように relative にする） */
   .lv-seg, .lv-modes, .tr-tabs, .fs-tabs, .tm-seg, .pm-r > div, .ros-tabs, .lv-hs, .heattabs .seg { position: relative; }
@@ -3820,6 +3823,132 @@ html.phone .bg-hd { margin-bottom: 6px; } html.phone .bg-x { width: 44px; height
 html.phone .bg-tiles { gap: 10px 8px; padding: 5px 4px; } html.phone .bg-tp { aspect-ratio: 1; } html.phone .bg-tl { font-size: 12px; letter-spacing: -.03em; }
 html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
 @media (max-width: 480px) { .bg-ph { grid-template-columns: minmax(0, 1fr); } .bg-pv { width: 100%; max-width: 200px; justify-self: center; aspect-ratio: 16 / 9; } }
+
+/* =====================================================================
+   浮き沈み（v9.2）
+   ・押せる物は少し浮き、押すとへこむ。選んでいる物・字を入れる欄はへこんだまま
+   ・影は動かさない（押した瞬間に差し替えるだけ）。表の中の部品はぼかしのない細い影だけにして、弱いパソコンでも軽くする
+   ===================================================================== */
+@media not print {
+  :root {
+    --ri: 74, 48, 22; --lt: 255, 255, 255; --lta: 1;
+    --up-bg: linear-gradient(180deg, #ffffff, #fbf6ef 55%, #f2e8db) #f2e8db;
+    --up: inset 0 1px 0 rgba(var(--lt), var(--lta)), inset 0 -2px 0 rgba(var(--ri), .09), 0 1px 1px rgba(var(--ri), .18), 0 3px 6px rgba(var(--ri), .16);
+    --up-s: inset 0 1px 0 rgba(var(--lt), var(--lta)), inset 0 -1px 0 rgba(var(--ri), .10), 0 1px 1px rgba(var(--ri), .16);
+    --dn: inset 0 2px 4px rgba(var(--ri), .34), inset 0 0 0 .5px rgba(var(--ri), .2);
+    --well: inset 0 1px 3px rgba(var(--ri), .26), inset 0 0 0 .5px rgba(var(--ri), .08);
+    --lift-c: 0 1px 2px rgba(var(--ri), .12), 0 6px 16px rgba(var(--ri), .13);
+    --fill-up: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -2px 0 rgba(0, 0, 0, .16), 0 1px 1px rgba(var(--ri), .22), 0 3px 7px rgba(var(--ri), .26);
+    --fill-dn: inset 0 2px 5px rgba(0, 0, 0, .42), inset 0 0 0 .5px rgba(0, 0, 0, .2);
+    --fill-hi: linear-gradient(180deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 60%);
+  }
+  :root[data-part="2"] { --ri: 44, 58, 26; --up-bg: linear-gradient(180deg, #ffffff, #f8fbf2 55%, #e9f0dc) #e9f0dc; }
+  :root[data-theme="dark"] {
+    --ri: 0, 0, 0; --lt: 255, 236, 214; --lta: .16; --up-bg: linear-gradient(180deg, #5a4c3e, #4b3f33) #5a4c3e;
+    --well: inset 0 1px 4px rgba(0, 0, 0, .5), inset 0 0 0 .5px rgba(0, 0, 0, .3); --lift-c: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .24);
+  }
+
+  /* 押せる物 */
+  .btn:not(.rb-s):not(.primary):not(.tinted):not(.solid):not(.on):not(:disabled), .iconbtn:not(:disabled), .bellbtn, .rchip.rchip, .evchip:not(.done):not(.doing):not(.todo):not(.empty), #app .tround .btn.rb.rb-s:not(.on):not(:disabled) .rbc, .topbar .iconbtn:not(:disabled), .navedge {
+    background: var(--up-bg); box-shadow: var(--up);
+  }
+  .btn.btn.primary:not(:disabled), .btn.rb.on:not(:disabled), .btn.solid:not(:disabled), #app .tround .btn.rb.rb-s.on:not(:disabled) .rbc { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
+  .btn.tinted:not(:disabled) { box-shadow: var(--up); background-image: linear-gradient(180deg, rgba(var(--lt), calc(.7 * var(--lta))), rgba(var(--lt), 0) 70%); }
+  @media (hover: hover) { .btn:not(.rb-s):not(.primary):not(.tinted):not(.solid):not(.on):not(:disabled):hover, .iconbtn:not(:disabled):hover, .bellbtn:hover, .evchip:hover { background: var(--btn-hover); } }
+  .btn:not(.rb-s):not(.primary):not(.solid):not(.on):active:not(:disabled), .iconbtn:active:not(:disabled), .bellbtn:active, .rchip:active, .evchip:active, #app .tround .btn.rb.rb-s:not(.on):active:not(:disabled) .rbc { background: var(--track); box-shadow: var(--dn) !important; }
+  .btn.primary:active:not(:disabled), .btn.solid:active:not(:disabled), .btn.rb.on:active:not(:disabled) { box-shadow: var(--fill-dn) !important; }
+  :is(.btn, .iconbtn):disabled { box-shadow: none; }
+
+  /* 切り替え: 溝の中を、浮いた札がすべる */
+  .seg:not(.v):not(.pressing), .lv-seg, .lv-modes, .ros-tabs, .pm-r > div { box-shadow: var(--well); }
+  .heattabs .seg:not(.v) { box-shadow: none; }
+  .seg:not(.v) > .lens:not(.lifted) { background: var(--up-bg); box-shadow: var(--up); }
+
+  /* 選んだらへこむ */
+  .jb:not(.on):not(:disabled) { background: var(--up-bg); box-shadow: var(--up-s); }
+  .jb.on { box-shadow: var(--fill-dn) !important; }
+  .jb:active:not(:disabled) { box-shadow: var(--dn) !important; }
+  .heattabs .hk:not(.on) { background: var(--up-bg); box-shadow: var(--up); }
+  .heattabs .hk.on { box-shadow: inset 0 2px 4px rgba(120, 84, 0, .42), inset 0 0 0 .5px rgba(120, 84, 0, .3); }
+
+  /* 字を入れる欄・選ぶ欄 */
+  #app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea):not(:disabled), .modal :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea):not(:disabled) { box-shadow: var(--well); }
+  #main .bar select:not(:disabled), #main .lhrow select:not(:disabled), .modal select:not(:disabled) { background-color: #fdfaf5; box-shadow: var(--up-s); }
+  :root[data-part="2"] #main .bar select:not(:disabled), :root[data-part="2"] #main .lhrow select:not(:disabled), :root[data-part="2"] .modal select:not(:disabled) { background-color: #fafcf5; }
+  :root[data-theme="dark"] #main .bar select:not(:disabled), :root[data-theme="dark"] #main .lhrow select:not(:disabled), :root[data-theme="dark"] .modal select:not(:disabled) { background-color: #4d4135; }
+
+  /* 上のバーの札・いまの種目 */
+  #app .pplate { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
+  #app .nextb:not(:disabled) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(150, 108, 0, .24), 0 1px 1px rgba(var(--ri), .2), 0 3px 7px rgba(120, 84, 0, .26); }
+  #app .nextb:active:not(:disabled) { box-shadow: inset 0 2px 5px rgba(120, 84, 0, .5); }
+  #main .kstrip .kpi.now { background-image: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(150, 108, 0, .2), 0 2px 5px rgba(120, 84, 0, .22); }
+
+  /* 面 */
+  #app .card:not(.card .card):not(.ros-left):not(.ros-right), #app .hpanel, #main .card.kstrip { box-shadow: inset 0 1px 0 rgba(var(--lt), var(--lta)), var(--lift-c); }
+  .nav-on { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
+}
+
+/* 進み具合の目盛り: 済んだ所は浮き、これからの所は溝。いまの所だけ黄色 */
+.kdial { flex-direction: row !important; align-items: center; justify-content: flex-start !important; gap: 10px !important; }
+.kdial > .kd-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 11.5px; color: var(--led-mut); } .kd-t > b { font: 700 23px/1.2 var(--font-num), var(--font-ui); color: var(--led-ink); white-space: nowrap; } .kd-t > b em { font: 500 12px/1 var(--font-ui); color: var(--led-mut); }
+.dial { position: relative; flex: none; width: 66px; height: 66px; margin: -2px 0; } .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dial rect { fill: var(--track); stroke: rgba(var(--ri, 74, 48, 22), .3); stroke-width: .5; } .dial rect.dn { fill: var(--accent-fill); stroke: none; } .dial rect.nw { fill: var(--now); stroke: #b98b00; }
+.dial b { position: absolute; inset: 11px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--up-bg, #fff); box-shadow: var(--up, none); font: 700 17px/1 var(--font-num), var(--font-ui); color: var(--led-ink); } .dial b small { font-size: 10px; margin-left: 1px; }
+@media screen {
+  html:not(.nomo) .dial.go rect { animation: dialgo .5s linear both; animation-delay: calc(var(--i) * 14ms); }
+  @keyframes dialgo { 0% { fill: var(--track); } 25%, 55% { fill: #f08a24; stroke: #c4660a; } }
+}
+
+/* サイドの印: 先の端が先に着き、あとの端が追いかける（水のように伸びてまとまる） */
+.lq { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; will-change: transform; background-color: var(--accent-fill); } .lq.md { border-radius: 0 !important; transform-origin: 0 0; }
+.nav-on.flow { visibility: hidden; }
+/* 部を切り替えると、札がめくれる */
+@media screen {
+  html:not(.nomo) .pplate.flip b { animation: plflip .5s var(--spring); } @keyframes plflip { from { transform: perspective(240px) rotateX(-92deg); opacity: 0; } }
+  html:not(.nomo) .pplate b { display: inline-block; }
+}
+
+/* ---------- 大きさをそろえる（1つの列の中では、ボタン・選ぶ欄・札の高さを同じにする） ---------- */
+@media screen {
+  html:not(.phone):not(.pad) #main .progbar > select.progsel, html:not(.phone):not(.pad) #main .progbar .pk, html:not(.phone):not(.pad) #main .progbar > .pill, html:not(.phone):not(.pad) #main .progbar.arr > select { height: 46px !important; min-height: 46px !important; }
+  html:not(.phone):not(.pad) #main .bar .pager .btn.btn, html:not(.phone):not(.pad) #main .bar .pager select, html:not(.phone):not(.pad) #main .bar > .cntp.cntp { height: 40px; min-height: 40px; box-sizing: border-box; }
+  html:not(.phone):not(.pad) #main [data-fill-id="ent"] .jb.jb { height: 32px; min-height: 32px; }
+  html:not(.phone):not(.pad) #main .lv-bar > .btn.lv-st.lv-st { width: 44px; height: 44px; min-height: 44px; } html:not(.phone):not(.pad) #main .lv-h { min-width: 40px; height: 44px; }
+}
+/* 会場の画面の押す物も、ほかと同じ浮き沈みにする */
+@media not print {
+  .lv-h, .lv-ok, .lv-seg button, .lv-modes button, .lv-sub, .hko, .ros-kb { border-width: 1px; }
+  .lv-h:not(.on):not(.dn):not(.rd), .lv-r:not(.on) .lv-ok:not(:disabled), .lv-seg button:not(.on):not(:disabled), .lv-modes button:not(.on):not(:disabled), .lv-sub:not(:disabled) { background: var(--up-bg); box-shadow: var(--up); }
+  .lv-seg, .lv-modes { box-shadow: none; }
+  .lv-h.on, .lv-r.on .lv-ok, .lv-seg:not(.slg) button.on, .lv-modes:not(.slg) button.on { box-shadow: var(--fill-dn); } .lv-seg .slm, .lv-modes .slm { box-shadow: var(--fill-dn); }
+  .lv-big:not(:disabled) { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
+  :is(.lv-h, .lv-ok, .lv-sub, .lv-seg button, .lv-modes button, .ros-kb):active:not(:disabled) { box-shadow: var(--dn) !important; } .lv-big:active:not(:disabled) { box-shadow: var(--fill-dn) !important; }
+}
+
+/* ---------- 計時の画面: 押す物は厚みのある札、選んだレーン・止めたレーンはへこむ（影だけ。大きさ・動きは変えない） ---------- */
+@media not print {
+  html.tmode { --tup: inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -4px 0 rgba(0, 0, 0, .2), 0 2px 4px rgba(var(--ri), .3); --tup-l: inset 0 -4px 0 rgba(var(--ri), .14), 0 2px 4px rgba(var(--ri), .2); --tdn: inset 0 3px 7px rgba(0, 0, 0, .45); --tdn-l: inset 0 2px 5px rgba(var(--ri), .26); }
+  html.tmode .tm-start:not(:disabled), html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock):not(.goal) .tm-lbtn:not(:disabled) { box-shadow: var(--tup); }
+  html.tmode .tm-lanes.tm-runl .tm-lane.goal:not(.done):not(.lock) .tm-lbtn:not(:disabled) { box-shadow: inset 0 0 0 3px var(--hot), 0 2px 4px rgba(var(--ri), .3); }
+  html.tmode .tm-runl .tm-turn:not(:disabled):not(.fix), html.tmode .tm-nav:not(:disabled), html.tmode .tm-pk:not(.on):not(.empty):not(:disabled), html.tmode .tm-top .tm-setb { box-shadow: var(--tup-l); }
+  html.tmode .tm-pk.on:not(.empty) { box-shadow: var(--tdn); }
+  html.tmode .tm-lanes.tm-runl .tm-lane.done:not(.pend) .tm-lbtn { box-shadow: var(--tdn-l); }
+  html.tmode .tm-clockw { box-shadow: inset 0 2px 5px rgba(var(--ri), .18); }
+  html.tmode .tm-start:not(:disabled):active, html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled):active { box-shadow: var(--tdn); }
+  html.tmode .tm-runl .tm-turn:not(:disabled):active, html.tmode .tm-nav:not(:disabled):active, html.tmode .tm-pk:not(.empty):active, html.tmode .tm-top .tm-setb:active { box-shadow: var(--tdn-l); }
+}
+
+/* 同じ枠の中の選ぶ欄は、となりの欄と同じ高さ */
+html:not(.pad):not(.phone) #main .field > select[data-k^="set:lanes."] { height: 42px !important; min-height: 42px !important; }
+html:not(.pad):not(.phone) #main .btn[data-act="certOne"] { height: 40px; min-height: 40px; }
+html:not(.pad):not(.phone) #main .ros-lsel select { height: 38px !important; min-height: 38px !important; }
+
+/* スマホの始めの画面 */
+@media not print {
+  html.phone #main .hb-big:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -6px 0 rgba(0, 0, 0, .15), 0 4px 10px rgba(var(--ri), .3); }
+  html.phone #main .hb-s:not(:disabled) { box-shadow: inset 0 -4px 0 rgba(var(--ri), .12), 0 2px 6px rgba(var(--ri), .24); }
+  html.phone #main .hb-big:not(:disabled):active { box-shadow: var(--fill-dn) !important; } html.phone #main .hb-s:not(:disabled):active { box-shadow: var(--dn) !important; }
+}
 
 /* =====================================================================
    紙（印刷物とプレビュー）。A4 縦・中身 196×266mm。証書は style.css
@@ -4472,6 +4601,49 @@ html.flmode body::before, html.flmode .scene, html.flmode .app, html.flmode #toa
 [data-fill-id="ent"] .evw > .ctag { position: absolute; top: -5px; right: 4px; height: 14px; padding: 0 4px; margin: 0; border-radius: 4px; font-size: 10px; pointer-events: none; }
 [data-fill-id="ent"] .tin { width: 70px; min-width: 70px; }
 
+/* 当日の受付・追加・失格の理由 */
+.modal.daym { width: min(1180px, calc(100% - 32px)); max-width: none; height: calc(var(--vh, 1vh) * 100 - 40px); padding: 14px 16px; overflow: hidden; }
+.dayw { display: flex; flex-direction: column; height: 100%; gap: 10px; }
+.day-h { display: flex; align-items: center; gap: 10px; flex: none; } .day-h h2 { margin: 0; font-size: 20px; white-space: nowrap; }
+.day-f { display: flex; gap: 6px; margin-left: 6px; }
+.day-t { display: inline-flex; align-items: baseline; gap: 6px; height: 40px; padding: 0 14px; line-height: 40px; border: 1px solid var(--btn-edge); border-radius: 11px; background: var(--up-bg, var(--btn-bg)); box-shadow: var(--up, none); color: var(--btn-ink); font: 600 14px/38px var(--font-ui); white-space: nowrap; cursor: pointer; }
+.day-t b { font: 700 19px/1 var(--font-num), var(--font-ui); } .day-t[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink, #fff); box-shadow: var(--fill-dn, none); }
+.day-h select, .day-h .day-q { height: 40px; min-height: 40px; flex: 1 1 130px; min-width: 0; max-width: 210px; } .day-h .btn { margin-left: auto; height: 40px; }
+.day-l { flex: 1 1 auto; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; align-content: start; padding: 2px 4px 4px 2px; }
+.day-r { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 6px 4px 4px; border-radius: 13px; border: 1px solid var(--hairline); background: var(--glass); box-sizing: border-box; }
+.day-r.in { background: var(--has); border-color: var(--has-edge); } .day-r.out { background: var(--err-soft, #fbe6e3); border-color: var(--err-fill, #c62828); }
+.day-n { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 3px 8px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; border-radius: 9px; } .day-n b { font-size: 17px; line-height: 1.3; } .day-n b rt { font-size: 9.5px; } .day-n small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.day-r.out .day-n b { opacity: .72; }
+.day-b { display: flex; gap: 6px; flex: none; }
+.db { min-width: 66px; height: 44px; padding: 0 12px; border: 1px solid var(--btn-edge); border-radius: 12px; background: var(--up-bg, var(--btn-bg)); box-shadow: var(--up, none); color: var(--btn-ink); font: 700 16px/1 var(--font-ui); cursor: pointer; }
+.db:active { box-shadow: var(--dn, none); } .db.in[aria-pressed="true"] { background: var(--ok-fill, #1b7a45); border-color: var(--ok-fill, #1b7a45); color: #fff; box-shadow: var(--fill-dn, none); } .db.out[aria-pressed="true"] { background: var(--err-fill, #c62828); border-color: var(--err-fill, #c62828); color: #fff; box-shadow: var(--fill-dn, none); }
+.day-rl.day-rl { height: 36px; min-height: 36px; font-size: 13px; }
+@media (max-width: 860px) { .day-h { flex-wrap: wrap; } .day-l { grid-template-columns: minmax(0, 1fr); } }
+
+.kpi.kday { cursor: pointer; text-align: left; font: inherit; color: inherit; border: 0; }
+#main .kstrip .kday { border-radius: 0; } @media (hover: hover) { #main .kstrip .kday:hover { background: var(--fill-hover); } }
+
+.modal.daam { width: min(560px, calc(100% - 32px)); } .daam > p { margin: 2px 0 12px; }
+.dayadd { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; } .dayadd .field { margin: 0; min-width: 0; grid-column: auto !important; } .dayadd .field :is(input, select) { width: 100%; height: 44px; font-size: 16px; }
+.da-s { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .da-s button { display: flex; flex-direction: column; gap: 1px; min-height: 44px; padding: 5px 12px; border: 1px solid var(--btn-edge); border-radius: 11px; background: var(--up-bg, var(--btn-bg)); box-shadow: var(--up, none); color: var(--btn-ink); font: inherit; text-align: left; cursor: pointer; } .da-s small { font-size: 12px; color: var(--muted); }
+#da-e { min-height: 1.4em; margin: 8px 0 0; }
+
+/* 記録入力の表: 空きレーンに入れる・失格の理由 */
+.empb { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px dashed var(--btn-edge); border-radius: 11px; background: transparent; color: var(--muted); font: 600 14px/1 var(--font-ui); cursor: pointer; } .empb .ic { width: 16px; height: 16px; } @media (hover: hover) { .empb:not(:disabled):hover { background: var(--fill-hover); color: var(--ink); } } .empb:disabled { border-color: transparent; cursor: default; } .empb:disabled .ic { display: none; }
+.dqb { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 2px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; } .dqb small { font: 600 11.5px/1.2 var(--font-ui); color: var(--err, #a01818); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; } .dqb:disabled { cursor: default; } .dqb:disabled small { text-decoration: none; }
+.dqw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; } .dqw button { height: 52px; border: 1px solid var(--btn-edge); border-radius: 12px; background: var(--up-bg, var(--btn-bg)); box-shadow: var(--up, none); color: var(--btn-ink); font: 700 16px/1 var(--font-ui); cursor: pointer; } .dqw button:active { box-shadow: var(--dn, none); } .dqw button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; box-shadow: var(--fill-dn, none); }
+
+/* 選手の窓: 年齢・級・連絡先と受付 */
+.ac-i { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 10px; font-size: 14px; } .ac-i .day-b { margin-left: auto; } .ac-i .actel { font: 700 18px/1.2 var(--font-num), var(--font-ui); user-select: text; -webkit-user-select: text; }
+
+/* 記録入力の名前を押すと、その選手の窓が開く */
+@media (hover: hover) { table.pt td.nm[data-act] { cursor: pointer; } table.pt td.nm[data-act]:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } }
+.day-all { white-space: nowrap; }
+/* iPad: どれも指で押せる大きさ */
+html.pad :is(.empb, .dqb, .day-t, .day-h select, .day-h .day-q, .day-h .btn, .db, .day-rl, .da-s button) { min-height: var(--tap) !important; } html.pad .day-t { align-items: center; }
+/* 幅の細い窓: 名前を1段目、ボタンを2段目に */
+@media (max-width: 600px) { .day-r { flex-wrap: wrap; } .day-n { flex: 1 1 100%; } .day-b { margin-left: auto; } .day-n small { white-space: normal; } }
+
 /* ---------------------------------------------------------------- 申込書から作る・申込書の決まり・いろいろな申込書の読み取り */
 /* 読み取り画面: 申込書の形に合わせて行が増減する */
 .sc-formb { min-height: 36px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
@@ -4574,18 +4746,16 @@ html.phone #app .notes { left: 10px; right: 10px; width: auto; max-width: 560px;
 /* ---------- 下のタブと「つぎ」の帯 ---------- */
 html.phone #phtab { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--bg); box-shadow: 0 -1px 0 var(--glass-edge), 0 -10px 26px rgba(70, 45, 20, .10); padding: 0 var(--sar) var(--sab) var(--sal); transition: transform .2s ease-out; }
 html.phone.phkb #phtab { transform: translateY(110%); }
-html.phone .ph-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: var(--tabh); max-width: 560px; margin: 0 auto; }
+html.phone .ph-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: var(--tabh); max-width: 560px; margin: 0 auto; }
 html.phone .pt-b { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--muted); padding: 0; min-width: 0; }
 html.phone .pt-i { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 15px; } html.phone .pt-i svg { width: 23px; height: 23px; }
 html.phone .pt-l { font: 700 12px/1.2 var(--font-ui); white-space: nowrap; letter-spacing: -.02em; }
 html.phone .pt-b.on { color: var(--accent); } html.phone .pt-b.on .pt-i { background: var(--accent-soft); } html.phone .pt-b:active .pt-i { background: var(--track); }
-html.phone .pt-c { color: var(--ink); justify-content: flex-end; padding-bottom: 7px; } html.phone .pt-c .pt-i { position: absolute; left: 50%; top: -24px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; background: var(--now); color: var(--now-ink); box-shadow: 0 0 0 5px var(--bg), 0 7px 16px rgba(90, 60, 10, .28); }
-html.phone .pt-c .pt-i svg { width: 32px; height: 32px; } html.phone .pt-c:active .pt-i { background: var(--now-hover); transform: scale(.95); }
 html.phone .pt-d { position: absolute; top: 9px; left: calc(50% + 12px); width: 9px; height: 9px; border-radius: 50%; background: var(--err-fill); }
 html.phone .ph-now { display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); max-width: 536px; margin: 8px auto 0; min-height: 46px; padding: 5px 12px 5px 16px; box-sizing: border-box; border: 0; border-radius: 23px; background: var(--now); color: var(--now-ink); text-align: left; }
 html.phone .ph-now small { flex: none; font: 700 11px/1.3 var(--font-ui); color: var(--now-mut); display: flex; flex-direction: column; } html.phone .ph-now small i { font-style: normal; }
 html.phone .ph-now b { flex: 1 1 0; min-width: 0; font: 700 16px/1.3 var(--font-ui); } html.phone .ph-now svg { flex: none; width: 20px; height: 20px; } html.phone .ph-now:active { background: var(--now-hover); }
-html.phone #phtab.two .pt-c .pt-i { top: -8px; width: 52px; height: 52px; margin-left: -26px; box-shadow: none; } html.phone #phtab.two .pt-c .pt-i svg { width: 27px; height: 27px; } html.phone #phtab.two .pt-c { padding-bottom: 3px; } html.phone #phtab.two .ph-tabs { margin-top: 6px; }
+html.phone #phtab.two .ph-tabs { margin-top: 6px; }
 
 /* ---------- 本部 ---------- */
 html.phone .ph-hero { padding: 16px 16px 14px; border-radius: 26px; background: var(--now); color: var(--now-ink); box-shadow: 0 10px 26px rgba(90, 60, 10, .20); }
@@ -4768,7 +4938,7 @@ html.phone .ph-bar { height: 44px; max-width: none; } html.phone .ph-tt { flex-d
 html.phone #main#main#main { max-width: none; padding: 10px max(14px, var(--sar)) 0 max(14px, var(--sal)); } html.phone #main#main#main .bar { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } html.phone #main > .ph-home > div > .ph-sec:first-child { margin-top: 0; }
 html.phone #main > .ph-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; align-items: start; }
 html.phone .ph-now { display: none; } html.phone.phnow #app.app { padding-bottom: calc(var(--tabh) + var(--sab) + 18px); }
-html.phone .pt-b { flex-direction: row; gap: 4px; } html.phone .pt-i { width: 40px; } html.phone .pt-l { font-size: 13px; } html.phone .pt-c { padding-bottom: 0; justify-content: center; } html.phone :is(#phtab, #phtab.two) .pt-c .pt-i { position: static; width: 40px; height: 40px; margin: 0; box-shadow: none; } html.phone :is(#phtab, #phtab.two) .pt-c .pt-i svg { width: 24px; height: 24px; } html.phone .ph-tabs { max-width: 640px; }
+html.phone .pt-b { flex-direction: row; gap: 4px; } html.phone .pt-i { width: 40px; } html.phone .pt-l { font-size: 13px; } html.phone .ph-tabs { max-width: 640px; }
 html.phone #main#main#main .heats table.pt > tbody { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; } html.phone #main#main#main table.pt > tbody > tr { margin: 0; } html.phone #main .catcols .cc { column-count: 2; }
 }
 /* 計時画面の「本部へ戻る」（本部から開いたとき） */
@@ -4789,7 +4959,8 @@ html.phone.phhub #main#main > .final-note { display: none; }
 html.phone #app#app .ph-hbar { gap: 10px; }
 html.phone #app#app .ph-ic { width: 32px; height: 32px; border-radius: 9px; flex: none; display: block; }
 html.phone #app#app .ph-hbar .ph-tt small { font-size: 12px; }
-html.phone #main#main .ph-hub { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.35fr) auto minmax(0, 1fr) 48px; gap: 12px; height: calc(var(--vh, 1vh) * 100 - 54px - var(--sat) - 12px - max(var(--sab), 12px)); box-sizing: border-box; }
+html.phone #main#main .ph-hub { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.35fr) auto minmax(0, 1fr); gap: 12px; height: calc(var(--vh, 1vh) * 100 - 54px - var(--sat) - 12px - max(var(--sab), 12px)); box-sizing: border-box; }
+html.phone #main#main .ph-hub.more { grid-template-rows: minmax(0, 1.35fr) auto minmax(0, 1fr) 48px; }
 html.phone #main#main .hb-big { display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%; height: 100%; min-height: 0; padding: 12px 18px; box-sizing: border-box; border: 0; border-radius: 28px; text-align: center; cursor: pointer; }
 html.phone #main#main .hb-big svg { width: min(calc(var(--vw, 1vw) * 26), calc(var(--vh, 1vh) * 13), 120px); height: min(calc(var(--vw, 1vw) * 26), calc(var(--vh, 1vh) * 13), 120px); flex: none; }
 html.phone #main#main .hb-big span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
@@ -4817,6 +4988,12 @@ html.phone #main#main .hb-f::before { content: ""; position: absolute; inset: 4p
 html.phone #main#main .hb-f svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
 html.phone:not(.nomo) #main#main :is(.hb-big, .hb-s, .hb-f) { transition: transform .2s var(--spring), background-color .1s linear; }
 html.phone:not(.nomo) #main#main :is(.hb-big, .hb-s, .hb-f):active:not(:disabled) { transform: scale(.97); transition-duration: .05s; }
+html.phone .hl-b { display: grid; gap: 10px; margin-top: 8px; }
+html.phone .hl-i { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 10px 16px; box-sizing: border-box; border: 1px solid var(--glass-edge); border-radius: 18px; background: var(--fill); color: var(--ink); font: 700 16px/1.3 var(--font-ui); cursor: pointer; }
+html.phone .hl-i svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+html.phone .hl-i:active { background: var(--fill-hover); transform: scale(.97); }
+html.phone .hl-i.danger { background: var(--err-soft); border-color: var(--err-fill); color: var(--err); }
+html.phone .hl-i.danger svg { color: var(--err); }
 }
 @media screen and (max-width: 440px) {
 html.phone #main#main .hb-s { flex-direction: column; gap: 4px; padding: 8px 6px; text-align: center; }
@@ -4840,8 +5017,10 @@ html.phone.phhub #app#app .ph-ic { width: 28px; height: 28px; border-radius: 8px
 html.phone.phhub #app#app .ph-hbar .ph-tt { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 10px; }
 html.phone.phhub #app#app .ph-hbar .ph-tt small { flex: 1 1 0; -webkit-line-clamp: 1; }
 html.phone.phhub #app #main#main#main { max-width: none; padding: 8px max(14px, var(--sar)) 0 max(14px, var(--sal)); }
-html.phone #main#main .ph-hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr) 44px; gap: 8px 12px; height: calc(var(--vh, 1vh) * 100 - 44px - var(--sat) - 8px - max(var(--sab), 8px)); }
-html.phone #main#main .hb-t { grid-column: 1; grid-row: 1 / 4; padding: 10px 14px; gap: 6px; border-radius: 24px; }
+html.phone #main#main .ph-hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 12px; height: calc(var(--vh, 1vh) * 100 - 44px - var(--sat) - 8px - max(var(--sab), 8px)); }
+html.phone #main#main .ph-hub.more { grid-template-rows: auto minmax(0, 1fr) 44px; }
+html.phone #main#main .hb-t { grid-column: 1; grid-row: 1 / 3; padding: 10px 14px; gap: 6px; border-radius: 24px; }
+html.phone #main#main .ph-hub.more .hb-t { grid-row: 1 / 4; }
 html.phone #main#main .hb-t svg { width: min(calc(var(--vh, 1vh) * 24), 80px); height: min(calc(var(--vh, 1vh) * 24), 80px); }
 html.phone #main#main .hb-t b { font-size: clamp(22px, calc(var(--vh, 1vh) * 7), 30px); }
 html.phone #main#main .hb-t small { font-size: 13px; }
@@ -4877,7 +5056,7 @@ html.pad #main .progbar > .btn.rb .rbl, html.pad #main .progbar.tight > .btn.rb 
 html.pad #app .tround .btn.rb.rb-s .rbl { font-size: max(var(--t12), 10px); }
 html.pad #app .nav a .badge, html.pad #app.navrail .nav a .badge, html.pad #app.navrail.navround:not(.navwide) .nav a .badge, html.pad #app.navwide .nav a .badge { font-size: max(var(--t12), 11px); min-width: max(18px, calc(var(--t12) * 1.4)); height: auto; line-height: 1.35; padding: 1px 5px; }
 html.pad #app .bell .bdg, html.pad #app .bellbtn .bdg { font-size: max(var(--t12), 12px); }
-html.pad #main .ctag { font-size: max(var(--t12), 11px); height: auto; min-height: 20px; padding: 1px 6px; }
+html.pad #main .ctag { font-size: max(var(--t12), 11px); height: auto; min-height: 20px; padding: 1px 6px; } html.pad #main th .ctag { min-height: 0; height: 1.5em; padding: 0 6px; margin-block: -4px; }
 html.pad #main [data-fill-id="ent"] .evw > .ctag { font-size: max(var(--t12), 10px); height: auto; top: -6px; padding: 1px 4px; }
 html.pad #app.navrail .nav a .sb, html.pad #app.navrail .nav-vp, html.pad #app.navrail .nav-vp span { font-size: max(var(--t12), 10.5px); }
 html.pad #app .nav a .lb { font-size: max(var(--t12), 14px); }
@@ -4934,7 +5113,6 @@ html.pad #main .ros-lfoot .btn { font-size: max(var(--t12), 12.5px); }
 html.pad #main .chip-ck { font-size: max(var(--t12), 12.5px); }
 html.pad :is(#main > .empty, #main .card.empty, #main .clist .empty, #main #pv-body .empty, .modal .empty) { font-size: max(var(--t12), 13px); }
 html.pad #main .chkfix-l { font-size: max(var(--t12), 12.5px); }
-html.pad #app .topbar .ptag, html.pad #app .topbar .ptag.p2 { font-size: max(var(--t12), 13px); height: auto; min-height: 24px; padding: 2px 7px; }
 html.pad #main .kstrip .kjudge .jq { font-size: max(var(--t12), 13px); }
 html.pad #main .kstrip .kpi > span, html.pad #main .kstrip .kpi > small, html.pad #main .kstrip .kpi > b em { font-size: max(var(--t12), 11.5px); }
 html.pad #main .ros-cnt { font-size: max(var(--t12), 13px); }
@@ -5064,6 +5242,8 @@ html.pad #app.pinned.navround.side-right { grid-template-columns: minmax(0, 1fr)
 html.pad #app.navrail.navround:not(.navwide) .nav a, html.pad #app.navrail.navround:not(.navwide) .nav-vp { width: var(--tap); min-height: calc(40px / var(--fz)); max-height: max(48px, var(--tap)); }
 html.pad #app.navwide .nav a, html.pad #app.navwide .nav-vp { min-height: calc(40px / var(--fz)); max-height: none; }
 html.pad #app.navwide .nav-s, html.pad #app.navwide .nav-n { min-height: var(--tap); height: auto; }
+html.pad #app.navwide .nav-pinx { width: var(--tap); height: var(--tap); }
+html.pad #app .nav-pinb { min-height: var(--tap); height: auto; }
 html.pad #app.navwide .nsub button { min-height: calc(40px / var(--fz)); height: auto; }
 html.pad #app:not(.pinned) .nav a { min-height: var(--tap); }
 /* レール開閉の丸ボタン: 見た目の 22px はそのまま、::after で実寸 44px の押し当たりを作る */
@@ -5074,8 +5254,9 @@ html.pad #app .navedge::after { inset: min(-11px, calc((22px - 44px / var(--fz))
 html.pad #app .tround .btn.rb.rb-s, html.pad #app .tround .btn.rb.rb-s.partb { width: auto !important; min-width: var(--tap) !important; flex: 0 0 auto !important; min-height: var(--tap) !important; height: auto !important; padding: 2px 4px !important; flex-direction: column; justify-content: center; gap: 2px; }
 html.pad #app .tround .btn.rb.rb-s .rbc { width: max(30px, calc(var(--tap) * .72)); height: max(30px, calc(var(--tap) * .72)); }
 html.pad #app .tround .finb { margin-left: 4px; }
-html.pad #app .topbar.onebar { grid-template-columns: minmax(210px, 244px) minmax(0, 1fr) auto auto !important; gap: 0 8px; }
-html.pad #app .topbar.onebar .tl { width: auto; max-width: 244px; }
+html.pad #app .topbar.onebar { grid-template-columns: minmax(190px, 204px) minmax(0, 1fr) auto auto !important; gap: 0 8px; }
+html.pad #app .topbar.onebar .tl { width: auto; max-width: 204px; }
+html.pad #app .pplate { height: max(44px, var(--tap)); }
 html.pad #app .topbar.onebar #tnote { min-height: var(--tap); height: auto; flex: 1 1 220px !important; min-width: 220px !important; }
 /* 横向きで通知欄に 220px 以上を残すため、タイトルは隠さず「つぎ」ボタンを 220px までに抑える */
 html.pad #app .nextb { min-height: var(--tap); height: auto; flex: 0 1 220px; width: auto; min-width: 148px; max-width: 220px; padding: 3px 10px; }
@@ -5156,9 +5337,8 @@ html.pad #main [data-fill-id="sch"] .evw { flex-wrap: wrap; row-gap: 3px; column
 html.pad #main [data-fill-id="sch"] .evw > select { flex: 0 1 190px; min-width: 150px !important; max-width: 210px; }
 html.pad #main [data-fill-id="sch"] .evw > .hstl { flex: 1 1 210px; min-width: 0; gap: 2px 8px; line-height: 1.3; }
 
-/* ---------- 組・記録: 見出し「第1組 6歳以下 8:45」を切らない／縦向きは折り返す ---------- */
-html.pad #main table.pt tr.pc th:nth-child(2) { overflow: visible; text-overflow: clip; white-space: normal; }
-html.pad #main table.pt tr.pc .hd-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; white-space: normal; line-height: 1.25; }
+/* ---------- 組・記録: 見出し「第1組 6歳以下 8:45」を1行のまま収める ---------- */
+html.pad #main table.pt tr.pc .hd-h { line-height: 1.25; }
 html.pad #main table.pt tr.ph th { white-space: normal; overflow: visible; }
 html.pad #main table.pt .jbtns { gap: 4px; }
 html.pad #main table.pt td.jd { padding-left: 4px; padding-right: 4px; }
@@ -5252,6 +5432,12 @@ html.pad.padp #main .cfil, html.pad.padp #main .crange { display: grid; grid-tem
 html.pad.padp #main .withpv:not(.over) > .pv, html.pad.padp #main .pv-side { max-height: calc(var(--vh, 1vh) * 27); }
 html.pad.padp #main .lanerow { flex-wrap: wrap; }
 }
+
+/* 横向きの iPad: 開始と参加を1枚に重ね、どの種目でもボタンの列を1段にそろえる */
+html.pad:not(.padp) #main .progbar .pkinfo { flex-direction: column !important; justify-content: center; gap: 0 !important; min-height: var(--tap); padding: 2px 11px; border-radius: 14px; background: var(--track); box-shadow: var(--well, none); box-sizing: border-box; }
+html.pad:not(.padp) #main .progbar .pk { flex-direction: row; align-items: baseline; gap: 7px; min-height: 0; padding: 0; background: none; box-shadow: none; line-height: 1.25; }
+html.pad:not(.padp) #main .progbar .pk .pkv b { font-size: 15px; } html.pad:not(.padp) #main .progbar .pk .lb i, html.pad:not(.padp) #main .progbar .pk.fx { display: none; }
+html.pad #main .kdial em, html.pad #main .kstrip .kpi em { font-size: max(var(--t12), 12px); }
 
 /* タブレットを縦に持ったときの「横向きで使います」（turn.js） */
 .turn { position: fixed; inset: 0; z-index: 2147483000; display: flex; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px; background: var(--bg); color: var(--ink); opacity: 1; animation: turnin .2s ease-out; }
@@ -5771,6 +5957,7 @@ const Core = (() => {
       name: relay ? it.memberFlash : it.name,
       club: relay ? it.teamDisp : it.club,
       cat: it.cat + (it.event !== program ? '（' + (str(it.event).split(' ')[0]) + '）' : ''),
+      why: it.status === '失格' ? str((it.e || it.r || {}).dq) : '',      // 失格の理由（入れてあれば、タイムの所に出す）
       time: it.status === '棄権' ? '' : it.flashTime
     }));
   }
@@ -6517,6 +6704,7 @@ const PART = (() => { try { return STORE.getItem(PART_KEY) || ''; } catch (e) { 
 const PARTS = [['', '1部'], ['2', '2部']];
 const partSuffix = PART ? '@' + PART : '';
 const KEY = 'swim-meet-app/state' + partSuffix, SNAP_KEY = 'swim-meet-app/snapshots' + partSuffix, META_KEY = 'swim-meet-app/meta' + partSuffix;
+let partFlip = false;      // 部を切り替えた直後だけ、札をめくる
 function switchPart(v) {
   if (PRACTICE) { toast('練習モードでは部を切り替えられません'); return; }
   try { save(); STORE.setItem(PART_KEY, v || ''); } catch (e) { /* ignore */ }
@@ -6557,7 +6745,7 @@ function load() {
   // 参加者リストは1部・2部で共通（もう一方の部が新しければ引き継ぐ）
   if (!MONITOR_MODE && !TIMER_MODE) {
     const o = otherPartState();
-    if (o && o.roster && o.roster.t > (state.roster.t || 0)) state.roster = o.roster;
+    if (o && o.roster && o.roster.t > (state.roster.t || 0) && !isPhoneDev()) state.roster = o.roster;
   }
   try { meta = Object.assign(meta, JSON.parse(lsGet(META_KEY) || '{}')); } catch (e) { /* ignore */ }
   try { ui = Object.assign(ui, (state.ui || {})); } catch (e) { /* ignore */ }
@@ -6565,7 +6753,7 @@ function load() {
   if (!TIMER_MODE && !MONITOR_MODE && !PRACTICE) {
     try {
       if (sessionStorage.getItem('swim-part-moved') === '1') {
-        sessionStorage.removeItem('swim-part-moved');
+        sessionStorage.removeItem('swim-part-moved'); partFlip = true; setTimeout(() => { partFlip = false; }, 900);
         const cur = PART ? '2部' : '1部', prev = PART ? '1部' : '2部', prevV = PART ? '' : '2';
         setTimeout(() => toast(cur + 'に切り替えました', null, 8000, { label: prev + 'に戻る', fn: () => switchPart(prevV) }), 0);
       }
@@ -6576,7 +6764,7 @@ function load() {
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const okId = v => (typeof v === 'string' || typeof v === 'number') && /^[\w-]{1,60}$/.test(String(v));
 const parseSafe = t => JSON.parse(t, (k, v) => k === '__proto__' ? undefined : v);
-const hasView = v => Object.prototype.hasOwnProperty.call(VIEWS, v);
+const hasView = v => (v === 'home' || !isPhoneDev()) && Object.prototype.hasOwnProperty.call(VIEWS, v);
 function fixShape(v, d) {
   Object.keys(d).forEach(k => {
     const a = v[k], b = d[k];
@@ -6610,6 +6798,8 @@ function migrate(s) {
   // 会場（招集の到着・モニターに映すもの）と大会記録
   if (!isObj(s.live)) s.live = {};
   if (!isObj(s.live.arr)) s.live.arr = {};
+  { const r = isObj(s.live.rec) ? s.live.rec : {}, o = {}; let n = 0; for (const k of Object.keys(r)) { if (n >= 3000) break; if ((r[k] === 'in' || r[k] === 'out') && k.length <= 160 && k !== '__proto__') { o[k] = r[k]; n++; } } s.live.rec = o; }      // 当日の受付
+  s.entries.concat(s.relays).forEach(o => { if ('dq' in o) { o.dq = C.str(o.dq).slice(0, 10); if (!o.dq) delete o.dq; } if ('abs' in o) { if (o.abs) o.abs = 1; else delete o.abs; } });
   s.live.mon = isObj(s.live.mon) ? Object.fromEntries(Object.entries(s.live.mon).filter(([, v]) => typeof v === 'string' || typeof v === 'number').map(([k, v]) => [k, typeof v === 'string' ? v.slice(0, 200) : v])) : {};
   s.records = isObj(s.records) ? Object.fromEntries(Object.entries(s.records).filter(([, v]) => isObj(v) && +v.sec > 0).map(([k, v]) => [k, { sec: +v.sec, who: C.str(v.who).slice(0, 80), club: C.str(v.club).slice(0, 80), meet: C.str(v.meet).slice(0, 120) }])) : {};
   // 参加者リスト（練習会・大会当日）を厳密にそろえる
@@ -6778,7 +6968,7 @@ function undo() {
   if (!undoStack.length || (!undoStack[undoStack.length - 1].af && finalBlocked())) return;      // 参加者リストの変更は、大会確定中でも戻せる
   const u = undoStack.pop();
   redoStack.push({ label: u.label, data: serialize(), af: u.af, pr: u.pr });
-  { const cur = serialize(), lv = state.live, pr = state.printed, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(u.data)); if (lv) state.live = lv; if (!u.pr && pr) state.printed = pr; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('元に戻す: ' + u.label, cur, true); } state.rev++;
+  { const cur = serialize(), lv = state.live, pr = state.printed, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(u.data)); if (lv) state.live = Object.assign(lv, { rec: state.live.rec }); if (!u.pr && pr) state.printed = pr; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('元に戻す: ' + u.label, cur, true); } state.rev++;
   save(); recompute(); render();
   toast('取り消しました: ' + u.label);
 }
@@ -6786,7 +6976,7 @@ function redo() {
   if (!redoStack.length || (!redoStack[redoStack.length - 1].af && finalBlocked())) return;
   const r = redoStack.pop();
   undoStack.push({ label: r.label, data: serialize(), af: r.af, pr: r.pr });
-  { const cur = serialize(), lv = state.live, pr = state.printed, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(r.data)); if (lv) state.live = lv; if (!r.pr && pr) state.printed = pr; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('やり直し: ' + r.label, cur, true); } state.rev++;
+  { const cur = serialize(), lv = state.live, pr = state.printed, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(r.data)); if (lv) state.live = Object.assign(lv, { rec: state.live.rec }); if (!r.pr && pr) state.printed = pr; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('やり直し: ' + r.label, cur, true); } state.rev++;
   save(); recompute(); render();
   toast('やり直しました: ' + r.label);
 }
@@ -6847,6 +7037,7 @@ function alertsNow() {      // 消えない「要対応」の通知
   if (saveError) a.push({ kind: 'err', msg: '保存エラー: ' + saveError, act: 'backup', label: '今すぐ書き出す' });
   const ch = D.checks || [], ne = ch.filter(c => c.level === 'error').length, nw = ch.filter(c => c.level === 'warn').length;
   if (ne || nw) a.push({ kind: ne ? 'err' : 'info', msg: (ne ? '入力エラー ' + ne + '件' : '') + (ne && nw ? '・' : '') + (nw ? '注意 ' + nw + '件' : ''), act: 'go', v: 'check', label: '確認する' });
+  { const lv = typeof dayLow === 'function' ? dayLow() : null; if (lv !== null) a.push({ kind: 'err', msg: '電池 ' + lv + '%　電源をつないでください' }); }
   if (meta.sample) a.push({ kind: 'info', msg: 'サンプル（架空の）データを表示中です', act: 'go', v: 'data', label: 'データ管理へ' });
   if (state.entries.length || state.relays.length) {
     const age = Date.now() - (meta.lastBackup || 0);
@@ -6860,6 +7051,8 @@ let lastFlash = 0;
 function noticeItem() {
   if (noteCur) return { kind: noteCur.kind === 'err' ? 'err' : 'new', msg: noteCur.msg, note: noteCur.action ? noteCur.id : null, label: noteCur.action ? noteCur.action.label : '' };
   if (saveError) return { kind: 'err', msg: '保存エラー: ' + saveError, act: 'backup', label: '今すぐ書き出す' };
+  const lv = typeof dayLow === 'function' ? dayLow() : null;
+  if (lv !== null) return { kind: 'err', msg: '電池 ' + lv + '%　電源をつないでください' };
   const ne = (D.checks || []).filter(c => c.level === 'error').length;
   if (ne > 0) return { kind: 'err', msg: '入力エラー ' + ne + '件', act: 'go', v: 'check', label: '確認' };
   try {
@@ -6879,8 +7072,9 @@ function noticeItem() {
 // 上部のお知らせ: 1行に入らないときは2行に（…で切らない）。大会名の幅合わせなどで欄の幅が変わったら測り直す
 function fitNote() {
   const slot = $('#tnote'), m = slot && slot.querySelector('.tn-msg'); if (!m) return;
-  m.title = m.textContent; m.classList.remove('two');
+  m.title = m.textContent; m.classList.remove('two', 'three');
   if (m.scrollWidth > m.clientWidth + 1) m.classList.add('two');
+  if (m.classList.contains('two') && m.scrollHeight > m.clientHeight + 1) m.classList.add('three');      // 2行でも入らなければ3行（「…」で切らない）
   if (!slot.__ro && window.ResizeObserver) { let w0 = 0; slot.__ro = new ResizeObserver(() => { const w = slot.clientWidth; if (Math.abs(w - w0) > 0.5) { w0 = w; fitNote(); } }); slot.__ro.observe(slot); }
 }
 function paintNote() {
@@ -7097,7 +7291,7 @@ Object.assign(ICON_PATHS, {
 const RB_ACT = {
   openprog: b => { const m = b.textContent.match(/No\.\s*(\d+)/); return ['program', m ? 'No.' + m[1] + ' を入力' : '記録を入力']; },
   tabletSet: ['tmSend', '計時の準備'],
-  tabletRead: ['tmRead', 'タイム読込'],
+  tabletRead: ['tmRead', 'タイム読込'], dayAdd: ['plus', '追加'], dayOpen: ['userOk', '当日の受付'], seatAll: b => b.dataset.v === '1' ? ['lock', '全種目固定'] : ['auto', '全種目自動'],
   popPrint: ['print', '印刷'], popSet: b => b.dataset.v === 'todo' ? ['sheetEye', '未印刷'] : b.dataset.v === 'all' ? ['printAll', '全部'] : ['erase', '解除'],
   printClubSum: ['print', '印刷'], printSched: ['print', '印刷'], printFlash: ['print', '印刷'], printRank: ['print', '印刷'], printAwards: ['print', '印刷'], printProg: ['print', '印刷'],
   printCert: b => /テスト|1枚/.test(b.textContent) ? ['sheetEye', '試し印刷'] : ['printAll', '全部印刷'],
@@ -7220,13 +7414,15 @@ const NAVPREF_KEY = 'swim-meet-app/navpref';
 let navPref = { side: 'left', pinned: true };
 try { navPref = Object.assign(navPref, JSON.parse(lsGet(NAVPREF_KEY) || '{}')); } catch (e) { /* ignore */ }
 if (navPref.look !== 8) { navPref.look = 8; delete navPref.theme; try { lsSet(NAVPREF_KEY, JSON.stringify(navPref)); } catch (e) { /* ignore */ } }      // 配色を作り直した最初の1回だけ、明るい配色にそろえる
-let navOpen = false;
+let navOpen = false, navOpenAt = 0;
 const isWide = () => viewW() >= 900;
-// スマホ（指で使う、短い辺が600未満の端末）と、600以下に細くした窓は、専用の画面にする（phone.js / phone.css）。メニューの「PCと同じ」で前の縮めた画面にもできる
-const isPhone = () => { if (TIMER_MODE || MONITOR_MODE || navPref.ui === 'pc') return false; if (navPref.ui === 'phone') return true; return window.matchMedia && matchMedia('(pointer: coarse)').matches ? Math.min(screen.width, screen.height) < 600 : window.innerWidth <= 600; };
+// スマホそのもの（指で使い、短い辺が600未満）。役目は計時と撮影だけなので、いつも入口（phHub）だけを出す
+const isPhoneDev = () => !TIMER_MODE && !MONITOR_MODE && !!window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+// スマホと、600以下に細くしたPCの窓は専用の画面にする（phone.js / phone.css）。細い窓のときだけ、メニューの「PCと同じ」で前の縮めた画面にもできる
+const isPhone = () => { if (TIMER_MODE || MONITOR_MODE) return false; if (isPhoneDev()) return true; if (navPref.ui === 'pc') return false; return window.matchMedia && matchMedia('(pointer: coarse)').matches ? false : window.innerWidth <= 600; };
 // iPad はキーボードを付けても指で使う。Mac の platform を名乗るので maxTouchPoints で見分ける
 const isPad = () => !TIMER_MODE && !MONITOR_MODE && !isPhone() && navPref.ui !== 'pc' && ((window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)));
-const devName = () => isPad() ? 'iPad' : isPhone() ? 'スマホ' : 'PC';
+const devName = () => isPad() ? 'iPad' : isPhoneDev() ? 'スマホ' : 'PC';
 // PCと同じ画面に切替中でも、端末がタブレットかどうかを見分ける（表示の設定・トースト用）
 const isPadDev = () => !TIMER_MODE && !MONITOR_MODE && ((window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) >= 600) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)));
 const navPinnedNow = () => navPref.pinned && isWide() && !isPhone();
@@ -7257,7 +7453,7 @@ function applyNavLayout() {
   const left = viewW() - (pinned ? (navRound() ? 52 : 76) + 8 : 0) - (pvOn ? Math.min(330, Math.max(230, viewW() * 0.22)) : 0);
   app.classList.toggle('pvslim', pvOn && left < 640);
 }
-window.addEventListener('resize', () => { if (TIMER_MODE || MONITOR_MODE || (typeof turnBusy === 'function' && turnBusy())) return; const de = document.documentElement, wasPh = de.classList.contains('phone'), wasPd = de.classList.contains('pad'), wasPp = de.classList.contains('padp'); applyFit(); fitCertPrev(); if ($('#toptitle') && !isPhone()) fitTitle($('#toptitle')); if (de.classList.contains('phone') !== wasPh || de.classList.contains('pad') !== wasPd || de.classList.contains('padp') !== wasPp || navPinnedNow() !== $('#app').classList.contains('pinned')) { const f = document.activeElement; if (f && f.closest && f.closest('#main')) f.blur(); render(); return; } /* 打ちかけの文字は、組み直す前に入れる */ applyNavLayout(); { const t = $('#top'); if (t) de.style.setProperty('--toph', t.offsetHeight + 'px'); } if (navPinnedNow()) paintNav(true); resetProgFit(); sizeFills(); fitRows(); fitProgram(); bindLenses(); schedulePreview(); });
+window.addEventListener('resize', () => { if (TIMER_MODE || MONITOR_MODE || (typeof turnBusy === 'function' && turnBusy())) return; const de = document.documentElement, wasPh = de.classList.contains('phone'), wasPd = de.classList.contains('pad'), wasPp = de.classList.contains('padp'); applyFit(); fitCertPrev(); if (de.classList.contains('phone') !== wasPh || de.classList.contains('pad') !== wasPd || de.classList.contains('padp') !== wasPp || navPinnedNow() !== $('#app').classList.contains('pinned')) { const f = document.activeElement; if (f && f.closest && f.closest('#main')) f.blur(); render(); return; } /* 打ちかけの文字は、組み直す前に入れる */ applyNavLayout(); { const t = $('#top'); if (t) de.style.setProperty('--toph', t.offsetHeight + 'px'); } if (navPinnedNow()) paintNav(true); resetProgFit(); sizeFills(); fitRows(); fitProgram(); bindLenses(); schedulePreview(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && navOpen) { navOpen = false; applyNavLayout(); } });
 
 let renderQueued = false, pvView = '';
@@ -7280,7 +7476,7 @@ function render() {
   rememberLenses();
   renderTop();
   renderNav();
-  applyNavLayout();
+  applyNavLayout(); if (typeof dayRef === 'function') dayRef();
   { const h = $('#top').offsetHeight + 'px', de = document.documentElement; if (de.style.getPropertyValue('--toph') !== h) de.style.setProperty('--toph', h); }
   LZ.clear(); lzSeq = 0;
   const fn = hasView(view) ? VIEWS[view] : VIEWS.home;
@@ -7313,7 +7509,6 @@ function render() {
   { const ov = $('#main .withpv.over'), bar = ov && ov.querySelector('.pv-main .bar'); if (bar) ov.style.setProperty('--pvtop', Math.round(rectL(bar).bottom - rectL(ov).top + 8) + 'px'); }      // 重ねる紙は、ボタンの列の下から（印刷ボタンを隠さない）
   sizeFills(); fitRows();
   fitCertPrev();
-  if ($('#toptitle') && !isPhone()) fitTitle($('#toptitle'));
   fitNote();
   alignBars($('#main'));
   fitProgram();
@@ -7346,23 +7541,23 @@ function render() {
     if (fel) { fel.focus(); if (fel.select) fel.select(); if (fel.scrollIntoView) fel.scrollIntoView({ block: 'center' }); }
   }
 }
-// プログラム・記録入力: 全組が画面に入りきれば全部、入りきらなければ1組ずつ（組のタブで切り替え）表示して、スクロールせずに入力できるようにする
+// プログラム・記録入力: レーンで絞り込み中以外は、いつも1組ずつ（組のタブで切り替え）表示して、どの種目・組でも同じ大きさで入力できるようにする
 // 名前・チームなどは省略（…）しない: 入りきらなければ文字を少し小さくし、それでも無理なら2行にする
 function fitProgCells(root) {
-  root.querySelectorAll('.pt .fit, .arr .fit').forEach(d => {
+  (root.matches && root.matches('.pt, .arr') ? root.querySelectorAll('.fit') : root.querySelectorAll('.pt .fit, .arr .fit')).forEach(d => {
     d.classList.remove('wrap'); d.style.fontSize = '';
     const cw = d.clientWidth; if (!cw || d.scrollWidth <= cw + 1) return;
-    const base = parseFloat(getComputedStyle(d).fontSize), min = base * 0.78;
+    const base = parseFloat(getComputedStyle(d).fontSize), hd = d.classList.contains('hd-h'), min = base * (hd ? 0.6 : 0.78);
     let fs = base;
     for (let i = 0; i < 4 && d.scrollWidth > cw + 1 && fs > min; i++) { fs = Math.max(min, fs * cw / d.scrollWidth * 0.98); d.style.fontSize = fs.toFixed(2) + 'px'; }
-    if (d.scrollWidth > cw + 1) d.classList.add('wrap');
+    if (!hd && d.scrollWidth > cw + 1) d.classList.add('wrap');
   });
 }
 function resetProgFit() {
   const el = document.querySelector('.heats.prog-h'), tabs = document.querySelector('.heattabs');
   if (el) {
     el.classList.remove('paged');
-    el.querySelectorAll('.pw table').forEach(t => { t.style.removeProperty('--rowx'); });
+    el.querySelectorAll('.pw table').forEach(t => { t.style.removeProperty('--rowx'); t.style.removeProperty('--rz'); });
     el.querySelectorAll('.fit').forEach(d => { d.classList.remove('wrap'); d.style.fontSize = ''; });
   }
   if (tabs) tabs.hidden = true;
@@ -7373,53 +7568,68 @@ function fitProgram() {
   if (!el) return;
   resetProgFit();
   el.querySelectorAll('.pw table').forEach(t => { t.style.zoom = ''; });
-  if (!tabs || el.classList.contains('lanef')) { fitProgCells(el); fitHeatZoom(el); return; }     // レーンで絞り込み中は全部の組を縦に並べる
-  const avail = () => (parseFloat(el.style.maxHeight) || (viewH() - rectL(el).top - window.scrollY / FITZR - 16));
-  if (el.scrollHeight <= avail() + 2) {        // 全部の組が入りそうなときだけ、名前を合わせてからもう一度見る（入らない種目では測り直しを省く）
-    fitProgCells(el);
-    if (el.scrollHeight <= avail() + 2) return;
-  }
+  if (!tabs || el.classList.contains('lanef')) { fitProgCells(el); return; }     // レーンで絞り込み中は全部の組を縦に並べる
   tabs.hidden = false;
   el.classList.add('paged');
-  fitProgCells(el.querySelector('.pw.cur') || el);     // 1組ずつにすると幅が広がるので、その幅で合わせる
   if (el.style.maxHeight) el.style.maxHeight = Math.max(240, Math.floor(viewH() - (rectL(el).top + window.scrollY / FITZR) - 10)) + 'px';   // 画面下10pxまで使う
   fitHeatZoom(el);
 }
-// 1組を1画面に（8レーンでもスクロールなし）: 表をまるごと同じ割合で縮める（文字も枠もボタンも一緒に縮むので、切れたり…になったりしない）。読みやすさのため 0.5 倍まで
+// リレーの行: 行の高さを変えずに、チーム名と泳者4人が収まるように中身だけを縮める（表の全行で同じ倍率）
+function fitRelayRows(t) {
+  if (!t || !t.classList.contains('prel')) return;
+  const fits = [...t.querySelectorAll('.rfit')];
+  if (!fits.length || getComputedStyle(fits[0]).position !== 'absolute') { t.style.removeProperty('--rz'); return; }
+  const ok = () => fits.every(f => [...f.children].reduce((a, c) => a + c.offsetHeight, 0) + 8 <= f.clientHeight && ![...f.querySelectorAll('.one, .mg, .mg > b')].some(d => d.scrollWidth > d.clientWidth + 1));
+  for (let z = 1; ; z = Math.max(0.6, +(z - 0.07).toFixed(2))) {
+    if (z < 1) t.style.setProperty('--rz', String(z)); else t.style.removeProperty('--rz');
+    if (ok() || z <= 0.6) break;
+  }
+}
+// 1組を1画面に（8レーンでもスクロールなし）: 倍率と行の高さは使える高さ・幅・行数・種類だけで決め、文字の長さでは変えない
 const HEATZ = new Map();     // 前に合わせた倍率と行の余白（同じ組・同じ場所なら測り直さない。判定やタイムのたびに何度も測ると、弱いパソコンで重い）
 function fitHeatZoom(el) {
   const avail = parseFloat(el.style.maxHeight);
-  if (!avail || el.classList.contains('lanef')) return;
-  const paged = el.classList.contains('paged');
-  const tables = [...el.querySelectorAll(paged ? '.pw.cur table' : '.pw table')];
-  if (!tables.length) return;
+  const t0 = el.querySelector('.pw.cur table'), tables = t0 ? [t0] : [];
+  if (!t0) return;
+  if (!avail) { if (t0.classList.contains('prel')) t0.style.setProperty('--rowx', '28px'); fitProgCells(t0); fitRelayRows(t0); return; }      // 背の低い窓はページごと送る: リレーの行を高くして、字を小さくしすぎない
+  const fitText = rowx => {
+    const r0 = rowx;
+    fitProgCells(t0); fitRelayRows(t0);
+    for (let i = 0; i < 3 && el.scrollHeight > avail + 1 && rowx > 0; i++) {
+      rowx--;
+      if (rowx > 0) t0.style.setProperty('--rowx', rowx + 'px'); else t0.style.removeProperty('--rowx');
+    }
+    if (el.scrollHeight > avail + 1 && rowx > 0) { rowx = 0; t0.style.removeProperty('--rowx'); }
+    if (rowx !== r0) fitRelayRows(t0);
+  };
   let s = 1;
-  const key = paged && !tables[0].querySelector('.prev.bad') ? [ui.prog, Math.round(avail), el.clientWidth, FITZR, document.fonts ? document.fonts.status : '', tables[0].rows.length, [...tables[0].querySelectorAll('.nm, .mt')].map(d => d.textContent).join()].join('|') : '';
+  const key = !t0.querySelector('.prev.bad') ? [ui.prog, Math.round(avail), el.clientWidth, FITZR, document.fonts ? document.fonts.status : '', tables[0].rows.length, tables[0].className].join('|') : '';
   const had = key && HEATZ.get(key);
   if (had) {
     tables.forEach(t => {
       t.style.zoom = had.z === '1' ? '' : had.z;
       if (had.x > 0) t.style.setProperty('--rowx', had.x + 'px'); else t.style.removeProperty('--rowx');
     });
+    fitText(had.x);
     if (el.scrollHeight <= avail + 1) { el.classList.toggle('zoomed', +had.z < 1); return; }
-    tables.forEach(t => { t.style.zoom = ''; t.style.removeProperty('--rowx'); });
+    tables.forEach(t => { t.style.zoom = ''; t.style.removeProperty('--rowx'); t.style.removeProperty('--rz'); t.querySelectorAll('.fit').forEach(d => { d.classList.remove('wrap'); d.style.fontSize = ''; }); });
   }
   for (let i = 0; i < 5 && el.scrollHeight > avail + 1 && s > 0.5; i++) { s = Math.max(0.5, s * (avail - 2) / el.scrollHeight); tables.forEach(t => { t.style.zoom = s.toFixed(3); }); }
-  // 場所が余っているときは大きくする（1.25倍まで。1組の表だけ。はみ出したら少しずつ戻す）
-  if (s === 1 && paged) {
-    let up = Math.min(1.25, (avail - 4) / el.scrollHeight);
+  // 場所が余っているときは大きくする（1.25倍まで。1組の表だけ。幅も足りる範囲で、はみ出したら少しずつ戻す）
+  if (s === 1) {
+    let up = Math.min(1.25, (avail - 4) / el.scrollHeight, el.clientWidth / 800);
     for (let i = 0; i < 4 && up > 1.03; i++) {
       tables.forEach(t => { t.style.zoom = up.toFixed(3); });
-      if (el.scrollHeight <= avail + 1 && !tables.some(t => t.scrollWidth > t.clientWidth + 1 || [...t.querySelectorAll('.nm .one, .mt .one, .jbtns, .mgrid .mg, .mg > b')].some(d => d.scrollWidth > d.clientWidth + 1))) break;
+      if (el.scrollHeight <= avail + 1 && !tables.some(t => t.scrollWidth > t.clientWidth + 1 || [...t.querySelectorAll('.jbtns')].some(d => d.scrollWidth > d.clientWidth + 1))) break;
       up -= 0.07; tables.forEach(t => { t.style.zoom = ''; });
     }
   }
   // まだ下に空きがあれば、各レーン行の高さを広げて画面の下まで使う
   let rowx = 0;
-  if (paged && s >= 1) {
-    const t0 = tables[0], z = parseFloat(t0.style.zoom) || 1, free = avail - el.scrollHeight, n = t0.tBodies[0] ? t0.tBodies[0].rows.length : 0;
+  if (s >= 1) {
+    const z = parseFloat(t0.style.zoom) || 1, free = avail - el.scrollHeight, n = t0.tBodies[0] ? t0.tBodies[0].rows.length : 0;
     if (free > 6 && n > 0) {
-      rowx = Math.min(34, Math.floor(free / z / n));
+      rowx = Math.min(56, Math.floor(free / z / n));
       if (rowx > 0) {
         t0.style.setProperty('--rowx', rowx + 'px');
         for (let i = 0; i < 3 && el.scrollHeight > avail + 1 && rowx > 0; i++) {
@@ -7430,11 +7640,11 @@ function fitHeatZoom(el) {
       }
     }
   }
+  const rowx0 = rowx;
+  fitText(rowx);
   el.classList.toggle('zoomed', s < 1);
-  if (key) { if (HEATZ.size > 80) HEATZ.clear(); HEATZ.set(key, { z: tables[0].style.zoom || '1', x: rowx }); }
+  if (key && el.scrollHeight <= avail + 1) { if (HEATZ.size > 80) HEATZ.clear(); HEATZ.set(key, { z: tables[0].style.zoom || '1', x: rowx0 }); }
 }
-// 各画面の名前と説明は上部のバーに出す（画面の中はその分だけ広く使う）
-// 上部の画面名: 長い名前（プログラム作成・記録入力 など）は、切らずに文字を少し小さくして全部見せる
 // 入力欄の並び（.fields）: 選んだ文字や項目名が欄に入りきらないときは、その欄だけ横に2マス分（それでも足りなければ1行全部）使う
 function fitFields(root) {
   const cx = document.createElement('canvas').getContext('2d');
@@ -7472,28 +7682,12 @@ function fitSelects(root) {
     while (inp.scrollWidth > inp.clientWidth + 1 && f > base * 0.6) { f = Math.max(base * 0.6, f - 1); inp.style.fontSize = f.toFixed(1) + 'px'; }
   });
 }
-function fitTitle(t) {
-  // 1px 未満のはみ出しも見る（scrollWidth は整数に丸まるので、文字の本当の幅で比べる）
-  const over = () => { const rg = document.createRange(); rg.selectNodeContents(t); return t.scrollWidth > t.clientWidth || rg.getBoundingClientRect().right > t.getBoundingClientRect().right + 0.1; };
-  if (t.classList.contains('two')) { t.textContent = t.textContent; t.classList.remove('two'); }
-  t.style.fontSize = ''; t.style.whiteSpace = 'nowrap';
-  let fs = parseFloat(getComputedStyle(t).fontSize) || 16;
-  for (let i = 0; i < 4 && over() && fs > 14; i++) { fs -= 1; t.style.fontSize = fs + 'px'; }
-  t.classList.remove('two');
-  if (over()) {   // まだ入らなければ2行に（「・」か、漢字とかなの切れ目で分ける。切らない）
-    const txt = t.textContent;
-    if (/・/.test(txt)) { const [a, ...b] = txt.split('・'); t.innerHTML = esc(a) + '・<br>' + esc(b.join('・')); }
-    else { const m = txt.match(/^([一-龥々]+)([ァ-ヶーぁ-ん].*)$/) || txt.match(/^([ァ-ヶー]+)([一-龥々].*)$/) || txt.match(/^(リレー)(エントリー)$/); if (m) t.innerHTML = esc(m[1]) + '<br>' + esc(m[2]); }      // 「本部ボー／ド」のような切れ方をしない（Safari は言葉の切れ目で折らない）
-    t.classList.add('two'); t.style.whiteSpace = 'nowrap'; t.style.fontSize = ''; for (let i = 0, f = parseFloat(getComputedStyle(t).fontSize) || 13; i < 3 && t.scrollWidth > t.clientWidth && f * FITZ > 11.5; i++) { f -= .7; t.style.fontSize = f + 'px'; } if (t.scrollWidth > t.clientWidth) t.style.whiteSpace = 'normal';
-  }
-}
 function liftHeading() {
   const h = document.querySelector('#main h1.view'), t = $('#toptitle'), d = $('#topdesc');
   if (!h) { if (d) d.textContent = ''; return; }
   const lead = h.nextElementSibling && h.nextElementSibling.classList.contains('lead') ? h.nextElementSibling : (h.parentElement.querySelector(':scope > .lead'));
-  if (t && !isPhone()) { t.textContent = h.textContent; fitTitle(t); }
+  if (t && !isPhone()) t.textContent = h.textContent;
   if (d) d.textContent = '';
-  if (t) t.title = lead ? lead.textContent : '';
   const box = h.parentElement;
   h.remove(); if (lead) lead.remove();
   if (box && box !== $('#main') && box.matches('.vhead > div') && !box.children.length && !box.textContent.trim()) box.remove();
@@ -7979,7 +8173,7 @@ function renderTop() {
   top.classList.toggle('onebar', pinned);
   top.innerHTML =
     '<div class="tl">' + menuBtn +
-    '<div class="brand" title="' + esc(state.settings.meetName || '') + '"><img class="logo" src="' + APP_ICON + '" alt=""><em class="ptag ' + (PART ? 'p2' : 'p1') + '">' + (PART ? '2部' : '1部') + '</em><div class="brand-t"><small>' + esc(state.settings.meetName || 'スイム大会運営ボード') + '</small><strong id="toptitle">' + esc(cur ? cur[1] : '') + '</strong></div></div></div>' +
+    '<div class="brand" title="' + esc(state.settings.meetName || '') + '"><img class="logo" src="' + APP_ICON + '" alt=""><strong class="pplate' + (partFlip ? ' flip' : '') + '" aria-label="いま' + (PART ? '2部' : '1部') + '"><b>' + (PART ? '2' : '1') + '</b><i>部</i></strong><h1 id="toptitle" class="sronly">' + esc(cur ? cur[1] : '') + '</h1></div></div>' +
     (pinned ? '' : quickBar()) +
     '<div class="tr"><div class="chips">' +
     topRound() +
@@ -8009,7 +8203,7 @@ function quickBar() {
 // 表示の設定（ドロワーとダイアログで共通）
 function viewPrefsHtml(pfx) {
   pfx = pfx || '';
-  const wide = isWide(), th = navPref.theme || 'light', fit = navPref.fit || 'auto', pinned = !!navPref.pinned;
+  const th = navPref.theme || 'light', fit = navPref.fit || 'auto', pinned = !!navPref.pinned;
   const row = (cls, label, id, items, cur, act, title) =>
     '<div class="vprow' + (cls ? ' ' + cls : '') + '"' + (title ? ' title="' + esc(title) + '"' : '') + '><span class="vpl">' + label + '</span>' +
     '<div class="seg h mini' + (cls === 'nside' ? ' nside' : '') + '" data-seg-id="' + pfx + id + '"><span class="lens" aria-hidden="true"></span>' +
@@ -8017,12 +8211,12 @@ function viewPrefsHtml(pfx) {
     '</div></div>';
   const full = document.documentElement.requestFullscreen ? row('nfull', '画面', 'navfull', [['0', 'ふつう'], ['1', '全画面', false, 'ブラウザの枠を消して広く使います（F11 と同じ）']], document.fullscreenElement ? '1' : '0', 'navFull') : '';
   const pad = isPad(), padDev = pad || isPadDev();
-  const uiRow = navPref.ui === 'pc' || pad ? row('nui', '画面の形', 'navui', [['auto', padDev ? 'iPad用' : 'スマホ用'], ['pc', 'PCと同じ']], navPref.ui === 'pc' ? 'pc' : 'auto', 'uiMode') : '';
+  const uiRow = navPref.ui === 'pc' || pad ? row('nui', '画面の形', 'navui', [['auto', padDev ? 'iPad用' : '細い窓用'], ['pc', 'PCと同じ']], navPref.ui === 'pc' ? 'pc' : 'auto', 'uiMode') : '';
   return '<div class="navprefs">' + uiRow + full +
     row('navtheme', '配色', 'navtheme', [['light', '明るい'], ['dark', '暗い'], ['auto', '端末に合わせる']], th, 'navTheme') +
     '<div class="vprow"><span class="vpl">背景</span><button type="button" class="btn sm" data-act="bgOpen" data-bg-name>' + esc(bgName()) + '</button></div>' +
     row('nside', '位置', 'navside', [['left', '左', false, '画面一覧を左に表示'], ['right', '右', false, '画面一覧を右に表示']], navPref.side === 'right' ? 'right' : 'left', 'navSide') +
-    row('navpin', '一覧', 'navpin', [['0', '閉じておく'], ['1', '丸い列', !wide, '丸いアイコンの列をいつも表示'], ['2', '名前つき', !wide, 'アイコンの下に名前も表示']], pinned && wide ? (navRound() ? '1' : '2') : '0', 'navPin') +
+    row('navpin', '一覧', 'navpin', [['0', '閉じておく'], ['1', '丸い列', false, '丸いアイコンの列をいつも表示'], ['2', '名前つき', false, 'アイコンの下に名前も表示']], pinned && isWide() ? (navRound() ? '1' : '2') : '0', 'navPin') +
     row('navmo', '動き', 'navmo', [['on', 'なめらか'], ['off', 'なし']], motionOn() ? 'on' : 'off', 'navMotion') +
     row('navfit', '大きさ', 'navfit', [['auto', '自動'], ['small', '小'], ['large', '大'], ['off', '等倍']], fit, 'navFit', '画面に合わせて全体を自動で拡大・縮小します（どのPCでも同じ並び）') +
     '</div>';
@@ -8039,7 +8233,7 @@ function renderNav() {
       '<a href="#' + v + '" draggable="false" class="' + (view === v ? 'on' : '') + '" data-seg data-act="go" data-v="' + v + '" data-tip="' + esc(PAGE_TIPS[v] || '') + '" data-tip-title="' + esc(label) + '"' + (view === v ? ' aria-current="page"' : '') + '>' + icon(v) +
       '<span class="lb">' + label + '</span><span class="sb">' + esc(QLABEL[v] || label) + '</span>' + (v === 'check' && ne ? '<span class="badge">' + ne + '</span>' : '') + '</a>').join('') + '</div>').join('');
   $('#nav').innerHTML =
-    (pinned ? '' : '<div class="navhead"><b>画面の切り替え</b><button class="iconbtn sm" data-act="closeNav" aria-label="閉じる" title="閉じる">' + icon('close') + '</button></div>') +
+    (pinned ? '' : '<div class="navhead"><button type="button" class="nav-pinb" data-act="navPin" data-v="' + (navRound() ? '1' : '2') + '">' + icon('pin') + '<span>サイドに固定</span></button><button class="iconbtn sm" data-act="closeNav" aria-label="閉じる" title="閉じる">' + icon('close') + '</button></div>') +
     '<div class="seg v" data-seg-id="nav"><span class="lens" aria-hidden="true"></span>' + links + '</div>' +
     (pinned
       ? '<div class="navsep" aria-hidden="true"></div><button type="button" class="nav-vp" data-act="viewPrefs" title="表示の設定" aria-label="表示の設定">' + icon('display') + '<span>表示</span></button>'
@@ -8183,9 +8377,10 @@ function homeBoard() {
     kpi('いま', P.finished ? '全種目 終了' : cur ? 'No.' + cur.r.no : '—', cur && !P.finished ? esc(cur.r.name) + '・' + C.fmtClock(cur.r.start) : '', 'now') +
     kpi('次の種目', P.next ? 'No.' + P.next.r.no : '—', P.next ? esc(P.next.r.name) + '・' + C.fmtClock(P.next.r.start) : '') +
     kpi('予定との差', P.finished ? '終了' : dl ? '<span class="pill ' + dl.cls + '">' + dl.t + '</span>' : '<span class="pill ok">予定どおり</span>', '') +
-    kpi('進行', fin + ' / ' + ev.length + '<em> 種目</em>', '<i class="prog"><i style="width:' + (ev.length ? Math.round(fin / ev.length * 100) : 0) + '%"></i></i>') +
+    dialKpi(P, fin, ev.length) +
     kpi('競技終了予定', D.sched.end !== null ? C.fmtClock(D.sched.end) : '—', '開始 ' + esc(S.schedule.start)) +
-    kpi('申込者', d.applicants + '<em> 名</em>', '定員 ' + d.capacity + '・目標 ' + d.target + '（' + (d.diffTarget > 0 ? '+' : '') + d.diffTarget + '）') +
+    (n => n.in + n.out ? '<button type="button" class="kpi kday" data-act="dayOpen" title="当日の受付"><span>受付</span><b>' + n.in + '<em> / ' + (n.in + n.out + n.yet) + ' 名</em></b><small>欠席 ' + n.out + '・まだ ' + n.yet + '</small></button>' :
+    kpi('申込者', d.applicants + '<em> 名</em>', '定員 ' + d.capacity + '・目標 ' + d.target + '（' + (d.diffTarget > 0 ? '+' : '') + d.diffTarget + '）'))(dayCount(dayPeople())) +
     (j => '<button type="button" class="kpi kjudge" data-act="judgeShow" title="棄権・失格・対象外の数（押すと1部・2部・合算）"><span>判定（' + (PART ? '2部' : '1部') + '）</span><b class="jrow"><i class="jq">棄権<em>' + (j.ind['棄権'] + j.rel['棄権']) + '</em></i><i class="jq">失格<em>' + (j.ind['失格'] + j.rel['失格']) + '</em></i><i class="jq">対象外<em>' + (j.ind['対象外'] + j.rel['対象外']) + '</em></i></b><small>押すと 1部・2部・合算</small></button>')(judgeCountsOf(D.ind, D.rel)) +
     '</div>';
   const ready = P.started && !bad.length ? '' : '<div class="card rstrip"><b>開催前の確認</b>' + (bad.length ? '<span class="pill warn">要確認 ' + bad.length + '</span>' : '<span class="pill ok">準備OK</span>') +
@@ -8295,7 +8490,7 @@ const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-
 function navPinnedHtml() {
   const links = NAV.map(([h, items], gi) => (gi ? '<div class="navsep" aria-hidden="true"></div>' : '') + '<div class="navgrp">' + items.map(([v, label]) =>
     '<a href="#' + v + '" draggable="false" data-seg data-act="go" data-v="' + v + '" data-tip="' + esc(PAGE_TIPS[v] || '') + '" data-tip-title="' + esc(label) + '">' + icon(v) + '<span class="lb">' + esc(label.replace(/（.*/, '')) + '</span><span class="sb">' + esc(QLABEL[v] || label) + '</span><span class="badge" hidden></span></a>' + (v === 'program' ? '<div class="nsub" id="nsub"></div>' : '')).join('') + '</div>').join('');
-  return '<button type="button" class="navedge" data-act="toggleNav">' + CHEV + '</button><div class="navin"><button type="button" class="nav-s" data-act="find">' + icon('search') + '<span>検索</span><kbd>Ctrl K</kbd></button>' +
+  return '<button type="button" class="navedge" data-act="toggleNav">' + CHEV + '</button><div class="navin"><div class="nav-top"><button type="button" class="nav-s" data-act="find">' + icon('search') + '<span>検索</span><kbd>Ctrl K</kbd></button><button type="button" class="nav-pinx" data-act="navPin" data-v="0" aria-pressed="true" title="サイドの固定をはずす" aria-label="サイドの固定をはずす">' + icon('pin') + '</button></div>' +
     '<div class="seg v" data-seg-id="nav"><span class="lens" aria-hidden="true"></span><i class="nav-on" aria-hidden="true"></i><i class="nav-hv" aria-hidden="true"></i>' + links + '</div>' +
     '<div class="navsep" aria-hidden="true"></div><button type="button" class="nav-n" data-act="navNight" role="switch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><span>夜の配色</span><i class="sw" aria-hidden="true"></i></button>' +
     '<button type="button" class="nav-vp" data-act="viewPrefs" data-tip="表示の設定" data-tip-title="表示の設定" aria-label="表示の設定">' + icon('display') + '<span>表示</span></button></div>';
@@ -8312,6 +8507,31 @@ function navFix(nav) {
   if (on.dataset.y === String(a.offsetTop) && on.dataset.h === String(a.offsetHeight)) return;
   on.style.transition = 'none'; navPlace(on, a); void on.offsetWidth; on.style.transition = '';
 }
+// 印を流す: 先の端は速く、あとの端は遅れて着く。3枚（先・あと・あいだ）の位置と伸びだけを動かすので、描き直しが起きない
+let navFl = null;
+const flEase = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+function navFlow(on, a) {
+  if (!a) return;
+  if (navFl) { navFl(); navFl = null; }
+  const y0 = +on.dataset.y, h0 = +on.dataset.h, y1 = a.offsetTop, h1 = a.offsetHeight;
+  if (!motionOn() || !on.animate || !(h0 > 0) || !h1 || Math.abs(y1 - y0) < 2 || Math.abs(h1 - h0) > 6 || on.style.opacity === '0') { navPlace(on, a); return; }
+  const cs = getComputedStyle(on), w = parseFloat(cs.width), x = parseFloat(cs.left) || 0, seg = on.parentElement, down = y1 > y0, N = 16, A = [], B = [], M = [];
+  for (let i = 0; i <= N; i++) { const t = i / N, lead = y0 + (y1 - y0) * flEase(t / .5), tail = y0 + (y1 - y0) * flEase((t - .22) / .78), top = Math.min(lead, tail), len = Math.abs(lead - tail); A.push({ transform: 'translate(0,' + lead.toFixed(2) + 'px)' }); B.push({ transform: 'translate(0,' + tail.toFixed(2) + 'px)' }); M.push({ transform: 'translate(0,' + (top + h1 / 2).toFixed(2) + 'px) scale(1,' + Math.max(.001, len / 100).toFixed(4) + ')' }); }
+  const mk = (c, h) => { const e = document.createElement('i'); e.className = 'lq' + c; e.setAttribute('aria-hidden', 'true'); Object.assign(e.style, { left: x + 'px', width: w + 'px', height: h + 'px', borderRadius: cs.borderRadius }); return e; };
+  const p = [mk(' md', 100), mk('', h1), mk('', h1)], o = { duration: Math.min(420, 260 + Math.abs(y1 - y0) * .35), easing: 'linear', fill: 'forwards' };
+  navPlace(on, a); on.classList.add('flow'); seg.append(...p);
+  const L = [p[0].animate(M, o), p[1].animate(B, o), p[2].animate(A, o)]; let gone = false;
+  { const z = [...seg.querySelectorAll('a')].find(e => e !== a && !e.classList.contains('on')), c = z && getComputedStyle(z).color; if (c) L.push(a.animate([{ color: c }, { color: c, offset: .3 }, { color: '#fff', offset: .42 }, { color: '#fff' }], { duration: o.duration })); }      // 行き先の絵は、印が届いてから白くなる
+  const end = () => { if (gone) return; gone = true; clearTimeout(fb); L.forEach(z => { try { z.cancel(); } catch (e) { /* 終わった */ } }); p.forEach(e => e.remove()); on.style.transition = 'none'; on.classList.remove('flow'); void on.offsetWidth; on.style.transition = ''; if (navFl === end) navFl = null; };
+  const fb = setTimeout(end, o.duration + 160); L[2].onfinish = end; navFl = end;
+}
+// 進み具合の目盛り: 40の目盛りを、済んだ組の割合だけ浮かせる。画面を開いたとき・進んだときに、光が追いかける
+let dialAt = null;
+function dialKpi(P, fin, n) {
+  const T = P.rows.reduce((t, x) => t + (x.n || 0), 0), d = P.rows.reduce((t, x) => t + (x.done || 0), 0), r = T ? d / T : 0, N = 40, on = Math.round(r * N), pc = d && d < T ? Math.min(99, Math.max(1, Math.round(r * 100))) : Math.round(r * 100);
+  const go = dialAt === null || dialAt.v !== view || dialAt.on !== on; dialAt = { v: view, on };
+  return '<div class="kpi kdial" title="記録が入った割合"><span class="dial' + (go ? ' go' : '') + '"><svg viewBox="0 0 66 66" aria-hidden="true">' + Array.from({ length: N }, (_, i) => '<rect x="31.6" y="1.4" width="2.8" height="7" rx="1.4" transform="rotate(' + (-135 + 270 * i / (N - 1)).toFixed(2) + ' 33 33)" class="' + (i < on ? 'dn' : i === on && r < 1 ? 'nw' : '') + '"' + (i <= on ? ' style="--i:' + i + '"' : ' style="animation:none"') + '/>').join('') + '</svg><b>' + pc + '<small>%</small></b></span><span class="kd-t"><span>進行</span><b>' + fin + ' / ' + n + '<em> 種目</em></b></span></div>';
+}
 function paintNav(still) {
   const nav = $('#nav'), on = nav.querySelector('.nav-on'); if (!on) return; navWatch(nav);
   const ne = (D.checks || []).filter(c => c.level === 'error').length; let cur = null;
@@ -8320,7 +8540,7 @@ function paintNav(still) {
   nav.querySelector('.nav-n').setAttribute('aria-checked', document.documentElement.dataset.theme === 'dark');
   if (navWide) { let h = ''; try { const P = meetProgress(), L = P.rows.filter(x => x.state !== 'empty'), i = P.cur ? L.indexOf(P.cur) : L.length; h = L.slice(Math.max(0, i - 1), Math.max(0, i - 1) + 3).map(x => '<button type="button" data-act="openprog" data-p="' + esc(x.r.name) + '" class="' + (x === P.cur ? 'cur' : x.state) + '"><i></i><span>No.' + x.r.no + ' ' + esc(x.r.name) + '</span></button>').join(''); } catch (er) { h = ''; } const s = $('#nsub'); if (s && s.innerHTML !== h) s.innerHTML = h; }
   const inb = nav.querySelector('.navin'); nav.classList.toggle('ovf', inb.scrollHeight > inb.clientHeight + 1);      // 一覧が収まらないときだけ、なぞりを上下の送りに使う
-  if (still) { on.style.transition = 'none'; navPlace(on, cur); void on.offsetWidth; on.style.transition = ''; } else navPlace(on, cur);
+  if (still) { on.style.transition = 'none'; navPlace(on, cur); void on.offsetWidth; on.style.transition = ''; } else navFlow(on, cur);
   on.style.opacity = cur ? '' : '0';
 }
 function setNavWide(v) {
@@ -8681,25 +8901,24 @@ VIEWS.program = () => {
     '<div class="bar progbar' + (ui.progArrange ? ' arr' : '') + '"><button class="btn" data-act="progStep" data-d="-1" ' + (idx <= 0 ? 'disabled' : '') + ' aria-label="前の種目">' + '←' + '</button>' +
     sel('ui:prog', ui.prog, opts.map(n => { const s = D.sched.rows.find(r => r.name === n); const its = D.ind.concat(D.rel).filter(it => it.program === n && it.event); const dn = its.filter(it => it.status !== '未入力').length; return [n, (isCombProg(n) ? '［合同］' : '') + (s ? 'No.' + s.no + ' ' : '') + n + (its.length ? (dn === its.length ? '　✓' : dn ? '　' + dn + '/' + its.length : '') : '　（なし）')]; }), 'class="progsel" aria-label="種目"') +
     '<button class="btn" data-act="progStep" data-d="1" ' + (idx >= opts.length - 1 ? 'disabled' : '') + ' aria-label="次の種目">' + '→' + '</button>' +
-    (ui.prog ? '<span class="pkinfo">' + (p.sch ? '<span class="pk" title="この種目の開始予定時刻"><small class="lb">開始時刻</small><span class="pkv"><b>' + (p.sch.start !== null ? C.fmtClock(p.sch.start) : '—') + '</b></span></span>' : '<span class="pk ng"><small class="lb">開始時刻</small><span class="pkv"><b>未登録</b></span></span>') +
-        '<span class="pk" title="' + (p.relay ? 'この種目の参加チーム数' : 'この種目の参加人数') + '"><small class="lb">' + (p.relay ? '参加チーム' : '参加人数') + '</small><span class="pkv"><b>' + p.items.length + '</b><small>' + (p.relay ? 'チーム' : '名') + '</small></span></span>' + (p.items.some(it => it.seatFixed) ? '<span class="pk fx" title="「組・レーンを入れ替え」で手で並べた位置を使っています"><small class="lb">組・レーン</small><span class="pkv"><b class="sm">手で調整</b></span></span>' : '') + '</span>' +
+    (ui.prog ? '<span class="pkinfo">' + (p.sch ? '<span class="pk" title="この種目の開始予定時刻"><small class="lb">開始<i>時刻</i></small><span class="pkv"><b>' + (p.sch.start !== null ? C.fmtClock(p.sch.start) : '—') + '</b></span></span>' : '<span class="pk ng"><small class="lb">開始<i>時刻</i></small><span class="pkv"><b>未登録</b></span></span>') +
+        '<span class="pk" title="' + (p.relay ? 'この種目の参加チーム数' : 'この種目の参加人数') + '"><small class="lb">参加<i>' + (p.relay ? 'チーム' : '人数') + '</i></small><span class="pkv"><b>' + p.items.length + '</b><small>' + (p.relay ? 'チーム' : '名') + '</small></span></span>' + (!state.settings.locked && p.items.some(it => it.seatFixed) ? '<span class="pk fx" title="「組・レーンを入れ替え」で手で並べた位置を使っています"><small class="lb">組・レーン</small><span class="pkv"><b class="sm">' + (p.items.every(it => it.seatFixed) ? '固定' : '手で調整') + '</b></span></span>' : '') + '</span>' +
       '<span class="pill ' + (allDone ? 'ok' : 'info') + '">入力 ' + p.done + ' / ' + p.items.length + '</span>' : '') +
-    '<span class="grow"></span>' + (ui.progArrange && ui.prog && p.items.length ? arrTools(p) : (p.items.some(it => it.status === '対象外') ? '<button class="btn" data-act="clearOut" data-all="0">この種目の対象外を解除</button>' : '')) +
-    (ui.prog && p.items.length ? (ui.progArrange ? '<button class="btn primary" data-act="progArrange">入れ替えを終える</button>' : '<button class="btn tinted" data-act="progArrange">組・レーンを入れ替え</button>') : '') + (ui.prog && p.items.length && !ui.progArrange ? '<button class="btn" data-act="tabletSet" title="組分けをスマホへ送る（計時の準備）">計時の準備</button><button class="btn" data-act="tabletRead" title="スマホで計ったタイムをQRで読み込む">タイム読込</button><button class="btn" data-act="printProg" data-all="0">この種目を印刷</button>' : '') + '</div>' +
+    '<span class="grow"></span>' + (ui.progArrange && ui.prog && p.items.length ? arrTools(p) + '<button class="btn" data-act="seatAll" data-v="1"' + (isFinal() ? ' disabled' : '') + '>全種目を固定</button><button class="btn" data-act="seatAll" data-v="0"' + (isLocked() ? ' disabled' : '') + '>全種目を自動に戻す</button>' : (p.items.some(it => it.status === '対象外') ? '<button class="btn" data-act="clearOut" data-all="0">この種目の対象外を解除</button>' : '')) +
+    (ui.prog && p.items.length ? (ui.progArrange ? '<button class="btn primary" data-act="progArrange">入れ替えを終える</button>' : '<button class="btn tinted" data-act="progArrange">組・レーンを入れ替え</button>') : '') + (ui.prog && !ui.progArrange ? '<button class="btn" data-act="dayAdd"' + (isFinal() ? ' disabled' : '') + ' title="空いているレーンに' + (p.relay ? 'チーム' : '選手') + 'を入れる">追加</button>' : '') + (ui.prog && p.items.length && !ui.progArrange ? '<button class="btn" data-act="tabletSet" title="組分けをスマホへ送る（計時の準備）">計時の準備</button><button class="btn" data-act="tabletRead" title="スマホで計ったタイムをQRで読み込む">タイム読込</button><button class="btn" data-act="printProg" data-all="0">この種目を印刷</button>' : '') + '</div>' +
     (ui.prog && p.items.length ? '<div class="prog" style="margin:-4px 0 10px"><i style="width:' + pct + '%"></i></div>' : '') +
-    (progJustDone(ui.prog, allDone) ? (setTimeout(() => toast('「' + ui.prog + '」の記録入力が終わりました', null, 10000, idx < opts.length - 1 ? { label: '次の種目へ', fn: () => ACTIONS.progStep({ dataset: { d: '1' } }) } : null), 0), '') : '') +
-    (false ? '<div class="notice ok"><span class="grow">この種目の記録入力が終わりました。</span><button class="btn sm" data-act="printFlash1" data-p="' + esc(ui.prog) + '">速報を印刷</button>' + (idx < opts.length - 1 ? '<button class="btn sm primary" data-act="progStep" data-d="1">次の種目へ →</button>' : '') + '</div>' : '') +
+    (progJustDone(ui.prog, allDone) ? (setTimeout(() => toast('「' + ui.prog + '」入力完了', null, 10000, idx < opts.length - 1 ? { label: '次の種目へ', fn: () => ACTIONS.progStep({ dataset: { d: '1' } }) } : null), 0), '') : '') +
     (ui.progArrange && ui.prog && p.items.length ? laneBar + arrangePanel(p, lanes) : flAll ? laneBar + laneAllTable(fl) :
-    '<div class="lhrow' + (p.heats.length > 8 ? ' many' : '') + '">' + (p.heats.length > 1 ? heatStrip(p, curHeat) : '') + laneBar + '</div>' +
+    '<div class="lhrow' + (p.heats.length > 8 ? ' many' : '') + '">' + (p.heats.length ? heatStrip(p, curHeat) : '') + laneBar + '</div>' +
     (!ui.prog ? '<div class="card empty">種目がありません。大会設定で種目を登録してください。</div>' :
       (p.items.length ? '<div class="heats prog-h fill' + (fl ? ' lanef' : '') + '" data-fill-id="prog">' + p.heats.map(h => {
         const byLane = new Map(h.items.map(it => [it.lane, it]));
         const noLane = h.items.filter(it => !it.lane);
         const stIts = h.items.filter(it => it.status), hDone = stIts.length && stIts.every(it => it.status !== '未入力');
         return '<div class="tablewrap pw' + (h.heat === curHeat ? ' cur' : '') + '" data-heat="' + h.heat + '"><table class="t pt' + (p.relay ? ' prel' : '') + '"><colgroup><col class="c-ln"><col><col class="c-mt"><col class="c-tm"><col class="c-jd"><col class="c-rk"></colgroup>' +
-          '<thead><tr class="ph"><th colspan="6">第 ' + h.heat + ' 組' + (hDone ? '　<span class="pill ok">✓ 入力済み</span>' : '') + '</th></tr><tr class="pc"><th class="c">レーン</th><th>' + '<span class="hd-n">' + (p.relay ? 'チーム・泳者' : '氏名・チーム') + '</span><span class="hd-h">' + heatTitle(p, h) + '</span></th><th>区分・申込</th><th>公式タイム</th><th>判定</th><th class="c">順位</th></tr></thead><tbody>' +
+          '<thead><tr class="ph"><th colspan="6">第 ' + h.heat + ' 組' + (hDone ? '　<span class="pill ok">✓ 入力済み</span>' : '') + '</th></tr><tr class="pc"><th class="c">レーン</th><th>' + '<span class="hd-n">' + (p.relay ? 'チーム・泳者' : '氏名・チーム') + '</span><span class="hd-h fit">' + heatTitle(p, h) + '</span></th><th>区分・申込</th><th>公式タイム</th><th>判定</th><th class="c">順位</th></tr></thead><tbody>' +
           shownLanes.map(ln => byLane.get(ln)).concat(fl ? [] : noLane).map((it, j) => {
-            if (!it) return '<tr class="emp"><td class="c ln"><span class="lane">' + shownLanes[j] + '</span></td><td colspan="5" class="muted small">（空き）</td></tr>';
+            if (!it) return '<tr class="emp"><td class="c ln"><span class="lane">' + shownLanes[j] + '</span></td><td colspan="5" class="muted small"><button type="button" class="empb" data-act="dayAdd" data-h="' + h.heat + '" data-l="' + shownLanes[j] + '"' + (isFinal() ? ' disabled' : '') + ' aria-label="第' + h.heat + '組 ' + shownLanes[j] + 'レーンに' + (p.relay ? 'チーム' : '選手') + 'を入れる">空き' + icon('plus', 'ic sm') + '</button></td></tr>';
             return progRow(it, p.relay, ui.prog, '');
           }).join('') + '</tbody></table></div>';
       }).join('') + '</div>' : '<div class="card empty">この種目のエントリーはありません。</div>')));
@@ -8716,7 +8935,7 @@ function heatStrip(p, cur) {
 function heatTitle(p, h, plain) {
   const cs = [...new Set(h.items.map(it => it.cat).filter(Boolean))], t = p.sch && p.sch.heatStarts ? p.sch.heatStarts[h.heat - 1] : null;
   const a = '第' + h.heat + '組', b = cs.length > 2 ? cs[0] + ' ほか' + (cs.length - 1) + '区分' : cs.join('・'), c = t !== null && t !== undefined ? C.fmtClock(t) : '';
-  return plain ? [a, b, c].filter(Boolean).join('　') : '<b>' + a + '</b>' + (b ? '<span>' + esc(b) + '</span>' : '') + (c ? '<span class="num">' + c + '</span>' : '');
+  return plain ? [a, b, c].filter(Boolean).join('　') : '<b>' + a + '</b>' + (isCombProg(ui.prog) ? '<span class="ctag" title="合同レース（記録証・順位はエントリー種目のまま）">合同</span>' : '') + (b ? '<span>' + esc(b) + '</span>' : '') + (c ? '<span class="num">' + c + '</span>' : '');
 }
 // 入れ替え: 組が画面に入りきらないときに、番号を押してその組まで動かす
 function arrJumpBar(p) {
@@ -8730,12 +8949,13 @@ function progRow(it, relay, prog, lead) {
   const iss = (D.issuesById.get(it.id) || []).filter(x => /タイム|中央値/.test(x.msg));
   const who = relay ? it.teamDisp : it.np.kanji, sub = relay ? it.memberText : it.club;
   const entry = it.pe.kind === 'time' ? C.fmtTime(it.pe.sec) : '';
+  const ctitle = it.combined ? ' title="合同レース「' + esc(it.combined) + '」で泳ぐ（記録証・順位はエントリー種目のまま）"' : '';
   return '<tr data-row="' + esc(it.id) + '" class="' + (iss.length ? 'warn' : '') + '" title="' + esc(iss.map(x => x.msg).join('\n')) + '">' + lead + '<td class="c ln"><span class="lane">' + (it.lane || '?') + '</span></td>' +
-    (relay ? '<td class="nm rnm"><div class="one"><b>' + esc(who) + '</b><span class="rcat">' + esc(it.cat) + '</span>' + (iss.length ? ' <span class="pill warn">要確認</span>' : '') + '</div>' + relayGrid(it, true) + '</td>' :
-    '<td class="nm"><div class="one fit"><b>' + rubyName(it.np) + '</b></div><div class="one sub fit">' + (iss.length ? '<span class="pill warn">要確認</span> ' : '') + esc(sub) + (src.laps ? '<span class="lapx" title="ラップ（スタートからの通算）">' + esc(src.laps) + '</span>' : '') + '</div></td>') +
-    '<td class="mt"><div class="one fit">' + esc(it.cat) + (it.combined ? ' <span class="ctag" title="合同レース「' + esc(it.combined) + '」で泳ぐ（記録証・順位はエントリー種目のまま）">合同</span>' : '') + (it.event !== prog ? ' <span class="pill mute">' + esc(it.event.split(' ')[0]) + '</span>' : '') + '</div>' + (entry ? '<div class="one sub num">申込 ' + entry + '</div>' : '') + '</td>' +
+    (relay ? '<td class="nm rnm"><div class="rfit"><div class="one"><b>' + esc(who) + '</b><span class="rcat">' + esc(it.cat) + '</span>' + (iss.length ? ' <span class="pill warn">要確認</span>' : '') + '</div>' + relayGrid(it, true) + '</div></td>' :
+    '<td class="nm" data-act="ath" data-id="' + esc(it.id) + '" title="選手の情報"><div class="one fit"><b>' + rubyName(it.np) + '</b></div><div class="one sub fit">' + (iss.length ? '<span class="pill warn">要確認</span> ' : '') + esc(sub) + (src.laps ? '<span class="lapx" title="ラップ（スタートからの通算）">' + esc(src.laps) + '</span>' : '') + '</div></td>') +
+    '<td class="mt"><div class="one fit">' + esc(it.cat) + (it.event !== prog ? ' <span class="pill mute"' + ctitle + '>' + esc(it.event.split(' ')[0]) + '</span>' : it.combined ? ' <span class="ctag"' + ctitle + '>合同</span>' : '') + '</div>' + (entry ? '<div class="one sub num">申込 ' + entry + '</div>' : '') + '</td>' +
     '<td class="tm"><div class="tbox">' + timeCell(pre + 'officialTime', src.officialTime, '', 'data-col="prog" aria-label="' + esc(who) + ' 公式タイム"') + '</div></td>' +
-    '<td class="jd">' + judgeBtns(pre + 'judge', src.judge) + '</td><td class="c rk"><b>' + (it.rank ? it.rank + '位' : it.status === '失格' || it.status === '棄権' || it.status === '対象外' ? '<span class="pill ' + (it.status === '失格' ? 'err' : it.status === '対象外' ? 'mute' : 'warn') + '">' + it.status + '</span>' : '') + '</b></td></tr>';
+    '<td class="jd">' + judgeBtns(pre + 'judge', src.judge) + '</td><td class="c rk"><b>' + (it.rank ? it.rank + '位' : it.status === '失格' ? dqCell(it) : it.status === '棄権' || it.status === '対象外' ? '<span class="pill ' + (it.status === '対象外' ? 'mute' : 'warn') + '">' + it.status + '</span>' : '') + '</b></td></tr>';
 }
 // 全種目を通して1つのレーンを泳ぐ全員（No.順）。タイムはここで入力・修正できる
 function laneAllTable(ln) {
@@ -8757,7 +8977,7 @@ function arrTools(p) {
   if (ui.arrOther && others.indexOf(ui.arrOther) < 0) ui.arrOther = '';
   const anyFixed = p.items.some(it => it.seatFixed);
   return sel('ui:arrOther', ui.arrOther || '', [['', '隣に並べる種目: なし']].concat(others.map(n => [n, '隣に並べる: ' + n])), 'class="arrsel" aria-label="隣に並べる種目"') +
-    '<button class="btn" data-act="seatReset" ' + (anyFixed ? '' : 'disabled') + '>ロックを外して自動に戻す</button>' + (ui.arrOther ? '<button class="btn" data-act="combineOther">「' + esc(ui.arrOther) + '」と合同にする</button>' : '');
+    '<button class="btn" data-act="seatReset" ' + (anyFixed && !isLocked() ? '' : 'disabled') + '>ロックを外して自動に戻す</button>' + (ui.arrOther ? '<button class="btn" data-act="combineOther">「' + esc(ui.arrOther) + '」と合同にする</button>' : '');
 }
 function arrangePanel(p, lanes) {
   // 組・レーンの入れ替え。説明文や検索欄は置かず、レーンの枠の中で操作する（空きレーンを押すとその枠で検索）。
@@ -8818,9 +9038,9 @@ VIEWS.flash = () => {
     '<div class="bar">' + sel('ui:flash', ui.flash, opts, ui.flashFollow !== false ? 'disabled' : '') + '<label class="small"><input type="checkbox" data-k="ui:flashFollow" ' + (ui.flashFollow !== false ? 'checked' : '') + '> 記録入力に合わせる</label><label class="small"><input type="checkbox" data-k="ui:big" ' + (ui.big ? 'checked' : '') + '> 大きな文字</label><span class="grow"></span><button class="btn" data-act="printFlash">速報を印刷</button></div>' +
     '<div class="' + (ui.big ? 'big' : '') + '"><div class="card flash-h" style="margin-bottom:8px"><b class="nowrap" style="font-size:' + (ui.big ? 26 : 17) + 'px">' + esc(ui.flash || '') + '</b>' + (sch ? '<span class="muted nowrap">競技No.' + sch.no + '</span><span class="muted nowrap">開始予定 ' + C.fmtClock(sch.start) + '</span>' : '') + '<span class="muted nowrap">対象 ' + list.length + (relay ? 'チーム' : '名') + '</span></div>' +
     (!ui.big && !relay && new Set(list.map(x => x.cat)).size > 1 ? '<div class="catcols fill" data-fill-id="flash"><div class="cc">' + [...new Set(list.map(x => x.cat))].map(c => { const L2 = list.filter(x => x.cat === c);
-      return '<section class="catb"><h3>' + esc(c || '区分なし') + '<small>' + L2.length + (relay ? 'チーム' : '名') + '</small></h3><table class="t"><tbody>' + L2.map(x => '<tr><td class="c rkc"><b>' + esc(x.rank) + '</b></td><td>' + (relay ? esc(x.name) : rubyName(x.it.np)) + '</td><td class="clb">' + esc(x.club) + '</td><td class="num">' + esc(x.time) + '</td></tr>').join('') + '</tbody></table></section>'; }).join('') + '</div></div>' :
+      return '<section class="catb"><h3>' + esc(c || '区分なし') + '<small>' + L2.length + (relay ? 'チーム' : '名') + '</small></h3><table class="t"><tbody>' + L2.map(x => '<tr><td class="c rkc"><b>' + esc(x.rank) + '</b></td><td>' + (relay ? esc(x.name) : rubyName(x.it.np)) + '</td><td class="clb">' + esc(x.club) + '</td><td class="num">' + esc(x.why || x.time) + '</td></tr>').join('') + '</tbody></table></section>'; }).join('') + '</div></div>' :
     list.length ? '<div class="tablewrap fill" data-fill-id="flash"><table class="t"><thead><tr><th class="c">順位</th><th>' + (relay ? '泳者' : '選手名') + '</th><th>' + (relay ? 'チーム' : 'クラブ名') + '</th><th class="hide-xs">年齢区分</th><th class="num">公式タイム</th></tr></thead><tbody>' +
-      list.map(x => { const g = x.it.cat !== prevCat; prevCat = x.it.cat; return (g ? '<tr class="grp"><td colspan="5">' + esc(x.it.cat) + '</td></tr>' : '') + '<tr><td class="c"><b>' + esc(x.rank) + '</b></td><td>' + (relay ? esc(x.name) : rubyName(x.it.np)) + '</td><td>' + esc(x.club) + '</td><td class="hide-xs">' + esc(x.cat) + '</td><td class="num">' + esc(x.time) + '</td></tr>'; }).join('') +
+      list.map(x => { const g = x.it.cat !== prevCat; prevCat = x.it.cat; return (g ? '<tr class="grp"><td colspan="5">' + esc(x.it.cat) + '</td></tr>' : '') + '<tr><td class="c"><b>' + esc(x.rank) + '</b></td><td>' + (relay ? esc(x.name) : rubyName(x.it.np)) + '</td><td>' + esc(x.club) + '</td><td class="hide-xs">' + esc(x.cat) + '</td><td class="num">' + esc(x.why || x.time) + '</td></tr>'; }).join('') +
       '</tbody></table></div>' : '<div class="card empty">この種目のエントリーはありません。</div>') + '</div>';
 };
 
@@ -9166,7 +9386,7 @@ function hubDocsForPreview() {
   return all.filter(d => sel.has(d.key));
 }
 // 種類のボタン: [記号, 名前, どの印刷物か]
-const HUB_KINDS = [['sched', '進行・案内', /^(sched|notice)/], ['prog', 'プログラム', /^prog:/], ['progr', '記録入り', /^progr:/], ['flash', '速報', /^flash:/], ['rank', '順位', /^rank:/], ['pop', '入賞POP', /^popc?:/], ['award', '表彰・集計', /^(awards|clubsum|report)/], ['certr', '記録証', /^cert:record:/], ['certp', '賞状', /^cert:prize:/], ['cards', '選手札', /^cards/], ['clublist', 'クラブ別', /^clublist:/], ['lane', '計時用紙', /^lanesheet:/]];
+const HUB_KINDS = [['sched', '進行・準備', /^(sched|notice|prep)/], ['prog', 'プログラム', /^prog:/], ['progr', '記録入り', /^progr:/], ['flash', '速報', /^flash:/], ['rank', '順位', /^rank:/], ['pop', '入賞POP', /^popc?:/], ['award', '表彰・集計', /^(awards|clubsum|report)/], ['certr', '記録証', /^cert:record:/], ['certp', '賞状', /^cert:prize:/], ['cards', '選手札', /^cards/], ['clublist', 'クラブ別', /^clublist:/], ['lane', '計時用紙', /^lanesheet:/]];
 const hubKindDocs = (all, k) => { const h = HUB_KINDS.find(x => x[0] === k); return h ? all.filter(d => h[2].test(d.key)) : []; };
 // 選び具合: on＝全部 / part＝一部 / ''＝なし
 function hubPickState(docs, sel) { const n = docs.filter(d => sel.has(d.key)).length; return !n ? '' : n === docs.length ? 'on' : 'part'; }
@@ -9516,26 +9736,32 @@ const ACTIONS = {
   schAuto: el => { const id = el.dataset.id; commit('開始時刻を自動に戻す', s => { const r = s.schedule.find(x => x.id === id); if (r) r.at = ''; }, { allowLocked: true }); },
   toggleNav: () => {
     if (navPinnedNow()) { setNavWide(!navWide); return; }
-    navOpen = !navOpen;
+    navOpen = !navOpen; navOpenAt = performance.now();
     render();
   },
   closeNav: () => { if (navPinnedNow()) { navPref.pinned = false; saveNavPref(); } navOpen = false; render(); },
-  uiMode: t => { navPref.ui = t.dataset.v === 'auto' ? undefined : t.dataset.v; saveNavPref(); navOpen = false; applyFit(); render(); window.scrollTo(0, 0); toast(isPadDev() ? (t.dataset.v === 'pc' ? 'PCと同じ画面です。戻すのは 表示 から' : 'iPad用の画面にしました') : t.dataset.v === 'phone' ? 'スマホ版の画面にしました' : t.dataset.v === 'pc' ? 'PC版です。戻すのは ☰ から' : '画面の種類を自動にしました（' + (isPhone() ? 'スマホ版' : 'PC版') + '）'); },
+  uiMode: t => { navPref.ui = t.dataset.v === 'auto' ? undefined : t.dataset.v; saveNavPref(); navOpen = false; applyFit(); render(); window.scrollTo(0, 0); toast(isPadDev() ? (t.dataset.v === 'pc' ? 'PCと同じ画面です。戻すのは 表示 から' : 'iPad用の画面にしました') : t.dataset.v === 'pc' ? 'PC版です。戻すのは ☰ から' : '画面の種類を自動にしました（' + (isPhone() ? '細い窓用' : 'PC版') + '）'); },
   navSide: t => { navPref.side = t.dataset.v; saveNavPref(); render(); },
   navTheme: t => { navPref.theme = t.dataset.v; saveNavPref(); applyTheme(); render(); toast('配色: ' + t.textContent.trim()); },
   navNight: () => { navPref.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; saveNavPref(); applyTheme(); render(); },
   navMotion: t => { navPref.motion = t.dataset.v; saveNavPref(); applyTheme(); render(); },
   navFit: t => { navPref.fit = t.dataset.v; saveNavPref(); applyFit(); render(); toast('画面の大きさ: ' + t.textContent.trim()); },
   navPin: t => {
+    if (t && t.classList && t.classList.contains('nav-pinb') && performance.now() - navOpenAt < 350) return;      // ☰ を二度押ししたときに、同じ場所のボタンまで押さない
     const v = t && t.dataset ? t.dataset.v : undefined;
     const next = v === '1' || v === '2' ? true : v === '0' ? false : !navPref.pinned;
+    const fit0 = navPref.fit, look0 = navPref.navLook;
+    if (next && !isWide()) { navPref.fit = 'auto'; applyFit(); }
     navPref.pinned = next;
     if (v === '1') navPref.navLook = 'round';
     else if (v === '2') navPref.navLook = 'name';
+    const cant = next && !navPinnedNow();
+    if (cant) { navPref.fit = fit0; navPref.navLook = look0; navPref.pinned = false; applyFit(); }      // 並べられないときは、何も変えない
     saveNavPref();
-    navOpen = !next && !(t && t.closest && t.closest('#vp-body'));
+    navOpen = cant ? false : !next && !(t && t.closest && t.closest('#vp-body'));
     render();
-    if (navPinnedNow()) paintNav(true);
+    if (cant) toast('窓の幅が足りないので、サイドに並べられません。窓を広げると出ます', 'err');
+    else if (navPinnedNow()) paintNav(true);
   },
   navFull: t => { const on = t.dataset.v === '1', d = document; if (on === !!d.fullscreenElement) return; (on ? d.documentElement.requestFullscreen() : d.exitFullscreen()).catch(() => toast('全画面にできませんでした。キーボードの F11 でも切り替えられます', 'err')); },
   viewPrefs: () => {
@@ -9546,8 +9772,12 @@ const ACTIONS = {
     if (finalBlocked()) return;
     const on = !isLocked();
     undoStack.push({ label: '当日モードの切替', data: serialize() });
+    const fx = on ? daySeatFix(state, D.ind.concat(D.rel)) : 0;      // 当日は、印刷したプログラムと組・レーンが変わらないように止める
     state.settings.locked = on; state.rev++; save(); recompute(); logEvent(on ? '当日モードにした' : '当日モードを解除'); render();
-    toast(on ? '当日モードにしました。設定・エントリーの変更はできません（記録入力はできます）' : '当日モードを解除しました');
+    daySync();
+    if (on) toast('当日モードにしました' + (fx || D.ind.concat(D.rel).some(it => it.seatFixed) ? '。組・レーンも固定しました' : ''));
+    else if (D.ind.concat(D.rel).some(it => it.seatFixed)) toast('当日モードを解除しました。組・レーンは固定したままです', null, 9000, { label: '自動に戻す', fn: () => ACTIONS.seatAll({ dataset: { v: '0' } }) });
+    else toast('当日モードを解除しました');
   },
   backup: () => exportJSON(),
   finalize: () => {
@@ -9909,8 +10139,8 @@ const ACTIONS = {
       state = migrate(JSON.parse(s.data)); state.roster.t = Date.now(); state.rev++; save(); recompute(); logEvent('控えから復元（' + fmtDT(s.t) + ' ' + (s.title || s.label) + '）'); render(); toast('復元しました', null, 7000, { label: '元に戻す', fn: undo });
     });
   },
-  clearResults: () => lockedBlocked() || confirmBox('記録だけ消しますか？', '<p>個人・リレーの公式タイムと判定をすべて消します。エントリーや設定は残ります。</p>', '消す', () => {
-    if (commit('記録のクリア', s => { s.entries.forEach(e => { e.officialTime = ''; e.judge = ''; }); s.relays.forEach(r => { r.officialTime = ''; r.judge = ''; }); }, { snap: '記録クリア前' }))
+  clearResults: () => lockedBlocked() || confirmBox('記録だけ消しますか？', '<p>個人・リレーの公式タイム・判定と、当日の受付をすべて消します。エントリーや設定は残ります。</p>', '消す', () => {
+    if (commit('記録のクリア', s => { s.entries.concat(s.relays).forEach(e => { e.officialTime = ''; e.judge = ''; delete e.laps; delete e.dq; delete e.abs; }); if (isObj(s.live)) { s.live.rec = {}; s.live.arr = {}; } }, { snap: '記録クリア前' }))
       toast('記録を消しました', null, 7000, { label: '元に戻す', fn: undo });
   }, { danger: true }),
   resetAll: () => lockedBlocked() || confirmBox('すべてのデータを消しますか？', '<p>エントリー・記録・設定・表彰データをすべて消して、最初の状態に戻します。直前の状態は自動バックアップに残ります。</p>', 'すべて消す', () => {
@@ -9924,12 +10154,18 @@ const ACTIONS = {
   // 共用のパソコンなどで、名前や記録を端末に残さない（自動の控え・もう一方の部・証書の画像も消す。元に戻せない）
   wipeDevice: () => {
     if (PRACTICE) { toast('練習モードでは使えません'); return; }
-    if (lockedBlocked()) return;
-    const o = otherPartState();
-    if (o && o.settings && (o.settings.locked || o.settings.finalized)) { toast((PART ? '1部' : '2部') + 'がロック中です。先に' + (PART ? '1部' : '2部') + 'のロックを解除してください', 'err'); return; }
-    confirmBox('この端末から完全に消しますか？', '<p>1部・2部のエントリー・記録・設定と、<b>自動バックアップ・変更の記録・証書と背景の画像・届いたタイム</b>を、このブラウザからすべて消します。<b>元に戻せません。</b></p><p class="small muted">ファイルに書き出したバックアップは消えません。</p>', '完全に消す', () => {
+    const ph = isPhoneDev();
+    if (!ph) {      // スマホにはロックを解除する画面がなく、残った名前を消せなくなるため確認を飛ばす
+      if (lockedBlocked()) return;
+      const o = otherPartState();
+      if (o && o.settings && (o.settings.locked || o.settings.finalized)) { toast((PART ? '1部' : '2部') + 'がロック中です。先に' + (PART ? '1部' : '2部') + 'のロックを解除してください', 'err'); return; }
+    }
+    const body = ph
+      ? '<p>1部・2部のエントリー・記録・設定・参加者リストと自動バックアップを、このスマホからすべて消します。<b>元に戻せません。</b></p><p class="small muted">計ったタイムは残ります。</p>'
+      : '<p>1部・2部のエントリー・記録・設定と、<b>自動バックアップ・変更の記録・証書と背景の画像・届いたタイム</b>を、このブラウザからすべて消します。<b>元に戻せません。</b></p><p class="small muted">ファイルに書き出したバックアップは消えません。</p>';
+    confirmBox('この端末から完全に消しますか？', body, '完全に消す', () => {
       if (typeof TimeLink !== 'undefined') TimeLink.stopAll();
-      try { Object.keys(localStorage).filter(k => k.indexOf('swim-meet-app') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) { toast('消せませんでした: ' + e.message, 'err'); return; }
+      try { Object.keys(localStorage).filter(k => k.indexOf('swim-meet-app') === 0 && (!ph || k !== TM_KEY)).forEach(k => localStorage.removeItem(k)); } catch (e) { toast('消せませんでした: ' + e.message, 'err'); return; }
       try { sessionStorage.clear(); } catch (e) { /* ignore */ }
       AF.on = false; AF.h = null; clearTimeout(AF.t);      // 自動の控え先（ファイルの名前と場所）も忘れる。控えのファイルを空で上書きしない
       let fin = false; const end = () => { if (fin) return; fin = true; saveError = ''; location.hash = ''; location.reload(); };
@@ -10273,7 +10509,7 @@ function docFlash(name) {
   const done = list.filter(x => x.it.status !== '未入力').length;
   const groups = [];
   list.forEach(x => {
-    const r = { rk: rkCell(rankNum(x.rank), x.rank), name: relay ? '' : rubyName(x.it.np), club: relay ? '' : x.club, team: relay ? x.club : '', mem: relay ? rubyMembers(x.it, ' ') : '', time: x.time, wait: !x.rank };
+    const r = { rk: rkCell(rankNum(x.rank), x.rank), name: relay ? '' : rubyName(x.it.np), club: relay ? '' : x.club, team: relay ? x.club : '', mem: relay ? rubyMembers(x.it, ' ') : '', time: x.why || x.time, wait: !x.rank };
     const g = groups[groups.length - 1];
     if (g && g.cat === x.cat) g.rows.push(r); else groups.push({ cat: x.cat, rows: [r] });
   });
@@ -11034,7 +11270,7 @@ function seatMove(id, h, l, prog) {
   const ok = commit('組・レーンの入れ替え（' + name + '）', s => {
     const map = new Map((relay ? s.relays : s.entries).map(o => [o.id, o]));
     pos.forEach((v, k) => { const o = map.get(k); if (o) o.seat = { p: name, h: v.h, l: v.l }; });
-  });
+  }, { allowLocked: true });
   if (ok) toast(nm(a) + ' → 第' + h + '組 ' + l + 'レーン' + (b ? '（' + nm(b) + ' と入れ替え）' : ''), null, 7000, { label: '元に戻す', fn: undo });
 }
 const seatDrag = { on: null, justDropped: false };
@@ -11442,6 +11678,7 @@ const seatTime = it => { const r = D.sched.rows.find(x => x.name === it.program)
 // 申込タイムとの差（マイナス＝速くなった）
 const entryDiff = it => it.pe.kind === 'time' && it.pf.kind === 'time' && it.status === '完泳' ? Math.round((it.pf.sec - it.pe.sec) * 100) / 100 : null;
 const diffHTML = d => d === null ? '' : d < 0 ? '<em class="fast">' + (-d).toFixed(2) + '秒 速い</em>' : d > 0 ? '<em>+' + d.toFixed(2) + '秒</em>' : '<em>同じ</em>';
+const acInfo = a => { const i = (rosterState().people || {})[rosterKey(a.np.kanji)] || {}; return [i.sex, i.age && i.age + '歳', i.grade && '級 ' + i.grade].filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join('') + (i.tel ? '<button type="button" class="btn sm" data-tel="' + esc(i.tel) + '">連絡先を見る</button>' : ''); };
 function openAthlete(k) {
   const a = athletes().find(x => x.k === k); if (!a) return;
   const late = delayMin();
@@ -11449,18 +11686,22 @@ function openAthlete(k) {
     return '<tr><td class="num">' + (s.no ? 'No.' + s.no : '—') + '</td><td><b>' + esc(it.program) + '</b>' + (it.leg ? '<small>第' + it.leg + '泳者・' + esc(it.teamDisp) + '</small>' : it.combined ? '<small>' + esc(it.event) + '</small>' : '') + '</td><td class="num">' + (it.heat || '—') + '組</td><td class="num"><span class="lane">' + (it.lane || '?') + '</span></td>' +
       '<td class="num">' + (s.t === null ? '' : C.fmtClock(s.t + (wait ? late * 60 : 0)) + (wait && late ? '<small>見込み</small>' : '')) + '</td><td class="num">' + (it.pe.kind === 'time' ? C.fmtTime(it.pe.sec) : '—') + '</td><td class="num"><b>' + (wait ? '' : it.status === '完泳' && it.pf.kind === 'time' ? C.fmtTime(it.pf.sec) : esc(it.status)) + '</b>' + diffHTML(entryDiff(it)) + '</td><td class="num">' + (it.rank ? it.rank + '位' : '') + (isNewRecord(it) ? '<span class="nrec">大会新</span>' : '') + '</td><td><button type="button" class="btn sm" data-g="' + i + '">組を開く</button></td></tr>'; }).join('');
   modal('<div class="acard"><div class="ac-h"><div><h2>' + rubyName(a.np) + '</h2><p>' + esc(a.club) + '　' + esc(a.cat) + '</p></div><span class="pill info">' + a.list.length + '種目</span></div>' +
+    '<div class="ac-i">' + acInfo(a) + '<span class="day-b">' + (a.list.length && !isFinal() ? dayBtns(a, dayOf(a)) : '') + '</span></div>' +
     (a.list.length ? '<div class="tablewrap"><table class="t"><thead><tr><th class="num">No.</th><th>種目</th><th class="num">組</th><th class="num">レーン</th><th class="num">時刻</th><th class="num">申込</th><th class="num">公式タイム</th><th class="num">順位</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="muted">まだ種目が決まっていません。</p>') +
-    '<div class="actions"><button type="button" class="btn" data-pr="card">選手札を印刷</button><button type="button" class="btn" data-pr="cert"' + (a.list.some(it => !isRel(it) && it.status === '完泳') ? '' : ' disabled') + '>記録証を印刷</button><button class="btn primary" data-close>閉じる</button></div></div>', (m, close) => {
+    '<div class="actions"><button type="button" class="btn" data-ed="1"' + (isFinal() ? ' disabled' : '') + '>名前・区分を直す</button><button type="button" class="btn" data-pr="card">選手札を印刷</button><button type="button" class="btn" data-pr="cert"' + (a.list.some(it => !isRel(it) && it.status === '完泳') ? '' : ' disabled') + '>記録証を印刷</button><button class="btn primary" data-close>閉じる</button></div></div>', (m, close) => {
     m.classList.add('wide');
     m.addEventListener('click', e => {
-      const g = e.target.closest('[data-g]'), p = e.target.closest('[data-pr]');
+      const g = e.target.closest('[data-g]'), p = e.target.closest('[data-pr]'), dv = e.target.closest('[data-dv]'), tl = e.target.closest('[data-tel]');
+      if (e.target.closest('[data-ed]')) { close(true); athEdit(k); return; }
+      if (tl) { const t = document.createElement('b'); t.className = 'actel'; t.textContent = tl.dataset.tel; tl.replaceWith(t); return; }      // 連絡先は、押したときだけ出す
+      if (dv) { const v = dv.getAttribute('aria-pressed') === 'true' ? '' : dv.dataset.dv; if (daySet(k, v)) { close(true); flushRender(); openAthlete(k); } return; }
       if (g) { const it = a.list[+g.dataset.g]; close(); ACTIONS.openprog({ dataset: { p: it.program } }); ui.progHeat = it.heat; ui.highlight = it.id; render(); }
       if (p) { close(); if (p.dataset.pr === 'card') seeDocs([docCards([a])], '選手札を印刷します'); else { const d = docCerts('record', 'ind', { name: a.np.kanji, club: a.club, status: '完泳' }); d.noMark = true; seeDocs([d], '記録証を印刷します'); } }
     });
   });
 }
 // 検索で出す操作
-const FIND_ACTS = [['計時の準備', 'tabletSet', '', 'タブレット スマホ ストップウォッチ QR PC パソコン'], ['タイム読込', 'tabletRead', '', 'タブレット スマホ QR PC パソコン'], ['遅れを反映', 'delayShift', '', '予定 時刻 うしろ ずらす'], ['会場モニターを開く', 'lvOpen', '', 'スクリーン 別画面 投影'], ['チャイムを鳴らす', 'lvChime', '', 'ピンポンパンポン 放送'], ['大会記録', 'recOpen', '', '新記録 レコード'], ['バックアップを書き出す', 'backup', '', '保存 控え PC パソコン'], ['ファイルに自動で控える', 'autoFile', '', 'バックアップ 保存 PC パソコン'], ['Excelに書き出す', 'exportXlsx', '', '結果'], ['当日モードの切り替え', 'lock', '', 'ロック'], ['練習モードを開く', 'practice', '', 'リハーサル 訓練 ためす'], ['表示の設定', 'viewPrefs', '', '配色 大きさ 色 背景 PC パソコン スマホ']];
+const FIND_ACTS = [['当日の受付', 'dayOpen', '', '来た 欠席 出欠 到着 棄権'], ['選手を追加', 'dayAdd', '', '当日 申込 空きレーン 飛び入り'], ['全種目の組・レーンを固定', 'seatAll', '1', 'ロック 組分け'], ['全種目の組・レーンを自動に戻す', 'seatAll', '0', 'ロック 解除 組分け'], ['計時の準備', 'tabletSet', '', 'タブレット スマホ ストップウォッチ QR PC パソコン'], ['タイム読込', 'tabletRead', '', 'タブレット スマホ QR PC パソコン'], ['遅れを反映', 'delayShift', '', '予定 時刻 うしろ ずらす'], ['会場モニターを開く', 'lvOpen', '', 'スクリーン 別画面 投影'], ['チャイムを鳴らす', 'lvChime', '', 'ピンポンパンポン 放送'], ['大会記録', 'recOpen', '', '新記録 レコード'], ['バックアップを書き出す', 'backup', '', '保存 控え PC パソコン'], ['ファイルに自動で控える', 'autoFile', '', 'バックアップ 保存 PC パソコン'], ['Excelに書き出す', 'exportXlsx', '', '結果'], ['当日モードの切り替え', 'lock', '', 'ロック'], ['練習モードを開く', 'practice', '', 'リハーサル 訓練 ためす'], ['表示の設定', 'viewPrefs', '', '配色 大きさ 色 背景 PC パソコン スマホ']];
 function findAll(q) {
   const k = C.normKey(q), hit = s => C.normKey(s).indexOf(k) >= 0, out = [], put = (g, l, n) => l.slice(0, n).forEach(x => out.push(Object.assign({ g }, x)));
   const kata = s => String(s || '').replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)), hitK = s => C.normKey(kata(s)).indexOf(C.normKey(kata(q))) >= 0;
@@ -11592,6 +11833,7 @@ function newDocs() {      // 印刷まとめに足す紙
   [...new Set(as.map(a => a.club).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ja')).forEach(n => { const d = docClub(n, as); if (d.pages) out.push(d); });
   C.laneList(state.settings).slice().sort((a, b) => a - b).forEach(l => { const d = docLane(l); if (d.pages) out.push(d); });
   const r = docReport(); if (r.pages) out.push(r);
+  const q = docPrep(); if (q.pages) out.push(q);
   ndMemo = { D, rev: state.rev, out }; return out.slice();
 }
 
@@ -12285,6 +12527,7 @@ VIEWS.roster = () => {
     '<select class="ros-club" data-ros="club" aria-label="クラブの分け方">' + [['', 'クラブ: まとめて'], ['*', 'クラブごとに分ける']].map(([v, l]) => '<option value="' + v + '"' + (v === club ? ' selected' : '') + '>' + l + '</option>').join('') + '<optgroup label="1つのクラブだけ">' + rosClubsOf(pool).filter(Boolean).map(c => '<option value="' + esc(c) + '"' + (c === club ? ' selected' : '') + '>' + esc(c) + '</option>').join('') + '</optgroup></select>' +
     '<span class="grow"></span>' +
     '<span class="ros-cnt" id="ros-cnt">選んだ人 <b>' + picked.length + '</b>人</span>' +
+    '<button type="button" class="btn" data-act="dayOpen"' + (isFinal() ? ' disabled' : '') + '>当日の受付</button>' +
     (typeof RosterRead !== 'undefined' ? '<button type="button" class="btn" data-act="rosterRead">リストを読み取る</button>' : '') +
     '<button type="button" class="btn primary" data-act="rosterPrint"' + (chosen.length ? '' : ' disabled') + '>印刷</button>' +
     '</div>';
@@ -12659,6 +12902,236 @@ function docRoster(club) {
 }
 
 /* =====================================================================
+   大会当日のための操作
+   ・受付（来た・欠席）: 欠席にすると、その人の未入力の種目がまとめて「棄権」になる。来たら元に戻る
+   ・当日の追加: 空いているレーンへ選手・チームを入れる。ほかの人の組・レーンは動かさない
+   ・組・レーンの固定: 当日モードにした時の並びで止める（印刷したプログラムと変わらないように）
+   ・失格の理由、準備の数（メダル・参加賞・記録証）、画面が消えないようにする、電池の残り
+   ===================================================================== */
+const dayRec = () => (isObj(state.live) && isObj(state.live.rec) ? state.live.rec : {});
+const dayInd = a => a.list.filter(it => !isRel(it));
+// 'in' 来た ／ 'out' 欠席 ／ '' まだ。名前を直して印が外れても、欠席で棄権にした種目があれば欠席として見せる
+const dayOf = a => dayRec()[a.k] || (dayInd(a).some(it => it.e.abs && it.status === '棄権') ? 'out' : '');
+function daySet(k, v) {
+  const a = athletes().find(x => x.k === k); if (!a) return false;
+  const ids = new Set(dayInd(a).map(it => it.id)), past = v === 'out' ? new Set() : dayPast(a);
+  return commit((v === 'out' ? '欠席' : v === 'in' ? '受付' : '受付の取り消し') + '（' + a.np.kanji.replace('　', ' ') + '）', s => {
+    if (!isObj(s.live)) s.live = {}; if (!isObj(s.live.rec)) s.live.rec = {};
+    if (v) s.live.rec[k] = v; else delete s.live.rec[k];
+    s.entries.forEach(e => {
+      if (!ids.has(e.id)) return;
+      if (v === 'out') { if (!C.str(e.officialTime) && !C.str(e.judge)) { e.judge = '棄権'; e.abs = 1; } }
+      else if (e.abs) { if (e.judge === '棄権' && !past.has(e.id)) e.judge = ''; delete e.abs; }
+    });
+  }, { allowLocked: true });
+}
+// 遅れて来た人: もう泳ぎ終わった組（ほかの人の記録が入っている組）は、棄権のまま残す
+const dayPast = a => new Set(dayInd(a).filter(it => it.e.abs && it.heat && D.ind.some(x => x !== it && x.program === it.program && x.heat === it.heat && (x.status === '完泳' || x.status === '失格'))).map(it => it.id));
+const dayCount = L => L.reduce((n, a) => { n[dayOf(a) || 'yet']++; return n; }, { in: 0, out: 0, yet: 0 });
+const dayPeople = () => athletes().filter(a => a.list.length);
+const dayBtns = (a, v) => '<button type="button" class="db in" data-dv="in" aria-pressed="' + (v === 'in') + '">来た</button><button type="button" class="db out" data-dv="out" aria-pressed="' + (v === 'out') + '">欠席</button>';
+// 欠席の人が入っているリレー（泳者を替える）
+const dayRelays = a => a.list.filter(it => isRel(it) && it.status === '未入力');
+let dayRef = null;      // 受付を開いている間: ほかの窓や「戻す」で変わったら、一覧も描き直す
+function dayOpen() {
+  if (finalBlocked()) return;
+  let q = '', f = '', club = '';
+  modal('<div class="dayw"><div class="day-h"><h2>当日の受付</h2><div class="day-f" role="group" aria-label="絞り込み"></div><select class="day-c" aria-label="クラブ"></select><button type="button" class="btn day-all" hidden></button><input class="day-q" placeholder="名前で探す" aria-label="名前で探す" autocomplete="off" spellcheck="false"><button type="button" class="btn primary" data-close>閉じる</button></div><div class="day-l"></div></div>', m => {
+    m.classList.add('wide', 'daym');
+    const F = m.querySelector('.day-f'), L = m.querySelector('.day-l'), sc = m.querySelector('.day-c'), clubs = [...new Set(dayPeople().map(a => a.club).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ja'));
+    sc.innerHTML = '<option value="">全クラブ</option>' + clubs.map(c => '<option>' + esc(c) + '</option>').join('');
+    const kana = a => C.kanaConv(a.np.kana || a.np.kanji, 'kata');
+    const row = a => {
+      const v = dayOf(a), t = a.list.map(it => seatTime(it).t).filter(x => x !== null), rl = v === 'out' ? dayRelays(a) : [];
+      return '<div class="day-r' + (v ? ' ' + v : '') + '" data-k="' + esc(a.k) + '"><button type="button" class="day-n" data-open="1"><b>' + rubyName(a.np) + '</b><small>' + esc([a.club, a.cat].filter(Boolean).join('　')) + '　' + a.list.length + '種目' + (t.length ? '　' + C.fmtClock(Math.min(...t)) + '〜' : '') + '</small></button>' +
+        rl.map(it => '<button type="button" class="btn sm day-rl" data-rel="' + esc(it.id) + '">リレーの泳者を替える</button>').slice(0, 1).join('') + '<span class="day-b">' + dayBtns(a, v) + '</span></div>';
+    };
+    const head = () => { const n = dayCount(dayPeople().filter(a => !club || a.club === club)), al = m.querySelector('.day-all'); al.hidden = !club || !n.yet; al.textContent = 'まだの ' + n.yet + '人を来たに'; F.innerHTML = [['', '全員', n.in + n.out + n.yet], ['yet', 'まだ', n.yet], ['in', '来た', n.in], ['out', '欠席', n.out]].map(([k, t, c]) => '<button type="button" class="day-t' + (k ? ' k-' + k : '') + '" data-f="' + k + '" aria-pressed="' + (f === k) + '">' + t + '<b>' + c + '</b></button>').join(''); };
+    const list = () => {
+      const k = C.normKey(q), kk = C.normKey(C.kanaConv(q, 'kata'));
+      const A = dayPeople().filter(a => (!club || a.club === club) && (!f || (dayOf(a) || 'yet') === f) && (!k || C.normKey(a.np.kanji).includes(k) || C.normKey(kana(a)).includes(kk))).map(a => [kana(a), a]).sort((x, y) => x[0].localeCompare(y[0], 'ja')).map(x => x[1]);
+      L.innerHTML = A.length ? A.map(row).join('') : '<p class="muted">いません</p>';
+    };
+    let seen = D; const same = () => { seen = D; }; head(); list();
+    dayRef = () => { if (!m.isConnected) { dayRef = null; return; } if (seen === D) return; same(); const y = L.scrollTop; head(); list(); L.scrollTop = y; };
+    m.addEventListener('input', e => { if (e.target.matches('.day-q')) { q = e.target.value; list(); } });
+    sc.addEventListener('change', () => { club = sc.value; head(); list(); });
+    m.addEventListener('click', e => {
+      const t = e.target.closest('[data-f]'), b = e.target.closest('[data-dv]'), o = e.target.closest('[data-open]'), r = e.target.closest('[data-rel]');
+      if (t) { f = t.dataset.f; head(); list(); return; }
+      if (r) { relMemDialog(r.dataset.rel); return; }
+      if (e.target.closest('.day-all')) { const A = dayPeople().filter(a => a.club === club && !dayOf(a)); if (A.length && commit('受付（' + club + ' ' + A.length + '人）', s => { if (!isObj(s.live)) s.live = {}; if (!isObj(s.live.rec)) s.live.rec = {}; A.forEach(a => { s.live.rec[a.k] = 'in'; }); }, { allowLocked: true })) { same(); head(); list(); toast(club + ' の ' + A.length + '人を受け付けました', null, 6000, { label: '元に戻す', fn: undo }); } return; }
+      const box = e.target.closest('.day-r'); if (!box) return;
+      if (o) { openAthlete(box.dataset.k); return; }
+      if (!b) return;
+      // 先に見た目を変え、計算と保存はそのあと（弱いパソコンでも押した感じが遅れない）
+      const v = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.dv, k = box.dataset.k;
+      box.className = 'day-r' + (v ? ' ' + v : ''); box.querySelectorAll('[data-dv]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dv === v));
+      requestAnimationFrame(() => setTimeout(() => {
+        const a0 = athletes().find(x => x.k === k), kept = a0 && v !== 'out' ? dayPast(a0).size : 0, ok = daySet(k, v), a = athletes().find(x => x.k === k); same(); head(); if (ok && kept) toast('泳ぎ終わった組の ' + kept + '種目は、棄権のままです');
+        const cur = [...L.children].find(x => x.dataset.k === k); if (cur && a) { const d = document.createElement('div'); d.innerHTML = row(a); const at = cur.contains(document.activeElement) ? (document.activeElement.dataset.dv || '') : ''; cur.replaceWith(d.firstChild); if (at) { const n = [...L.children].find(x => x.dataset.k === k); const nb = n && n.querySelector('[data-dv="' + at + '"]'); if (nb) nb.focus({ preventScroll: true }); } }
+        if (ok && v === 'out' && a) { const n = dayInd(a).filter(it => it.e.abs).length; toast(a.np.kanji.replace('　', ' ') + ' を欠席にしました' + (n ? '（' + n + '種目を棄権）' : ''), null, 6000, { label: '元に戻す', fn: undo }); }
+      }, 0));
+    });
+  });
+}
+
+/* ---------- 選手の情報を直す（その人の全部の種目・リレー・名簿へ） ---------- */
+function athEdit(k) {
+  const a = athletes().find(x => x.k === k); if (!a || finalBlocked()) return;
+  const S = state.settings, ind = dayInd(a), clubs = [...new Set(S.clubs.map(c => C.str(c.name)).filter(Boolean).concat(a.club || []))], cats = [...new Set(S.categories.filter(Boolean).concat(ind.map(it => it.cat).filter(Boolean)))], cat0 = ind.length ? ind[0].cat : '';
+  const op = (L, v, z) => (z ? '<option value="">' + z + '</option>' : '') + L.map(x => '<option' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>').join(''), fld = (t, x) => '<label class="field"><span>' + t + '</span>' + x + '</label>';
+  modal('<h2>選手の情報を直す</h2><p class="muted">' + a.list.length + '種目と名簿をまとめて直します</p><div class="dayadd">' + fld('氏名', '<input id="ae-n" value="' + esc(a.np.kanji) + '" autocomplete="off" spellcheck="false" autofocus>') + fld('フリガナ', '<input id="ae-k" value="' + esc(a.np.kana) + '" autocomplete="off" spellcheck="false">') +
+    (ind.length ? fld('クラブ', '<select id="ae-c">' + op(clubs, a.club, '（なし）') + '</select>') + fld('区分', '<select id="ae-g">' + op(cats, cat0) + '</select>') : '') + '</div><p class="err-t small" id="da-e" role="alert"></p><div class="actions"><button type="button" class="btn" data-close>やめる</button><button type="button" class="btn primary" id="ae-ok">直す</button></div>', (m, close) => {
+    m.classList.add('daam');
+    const g = id => m.querySelector('#' + id), go = () => {
+      const nv = C.normName(C.splitName(g('ae-n').value).kanji + '　' + g('ae-k').value, S.kanaStyle), np = C.splitName(nv), club = ind.length ? g('ae-c').value : a.club, cat = ind.length ? g('ae-g').value : '', ids = new Set(ind.map(it => it.id)), old = C.normKey(a.np.kanji);
+      if (np.kanjiParts.length < 2) { g('da-e').textContent = '氏名は「苗字 名前」の形で入れてください'; g('ae-n').focus(); return; }
+      const nk = C.normKey(np.kanji) + '|' + C.normKey(club), prog = new Set(ind.map(it => it.program));
+      if (!commit('選手の情報を直した（' + np.kanji.replace('　', ' ') + '）', s => {
+        if (cat !== cat0 || club !== a.club) daySeatFix(s, D.ind.filter(it => prog.has(it.program)));      // 区分を直しても、ほかの人の組・レーンは動かさない
+        const first = ind.length ? ind[0].name : '';
+        s.entries.forEach(e => { if (ids.has(e.id)) { e.name = nv; e.club = club; if (cat !== cat0) e.cat = cat; } });
+        s.relays.forEach(r => { if (C.normKey(r.team) !== C.normKey(a.club)) return; r.members = (r.members || []).map(x => C.normKey(C.splitName(x).kanji) === old ? nv : x); });
+        if (first || a.np.kanji) rosterRename(s, first || a.np.kanji, nv);
+        const R = s.live && s.live.rec; if (R && R[k] && nk !== k) { R[nk] = R[k]; delete R[k]; }
+      }, { allowLocked: true })) return;
+      close(true); flushRender(); toast(np.kanji.replace('　', ' ') + ' を直しました', null, 6000, { label: '元に戻す', fn: undo }); openAthlete(nk);
+    };
+    g('ae-ok').addEventListener('click', go);
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.tagName === 'INPUT') { e.preventDefault(); go(); } });
+  });
+}
+
+/* ---------- 当日の追加（空きレーンへ） ---------- */
+// いまの並びを、そのまま止める
+function daySeatFix(s, items) {
+  const E = new Map(s.entries.map(o => [o.id, o])), R = new Map(s.relays.map(o => [o.id, o])); let n = 0;
+  items.forEach(it => { if (!it.program || !it.heat || !it.lane) return; const o = (isRel(it) ? R : E).get(it.id), t = o && o.seat; if (!o || (t && t.p === it.program && +t.h === it.heat && +t.l === it.lane)) return; o.seat = { p: it.program, h: it.heat, l: it.lane }; n++; });
+  return n;
+}
+function dayFree(p) {      // 空いている所: 今ある組の空きレーン → 新しい組
+  const lanes = C.laneList(state.settings), out = [], last = p.heats.length ? Math.max(...p.heats.map(h => h.heat)) : 0;
+  p.heats.forEach(h => lanes.forEach(l => { if (!h.items.some(it => it.lane === l)) out.push([h.heat, l]); }));
+  lanes.forEach(l => out.push([last + 1, l, 1])); return out;
+}
+function dayAdd(name, h, l) {
+  if (finalBlocked() || !name) return;
+  const S = state.settings, p = programData(name), relay = C.isRelayName(name), rule = (S.combined || []).find(r => C.str(r.name) === name), free = dayFree(p);
+  const ways = rule ? (rule.pairs || []).filter(x => x && x.event && x.cat).map(x => [x.event, x.cat]) : S.categories.filter(c => c && !C.combinedOf(S, name, c)).map(c => [name, c]);
+  if (!ways.length) { toast('この種目に入れられる区分がありません', 'err'); return; }
+  const first = free.find(x => x[0] === h && x[1] === l) || free.find(x => x[0] === h && !x[2]) || free[0], inHeat = p.items.filter(it => it.heat === first[0]), near = inHeat[0] || p.items[0];
+  let way = Math.max(0, ways.findIndex(w => near && w[1] === near.cat && w[0] === near.event)), sg = [];
+  const clubs = S.clubs.map(c => C.str(c.name)).filter(Boolean), no = p.sch ? 'No.' + p.sch.no + '　' : '';
+  const fld = (t, x, c) => '<label class="field' + (c ? ' ' + c : '') + '"><span>' + t + '</span>' + x + '</label>';
+  const opt = (L, v) => L.map(([k, t]) => '<option value="' + esc(k) + '"' + (String(k) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+  modal('<h2>' + (relay ? 'チームを追加' : '選手を追加') + '</h2><p class="muted">' + esc(no + name) + '</p><div class="dayadd">' +
+    fld('入れる所', '<select id="da-at">' + free.map((x, i) => '<option value="' + i + '"' + (x === first ? ' selected' : '') + '>第' + x[0] + '組' + (x[2] ? '（新しい組）' : '') + '　' + x[1] + 'レーン</option>').join('') + '</select>') +
+    fld(rule ? '種目・区分' : '区分', '<select id="da-way">' + ways.map((w, i) => '<option value="' + i + '"' + (i === way ? ' selected' : '') + '>' + esc(rule ? w[0] + '　' + w[1] : w[1]) + '</option>').join('') + '</select>') +
+    (relay ? '' : fld('氏名', '<input id="da-n" autocomplete="off" spellcheck="false" placeholder="苗字 名前" autofocus>') + fld('フリガナ', '<input id="da-k" autocomplete="off" spellcheck="false" placeholder="' + (S.kanaStyle === 'hira' ? 'みょうじ なまえ' : 'ミョウジ ナマエ') + '">')) +
+    fld(relay ? 'チーム' : 'クラブ', '<select id="da-c"' + (relay ? ' autofocus' : '') + '>' + opt([['', '選ぶ']].concat(clubs.map(c => [c, c])), '') + '</select>') +
+    (relay ? fld('記号', '<input id="da-m" maxlength="4" autocomplete="off">') : '') +
+    fld('申込タイム', '<input id="da-t" class="num" inputmode="decimal" autocomplete="off" placeholder="なしでもよい">') +
+    '</div>' + (relay ? '' : '<div class="da-s" id="da-s"></div>') + '<p class="err-t small" id="da-e" role="alert"></p><div class="actions"><button type="button" class="btn" data-close>やめる</button><button type="button" class="btn primary" id="da-ok">入れる</button></div>', (m, close) => {
+    m.classList.add('daam');
+    const g = id => m.querySelector('#' + id), err = t => { g('da-e').textContent = t || ''; };
+    if (relay) {      // 記号は、同じチームで使っていない次の文字
+      const mark = () => { const c = g('da-c').value, w = ways[+g('da-way').value], used = D.rel.filter(it => it.team === c && it.event === w[0] && it.cat === w[1]).map(it => C.str(it.r.mark)); g('da-m').value = !c || !used.length ? '' : [...'ABCDEFGH'].find(x => !used.includes(x)) || ''; };
+      g('da-c').addEventListener('change', mark); g('da-way').addEventListener('change', mark);
+    } else {
+      const nm = g('da-n'), S0 = g('da-s');
+      nm.addEventListener('input', () => {
+        const k = C.normKey(nm.value), kk = C.normKey(C.kanaConv(nm.value, 'kata')); err('');
+        sg = !k ? [] : athletes().filter(a => C.normKey(a.np.kanji).includes(k) || C.normKey(C.kanaConv(a.np.kana, 'kata')).includes(kk)).slice(0, 6);
+        S0.innerHTML = sg.map((a, i) => '<button type="button" data-i="' + i + '"><b>' + esc(a.np.kanji) + '</b><small>' + esc([a.club, a.cat].filter(Boolean).join('　')) + '</small></button>').join('');
+      });
+      S0.addEventListener('click', e => {
+        const b = e.target.closest('[data-i]'), a = b && sg[+b.dataset.i]; if (!a) return;
+        nm.value = a.np.kanji; g('da-k').value = a.np.kana; g('da-c').value = clubs.includes(a.club) ? a.club : ''; const w = ways.findIndex(x => x[1] === a.cat); if (w >= 0) g('da-way').value = w; S0.innerHTML = ''; g('da-t').focus();
+      });
+    }
+    const go = () => {
+      const at = free[+g('da-at').value], w = ways[+g('da-way').value], club = g('da-c').value, et = C.str(g('da-t').value), id = uid();
+      if (et && C.parseTime(et, { threeDigit: S.threeDigit }).kind !== 'time') { err('申込タイムを読み取れません'); g('da-t').focus(); return; }
+      let full = '';
+      if (relay) { if (!club) { err('チームを選んでください'); g('da-c').focus(); return; } if (D.rel.some(it => it.team === club && C.str(it.r.mark) === C.str(g('da-m').value) && it.event === w[0] && it.cat === w[1])) { err('同じチーム・記号がもう入っています'); g('da-m').focus(); return; } }
+      else {
+        full = C.normName(C.splitName(g('da-n').value).kanji + '　' + g('da-k').value, S.kanaStyle); const np = C.splitName(full);
+        if (np.kanjiParts.length < 2) { err('氏名は「苗字 名前」の形で入れてください'); g('da-n').focus(); return; }
+        if (D.ind.some(it => it.event === w[0] && C.normKey(it.np.kanji) === C.normKey(np.kanji) && it.club === club)) { err(np.kanji.replace('　', ' ') + ' は、この種目にもう入っています'); g('da-n').focus(); return; }
+      }
+      const seat = { p: name, h: at[0], l: at[1] };
+      const ok = commit((relay ? 'チームを追加' : '選手を追加') + '（' + name + '）', s => {
+        daySeatFix(s, p.items);
+        if (relay) s.relays.push({ id, team: club, mark: C.str(g('da-m').value), cat: w[1], event: w[0], members: ['', '', '', ''], entryTime: et, officialTime: '', judge: '', seat });
+        else s.entries.push({ id, name: full, club, cat: w[1], event: w[0], entryTime: et, officialTime: '', judge: '', seat });
+      }, { allowLocked: true });
+      if (!ok) return;
+      close(true); ui.prog = name; ui.progHeat = at[0]; ui.highlight = id; render();
+      toast('第' + at[0] + '組 ' + at[1] + 'レーンに入れました', null, 7000, { label: '元に戻す', fn: undo });
+      if (relay) relMemDialog(id);
+    };
+    g('da-ok').addEventListener('click', go);
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.tagName === 'INPUT') { e.preventDefault(); go(); } });
+  });
+}
+
+/* ---------- 失格の理由 ---------- */
+const DQ_WHY = ['フライング', '泳法', '折り返し', 'ゴールタッチ', '引き継ぎ', 'コース', '途中で立つ', 'その他'];
+function dqOpen(id) {
+  const it = D.byId.get(id); if (!it || it.status !== '失格' || finalBlocked()) return;
+  const src = isRel(it) ? it.r : it.e, now = C.str(src.dq);
+  modal('<h2>失格の理由</h2><p class="muted">' + esc(isRel(it) ? it.teamDisp : it.np.kanji) + '</p><div class="dqw">' + DQ_WHY.map(w => '<button type="button" data-w="' + w + '" aria-pressed="' + (w === now) + '">' + w + '</button>').join('') + '</div><div class="actions"><button type="button" class="btn" data-w=""' + (now ? '' : ' disabled') + '>理由を消す</button><button type="button" class="btn" data-close>閉じる</button></div>', (m, close) => {
+    m.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b || b.disabled) return; const w = b.dataset.w; close(); commit('失格の理由', s => { const o = (isRel(it) ? s.relays : s.entries).find(x => x.id === id); if (o) { if (w) o.dq = w; else delete o.dq; } }, { allowLocked: true }); });
+  });
+}
+const dqCell = it => { const w = C.str((isRel(it) ? it.r : it.e).dq); return '<button type="button" class="dqb" data-act="dqWhy" data-id="' + esc(it.id) + '" title="失格の理由"' + (isFinal() ? ' disabled' : '') + '><span class="pill err">失格</span><small>' + (w ? esc(w) : isFinal() ? '' : '理由') + '</small></button>'; };
+
+/* ---------- 準備の数（メダル・参加賞・記録証・紙） ---------- */
+function docPrep() {
+  const rows = [], add = (ev, L, four) => {      // 区分ごとの1〜3位の数。リレーは4人分
+    const by = new Map(); L.filter(it => it.event === ev && it.cat && it.status && it.status !== '対象外').forEach(it => by.set(it.cat, (by.get(it.cat) || 0) + 1)); if (!by.size) return;
+    const k = four ? 4 : 1, r = { ev, n: 0, c: by.size, m: [0, 0, 0], four }; by.forEach(n => { r.n += n; [0, 1, 2].forEach(i => { if (n > i) r.m[i] += k; }); }); rows.push(r);
+  };
+  state.settings.events.filter(Boolean).forEach(ev => add(ev, C.isRelayName(ev) ? D.rel : D.ind, C.isRelayName(ev)));
+  const as = athletes().filter(a => a.list.length), cl = new Map(); as.forEach(a => { const c = a.club || '（クラブなし）', r = cl.get(c) || { n: 0, e: 0, t: 0 }; r.n++; r.e += dayInd(a).length; cl.set(c, r); });
+  D.rel.filter(it => it.event && it.status).forEach(it => { const r = cl.get(it.team); if (r) r.t++; });
+  const clubs = [...cl].sort((a, b) => a[0].localeCompare(b[0], 'ja')), sum = i => rows.reduce((t, r) => t + r.m[i], 0), cert = D.ind.filter(it => it.event && it.status).length + D.rel.filter(it => it.event && it.status).length * 4;
+  const T1 = 12 + clubs.length * 7.4 + 12, plan = fillRows(rows.length, { first: 34 + T1, head: 20, min: 7, max: 7.6 });
+  return { key: 'prep', group: '準備の数', title: '準備の数', sub: as.length + '名分', pages: rows.length ? plan.pages.length : 0, html(limit) {
+    const n = plan.pages.length, big = [['金メダル', sum(0), '個'], ['銀メダル', sum(1), '個'], ['銅メダル', sum(2), '個'], ['メダルの合計', sum(0) + sum(1) + sum(2), '個'], ['参加賞', as.length, '名分'], ['記録証', cert, '枚'], ['クラブ', clubs.length, 'チーム'], ['レーンの係', C.laneList(state.settings).length, 'レーン']];
+    return plan.pages.slice(0, limit || n).map(([a, b], i) => pPage({ title: '準備の数', body:
+      (i ? '' : '<div class="rp-k">' + big.map(([l, v, u]) => '<span><small>' + l + '</small><b>' + v + '</b>' + u + '</span>').join('') + '</div><section class="rp-s"><h3>クラブごと</h3><table class="pp fx tb" style="--rh:7.4mm">' + colg(['94mm', '30mm', '30mm', '30mm']) + '<thead><tr><th>クラブ</th><th class="c">選手（参加賞）</th><th class="c">個人種目</th><th class="c">リレー</th></tr></thead><tbody>' + clubs.map(([c, r]) => '<tr><td class="nm wr">' + esc(c) + '</td><td class="c tm">' + r.n + '</td><td class="c tm">' + r.e + '</td><td class="c tm">' + (r.t || '') + '</td></tr>').join('') + '</tbody></table></section>') +
+      '<section class="rp-s"><h3>種目ごとのメダル<small>（リレーは4人分）</small></h3><table class="pp fx tb" style="--rh:' + plan.rh + 'mm">' + colg(['84mm', '20mm', '20mm', '20mm', '20mm', '20mm']) + '<thead><tr><th>種目</th><th class="c">参加</th><th class="c">区分</th><th class="c">金</th><th class="c">銀</th><th class="c">銅</th></tr></thead><tbody>' + rows.slice(a, b).map(r => '<tr><td class="nm wr">' + esc(r.ev) + '</td><td class="c tm">' + r.n + '</td><td class="c tm">' + r.c + '</td>' + r.m.map(x => '<td class="c tm">' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table></section>', page: i + 1, pages: n })).join('');
+  } };
+}
+
+/* ---------- 当日は画面を消さない・電池の残り ---------- */
+let dayWake = null, dayBatt = null;
+const dayWant = () => !MONITOR_MODE && !TIMER_MODE && !document.hidden && ((isLocked() && !isFinal()) || (typeof TimeLink !== 'undefined' && TimeLink.live()));
+function daySync() {
+  if (!navigator.wakeLock) return;
+  if (dayWant()) { if (!dayWake) { dayWake = 'wait'; navigator.wakeLock.request('screen').then(w => { if (!dayWant()) { dayWake = null; w.release(); return; } dayWake = w; w.addEventListener('release', () => { if (dayWake === w) dayWake = null; }); }).catch(() => { dayWake = null; }); } }
+  else if (dayWake && dayWake.release) { const w = dayWake; dayWake = null; w.release().catch(() => { /* もう外れている */ }); }
+}
+document.addEventListener('visibilitychange', daySync);
+setInterval(daySync, 15000);
+// 電池が少ないのに電源につながっていないとき（当日モードの間だけ知らせる）
+const dayLow = () => dayBatt && isLocked() && !isFinal() && !dayBatt.charging && dayBatt.level <= .25 ? Math.round(dayBatt.level * 100) : null;
+if (!MONITOR_MODE && !TIMER_MODE && navigator.getBattery) navigator.getBattery().then(b => { dayBatt = b; const f = () => { try { paintNote(); } catch (e) { /* 描く前 */ } }; b.addEventListener('levelchange', f); b.addEventListener('chargingchange', f); }).catch(() => { /* なくてもよい */ });
+
+Object.assign(ACTIONS, {
+  dayOpen, ath: t => { const a = athletes().find(x => x.list.some(it => it.id === t.dataset.id && !isRel(it))); if (a) openAthlete(a.k); }, dqWhy: t => dqOpen(t.dataset.id),
+  dayAdd: t => dayAdd(t.dataset.p || ui.prog, +t.dataset.h || +ui.progHeat || 0, +t.dataset.l || 0),
+  seatAll: t => {
+    const on = t.dataset.v === '1', n = state.entries.concat(state.relays).filter(o => o.seat).length;
+    if (!on && !n) { toast('固定している組・レーンはありません'); return; }
+    if (commit(on ? '全種目の組・レーンを固定' : '全種目の組・レーンを自動に戻す', s => { if (on) daySeatFix(s, D.ind.concat(D.rel)); else s.entries.concat(s.relays).forEach(o => { delete o.seat; }); }))
+      toast(on ? '全種目の組・レーンを固定しました' : '全種目の組・レーンを自動の並びに戻しました', null, 8000, { label: '元に戻す', fn: undo });
+  }
+});
+
+/* =====================================================================
    一覧の絞り込みと並び替え（どの一覧も同じ操作）
    ・見出しを押す → 並び替えと絞り込みの小さな窓。画面に出ている並びのまま印刷できる
    ・入力している間に行が動かないよう、並びは「決めた時の順」を保つ（条件を変えるか画面を開き直すと並べ直す）
@@ -12790,21 +13263,15 @@ LISTS.rel = { id: it => it.id, rows: () => D.rel, cols: [
   { k: 'mem', label: '第1泳者', sort: it => (it.memberNames[0] || {}).kanji ? lcKana(it.memberNames[0]) : null, asc: '五十音順', desc: '逆の順', f: [{ k: 'full', label: '泳者', of: it => [it.members.filter(Boolean).length >= 4 ? '4人そろい' : 'たりない'] }] }
 ].concat(lcPT.map(c => c.k === 'entryTime' ? Object.assign({}, c, { label: '申込・公式タイム', sl: '申込タイム', f: c.f.concat(lcPT[1].f) }) : c.k === 'heat' ? Object.assign({}, c, { label: '組・レーン／順位' }) : c)) };
 
-/* ---------------------------------------------------------------- スマホ専用の画面（html.phone）
-   PC の画面を縮めるのではなく、等倍で、親指だけで使える形にする。
-   ・上: 画面の名前と、1部/2部・検索・お知らせ
-   ・下: 5つのタブ（本部・組・記録・計時・順位・メニュー）。そのすぐ上に「いま」の帯（いまの種目と、次にすること）
-   ・横に長い表は1人1枚の札。押すと開いて、その場で直せる
-   ・この端末だけで「組分け → 計時 → 記録」までつながる（QR はいらない。外へは何も送らない） */
-const PH_SET = 'swim-meet-app/timer-local', PH_OWN = 'swim-meet-app/timer-local-own', PH_TAKE = 'swim-meet-app/take', PH_FULL = 'swim-meet-app/phfull';
-const PH_TABS = [['home', '本部'], ['program', '組・記録'], ['', '計る・撮る'], ['ranking', '順位'], ['menu', 'メニュー']];
+/* ---------------------------------------------------------------- スマホと細い窓の画面（html.phone）
+   ・スマホそのもの（isPhoneDev）: 役目は「タイムを計る」と「申込書を撮る」の2つだけ。いつも入口（phHub）だけを出す
+   ・600px以下に細くしたPCの窓: 等倍で使える下の4タブ（本部・組・記録・順位・メニュー）と、1人1枚の札の画面にする */
+const PH_SET = 'swim-meet-app/timer-local', PH_OWN = 'swim-meet-app/timer-local-own', PH_TAKE = 'swim-meet-app/take';
+const PH_TABS = [['home', '本部'], ['program', '組・記録'], ['ranking', '順位'], ['menu', 'メニュー']];
 const PH_TITLE = { program: '組・記録', live: '会場', prints: '印刷', data: 'データ', awards: '最優秀・優秀選手' };
-let phOpen = {}, phScrolled = false, phFull = false;      // 開いている札（画面ごとに1枚）／大会の画面を開いたか
-try { phFull = sessionStorage.getItem(PH_FULL) === '1'; } catch (e) { /* 記憶できなくても最初の画面は出せる */ }
-const phHubOn = () => isPhone() && view === 'home' && !phFull;
-function phSetFull(v) { phFull = !!v; try { if (phFull) sessionStorage.setItem(PH_FULL, '1'); else sessionStorage.removeItem(PH_FULL); } catch (e) { /* このタブの中だけで覚える */ } }
+let phOpen = {}, phScrolled = false;      // 開いている札（画面ごとに1枚）
+const phHubOn = () => isPhoneDev();
 function phTop() {
-  if (view !== 'home' && !phFull) phSetFull(true);      // 本部以外の画面を開いたら、本部へ戻ったときも大会の画面を出す
   const cur = NAV.flatMap(g => g[1]).find(x => x[0] === view), top = $('#top'), app = $('#app');
   if (app) app.dataset.part = PART ? '2' : '1';
   top.className = 'topbar phtop';
@@ -12824,7 +13291,6 @@ function phTop() {
     '<div class="tnote" id="tnote" role="status" aria-live="polite"></div><div class="notes card" id="notes" hidden></div>';
 }
 function phTabs() {
-  if (view !== 'home' && !phFull) phSetFull(true);
   let bar = $('#phtab');
   if (!bar) { bar = document.createElement('nav'); bar.id = 'phtab'; bar.setAttribute('aria-label', '画面の切り替え'); document.body.appendChild(bar); }
   const hub = phHubOn();
@@ -12835,7 +13301,7 @@ function phTabs() {
     '<button type="button" class="ph-now" data-act="nextGo"><small>つぎ<i>' + esc(n.s) + '</i></small><b>' + esc(n.t) + '</b>' + icon('next') + '</button>';
   const html = strip + '<div class="ph-tabs">' + PH_TABS.map(([v, l]) => {
     const on = v === view || (v === 'menu' && inMenu);
-    return '<button type="button" class="' + (v ? 'pt-b' : 'pt-b pt-c') + (on ? ' on' : '') + '" data-act="' + (!v ? 'hubBack' : v === 'menu' ? 'phMenu' : 'go') + '" data-v="' + v + '"' + (on ? ' aria-current="page"' : '') + '><span class="pt-i">' + icon(!v ? 'tmGo' : v === 'menu' ? 'menu' : v) + '</span><span class="pt-l">' + l + '</span>' + (v === 'menu' && ne ? '<i class="pt-d" aria-label="入力エラーあり"></i>' : '') + '</button>';
+    return '<button type="button" class="pt-b' + (on ? ' on' : '') + '" data-act="' + (v === 'menu' ? 'phMenu' : 'go') + '" data-v="' + v + '"' + (on ? ' aria-current="page"' : '') + '><span class="pt-i">' + icon(v === 'menu' ? 'menu' : v) + '</span><span class="pt-l">' + l + '</span>' + (v === 'menu' && ne ? '<i class="pt-d" aria-label="入力エラーあり"></i>' : '') + '</button>';
   }).join('') + '</div>';
   if (bar.__h !== html) { bar.innerHTML = html; bar.__h = html; }
   bar.classList.toggle('two', !!strip); document.documentElement.classList.toggle('phnow', !!strip);
@@ -12857,13 +13323,47 @@ function phViewPrefs() {
   return '<div class="pm-set">' + row('明るさ', 'navTheme', [['light', '明るい'], ['dark', '暗い'], ['auto', '自動']], navPref.theme || 'light') +
     '<div class="pm-r"><span>背景</span><div><button type="button" data-act="bgOpen" data-bg-name>' + esc(typeof bgName === 'function' ? bgName() : 'レーン・シャンパン') + '</button></div></div>' +
     row('大きさ', 'navFit', [['small', '小'], ['auto', 'ふつう'], ['large', '大']], navPref.fit === 'small' || navPref.fit === 'large' ? navPref.fit : 'auto') +
-    row('画面', 'uiMode', [['auto', 'スマホ用'], ['pc', 'PCと同じ']], 'auto') + '</div>';
+    (isPhoneDev() ? '' : row('画面', 'uiMode', [['auto', '細い窓用'], ['pc', 'PCと同じ']], 'auto')) + '</div>';
 }
 function hubPrefs() {
   modal('<div class="pm-h"><h2>表示</h2><button type="button" class="ph-ib" data-close aria-label="閉じる">' + icon('close') + '</button></div>' + phViewPrefs(), (m, close) => {
     m.classList.add('ph-menu');
     m.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) setTimeout(() => close(true), 0); });
   });
+}
+const phHas = s => !!(s && ((s.entries || []).length || (s.relays || []).length || Object.keys((s.roster || {}).people || {}).length || Object.keys((s.award || {}).inputs || {}).length));
+function phLeft() {
+  const cur = phHas(state), oth = phHas(otherPartState());
+  let snap = false;
+  try {
+    snap = Object.keys(localStorage).some(k => {
+      if (/^swim-meet-app\/state.*\/broken$/.test(k)) return !!localStorage.getItem(k);
+      if (!/^swim-meet-app\/(snapshots|history)/.test(k)) return false;
+      try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) && a.length > 0; } catch (e) { return false; }
+    });
+  } catch (e) { snap = false; }
+  return { cur, oth, any: cur || oth || snap };
+}
+function hubLeft() {
+  const L = phLeft(), p1 = PART ? L.oth : L.cur, p2 = PART ? L.cur : L.oth;
+  modal('<div class="pm-h"><h2>残っている大会データ</h2><button type="button" class="ph-ib" data-close aria-label="閉じる">' + icon('close') + '</button></div>' +
+    '<div class="hl-b">' +
+    (p1 ? '<button type="button" class="hl-i" data-act="hubSave" data-v="1">' + icon('export') + '<span>1部をファイルに保存</span></button>' : '') +
+    (p2 ? '<button type="button" class="hl-i" data-act="hubSave" data-v="2">' + icon('export') + '<span>2部をファイルに保存</span></button>' : '') +
+    '<button type="button" class="hl-i danger" data-act="wipeDevice">' + icon('trash') + '<span>このスマホから消す</span></button></div>', (m, close) => {
+    m.classList.add('ph-menu');
+    m.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) setTimeout(() => close(true), 0); });
+  });
+}
+function hubSave(t) {
+  const v = t.dataset.v === '2' ? '2' : '1';
+  if (v === (PART ? '2' : '1')) { ACTIONS.backup(); return; }
+  const o = otherPartState();
+  if (!o) { toast('保存するデータがありません', 'err'); return; }
+  try {
+    download('大会データ_' + v + '部_' + stamp() + '.json', new Blob([JSON.stringify(o)], { type: 'application/json' }));
+    toast('ファイルに保存しました');
+  } catch (e) { toast('書き出せませんでした: ' + e.message, 'err'); }
 }
 // スマホの入口（計時・カメラだけの1画面）
 function phHub() {
@@ -12874,36 +13374,37 @@ function phHub() {
     : '組分けなしでも計れます';
   const B = set ? set.part + '部・' + set.ev.length + '種目' : 'PCのQRを写す';
   const C = n ? '未送信 ' + n + '組' : 'ありません';
-  return '<div class="ph-hub">' +
+  const left = phLeft().any;
+  return '<div class="ph-hub' + (left ? ' more' : '') + '">' +
     '<button type="button" class="hb-big hb-t' + (run ? ' run' : '') + '" data-act="hubTimer">' + icon('tmGo') + '<span><b>タイムを計る</b><small>' + esc(A) + '</small></span></button>' +
     '<div class="hb-two">' +
       '<button type="button" class="hb-s" data-act="hubScan"' + (run ? ' disabled' : '') + '>' + icon('tmRead') + '<span><b>組分けを受け取る</b><small>' + esc(B) + '</small></span></button>' +
       '<button type="button" class="hb-s' + (n ? ' on' : '') + '" data-act="hubSend"' + (n ? '' : ' disabled') + '>' + icon('tmSend') + '<span><b>PCへ送る</b><small>' + C + '</small></span></button>' +
     '</div>' +
     '<button type="button" class="hb-big hb-c" data-act="hubCam">' + icon('camera') + '<span><b>申込書を撮る</b><small>PC・iPadの画面のQRを写す</small></span></button>' +
-    '<button type="button" class="hb-f" data-act="hubFull"><span>大会の画面を開く</span>' + icon('next') + '</button>' +
+    (left ? '<button type="button" class="hb-f" data-act="hubLeft"><span>残っている大会データ</span>' + icon('next') + '</button>' : '') +
   '</div>';
 }
 // 最初の画面（まだ何も入っていないとき）と、本部
 function phHome() {
   if (phHubOn()) return phHub();
   if (!state.entries.length && !state.relays.length) {
-    return '<div class="ph-start"><img src="' + APP_ICON + '" alt=""><h2>スイム大会運営ボード</h2><p>大会の運営はPCかiPadがおすすめです</p>' +
+    return '<div class="ph-start"><img src="' + APP_ICON + '" alt=""><h2>スイム大会運営ボード</h2>' +
       '<h3>大会のデータを入れる</h3><div class="ps-l">' +
       '<label class="ps-i">' + icon('restore') + '<span><b>バックアップを開く</b><small>PCで保存したファイル（.json）</small></span><input type="file" data-file="json" accept=".json,application/json"></label>' +
       '<button type="button" class="ps-i" data-act="go" data-v="data">' + icon('tableIn') + '<span><b>Excelから読み込む</b><small>大会運営ブック・表彰者算出ブック</small></span></button>' +
       '<button type="button" class="ps-i" data-act="go" data-v="settings">' + icon('edit') + '<span><b>新しい大会を作る</b><small>大会名・種目・クラブを決める</small></span></button>' +
       '<button type="button" class="ps-i" data-act="sample">' + icon('sample') + '<span><b>サンプルで試す</b><small>架空の選手で全部の機能を試せます</small></span></button></div>' +
-      '<p class="ps-n">データはこのスマホの中だけに保存されます。</p></div>';
+      '<p class="ps-n">データはこのPCの中だけに保存されます。</p></div>';
   }
-  const mine = phMine();
+  const mine = phMine(), touch = navigator.maxTouchPoints > 0;
   const P = meetProgress(), cur = P.cur, dl = delayText(cur, P.started), d = D.dash, ev = P.rows.filter(x => x.state !== 'empty'), fin = ev.filter(x => x.state === 'done').length;
   const rd = readiness(), bad = rd.filter(x => !x.ok && !x.soft), n = nextStep(), sx = s => esc(s).replace(/^(男子|女子|混合)/, '<i class="sx $1">$1</i>').replace('sx 男子', 'sx m').replace('sx 女子', 'sx f').replace('sx 混合', 'sx x');
   const h = cur ? openHeat(cur) : 0, nh = cur ? Math.max(1, ...cur.its.map(it => it.heat || 1)) : 0, t0 = cur ? (cur.r.heatStarts || [])[h - 1] : null;
   const hero = P.finished ? '<div class="ph-hero fin"><p class="hh-t">全種目が終わりました</p><b class="hh-n">' + esc(n.t) + '</b><div class="hh-b"><button type="button" class="hh-1" data-act="nextGo">' + icon('next') + '<span>' + esc(n.t) + '</span></button></div></div>'
     : cur ? '<div class="ph-hero"><div class="hh-t"><span>いま</span>' + (dl ? '<em class="' + dl.cls + '">' + dl.t + '</em>' : '') + '</div>' +
       '<div class="hh-m"><b class="hh-no">' + cur.r.no + '</b><div><b class="hh-n">' + esc(cur.r.name) + '</b><span class="hh-s">第' + h + '組<small> / ' + nh + '組</small><i>予定 ' + C.fmtClock(t0 !== undefined && t0 !== null ? t0 : cur.r.start) + '</i></span></div></div>' +
-      '<div class="hh-b"><button type="button" class="hh-1" data-act="phTimer" data-no="' + cur.r.no + '" data-h="' + h + '">' + icon('tmGo') + '<span>計る</span></button><button type="button" class="hh-2" data-act="openprog" data-p="' + esc(cur.r.name) + '">' + icon('program') + '<span>記録を入れる</span></button></div></div>'
+      '<div class="hh-b">' + (touch ? '<button type="button" class="hh-1" data-act="phTimer" data-no="' + cur.r.no + '" data-h="' + h + '">' + icon('tmGo') + '<span>計る</span></button>' : '') + '<button type="button" class="' + (touch ? 'hh-2' : 'hh-1') + '" data-act="openprog" data-p="' + esc(cur.r.name) + '">' + icon('program') + '<span>記録を入れる</span></button></div></div>'
     : '<div class="ph-hero"><p class="hh-t"><span>つぎ</span></p><b class="hh-n">' + esc(n.t) + '</b><div class="hh-b"><button type="button" class="hh-1" data-act="nextGo">' + icon('next') + '<span>はじめる</span></button></div></div>';
   const rope = ev.length ? '<div class="ph-rope" role="img" aria-label="' + ev.length + '種目のうち' + fin + '種目が終了">' + ev.map(x => '<i class="' + (x === cur ? 'cur' : x.state) + '"></i>').join('') + '</div><div class="ph-rt"><span><b>' + fin + '</b> / ' + ev.length + ' 種目</span><span>終了予定 <b>' + (D.sched.end !== null ? C.fmtClock(D.sched.end) : '—') + '</b></span></div>' : '';
   const todo = !P.started && bad.length ? '<section class="ph-sec"><h2>開催までに<em>' + bad.length + '</em></h2><div class="ph-todo">' + bad.map(x => '<button type="button" ' + (x.go ? 'data-act="go" data-v="' + x.go + '"' : 'data-act="' + x.act + '"') + '><span>' + esc(x.fix || x.s) + '</span><small>' + esc(x.s) + '</small>' + icon('next') + '</button>').join('') + '</div></section>'
@@ -12952,7 +13453,7 @@ function phTimer(t) {
 function phHubGo(q) {
   // 自分の中の大会データの組分けで、PCから受け取った組分けを上書きしない
   try { localStorage.removeItem(PH_SET); localStorage.removeItem(PH_OWN); } catch (e) { /* 消せなくても計時へ進む */ }
-  save(); location.href = q;
+  location.href = q;
 }
 // ---- 表を札に: 見出しの行の言葉を各欄に付け、1行目に「ひと目で分かる要約」を足す。押すと開く
 const PH_CARD = {
@@ -13001,13 +13502,11 @@ document.addEventListener('touchend', e => {
   if (b && !b.disabled) b.click();
 }, { passive: true });
 Object.assign(ACTIONS, {
-  phMenu, phTake, phTimer, hubPrefs,
+  phMenu, phTake, phTimer, hubPrefs, hubLeft, hubSave,
   hubTimer: () => phHubGo('?timer&here'),
   hubScan: () => phHubGo('?timer&here&do=scan'),
   hubSend: () => phHubGo('?timer&here&do=send'),
   hubCam: () => phHubGo('?form'),
-  hubFull: () => { phSetFull(true); render(); window.scrollTo(0, 0); },
-  hubBack: () => { phSetFull(false); ACTIONS.go({ dataset: { v: 'home' } }); window.scrollTo(0, 0); },
   phRow: t => { const f = t.dataset.f, id = t.dataset.id, tr = t.closest('tr'), on = !tr.classList.contains('open'); t.closest('table').querySelectorAll('tr.open').forEach(x => { x.classList.remove('open'); const b = x.querySelector('.ps-row'); if (b) b.setAttribute('aria-expanded', 'false'); }); phOpen[f] = on ? id : ''; tr.classList.toggle('open', on); t.setAttribute('aria-expanded', String(on)); if (on) requestAnimationFrame(() => tr.scrollIntoView({ block: 'nearest', behavior: motionOn() ? 'smooth' : 'auto' })); }
 });
 // スマホではなくなったとき（画面を広げた・PC表示に切り替えた）はハブ用の印を外す
@@ -18138,7 +18637,8 @@ const TimeLink = (() => {
     window.addEventListener('pagehide', stopAll);
   }
 
-  return { panel, boxCount, open, pushSet, count, stopAll };
+  const live = () => links.some(l => l.state() === 'open');
+  return { live, panel, boxCount, open, pushSet, count, stopAll };
 })();
 
 /* ---------------------------------------------------------------- Excel 取り込み・書き出し */
@@ -18385,7 +18885,7 @@ function makeSample() {
   recompute();
   render();
   if (state.entries.length) snapshot('起動時');
-  try { const v = sessionStorage.getItem(PH_TAKE); if (v) { sessionStorage.removeItem(PH_TAKE); if (isPhone()) phSetFull(true); phTake(v); } } catch (e) { /* 本部から入れられる */ }
+  try { const v = sessionStorage.getItem(PH_TAKE); if (v) { sessionStorage.removeItem(PH_TAKE); if (!isPhoneDev()) phTake(v); } } catch (e) { /* 本部から入れられる */ }
   // ホーム画面・デスクトップに追加したアプリとして、オフラインでも開けるようにする
   if (navigator.serviceWorker && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
