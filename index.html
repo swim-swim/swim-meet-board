@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-YXF6AMbP1NX+WHT9Mv//f6H8aVBawGCs6IFfT2o/UFo=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-nuF+KRXyZg3Te1KfWJmP1WA0ghcEuYSRc3LdtAoaWnk=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -3854,8 +3854,9 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   }
   .btn.btn.primary:not(:disabled), .btn.rb.on:not(:disabled), .btn.solid:not(:disabled), #app .tround .btn.rb.rb-s.on:not(:disabled) .rbc { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
   .btn.tinted:not(:disabled) { box-shadow: var(--up); background-image: linear-gradient(180deg, rgba(var(--lt), calc(.7 * var(--lta))), rgba(var(--lt), 0) 70%); }
-  @media (hover: hover) { .btn:not(.rb-s):not(.primary):not(.tinted):not(.solid):not(.on):not(:disabled):hover, .iconbtn:not(:disabled):hover, .bellbtn:hover, .evchip:hover { background: var(--btn-hover); } }
-  .btn:not(.rb-s):not(.primary):not(.solid):not(.on):active:not(:disabled), .iconbtn:active:not(:disabled), .bellbtn:active, .rchip:active, .evchip:active, #app .tround .btn.rb.rb-s:not(.on):active:not(:disabled) .rbc { background: var(--track); box-shadow: var(--dn) !important; }
+  @media (hover: hover) { .btn:not(.rb-s):not(.primary):not(.tinted):not(.solid):not(.on):not(:disabled):hover, .iconbtn:not(:disabled):hover, .bellbtn:hover, .evchip.evchip:not(.done):not(.doing):not(.todo):not(.empty):hover { background: var(--btn-hover); } }
+  .btn.btn.btn:not(.rb-s):not(.primary):not(.solid):not(.on):active:not(:disabled), .iconbtn.iconbtn:active:not(:disabled), .bellbtn.bellbtn:active, .rchip.rchip:active, .evchip.evchip:not(.done):not(.doing):not(.todo):not(.empty):active, #app .tround .btn.rb.rb-s:not(.on):active:not(:disabled) .rbc { background: var(--track); box-shadow: var(--dn) !important; }
+  .evchip.evchip:active { box-shadow: var(--dn) !important; }
   .btn.primary:active:not(:disabled), .btn.solid:active:not(:disabled), .btn.rb.on:active:not(:disabled) { box-shadow: var(--fill-dn) !important; }
   :is(.btn, .iconbtn):disabled { box-shadow: none; }
 
@@ -3935,7 +3936,7 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   html.tmode .tm-lanes.tm-runl .tm-lane.done:not(.pend) .tm-lbtn { box-shadow: var(--tdn-l); }
   html.tmode .tm-clockw { box-shadow: inset 0 2px 5px rgba(var(--ri), .18); }
   html.tmode .tm-start:not(:disabled):active, html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled):active { box-shadow: var(--tdn); }
-  html.tmode .tm-runl .tm-turn:not(:disabled):active, html.tmode .tm-nav:not(:disabled):active, html.tmode .tm-pk:not(.empty):active, html.tmode .tm-top .tm-setb:active { box-shadow: var(--tdn-l); }
+  html.tmode .tm-runl .tm-turn:not(:disabled):active, html.tmode .tm-nav:not(:disabled):active, html.tmode .tm-pk.tm-pk.tm-pk:not(.empty):active, html.tmode .tm-top .tm-setb:active { box-shadow: var(--tdn-l); }
 }
 
 /* 同じ枠の中の選ぶ欄は、となりの欄と同じ高さ */
@@ -4991,7 +4992,8 @@ html.phone:not(.nomo) #main#main :is(.hb-big, .hb-s, .hb-f):active:not(:disabled
 html.phone .hl-b { display: grid; gap: 10px; margin-top: 8px; }
 html.phone .hl-i { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 10px 16px; box-sizing: border-box; border: 1px solid var(--glass-edge); border-radius: 18px; background: var(--fill); color: var(--ink); font: 700 16px/1.3 var(--font-ui); cursor: pointer; }
 html.phone .hl-i svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
-html.phone .hl-i:active { background: var(--fill-hover); transform: scale(.97); }
+html.phone .hl-i:active { background: var(--fill-hover); }
+html.phone:not(.nomo) .hl-i:active { transform: scale(.97); }
 html.phone .hl-i.danger { background: var(--err-soft); border-color: var(--err-fill); color: var(--err); }
 html.phone .hl-i.danger svg { color: var(--err); }
 }
@@ -5732,6 +5734,7 @@ const Core = (() => {
   // 手で入れ替えた組・レーン（プログラム画面のドラッグ＆ドロップ）を自動の割り当ての上に重ねる
   //  seat = { p: プログラム名, h: 組, l: レーン }。種目・区分が変わってプログラム名が違えば無視して自動に戻す。
   //  固定した人と同じ場所に自動の人が来たら、空いているレーン（同じ組 → 他の組 → 新しい組）へずらす。最後に組番号を詰める。
+  //  当日モードの間は詰めない（1人だけの組を空けても、印刷したプログラムと組番号がずれないように）。解除したあとも、空いた組がある種目（heatHold の一覧）は、そのまま。
   function applySeats(items, S, srcKey) {
     const lanes = laneList(S);
     const byProg = new Map();
@@ -5752,6 +5755,7 @@ const Core = (() => {
         if (!spot) spot = { h: maxH + 1, l: lanes[0] };
         it.heat = spot.h; it.lane = spot.l; it.seatMoved = true; used.set(key(spot.h, spot.l), it);
       });
+      if (S.locked ? S.heatHold === true : Array.isArray(S.heatHold) && S.heatHold.includes(prog)) return;
       const hs = [...new Set(arr.map(it => it.heat))].sort((a, b) => a - b), ren = new Map(hs.map((h, i) => [h, i + 1]));
       arr.forEach(it => { it.heat = ren.get(it.heat); });
     });
@@ -6983,7 +6987,10 @@ function redo() {
 
 function recompute() {
   const t0 = performance.now();
-  const ind = C.computeIndividuals(state), rel = C.computeRelays(state);
+  let ind = C.computeIndividuals(state), rel = C.computeRelays(state);
+  if (state.settings.locked && state.settings.heatHold !== true) {      // 前の版で当日モードにしたデータ・復元したデータも、いま見えている組とレーンで止める
+    daySeatFix(state, ind.concat(rel)); state.settings.heatHold = true; ind = C.computeIndividuals(state); rel = C.computeRelays(state);
+  }
   const sched = C.computeSchedule(state, ind, rel);
   const dash = C.computeDashboard(state, ind, rel);
   const checks = C.validate(state, ind, rel, sched);
@@ -8540,6 +8547,7 @@ function paintNav(still) {
   nav.querySelector('.nav-n').setAttribute('aria-checked', document.documentElement.dataset.theme === 'dark');
   if (navWide) { let h = ''; try { const P = meetProgress(), L = P.rows.filter(x => x.state !== 'empty'), i = P.cur ? L.indexOf(P.cur) : L.length; h = L.slice(Math.max(0, i - 1), Math.max(0, i - 1) + 3).map(x => '<button type="button" data-act="openprog" data-p="' + esc(x.r.name) + '" class="' + (x === P.cur ? 'cur' : x.state) + '"><i></i><span>No.' + x.r.no + ' ' + esc(x.r.name) + '</span></button>').join(''); } catch (er) { h = ''; } const s = $('#nsub'); if (s && s.innerHTML !== h) s.innerHTML = h; }
   const inb = nav.querySelector('.navin'); nav.classList.toggle('ovf', inb.scrollHeight > inb.clientHeight + 1);      // 一覧が収まらないときだけ、なぞりを上下の送りに使う
+  if (navFl && (still || !cur)) { navFl(); navFl = null; }      // 流れている途中の印を残さない
   if (still) { on.style.transition = 'none'; navPlace(on, cur); void on.offsetWidth; on.style.transition = ''; } else navFlow(on, cur);
   on.style.opacity = cur ? '' : '0';
 }
@@ -9773,6 +9781,7 @@ const ACTIONS = {
     const on = !isLocked();
     undoStack.push({ label: '当日モードの切替', data: serialize() });
     const fx = on ? daySeatFix(state, D.ind.concat(D.rel)) : 0;      // 当日は、印刷したプログラムと組・レーンが変わらないように止める
+    const gap = on ? true : dayGaps(); if (on || gap.length) state.settings.heatHold = gap; else delete state.settings.heatHold;
     state.settings.locked = on; state.rev++; save(); recompute(); logEvent(on ? '当日モードにした' : '当日モードを解除'); render();
     daySync();
     if (on) toast('当日モードにしました' + (fx || D.ind.concat(D.rel).some(it => it.seatFixed) ? '。組・レーンも固定しました' : ''));
@@ -9937,7 +9946,7 @@ const ACTIONS = {
   },
   seatReset: () => {
     const name = ui.prog, relay = C.isRelayName(name);
-    if (commit('組・レーンを自動の並びに戻す（' + name + '）', s => { (relay ? s.relays : s.entries).forEach(o => { if (o.seat && o.seat.p === name) delete o.seat; }); }))
+    if (commit('組・レーンを自動の並びに戻す（' + name + '）', s => { (relay ? s.relays : s.entries).forEach(o => { if (o.seat && o.seat.p === name) delete o.seat; }); dayUnhold(s, name); }))
       toast('自動の並びに戻しました', null, 7000, { label: '元に戻す', fn: undo });
   },
   progStep: t => {
@@ -11277,7 +11286,7 @@ const seatDrag = { on: null, justDropped: false };
 function seatTarget(x, y) { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.arr .slot') : null; }
 function seatStart() {
   const d = seatDrag.on; if (!d || d.started) return;
-  if (isLocked()) { toast('当日モード（設定ロック）中です。上部の「当日モード」を解除してから入れ替えてください', 'err'); seatDrag.on = null; return; }
+  if (isFinal()) { seatDrag.on = null; finalBlocked(); return; }      // 入れ替えは、当日モードのままできる
   d.started = true;
   const r = d.el.getBoundingClientRect();
   d.dx = d.x - r.left; d.dy = d.y - r.top;
@@ -11479,7 +11488,7 @@ const liveProgs = () => programOptions().filter(n => programData(n).items.length
 function liveSel() {
   const names = liveProgs(), now = nowHeat(), follow = !ui.liveProg || names.indexOf(ui.liveProg) < 0;
   const name = follow ? (now ? now.name : names[names.length - 1] || '') : ui.liveProg, p = programData(name);
-  const want = follow ? (now ? now.heat : p.heats.length) : +ui.liveHeat;
+  const want = follow ? (now ? now.heat : (p.heats[p.heats.length - 1] || {}).heat) : +ui.liveHeat;
   const h = p.heats.find(x => x.heat === want) || p.heats[0] || null;
   return { name, p, h, follow, now };
 }
@@ -11547,7 +11556,7 @@ VIEWS.live = () => {
     '<div class="lv-bar"><button class="btn lv-st" data-act="lvStep" data-d="-1" aria-label="前の組"' + (at > 0 ? '' : ' disabled') + '>‹</button>' +
       sel('ui:liveProg', L.follow ? '' : L.name, [['', 'いまの種目に合わせる']].concat(names.map(n => { const s = D.sched.rows.find(r => r.name === n); return [n, (s ? 'No.' + s.no + ' ' : '') + n]; })), 'aria-label="種目"') +
       '<button class="btn lv-st" data-act="lvStep" data-d="1" aria-label="次の組"' + (at >= 0 && at < all.length - 1 ? '' : ' disabled') + '>›</button>' +
-      '<div class="lv-now"><b>' + (L.p.sch ? '<i>No.' + L.p.sch.no + '</i>' : '') + esc(L.name) + '</b><span>第' + (L.h ? L.h.heat : '-') + '組 / ' + L.p.heats.length + '組</span>' + (t !== null ? '<span>予定 ' + C.fmtClock(t) + (late && need.length ? '　見込み <em>' + C.fmtClock(t + late * 60) + '</em>' : '') + '</span>' : '') + '</div>' +
+      '<div class="lv-now"><b>' + (L.p.sch ? '<i>No.' + L.p.sch.no + '</i>' : '') + esc(L.name) + '</b><span>第' + (L.h ? L.h.heat : '-') + '組 / ' + (L.p.heats[L.p.heats.length - 1] || { heat: 0 }).heat + '組</span>' + (t !== null ? '<span>予定 ' + C.fmtClock(t) + (late && need.length ? '　見込み <em>' + C.fmtClock(t + late * 60) + '</em>' : '') + '</span>' : '') + '</div>' +
       '<div class="lv-hs" role="group" aria-label="組">' + L.p.heats.map(h => { const o = h.items.filter(it => it.status === '未入力'), d = !o.length, r = !d && o.every(it => LV.arr[it.id]); return '<button type="button" class="lv-h' + (L.h === h ? ' on' : '') + (d ? ' dn' : r ? ' rd' : '') + '" data-act="lvHeat" data-v="' + h.heat + '" aria-pressed="' + (L.h === h) + '" title="第' + h.heat + '組' + (d ? '（記録ずみ）' : r ? '（全員そろいました）' : '') + '">' + h.heat + '</button>'; }).join('') + '</div></div>' +
     '<div class="lvgrid fill" data-fill-id="live">' +
     '<section class="card lvc"><div class="lvh"><h2>招集</h2><span class="lv-cnt' + (need.length && here === need.length ? ' all' : '') + '"><b>' + here + '</b> / ' + need.length + '人</span><button type="button" class="btn sm" data-act="lvAll"' + (need.length ? '' : ' disabled') + '>' + (need.length && here === need.length ? '全員はずす' : '全員来た') + '</button></div><div class="lv-list">' + its.map(it => liveRow(it, L, LV.arr)).join('') + '</div></section>' +
@@ -12914,7 +12923,7 @@ const dayInd = a => a.list.filter(it => !isRel(it));
 const dayOf = a => dayRec()[a.k] || (dayInd(a).some(it => it.e.abs && it.status === '棄権') ? 'out' : '');
 function daySet(k, v) {
   const a = athletes().find(x => x.k === k); if (!a) return false;
-  const ids = new Set(dayInd(a).map(it => it.id)), past = v === 'out' ? new Set() : dayPast(a);
+  const ids = new Set(dayInd(a).map(it => it.id)), past = v === 'in' ? dayPast(a) : new Set();      // 取り消し（v が空）は、押しまちがい。全部元に戻す
   return commit((v === 'out' ? '欠席' : v === 'in' ? '受付' : '受付の取り消し') + '（' + a.np.kanji.replace('　', ' ') + '）', s => {
     if (!isObj(s.live)) s.live = {}; if (!isObj(s.live.rec)) s.live.rec = {};
     if (v) s.live.rec[k] = v; else delete s.live.rec[k];
@@ -12968,7 +12977,7 @@ function dayOpen() {
       const v = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.dv, k = box.dataset.k;
       box.className = 'day-r' + (v ? ' ' + v : ''); box.querySelectorAll('[data-dv]').forEach(x => x.setAttribute('aria-pressed', x.dataset.dv === v));
       requestAnimationFrame(() => setTimeout(() => {
-        const a0 = athletes().find(x => x.k === k), kept = a0 && v !== 'out' ? dayPast(a0).size : 0, ok = daySet(k, v), a = athletes().find(x => x.k === k); same(); head(); if (ok && kept) toast('泳ぎ終わった組の ' + kept + '種目は、棄権のままです');
+        const a0 = athletes().find(x => x.k === k), kept = a0 && v === 'in' ? dayPast(a0).size : 0, ok = daySet(k, v), a = athletes().find(x => x.k === k); same(); head(); if (ok && kept) toast('泳ぎ終わった組の ' + kept + '種目は、棄権のままです');
         const cur = [...L.children].find(x => x.dataset.k === k); if (cur && a) { const d = document.createElement('div'); d.innerHTML = row(a); const at = cur.contains(document.activeElement) ? (document.activeElement.dataset.dv || '') : ''; cur.replaceWith(d.firstChild); if (at) { const n = [...L.children].find(x => x.dataset.k === k); const nb = n && n.querySelector('[data-dv="' + at + '"]'); if (nb) nb.focus({ preventScroll: true }); } }
         if (ok && v === 'out' && a) { const n = dayInd(a).filter(it => it.e.abs).length; toast(a.np.kanji.replace('　', ' ') + ' を欠席にしました' + (n ? '（' + n + '種目を棄権）' : ''), null, 6000, { label: '元に戻す', fn: undo }); }
       }, 0));
@@ -12987,16 +12996,18 @@ function athEdit(k) {
     const g = id => m.querySelector('#' + id), go = () => {
       const nv = C.normName(C.splitName(g('ae-n').value).kanji + '　' + g('ae-k').value, S.kanaStyle), np = C.splitName(nv), club = ind.length ? g('ae-c').value : a.club, cat = ind.length ? g('ae-g').value : '', ids = new Set(ind.map(it => it.id)), old = C.normKey(a.np.kanji);
       if (np.kanjiParts.length < 2) { g('da-e').textContent = '氏名は「苗字 名前」の形で入れてください'; g('ae-n').focus(); return; }
-      const nk = C.normKey(np.kanji) + '|' + C.normKey(club), prog = new Set(ind.map(it => it.program));
+      const nk = C.normKey(np.kanji) + '|' + C.normKey(club), prog = new Set(ind.map(it => it.program)), same = nk !== k && athletes().some(x => x.k === nk);
+      if (cat !== cat0) ind.forEach(it => { if (it.event) prog.add(C.combinedOf(S, it.event, cat) || it.event); });      // 移る先の種目も止める
       if (!commit('選手の情報を直した（' + np.kanji.replace('　', ' ') + '）', s => {
         if (cat !== cat0 || club !== a.club) daySeatFix(s, D.ind.filter(it => prog.has(it.program)));      // 区分を直しても、ほかの人の組・レーンは動かさない
         const first = ind.length ? ind[0].name : '';
         s.entries.forEach(e => { if (ids.has(e.id)) { e.name = nv; e.club = club; if (cat !== cat0) e.cat = cat; } });
         s.relays.forEach(r => { if (C.normKey(r.team) !== C.normKey(a.club)) return; r.members = (r.members || []).map(x => C.normKey(C.splitName(x).kanji) === old ? nv : x); });
         if (first || a.np.kanji) rosterRename(s, first || a.np.kanji, nv);
-        const R = s.live && s.live.rec; if (R && R[k] && nk !== k) { R[nk] = R[k]; delete R[k]; }
+        const R = s.live && s.live.rec; if (R && R[k] && nk !== k) { if (!R[nk]) R[nk] = R[k]; delete R[k]; }
       }, { allowLocked: true })) return;
-      close(true); flushRender(); toast(np.kanji.replace('　', ' ') + ' を直しました', null, 6000, { label: '元に戻す', fn: undo }); openAthlete(nk);
+      const left = club !== a.club && a.list.some(isRel);
+      close(true); flushRender(); toast(np.kanji.replace('　', ' ') + ' を直しました' + (left ? '。前のクラブのリレーに残っています' : same ? '。同じ名前・クラブの選手とまとめました' : ''), null, left || same ? 10000 : 6000, { label: '元に戻す', fn: undo }); openAthlete(nk);
     };
     g('ae-ok').addEventListener('click', go);
     m.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.tagName === 'INPUT') { e.preventDefault(); go(); } });
@@ -13010,9 +13021,15 @@ function daySeatFix(s, items) {
   items.forEach(it => { if (!it.program || !it.heat || !it.lane) return; const o = (isRel(it) ? R : E).get(it.id), t = o && o.seat; if (!o || (t && t.p === it.program && +t.h === it.heat && +t.l === it.lane)) return; o.seat = { p: it.program, h: it.heat, l: it.lane }; n++; });
   return n;
 }
-function dayFree(p) {      // 空いている所: 今ある組の空きレーン → 新しい組
+// 途中の組が空いている種目（当日モードを解除しても・解除中に入れ替えても、組番号を詰めない。「自動に戻す」で詰まる）
+function dayGaps() {
+  const H = new Map(); D.ind.concat(D.rel).forEach(it => { if (it.program && it.heat) (H.get(it.program) || H.set(it.program, new Set()).get(it.program)).add(it.heat); });
+  return [...H].filter(([, s]) => s.size < Math.max(...s)).map(([p]) => p);
+}
+const dayUnhold = (s, name) => { if (Array.isArray(s.settings.heatHold)) s.settings.heatHold = s.settings.heatHold.filter(x => x !== name); };
+function dayFree(p) {      // 空いている所: 今ある組の空きレーン（だれもいなくなった組も） → 新しい組
   const lanes = C.laneList(state.settings), out = [], last = p.heats.length ? Math.max(...p.heats.map(h => h.heat)) : 0;
-  p.heats.forEach(h => lanes.forEach(l => { if (!h.items.some(it => it.lane === l)) out.push([h.heat, l]); }));
+  for (let h = 1; h <= last; h++) lanes.forEach(l => { if (!p.items.some(it => it.heat === h && it.lane === l)) out.push([h, l]); });
   lanes.forEach(l => out.push([last + 1, l, 1])); return out;
 }
 function dayAdd(name, h, l) {
@@ -13022,7 +13039,7 @@ function dayAdd(name, h, l) {
   if (!ways.length) { toast('この種目に入れられる区分がありません', 'err'); return; }
   const first = free.find(x => x[0] === h && x[1] === l) || free.find(x => x[0] === h && !x[2]) || free[0], inHeat = p.items.filter(it => it.heat === first[0]), near = inHeat[0] || p.items[0];
   let way = Math.max(0, ways.findIndex(w => near && w[1] === near.cat && w[0] === near.event)), sg = [];
-  const clubs = S.clubs.map(c => C.str(c.name)).filter(Boolean), no = p.sch ? 'No.' + p.sch.no + '　' : '';
+  const clubs = [...new Set(S.clubs.map(c => C.str(c.name)).concat(D.ind.map(it => it.club), D.rel.map(it => it.team)).filter(Boolean))], no = p.sch ? 'No.' + p.sch.no + '　' : '';
   const fld = (t, x, c) => '<label class="field' + (c ? ' ' + c : '') + '"><span>' + t + '</span>' + x + '</label>';
   const opt = (L, v) => L.map(([k, t]) => '<option value="' + esc(k) + '"' + (String(k) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
   modal('<h2>' + (relay ? 'チームを追加' : '選手を追加') + '</h2><p class="muted">' + esc(no + name) + '</p><div class="dayadd">' +
@@ -13126,7 +13143,7 @@ Object.assign(ACTIONS, {
   seatAll: t => {
     const on = t.dataset.v === '1', n = state.entries.concat(state.relays).filter(o => o.seat).length;
     if (!on && !n) { toast('固定している組・レーンはありません'); return; }
-    if (commit(on ? '全種目の組・レーンを固定' : '全種目の組・レーンを自動に戻す', s => { if (on) daySeatFix(s, D.ind.concat(D.rel)); else s.entries.concat(s.relays).forEach(o => { delete o.seat; }); }))
+    if (commit(on ? '全種目の組・レーンを固定' : '全種目の組・レーンを自動に戻す', s => { if (on) daySeatFix(s, D.ind.concat(D.rel)); else { s.entries.concat(s.relays).forEach(o => { delete o.seat; }); delete s.settings.heatHold; } }))
       toast(on ? '全種目の組・レーンを固定しました' : '全種目の組・レーンを自動の並びに戻しました', null, 8000, { label: '元に戻す', fn: undo });
   }
 });
@@ -14363,7 +14380,7 @@ const Timer = (function () {
   const ev = () => S.set ? S.set.ev.find(e => e.no === S.no) || null : null;
   const heatLanes = () => { const e = ev(); return e ? (e.heats[S.heat - 1] || []) : null; };
   const isActive = l => { const h = heatLanes(); return !h || h.indexOf(l) >= 0; };
-  const order = () => S.set ? S.set.ev.flatMap(e => e.heats.map((h, i) => ({ no: e.no, heat: i + 1 }))) : null;
+  const order = () => S.set ? S.set.ev.flatMap(e => e.heats.map((h, i) => ({ no: e.no, heat: i + 1, n: h.length })).filter(x => x.n)) : null;
   const pos = () => { const o = order(); return o ? o.findIndex(x => x.no === S.no && x.heat === S.heat) : -1; };
   const dist = () => { const e = ev(); return e ? tmDist(e.name) : S.dist; };
   const turns = () => { const d = dist(); return d && d > S.pool ? Math.max(0, Math.round(d / S.pool) - 1) : 0; };
@@ -14687,7 +14704,7 @@ const Timer = (function () {
     }, setMsg, { ready: 'PC・iPadの『計時の準備』のQRを写す', noCam: 'この端末ではカメラを使えません。No.・組を手で合わせて計ってください', denied: '端末の設定でカメラを許可してください' });
     ov.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; ctl.stop(); ov.remove(); if (after) after(); else draw(); });
   }
-  const o2n = st => st.ev.reduce((a, e) => a + e.heats.length, 0);
+  const o2n = st => st.ev.reduce((a, e) => a + e.heats.filter(h => h.length).length, 0);
   // 同じ端末の本部から開いたとき（?timer&here）: 組分けをそのまま受け取り、押された種目・組に合わせる。計っている途中なら何も変えない
   function putHere(h) {     // 同じ端末の記録入力へ渡す（入れる前に、氏名とタイムを並べて確かめる画面が出る）
     if (S.t0 && isDone() && record()) saveS();
@@ -15040,7 +15057,7 @@ function openTabletReader(tab, local) {      // local: この端末または直�
   const isLocal = !!local, isBox = !!(local && local.box), isHere = isLocal && !isBox;
   let ctl = null, unpanel = null, lastBad = '', lastDone = '', paused = false;
   const appUrl = location.origin + location.pathname.replace(/index\.html$/, '') + '?timer';
-  const SET = tabletSetData(), setCode = tmSetCode(SET), setParts = tmChunks(setCode), nHeats = SET.ev.reduce((a, e) => a + e.heats.length, 0);
+  const SET = tabletSetData(), setCode = tmSetCode(SET), setParts = tmChunks(setCode), nHeats = SET.ev.reduce((a, e) => a + e.heats.filter(h => h.length).length, 0);
   const stopCam = v => { if (ctl) { ctl.stop(); ctl = null; } if (v) v.srcObject = null; };
   const parkLinks = () => { if (unpanel) { const fn = unpanel; unpanel = null; fn(); } };
   let videoEl = null;
