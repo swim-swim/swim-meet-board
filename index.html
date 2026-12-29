@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-ClvfZJbERfn38EphMxZuw82XP/HR5R5OeAzYCrwaB2c=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-qtbC20DuODyAeqHCMCQ5+BXu5uxazrrMJJ4j2fOjFyE=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -3225,6 +3225,7 @@ html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: v
     html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) :is(.tm-lbtn, .tm-turn) { padding-left: 1px !important; padding-right: 1px !important; }
     html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lane.lock :is(.tm-lt, .tm-lockh) { font-size: 10px !important; }
     html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-turn :is(small, b) { font-size: 10px !important; }
+    html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-turn.fix { flex-direction: row-reverse; gap: 0 !important; } html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-turn.fix .tm-tl { writing-mode: vertical-rl; text-orientation: upright; font-size: 14px; letter-spacing: 0; line-height: 1.05; }
     html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lok span { display: none; }
     html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-lsub.tm-pendh { flex-direction: column; background: var(--hot); color: var(--hot-ink) !important; border-radius: 6px; padding: 3px 2px; gap: 1px; }
     html.tmode .tm-lanes.tm-runl:is([style*="--n:7"], [style*="--n:8"]) .tm-pendh .tm-pendt { display: none; }
@@ -3965,13 +3966,14 @@ html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !impor
 .pop-c svg { width: 22mm; height: 5mm; flex: none; }
 .pop-c i { flex: none; padding: .8mm 3mm; border: .7mm solid var(--pn); font-size: 7mm; font-style: normal; font-weight: 700; color: var(--pn); }
 .pop-l { flex: none; height: 162mm; margin: 0; padding: 0; list-style: none; background: #e9f6f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 98 27'%3E%3Cpath d='M8 7q3-2.4 6 0t6 0M58 5q3-2.4 6 0t6 0 6 0M30 17q3-2.4 6 0t6 0 6 0M78 19q3-2.4 6 0t6 0M4 23q3-2.4 6 0t6 0' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 98mm 27mm; }
-/* 1人分: コースロープからメダルを下げ、人数に合わせて高さを等分する */
-.pop-l li { position: relative; display: flex; align-items: center; gap: 7mm; height: calc(162mm / var(--n)); padding: 2.6mm 3mm 0 6mm; box-sizing: border-box; overflow: hidden; --mk: 42mm; }
-.pop-l li.n4 { --mk: 34mm; padding-left: 10mm; gap: 11mm; }     /* 何人の紙でも、メダルの中心と名前の始まりは同じ位置 */
+/* 1人分: コースロープからメダルを下げる。1段の高さは人数で変えない（1人の紙も、3人の紙のいちばん上と同じ形） */
+.pop-l li { position: relative; display: flex; align-items: center; gap: 7mm; height: calc(162mm / var(--u)); padding: 2.6mm 3mm 0 6mm; box-sizing: border-box; overflow: hidden; --mk: 42mm; --u: 3; }
+.pop.rel .pop-l li { --u: 2; }
+.pop-l li.n4 { --u: 4; --mk: 34mm; padding-left: 10mm; gap: 11mm; }     /* 何人の紙でも、メダルの中心と名前の始まりは同じ位置 */
 .pop-l li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.6mm; border-radius: 1.3mm; background: repeating-linear-gradient(90deg, #fff 0 .4mm, var(--pc) .4mm 9.4mm, #fff 9.4mm 10.2mm, #f6b93b 10.2mm 19.2mm, #fff 19.2mm 19.6mm); z-index: 1; }
 .pop-k { position: relative; flex: none; width: var(--mk); height: var(--mk); }
 .pop-k > svg { position: relative; width: 100%; height: 100%; z-index: 2; }
-.pop-k > .rb { position: absolute; left: 50%; width: calc(var(--mk) * .36); margin-left: calc(var(--mk) * -.18); bottom: 50%; height: calc(84mm / var(--n)); background: linear-gradient(90deg, var(--r1) 0 30%, #fff 30% 38%, var(--r2) 38% 62%, #fff 62% 70%, var(--r1) 70%); --r1: var(--pc); --r2: #f6b93b; }
+.pop-k > .rb { position: absolute; left: 50%; width: calc(var(--mk) * .36); margin-left: calc(var(--mk) * -.18); bottom: 50%; height: calc(84mm / var(--u)); background: linear-gradient(90deg, var(--r1) 0 30%, #fff 30% 38%, var(--r2) 38% 62%, #fff 62% 70%, var(--r1) 70%); --r1: var(--pc); --r2: #f6b93b; }
 .pop-k .o1 { margin: 0 -.09em 0 -.06em; }
 .pop-k > .no { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: baseline; justify-content: center; font-size: calc(var(--mk) * .17); font-weight: 700; line-height: calc(var(--mk) * .9); color: #2b211a; }
 .pop-k .no b { font-size: calc(var(--mk) * .48); letter-spacing: -.03em; }
@@ -3990,6 +3992,33 @@ html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !impor
 .pop.club.rel .pop-tm { font-size: 11.5mm; }
 .pop.club.rel .pop-n { font-size: 11.2mm; line-height: 1.14; }
 .pop.rel .pop-s { font-size: 7mm; line-height: 1.35; }
+/* 1枚に複数の種目: 種目の帯の下に入賞者を並べる。l = 大きい字 / s = 小さい字。1段の高さは pop.js の POP_PK と同じ */
+.pgroot .pop-g { --pc: #7a4519; --pcd: #57300f; --pc2: #f0dcc4; }
+.pgroot .pop-g.sm { --pc: #1d6a9c; --pcd: #124766; --pc2: #cfe2f0; }
+.pgroot .pop-g.sf { --pc: #c2364f; --pcd: #862136; --pc2: #f4d3da; }
+.pgroot .pop.club .pop-g { --pc: #2b7a4b; --pcd: #1a5231; --pc2: #cfe6d6; }
+.pop.pk .pop-h { height: 37mm; }
+.pop-pt { position: absolute; right: 5mm; top: 24mm; padding: .8mm 3mm; border: .7mm solid var(--pn); font-size: 7mm; font-style: normal; font-weight: 700; line-height: 1.1; color: var(--pn); }
+.pop.pk .pop-l { height: 203mm; }
+.pop-g { margin-bottom: var(--gg); } .pop-g > ol { margin: 0; padding: 0; list-style: none; } .pop-g:last-child { margin-bottom: 0; }
+.pop.pkl { --bh: 15mm; --gg: 8mm; --mk: 22mm; } .pop.pks { --bh: 10.5mm; --gg: 3mm; --mk: 11.2mm; }
+.pop-gb { position: relative; height: var(--bh); box-sizing: border-box; padding: .6mm 10mm 0; display: flex; align-items: center; justify-content: space-between; gap: 5mm; color: #fff; font-size: 8.6mm; font-weight: 700; line-height: 1.15; white-space: nowrap; background: linear-gradient(var(--pc), var(--pc)) center / 100% 100% no-repeat; clip-path: polygon(0 0, 100% 0, calc(100% - 4mm) 50%, 100% 100%, 0 100%, 4mm 50%); }
+.pop-gb::after { content: ""; position: absolute; left: 6mm; right: 6mm; top: .8mm; bottom: .8mm; border: solid transparent; border-width: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .75) 0 2mm, transparent 2mm 3.4mm) 0 0 / 100% .3mm no-repeat, repeating-linear-gradient(90deg, rgba(255, 255, 255, .75) 0 2mm, transparent 2mm 3.4mm) 0 100% / 100% .3mm no-repeat; }
+.pop-gb b { flex: 0 1 auto; min-width: 0; font-weight: 700; } .pop-gb i { display: inline-block; width: .4em; } .pop-gb .ct { flex: 0 1 auto; max-width: 45%; }
+.pop.pks .pop-gb { font-size: 6mm; } .pop.pks .pop-gb::after { top: .6mm; bottom: .6mm; }
+.pop.pk .pop-l li { height: var(--rh); --mk: inherit; padding: 1.8mm 3mm 0 7mm; gap: 6mm; } .pop.pks .pop-l li { padding-top: 1mm; gap: 5mm; }
+.pop.pk .pop-l li::before { height: 1.6mm; border-radius: .8mm; } .pop.pks .pop-l li::before { height: .9mm; border-radius: .45mm; }
+.pop.pk .pop-gb + ol > li:first-child::before { display: none; }
+.pop.pk .pop-k > .rb { height: calc(var(--rh) * .52); }
+.pop.pks .pop-k > .no { font-size: calc(var(--mk) * .24); } .pop.pks .pop-k .no b { font-size: calc(var(--mk) * .5); }
+.pop.pk .pop-n { flex-wrap: nowrap; font-size: 14.6mm; } .pop.pks .pop-n { font-size: 9.4mm; }
+.pop.pk .pop-n.none { width: 90mm; height: 13mm; } .pop.pks .pop-n.none { height: 8mm; }
+.pop-m { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5mm; } .pop.pk .pop-m .pop-n { font-size: 7.4mm; line-height: 1.16; } .pop.pks .pop-m .pop-n { font-size: 6.2mm; line-height: 1.1; }
+.pop.pk .pop-m .pop-n.none { width: 100%; height: 7mm; } .pop.pks .pop-m .pop-n.none { height: 5.6mm; }
+.pop.pk .pop-tm { font-size: 6.4mm; line-height: 1.12; } .pop.pks .pop-tm { font-size: 5mm; }
+.pop.pk.club:not(.rel) .pop-w > .pop-n { font-size: 14mm; line-height: 1.04; } .pop.pks.club:not(.rel) .pop-w > .pop-n { font-size: 8.8mm; line-height: 1.02; }
+.pop.pk .pop-s { font-size: 6.4mm; line-height: 1.4; } .pop.pks .pop-s { font-size: 4.8mm; line-height: 1.3; }
+
 /* 下の海とフッター */
 .pop-sea { flex: none; position: relative; height: 26mm; background: #e9f6f4; overflow: hidden; }
 .pop-sea > svg { position: absolute; left: 0; top: 0; width: 196mm; height: 26mm; }
@@ -4039,6 +4068,11 @@ html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !impor
 /* ランキングの上の列: 12型でも1段に収める */
 #main .bar.rkbar.mixed { gap: 6px; }
 #main .bar.rkbar.mixed > select { padding-left: 10px; padding-right: 25px; }
+/* 入賞POP の上の列も1段に。どうしても入らないときだけ、ボタンの段と選ぶ段の2段 */
+#main .bar.popbar.mixed { gap: 5px; } #main .bar.popbar.mixed > .btn.rb { padding-left: 9px; padding-right: 9px; } #main .bar.popbar.mixed > .btn.rb .rbl { white-space: nowrap; }
+#main .bar.popbar > select { flex: 0 0 auto; width: auto; padding-left: 9px; padding-right: 24px; font-size: 13px; }
+#main .bar.popbar.frow { display: flex !important; flex-wrap: wrap; } #main .bar.popbar.frow > .seg { flex: 0 0 auto; }
+#main .bar.popbar.mixed > .seg .segbtn { padding-left: 7px; padding-right: 7px; }
 .bar.rkbar > .seg .segbtn, .bar.popbar > .seg .segbtn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
 
 /* ---------------------------------------------------------------- スマホカメラ直結（formlink.js）
@@ -4844,7 +4878,7 @@ const Core = (() => {
       info: { date: '', venue: '', price: '', deadline: '', practice: [], grades: [], notices: [] },
       cert: { title: '記　録　証', lines: ['あなたは本大会において', '最後まで力強い泳ぎを見せ', '見事完泳されました', 'よってその健闘を讃えこれを証します'], date: '', organizer: '大会主催者名　印', printRecord: true },
       award: { title: '賞　状', lines: ['あなたは本大会において', '極めて優秀な成績を収められました', 'よってその健闘と栄誉を讃え', 'これを賞します'], date: '', organizer: '大会主催者名　印' },
-      print: { scale: 100, offsetTop: 0, offsetLeft: 0, progMode: 'blank', certKana: true, rankShow: 0, popRank: 3, popBy: 'ev' },   // rankShow: ランキングに出す順位（0 = 全員、n = n位まで。同順位は全員）
+      print: { scale: 100, offsetTop: 0, offsetLeft: 0, progMode: 'blank', certKana: true, rankShow: 0, popRank: 3, popBy: 'ev', popPack: '' },   // rankShow: ランキングに出す順位（0 = 全員、n = n位まで。同順位は全員）
         // progMode: blank = 記録欄を空けて手書き用 / result = 記録入り
       dashboard: { capacity: 90, target: 80, price: 3000, tax: 10 }
     };
@@ -8545,7 +8579,7 @@ const hubPressed = st => ' aria-pressed="' + (st === 'on' ? 'true' : st === 'par
 const hubTodo = all => all.filter(d => d.key !== 'progpack' && !isPrinted(d));
 VIEWS.prints = () => {
   const all = hubAll(), sel = new Set(ui.hubSel || []), pm = printedMap();
-  const chosen = all.filter(d => sel.has(d.key)), pages = chosen.reduce((a, d) => a + d.pages, 0);
+  const chosen = all.filter(d => sel.has(d.key)), pages = popMerge(chosen).reduce((a, d) => a + d.pages, 0);
   const open = HUB_KINDS.some(([k]) => k === ui.hubOpen && hubKindDocs(all, k).length) ? ui.hubOpen : (HUB_KINDS.find(([k]) => hubKindDocs(all, k).length > 1) || HUB_KINDS[0])[0];
   const focusName = ui.hubFocus && all.find(d => d.key === ui.hubFocus), todo = hubTodo(all), todoOn = todo.length > 0 && chosen.length === todo.length && todo.every(d => sel.has(d.key));
   return '<h1 class="view">印刷まとめ</h1>' +
@@ -9755,7 +9789,7 @@ function printDocs(docs, msg, seen) {
   if (isPhone() && !seen) { seeDocs(docs, msg); return; }      // スマホは横にプレビューが無いので、先に紙を見せる
   updateFrameStyle();
   const root = $('#print-root');
-  root.innerHTML = docs.map(d => d.html()).join('');
+  const out = popMerge(docs); root.innerHTML = out.map(d => d.html()).join('');
   // A4 横（参加者リスト）・A5 横（記録証・賞状）: 横だけなら @page 自体を横に（Safari は名前付きページを使わない）
   const isCert = d => /^cert/.test(d.key || ''), a5 = certPaper() === 'A5' && docs.some(isCert), onlyCert = docs.every(isCert);
   const isL4 = d => !!d.l4 || /^roster:/.test(d.key || ''), hasL4 = docs.some(isL4), onlyL4 = docs.every(isL4);
@@ -9772,7 +9806,7 @@ function printDocs(docs, msg, seen) {
   const zoomed = FITZ !== 1; if (zoomed) { document.documentElement.style.zoom = ''; FITZR = 1; }
   fitPages(root);
   setTimeout(() => { let ok = true; try { window.print(); } catch (e) { ok = false; toast('印刷を開始できませんでした: ' + e.message, 'err'); } if (zoomed) applyFit(); if (ok) markPrinted(docs, 'auto'); }, 80);
-  const pages = docs.reduce((a, d) => a + d.pages, 0);
+  const pages = out.reduce((a, d) => a + d.pages, 0);
   const pLbl = onlyL4 ? 'A4 横' : a5 && onlyCert ? 'A5 横' : hasL4 && a5 ? 'A4 縦・A4 横・A5 横' : hasL4 ? 'A4 縦・名簿は A4 横' : a5 ? 'A4 縦・証書は A5 横' : 'A4 縦';
   toast((msg || '印刷します') + '（' + pLbl + '・' + pages + '枚）');
 }
@@ -9852,7 +9886,7 @@ function schedulePreview() {
 const MMPX = 96 / 25.4, CERT_CHUNK = 24;
 function sheetSource(docs) {
   const list = [], made = new Map(), a5 = certPaper() === 'A5', isCert = d => /^cert/.test(d.key || ''), isL4 = d => !!d.l4 || /^roster:/.test(d.key || '');
-  docs.forEach(d => { for (let k = 0; k < d.pages; k++) list.push({ d, k }); });
+  popMerge(docs).forEach(d => { for (let k = 0; k < d.pages; k++) list.push({ d, k }); });
   return {
     docs, n: list.length,
     size: i => isL4(list[i].d) ? [297, 210] : a5 && isCert(list[i].d) ? [210, 148] : [210, 297],
@@ -11048,6 +11082,10 @@ const { popFlags, POP_BAND, popWave, popMedal, POP_SEA, POP_TITLE } = (() => {
    ふりがなの無い人は、漢字を代わりに出さず、名前の所を空ける（画面に知らせて、その場で入れられる） */
 const POP_RANKS = Array.from({ length: 10 }, (_, i) => [String(i + 1), (i + 1) + '位まで']);
 function popMax() { const n = parseInt(state.settings.print && state.settings.print.popRank, 10); return n >= 1 && n <= 10 ? n : 3; }
+// 1枚に入れる量: '' = 1種目ずつ（クラブは3人） / 'l' = 複数種目・大きい字 / 's' = 複数種目・小さい字
+function popPack() { const v = state.settings.print && state.settings.print.popPack; return v === 'l' || v === 's' ? v : ''; }
+const POP_AREA = 203, POP_PK = { l: { bh: 15, gap: 8, ev: 27, evr: 27, cl: 29, clr: 29 }, s: { bh: 10.5, gap: 3, ev: 12.6, evr: 20, cl: 16.9, clr: 23 } };   // mm（帯・種目の間・1段の高さ。r はリレー）
+const popPackOpts = () => popBy() === 'club' ? [['', '1枚に3人'], ['l', '1枚に7人'], ['s', '1枚に12人']] : [['', '1枚に1種目'], ['l', '1枚に2種目〜'], ['s', '1枚に4種目〜']];
 function popBy() { return state.settings.print && state.settings.print.popBy === 'club' ? 'club' : 'ev'; }
 // 氏名 → ひらがなの [みょうじ, なまえ]。かな以外が混じるときは null（漢字は紙に出さない）
 function popKana(np) {
@@ -11082,12 +11120,46 @@ const popNameHtml = (ps, relay) => ps[0] ? '<div class="pop-n">' + (relay ? '<sp
 const popRowName = (it, relay) => relay ? [it.teamDisp].concat(it.memberNames.filter(m => m.kanji).map(m => (popKana(m) || ['']).join(' '))) : popKana(it.np) || [''];
 const popWhoHtml = (it, relay, noTeam) => relay ? (noTeam ? '' : '<div class="pop-tm fitline">' + esc(it.teamDisp) + '</div>') + it.memberNames.filter(m => m.kanji).map(m => popNameHtml(popKana(m) || [''], true)).join('') : popNameHtml(popKana(it.np) || [''], false);
 const popRankHtml = it => '<span class="pop-k"><i class="rb"></i>' + popMedal(it.rank) + '<span class="no"><b' + (it.rank === 1 ? ' class="o1"' : '') + '>' + it.rank + '</b>位</span></span>';
+// ---- 1枚に複数の種目
+// 1つのまとまりを、1枚に入る人数で切る。最後が1人だけになるときは、前から1人移す
+function popChunk(n, per) { const out = []; for (let i = 0; i < n; i += per) out.push([i, Math.min(n, i + per)]); const l = out.length; if (l > 1 && out[l - 1][1] - out[l - 1][0] === 1 && per > 2) { out[l - 2][1]--; out[l - 1][0]--; } return out; }
+const popSexCls = s => s === '女子' ? ' sf' : s === '男子' ? ' sm' : '';
+const popEvHtml = ev => { const sx = C.evSex(ev); return (sx ? popRuby(sx) + '<i></i>' : '') + popRuby(sx ? ev.replace(sx, '').trim() : ev); };
+const popWhoPk = (it, relay, team) => relay ? (team ? '<div class="pop-tm fitline">' + esc(it.teamDisp) + '</div>' : '') + '<div class="pop-m">' + it.memberNames.filter(m => m.kanji).map(m => popNameHtml(popKana(m) || [''], true)).join('') + '</div>' : popNameHtml(popKana(it.np) || [''], true);
+// 上から順に詰める。種目の途中では切らない（1枚に入りきらない人数のときだけ「つづき」にする）
+function popPlan(gs, m) {
+  const K = POP_PK[m], out = []; let cur = null, h = 0;
+  gs.forEach(g => {
+    const rh = g.relay ? K.evr : K.ev, cs = popChunk(g.rows.length, Math.floor((POP_AREA - K.bh) / rh));
+    cs.forEach(([a, b], i) => {
+      const x = K.bh + (b - a) * rh;
+      if (!cur || h + K.gap + x > POP_AREA + .01) { out.push(cur = []); h = 0; } else h += K.gap;
+      cur.push({ g, a, b, rh, more: i > 0 }); h += x;
+    });
+  });
+  return out;
+}
+const popPkPage = (m, cls, inner, i, total) => '<section class="pg pop pk pk' + m + cls + '"' + (PART ? ' data-part="2"' : '') + '><header class="pop-h">' + popFlags() + POP_TITLE + (popPartBadge() ? '<span class="pop-pt">' + (PART ? '2部' : '1部') + '</span>' : '') + '</header><div class="pg-b"><div class="pg-z pop-l">' + inner + '</div></div>' + popFoot(i, total) + '</section>';
+function docPopSet(gs) {
+  const m = popPack(), plan = popPlan(gs, m);
+  return { key: 'popset', group: '入賞POP', title: gs.length + '種目', pages: plan.length, html: limit => plan.slice(0, limit || plan.length).map((pg, i) => popPkPage(m, '', pg.map(({ g, a, b, rh, more }) =>
+    '<div class="pop-g' + popSexCls(C.evSex(g.ev)) + '" style="--rh:' + rh + 'mm"><div class="pop-gb" role="heading" aria-level="2"><b class="fitline">' + popEvHtml(g.ev) + '</b><b class="ct fitline">' + (g.cat ? popRuby(g.cat) : '') + (more ? '　つづき' : '') + '</b></div><ol>' +
+    g.rows.slice(a, b).map(it => '<li>' + popRankHtml(it) + '<div class="pop-w">' + popWhoPk(it, g.relay, true) + '</div></li>').join('') + '</ol></div>').join(''), i, plan.length)).join('') };
+}
+// 続けて出す入賞POPを1つにまとめ、紙に詰める（印刷・プレビューの直前に通す。「印刷済み」の印は種目ごとに付く）
+function popMerge(docs) {
+  const out = []; let run = [];
+  const flush = () => { if (run.length) out.push(run.length > 1 ? docPopSet(run.map(d => d.pk)) : run[0]); run = []; };
+  docs.forEach(d => { if (d.pk) run.push(d); else { flush(); out.push(d); } }); flush();
+  return out;
+}
 // 紙1組分（種目×区分）
 function docPop(g) {
-  const relay = g.relay, pages = popSplit(g.rows.length, relay);
+  const relay = g.relay, pk = popPack(), one = pk ? docPopSet([g]) : null, pages = popSplit(g.rows.length, relay);
   const names = g.rows.map(it => popRowName(it, relay));
   const sx = C.evSex(g.ev), evName = sx ? g.ev.replace(sx, '').trim() : g.ev;
-  return { key: 'pop:' + g.ev + '|' + g.cat, group: '入賞POP', title: g.ev + '　' + (g.cat || '区分なし'), sub: g.rows.length + (relay ? 'チーム' : '名'), pages: pages.length, sig: popHash(JSON.stringify(g.rows.map((it, i) => [it.rank, names[i]]))), html(limit) {
+  return { key: 'pop:' + g.ev + '|' + g.cat, group: '入賞POP', title: g.ev + '　' + (g.cat || '区分なし'), sub: g.rows.length + (relay ? 'チーム' : '名'), pages: one ? one.pages : pages.length, pk: one ? g : null, sig: popHash(JSON.stringify(g.rows.map((it, i) => [it.rank, names[i]]))), html(limit) {
+    if (one) return one.html(limit);
     const head = popHeadHtml((sx ? popRuby(sx) + '<i></i>' : '') + popRuby(evName), g.cat ? popRuby(g.cat) : '');
     return pages.slice(0, limit || pages.length).map(([a, b], i) => {
       const n = b - a;
@@ -11100,9 +11172,9 @@ function docPop(g) {
 }
 // 紙1組分（クラブごと。個人とリレーは別の紙）
 function docPopClub(g) {
-  const ind = g.rows.filter(it => !isRel(it)), rel = g.rows.filter(isRel);
-  const pages = popSplit(ind.length, false, true).map(([a, b]) => ({ relay: false, rows: ind.slice(a, b) }))
-    .concat(popSplit(rel.length, true, true).map(([a, b]) => ({ relay: true, rows: rel.slice(a, b) })));
+  const ind = g.rows.filter(it => !isRel(it)), rel = g.rows.filter(isRel), pk = popPack(), K = POP_PK[pk], cut = (n, relay) => pk ? popChunk(n, Math.floor(POP_AREA / (relay ? K.clr : K.cl) + .001)) : popSplit(n, relay, true);
+  const pages = cut(ind.length, false).map(([a, b]) => ({ relay: false, rows: ind.slice(a, b) }))
+    .concat(cut(rel.length, true).map(([a, b]) => ({ relay: true, rows: rel.slice(a, b) })));
   const max = popMax(), range = max === 1 ? '1位' : '1位〜' + max + '位';
   const sub = [ind.length ? '個人' + ind.length : '', rel.length ? 'リレー' + rel.length : ''].filter(Boolean).join('・');
   const sig = popHash(JSON.stringify(g.rows.map(it => [it.rank, popRowName(it, isRel(it)), it.event, it.cat || ''])));
@@ -11112,6 +11184,7 @@ function docPopClub(g) {
     return '<div class="pop-s fitline">' + tag + popRuby(evName) + (it.cat ? '　' + popRuby(it.cat) : '') + '</div>';
   };
   return { key: 'popc:' + g.club, group: '入賞POP', title: g.club + '　入賞者', sub, pages: pages.length, sig, html(limit) {
+    if (pk) return pages.slice(0, limit || pages.length).map((pg, i) => popPkPage(pk, ' club' + (pg.relay ? ' rel' : ''), '<div class="pop-g" style="--rh:' + (pg.relay ? K.clr : K.cl) + 'mm"><ol>' + pg.rows.map(it => '<li>' + popRankHtml(it) + '<div class="pop-w">' + evLine(it) + popWhoPk(it, pg.relay) + '</div></li>').join('') + '</ol></div>', i, pages.length)).join('');
     const head = popHeadHtml(range, '');     // クラブに渡して貼る紙なので、クラブ名は印刷しない
     return pages.slice(0, limit || pages.length).map((pg, i) => {
       const n = pg.rows.length;
@@ -11125,7 +11198,7 @@ function docPopClub(g) {
 // 種目×区分／クラブごとのまとまり。wait = まだ記録の入っていない人数（0 なら貼ってよい）
 let popMemo = null;
 function popGroups() {
-  const max = popMax(), mode = popBy(), sig = [state.rev, max, mode, PART].join('|');
+  const max = popMax(), mode = popBy(), sig = [state.rev, max, mode, PART, popPack()].join('|');
   if (popMemo && popMemo.D === D && popMemo.sig === sig) return popMemo.out;
   const S = state.settings, order = (list, x) => { const i = list.indexOf(x); return i < 0 ? 999 : i; };
   const evGroups = () => {
@@ -11224,7 +11297,7 @@ function popView() {
     body = '<div class="tablewrap fill popwrap" data-fill-id="pop"><table class="t popm' + (evs.length > 14 ? ' many' : '') + '"><thead><tr><th></th>' + cats.map(c => '<th><button type="button" data-act="popLine" data-c="' + esc(c) + '">' + esc(c || '区分なし') + '</button></th>').join('') + '</tr></thead><tbody>' +
       evs.map(e => { const x = C.evSex(e); return '<tr><th><button type="button" data-act="popLine" data-e="' + esc(e) + '">' + (x ? '<b class="sx-' + (x === '女子' ? 'f' : x === '男子' ? 'm' : 'x') + '">' + x + '</b>' + esc(e.replace(x, '')) : esc(e)) + '</button></th>' + cats.map(c => cell(at.get(e + '|' + c))).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   }
-  return '<h1 class="view">ランキング</h1><div class="bar popbar">' + rankTabs() + popByTabs() + sel('set:print.popRank', String(popMax()), POP_RANKS, 'aria-label="何位まで出すか"') + '<span class="grow"></span>' +
+  return '<h1 class="view">ランキング</h1><div class="bar popbar">' + rankTabs() + popByTabs() + sel('set:print.popRank', String(popMax()), POP_RANKS, 'aria-label="何位まで出すか"') + sel('set:print.popPack', popPack(), popPackOpts(), 'aria-label="1枚に入れる量"') + '<span class="grow"></span>' +
     '<button class="btn" data-act="popSet" data-v="todo" title="未印刷だけ選ぶ" aria-label="未印刷だけ選ぶ"' + (todo.length ? '' : ' disabled') + '>未印刷</button><button class="btn" data-act="popSet" data-v="all" title="全部選ぶ" aria-label="全部選ぶ"' + (ready.length ? '' : ' disabled') + '>全部</button><button class="btn" data-act="popSet" data-v="none" title="選択を外す" aria-label="選択を外す"' + (picked.length ? '' : ' disabled') + '>解除</button>' +
     '<button class="btn primary" data-act="popPrint"' + (pages ? '' : ' disabled') + '>印刷</button></div>' +
     (miss.length ? '<div class="notice warn popmiss"><b>ふりがな未入力</b>' + miss.slice(0, 3).map(k => popOne(k)
