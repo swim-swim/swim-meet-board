@@ -57,7 +57,7 @@ function only(q, set, max) {
 function free(q) { const { p, L, V } = q; let s = '', c = 0, n = 0; for (let i = 0; i < L; i++) { let b = 0, bv = p[i * V]; for (let k = 1; k < V; k++) if (p[i * V + k] > bv) { bv = p[i * V + k]; b = k; } c += bv; n++; if (!b) break; s += chars[b - 1]; } return { s, conf: s ? Math.exp(c / n) : 0 }; }
 const YEARS = [...'123456', ...[1, 2, 3, 4, 5, 6].map(i => '小' + i), ...[1, 2, 3].map(i => '中' + i), ...[1, 2, 3].map(i => '高' + i), '年少', '年中', '年長'];
 const DAYS = [...'月火水木金土日'], GRADES = []; for (let i = 0, n = DAYS.length; i < n; i++) for (let j = i + 1; j < n; j++) DAYS.push(DAYS[i] + DAYS[j]);
-for (let i = 1; i <= 30; i++) { GRADES.push(String(i)); if (i < 16) for (const c of 'ABCDS') GRADES.push(i + c, c + i); }
+for (let i = 10; i > 0; i--) GRADES.push(i + 'B', i + 'A', String(i), i + '青', i + '赤', i + '緑'); for (let i = 6; i > 0; i--) GRADES.push('S' + i); GRADES.push('R', 'R1', 'R2', 'R3', 'RI', 'RII', 'RIII', '育成');
 const minc = (d, a, b) => { const e = d.each.slice(a, b === undefined ? [...d.s].length : b); return e.length ? Math.min(...e) : 0; };
 const ed = (a, b) => { let p = b.map((_, i) => i + 1); p.unshift(0); a.forEach((x, i) => { const q = [i + 1]; b.forEach((y, j) => { q.push(Math.min(q[j] + 1, p[j + 1] + 1, p[j] + (x === y ? 0 : 1))); }); p = q; }); return p[b.length]; };
 const near = (s, w) => { const a = [...s], b = [...w]; let n = b.length, v = 1e9; for (const j of [b.length, b.length - 1, b.length + 1]) if (j > 0 && j <= a.length) { const e = ed(a.slice(0, j), b); if (e < v) { v = e; n = j; } } return n; };
@@ -93,7 +93,7 @@ async function read(m) {
     const all = T.map(x => x.s).join('');
     out.tel = { s: T.map(x => x.s).filter(Boolean).join('-'), conf: T.length === 3 && T.every(x => x.s) && /^0\d{9,10}$/.test(all) && T[2].s.length === 4 ? T.reduce((v, x) => v * x.conf, 1) : 0 };
     const vs = async (g, list, set, max) => { if (!g) return { s: '', conf: 0 }; const q = await logits(g), a = among(q, list), b = only(q, set, max); return a.s === b.s ? a : b.conf > .9 ? b : { s: a.s, conf: Math.min(a.conf, .6) }; };
-    out.wday = await vs(m.wday, DAYS, '月火水木金土日', 4); out.wday.s = [...out.wday.s].join('・'); out.grade = await vs(m.grade, GRADES, '0123456789ABCDEFGHJKLMNPRSTUVWXYZ', 4);
+    out.wday = await vs(m.wday, DAYS, '月火水木金土日', 4); out.wday.s = [...out.wday.s].join('・'); out.grade = await vs(m.grade, m.grades && m.grades.length ? GRADES.concat(m.grades) : GRADES, '0123456789ABCDEFGHJKLMNPRSTUVWXYZ青赤緑育成', 4);
   }
   if (m.syear) out.syear = await num(m.syear, YEARS);
   if (m.club) { const q = await logits(m.club), a = m.clubs && m.clubs.length ? among(q, m.clubs) : null, b = free(q), n = Math.max(1, a ? a.s.length : 1); out.club = a && (a.s === b.s || ed([...a.s], [...b.s]) / n < .4) ? { s: a.s, conf: Math.max(a.conf, a.s === b.s ? .95 : .5) } : Object.assign(b, { conf: Math.min(b.conf, .6) }); }

@@ -1,51 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- スイム大会運営ボード: 透き通った水の水晶玉（白い台の上）。光が上から入り、下にたまって明るく抜ける -->
-  <defs>
-    <radialGradient id="tile" cx=".5" cy=".35" r=".8">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset=".65" stop-color="#F2F6F9"/>
-      <stop offset="1" stop-color="#D9E2EA"/>
-    </radialGradient>
-    <radialGradient id="water" cx=".5" cy=".78" r=".78">
-      <stop offset="0" stop-color="#F2FEFF"/>
-      <stop offset=".28" stop-color="#8DE4F6"/>
-      <stop offset=".62" stop-color="#1E93D6"/>
-      <stop offset="1" stop-color="#083B7E"/>
-    </radialGradient>
-    <radialGradient id="edge" cx=".5" cy=".5" r=".5">
-      <stop offset=".74" stop-color="#042F66" stop-opacity="0"/>
-      <stop offset=".95" stop-color="#042F66" stop-opacity=".34"/>
-      <stop offset="1" stop-color="#042F66" stop-opacity=".5"/>
-    </radialGradient>
-    <radialGradient id="pool" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
-      <stop offset=".55" stop-color="#E4FDFF" stop-opacity=".75"/>
-      <stop offset="1" stop-color="#BDF6FF" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
-      <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
-      <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".08"/>
-      <stop offset="1" stop-color="#DFFBFF" stop-opacity=".85"/>
-    </linearGradient>
-    <filter id="b12" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
-    <filter id="b4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
-    <filter id="b16" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
-    <clipPath id="ball"><circle cx="256" cy="246" r="174"/></clipPath>
-  </defs>
-  <rect width="512" height="512" fill="url(#tile)"/>
-  <ellipse cx="256" cy="438" rx="148" ry="20" fill="#0A4D8C" opacity=".26" filter="url(#b16)"/>
-  <ellipse cx="256" cy="436" rx="70" ry="9" fill="#5FD0F2" opacity=".35" filter="url(#b12)"/>
-  <circle cx="256" cy="246" r="174" fill="url(#water)"/>
-  <g clip-path="url(#ball)">
-    <ellipse cx="256" cy="378" rx="122" ry="62" fill="url(#pool)" filter="url(#b12)"/>
-    <circle cx="256" cy="246" r="174" fill="url(#edge)"/>
-    <path d="M118 176 C 150 96 362 96 394 176 C 330 150 182 150 118 176 Z" fill="url(#sky)" filter="url(#b4)"/>
-  </g>
-  <ellipse cx="200" cy="126" rx="30" ry="12" fill="#FFFFFF" opacity=".95" transform="rotate(-22 200 126)" filter="url(#b4)"/>
-  <circle cx="256" cy="246" r="172.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
-</svg>
+<!-- スイム大会運営ボード: 水を満たしたガラスのストップウォッチと、クロールの選手（tests/icon.py で作る） -->
+<defs>
+<radialGradient id="t" cx=".5" cy=".32" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#faf4ea"/><stop offset="1" stop-color="#e3d2ba"/></radialGradient>
+<radialGradient id="w" cx=".5" cy=".86" r=".92"><stop offset="0" stop-color="#b9f3fb"/><stop offset=".3" stop-color="#4fc4e8"/><stop offset=".62" stop-color="#1486c8"/><stop offset="1" stop-color="#0a4a86"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fdcf5" stop-opacity=".62"/><stop offset=".5" stop-color="#1c97d4" stop-opacity=".35"/><stop offset="1" stop-color="#eafdff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="g" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fbe9c2"/><stop offset=".28" stop-color="#d8a45a"/><stop offset=".55" stop-color="#9a6029"/><stop offset=".8" stop-color="#d9a860"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6029"/><stop offset=".35" stop-color="#f8e2b4"/><stop offset=".65" stop-color="#d09a50"/><stop offset="1" stop-color="#8a5322"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="m" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="400"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#d9f7ff"/></linearGradient><linearGradient id="u" gradientUnits="userSpaceOnUse" x1="0" y1="296" x2="0" y2="420"><stop offset="0" stop-color="#2aa7dc" stop-opacity=".42"/><stop offset="1" stop-color="#8fe4f7" stop-opacity="0"/></linearGradient><radialGradient id="e" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#052f5c" stop-opacity="0"/><stop offset="1" stop-color="#052f5c" stop-opacity=".5"/></radialGradient>
+<filter id="b" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="14"/></filter><filter id="c" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+<clipPath id="o"><circle cx="256" cy="280" r="156.0"/></clipPath></defs>
+<rect width="512" height="512" fill="url(#t)"/>
+<g transform="translate(256 256) scale(1) translate(-256 -249)">
+<ellipse cx="256" cy="462" rx="132" ry="16" fill="#5b3a17" opacity=".34" filter="url(#b)"/>
+<g transform="rotate(-42 256 280)"><rect x="239.0" y="80" width="34" height="40" rx="9" fill="url(#k)"/></g>
+<g transform="rotate(42 256 280)"><rect x="239.0" y="80" width="34" height="40" rx="9" fill="url(#k)"/></g>
+<rect x="234" y="74" width="44" height="46" fill="url(#k)"/><rect x="210" y="44" width="92" height="40" rx="13" fill="url(#k)"/>
+<rect x="216" y="48" width="80" height="7" rx="3.5" fill="#fff" opacity=".5"/>
+<circle cx="256" cy="280" r="156.0" fill="url(#w)"/><g clip-path="url(#o)"><circle cx="256" cy="280" r="156.0" fill="url(#e)"/>
+<ellipse cx="256" cy="408" rx="112" ry="46" fill="#f4feff" opacity=".95" filter="url(#b)"/>
+<path d="M116.9 242.7L134.3 247.4" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+<path d="M145.7 187.4L154.1 194.5" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".72"/>
+<path d="M256.0 136.0L256.0 154.0" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+<path d="M366.3 187.4L357.9 194.5" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".72"/>
+<path d="M395.1 242.7L377.7 247.4" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+<path d="M70.0 304 Q101.0 282 132.0 304 Q163.0 326 194.0 304 Q225.0 282 256.0 304 Q287.0 326 318.0 304 Q349.0 282 380.0 304 Q411.0 326 442.0 304 V470 H70.0 Z" fill="url(#s)"/>
+<g fill="none" stroke="#063a6b" stroke-width="35" stroke-linecap="round" stroke-linejoin="round" opacity=".38" filter="url(#c)" transform="translate(0 7)"><path d="M150 300 L246 262 L214 214 L286 192"/><circle cx="318" cy="258" r="11.5"/></g>
+<g fill="none" stroke="url(#m)" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"><path d="M150 300 L246 262 L214 214 L286 192"/></g><circle cx="318" cy="258" r="29" fill="#fff"/>
+<path d="M70.0 306 Q101.0 288 132.0 306 Q163.0 324 194.0 306 Q225.0 288 256.0 306 Q287.0 324 318.0 306 Q349.0 288 380.0 306 Q411.0 324 442.0 306 V470 H70.0 Z" fill="url(#u)"/>
+<path d="M100.0 332 Q126.0 314 152.0 332 Q178.0 350 204.0 332 Q230.0 314 256.0 332 Q282.0 350 308.0 332 Q334.0 314 360.0 332 Q386.0 350 412.0 332" fill="none" stroke="url(#m)" stroke-width="20" stroke-linecap="round"/>
+<path d="M152.0 383 Q178.0 365 204.0 383 Q230.0 401 256.0 383 Q282.0 365 308.0 383 Q334.0 401 360.0 383" fill="none" stroke="url(#m)" stroke-width="20" stroke-linecap="round" opacity="0.62"/>
+<path d="M118 240 C 144 112 368 112 394 240 C 328 188 184 188 118 240 Z" fill="url(#h)" opacity=".42" filter="url(#c)"/><ellipse cx="182" cy="164" rx="27" ry="10" fill="#fff" opacity=".95" transform="rotate(-32 182 164)" filter="url(#c)"/>
+</g>
+<circle cx="256" cy="280" r="166" fill="none" stroke="url(#g)" stroke-width="20"/>
+<circle cx="256" cy="280" r="174.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"/><circle cx="256" cy="280" r="157.0" fill="none" stroke="#5a3412" stroke-opacity=".45" stroke-width="2.5"/>
+</g></svg>
