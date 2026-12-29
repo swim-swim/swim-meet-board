@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-qtbC20DuODyAeqHCMCQ5+BXu5uxazrrMJJ4j2fOjFyE=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-9OJS+iUbzQYWiZ/4mxo4jjzMYC0smzjeFuvJdJzZGr4=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -7444,7 +7444,7 @@ function viewPrefsHtml(pfx) {
     items.map(([v, l, dis, tip]) => '<button type="button" class="segbtn' + (cur === v ? ' on' : '') + '" data-seg data-act="' + act + '" data-v="' + v + '"' + (dis ? ' disabled' : '') + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + l + '</button>').join('') +
     '</div></div>';
   const full = document.documentElement.requestFullscreen ? row('nfull', '画面', 'navfull', [['0', 'ふつう'], ['1', '全画面', false, 'ブラウザの枠を消して広く使います（F11 と同じ）']], document.fullscreenElement ? '1' : '0', 'navFull') : '';
-  return '<div class="navprefs">' + full +
+  return '<div class="navprefs">' + (navPref.ui === 'pc' ? row('nui', '画面の形', 'navui', [['auto', 'スマホ用'], ['pc', 'PCと同じ']], 'pc', 'uiMode') : '') + full +
     row('navtheme', '配色', 'navtheme', [['light', '明るい'], ['dark', '暗い'], ['auto', '端末に合わせる']], th, 'navTheme') +
     row('nside', '位置', 'navside', [['left', '左', false, '画面一覧を左に表示'], ['right', '右', false, '画面一覧を右に表示']], navPref.side === 'right' ? 'right' : 'left', 'navSide') +
     row('navpin', '一覧', 'navpin', [['0', '閉じておく'], ['1', '丸い列', !wide, '丸いアイコンの列をいつも表示'], ['2', '名前つき', !wide, 'アイコンの下に名前も表示']], pinned && wide ? (navRound() ? '1' : '2') : '0', 'navPin') +
@@ -8925,7 +8925,7 @@ const ACTIONS = {
     render();
   },
   closeNav: () => { if (navPinnedNow()) { navPref.pinned = false; saveNavPref(); } navOpen = false; render(); },
-  uiMode: t => { navPref.ui = t.dataset.v === 'auto' ? undefined : t.dataset.v; saveNavPref(); navOpen = false; render(); window.scrollTo(0, 0); toast(t.dataset.v === 'phone' ? 'スマホ版の画面にしました' : t.dataset.v === 'pc' ? 'PC版の画面にしました' : '画面の種類を自動にしました（' + (isPhone() ? 'スマホ版' : 'PC版') + '）'); },
+  uiMode: t => { navPref.ui = t.dataset.v === 'auto' ? undefined : t.dataset.v; saveNavPref(); navOpen = false; render(); window.scrollTo(0, 0); toast(t.dataset.v === 'phone' ? 'スマホ版の画面にしました' : t.dataset.v === 'pc' ? 'PC版です。戻すのは ☰ から' : '画面の種類を自動にしました（' + (isPhone() ? 'スマホ版' : 'PC版') + '）'); },
   navSide: t => { navPref.side = t.dataset.v; saveNavPref(); render(); },
   navTheme: t => { navPref.theme = t.dataset.v; saveNavPref(); applyTheme(); render(); toast('配色: ' + t.textContent.trim()); },
   navNight: () => { navPref.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; saveNavPref(); applyTheme(); render(); },
@@ -12288,19 +12288,26 @@ function phHome() {
 // ---- この端末で計ったタイム（計時画面の「これまでの記録」のうち、まだ記録に入れていない組）
 function phTimerState() { try { const s = JSON.parse(localStorage.getItem(TM_KEY) || 'null'); return s && Array.isArray(s.hist) ? s : null; } catch (e) { return null; } }
 function phUnsent() { const s = phTimerState(); return s ? s.hist.filter(h => h.sent === false && h.times && Object.keys(h.times).length) : []; }
+function phPartOf(h, s) { return h.part === undefined ? (s.set ? s.set.part : 0) : h.part; }
 function phMine() {
   const u = phUnsent(), s = phTimerState();
-  const cur = s && s.t0 && !s.fin ? s.hist.find(h => h.no === s.no && h.heat === s.heat) : null, done = cur && JSON.stringify(cur.times) === JSON.stringify(s.times || {});     // 全レーンのストップが確定した組は、もう「続き」ではない
+  const cur = s && s.t0 && !s.fin ? s.hist.find(h => h.no === s.no && h.heat === s.heat && phPartOf(h, s) === (s.set ? s.set.part : 0)) : null, done = cur && JSON.stringify(cur.times) === JSON.stringify(s.times || {});     // 全レーンのストップが確定した組は、もう「続き」ではない
   if (s && s.t0 && !s.fin && !done) return '<button type="button" class="ph-take run" data-act="phTimer">' + icon('tmGo') + '<span><b>計測の続きを開く</b><small>No.' + s.no + ' 第' + s.heat + '組</small></span>' + icon('next') + '</button>';
   if (!u.length || (!state.entries.length && !state.relays.length)) return '';
-  return '<button type="button" class="ph-take" data-act="phTake">' + icon('import') + '<span><b>計ったタイムを記録に入れる</b><small>' + u.slice(0, 2).map(h => 'No.' + h.no + ' 第' + h.heat + '組').join('・') + (u.length > 2 ? ' ほか' : '') + '（' + u.length + '組）</small></span>' + icon('next') + '</button>';
+  return '<button type="button" class="ph-take" data-act="phTake">' + icon('import') + '<span><b>計ったタイムを記録に入れる</b><small>' + u.slice(0, 2).map(h => (phPartOf(h, s) && phPartOf(h, s) !== (PART ? 2 : 1) ? phPartOf(h, s) + '部 ' : '') + 'No.' + h.no + ' 第' + h.heat + '組').join('・') + (u.length > 2 ? ' ほか' : '') + '（' + u.length + '組）</small></span>' + icon('next') + '</button>';
 }
-function phTake() {
-  const s = phTimerState(), u = phUnsent(); if (!u.length) { toast('まだ入れていないタイムはありません'); return; }
-  const code = tmCode2({ set: s.set ? s.set.id : '', me: 1, ppl: 1, part: s.set ? s.set.part : 0, pool: s.pool === 50 ? 50 : 25, lanes: [] }, u.slice().sort((a, b) => a.no - b.no || a.heat - b.heat));
-  const f = u.slice().sort((x, y) => y.at - x.at)[0], ro = D.sched.rows.find(x => x.no === f.no && !x.isBreak);      // うしろの画面も、いま計った種目・組に合わせる
+function phTake(v) {     // v: 計時画面の「これまでの記録」で選んだ組（計った時刻）。なければ、いまの部・いまの組分けで計った組から
+  const s = phTimerState(), all = phUnsent(); if (!all.length) { toast('まだ入れていないタイムはありません'); return; }
+  const part = PART ? 2 : 1, cur = tabletSetData().id, at = typeof v === 'string' ? +v : 0;
+  const setOf = h => h.set === undefined ? (s.set ? s.set.id : '') : h.set, pool = h => (h.pool || s.pool) === 50 ? 50 : 25, grp = h => setOf(h) + '|' + phPartOf(h, s) + '|' + pool(h);
+  const late = all.slice().sort((a, b) => b.at - a.at);
+  const f = late.find(h => at > 1 && h.at === at) || late.find(h => phPartOf(h, s) === part && setOf(h) === cur) || late.find(h => !phPartOf(h, s) || phPartOf(h, s) === part) || late[0];
+  if (phPartOf(f, s) && phPartOf(f, s) !== part) { toast(phPartOf(f, s) + '部で計ったタイムです。' + phPartOf(f, s) + '部に切り替えてから入れてください', 'err'); return; }
+  const u = all.filter(h => grp(h) === grp(f));     // 計ったときの組分けが同じ組だけをまとめる（組・レーンが替わっていれば注意が出る）
+  const code = tmCode2({ set: setOf(f), me: 1, ppl: 1, part: phPartOf(f, s), pool: pool(f), lanes: [] }, u.slice().sort((a, b) => a.no - b.no || a.heat - b.heat));
+  const ro = D.sched.rows.find(x => x.no === f.no && !x.isBreak);      // うしろの画面も、いま計った種目・組に合わせる
   if (ro && view === 'program') { ui.prog = ro.name; ui.progHeat = f.heat; ui.progArrange = false; ui.progLane = '0'; ui.progLaneAll = '0'; render(); }
-  openTabletReader('read', { code, done: () => { const s2 = phTimerState(); if (!s2) return; const ids = new Set(u.map(h => h.no + '.' + h.heat + '.' + h.at)); s2.hist.forEach(h => { if (ids.has(h.no + '.' + h.heat + '.' + h.at)) h.sent = true; }); try { localStorage.setItem(TM_KEY, JSON.stringify(s2)); } catch (e) { /* 次に開いたときにもう一度出る */ } } });
+  openTabletReader('read', { code, done: keys => { const s2 = phTimerState(); if (!s2) return 0; const ids = new Set(u.filter(h => keys.includes(h.no + '.' + h.heat)).map(h => h.no + '.' + h.heat + '.' + h.at)); s2.hist.forEach(h => { if (ids.has(h.no + '.' + h.heat + '.' + h.at)) h.sent = true; }); try { localStorage.setItem(TM_KEY, JSON.stringify(s2)); } catch (e) { /* 次に開いたときにもう一度出る */ } return phUnsent().length; } });
 }
 function phTimer(t) {
   let q = '?timer&here';
@@ -12947,7 +12954,7 @@ function qrCamera(video, onText, onMsg, opt) {
 // 使い方: ① ゴール側から見た向き（1レーンが左か右か）を最初に1回選ぶ → ② 自分が計るレーンを選ぶ → ③ スタート →
 //        ターン（ラップ）・ゴールでそのレーンを押す → ④ 次の組へ。パソコンへは「パソコンへ送る」でまとめて QR に
 const Timer = (function () {
-  let S, root, raf = 0, wake = null, armed = {}, flash = null, flashT = 0, justL = null, justT = 0, guardT = 0, slide = 0, setOv = null, backToSet = false, pendT = 0, hold = null, lapPress = null, clkLen = 0, det = null;     // det: 詳しく見ているレーン（確定したタイムをタップ）
+  let S, root, raf = 0, wake = null, armed = {}, flash = null, flashT = 0, justL = null, justT = 0, guardT = 0, slide = 0, setOv = null, backToSet = false, pendT = 0, hold = null, lapPress = null, clkLen = 0, det = null, fixAt = {}, undoAt = {};     // det: 詳しく見ているレーン（確定したタイムをタップ）
   const MAXL = 8;        // レーン数の上限（アプリ本体と同じ）
   const UNDO = 5000;      // ストップしてから 5秒は、同じボタンをもう一度押すと「ストップ解除」（時計は進み続け、5秒たつと確定）
   const BOUNCE = 800;     // ストップ直後 0.8秒の2度押し（指のはね返り）では解除しない
@@ -12963,7 +12970,7 @@ const Timer = (function () {
     return { no: s.no > 0 ? s.no : 1, heat: s.heat > 0 ? s.heat : 1, l0: 1, l1: Math.min(MAXL, Math.max(1, Math.floor(s.l1) || 6)),     // 組分けがないとき: 1〜l1 レーン（最大8）
       t0: s.t0 || null,
       times: s.times && typeof s.times === 'object' ? s.times : {}, laps: s.laps && typeof s.laps === 'object' ? s.laps : {},
-      hist: Array.isArray(s.hist) ? s.hist.map(h => Object.assign({ sent: h.sent !== false }, h)) : [], set,
+      hist: Array.isArray(s.hist) ? s.hist.map(h => Object.assign({ sent: h.sent !== false, set: set ? set.id : '', part: set ? set.part : 0 }, h)) : [], set,     // 前の版で計った記録には、いま入っている組分けの記号と部を付ける
       sel: Array.isArray(s.sel) ? s.sel.filter(l => l >= 0 && l <= 10) : null,
       order: s.order === 'L' || s.order === 'R' ? s.order : (s.flip ? 'R' : ''), pool: s.pool === 50 ? 50 : 25, dist: s.dist > 0 ? s.dist : 25, fin: !!s.fin, pend: s.pend && typeof s.pend === 'object' ? s.pend : {} };
   }
@@ -12981,6 +12988,10 @@ const Timer = (function () {
   const turns = () => { const d = dist(); return d && d > S.pool ? Math.max(0, Math.round(d / S.pool) - 1) : 0; };
   const nTimes = () => Object.keys(S.times).length;
   const unsent = () => S.hist.filter(h => !h.sent);
+  const curPart = () => S.set ? S.set.part : 0, curSet = () => S.set ? S.set.id : '';
+  const isCur = h => h.no === S.no && h.heat === S.heat && (h.part === undefined || h.part === curPart());     // 1部と2部の同じNo.・組は別の記録
+  const doneKeys = () => new Set(S.hist.filter(h => h.part === undefined || h.part === curPart()).map(h => h.no + '.' + h.heat));
+  const grpOf = h => (h.set === undefined ? curSet() : h.set) + '|' + (h.part === undefined ? curPart() : h.part) + '|' + ((h.pool || S.pool) === 50 ? 50 : 25);     // 同じ組分けで計った組だけをまとめて送る
   const lapsOf = (times, laps) => { const o = {}; Object.keys(times).forEach(l => { if (laps[l] && laps[l].length) o[l] = laps[l].slice(); }); return o; };
   function note(t, cls) { flash = { t, cls: cls || '' }; clearTimeout(flashT); flashT = setTimeout(() => { flash = null; if (root) draw(); }, 4500); }
   function keepAwake(on) {
@@ -13009,7 +13020,7 @@ const Timer = (function () {
     if (!S.order) { drawAsk(); return; }
     autoRec();
     const run = !!S.t0, done = isDone(), live = run && !done, my = mine(), act = my.filter(isActive), e = ev(), o = order(), p = pos(), d = dist();
-    const guard = live && tmNow() - S.t0 < GUARD, saved = S.hist.find(h => h.no === S.no && h.heat === S.heat);
+    const guard = live && tmNow() - S.t0 < GUARD, saved = S.hist.find(isCur);
     const canPrev = S.set ? p > 0 : S.heat > 1, canNext = S.set ? p >= 0 && p < o.length - 1 : true;
     // 競技・組のカード: 左右にスライドで組を切り替える（‹ › でも）。計測中は切り替えない
     const race = S.set
@@ -13089,19 +13100,19 @@ const Timer = (function () {
   }
   function arm(k) { const was = armed[k]; armed = {}; if (was) { draw(); return true; } armed[k] = 1; setTimeout(() => { if (armed[k]) { delete armed[k]; draw(); } }, 3000); draw(); return false; }
   const sig = (t, l) => JSON.stringify([t, lapsOf(t, l)]);
-  const sameAsSaved = () => { const h = S.hist.find(x => x.no === S.no && x.heat === S.heat); return !!h && sig(h.times, h.laps || {}) === sig(S.times, S.laps); };
+  const sameAsSaved = () => { const h = S.hist.find(isCur); return !!h && sig(h.times, h.laps || {}) === sig(S.times, S.laps); };
   function record() {     // いまの組を「これまでの組」に入れる（同じ内容ならそのまま＝送信済みのまま）
     if (!nTimes()) return null;
-    const old = S.hist.find(x => x.no === S.no && x.heat === S.heat);
+    const old = S.hist.find(isCur);
     if (old && sig(old.times, old.laps || {}) === sig(S.times, S.laps)) return old;
-    const e = ev(), h = { no: S.no, heat: S.heat, name: e ? e.name : '', times: Object.assign({}, S.times), laps: lapsOf(S.times, S.laps), pool: S.pool, at: Date.now(), sent: false };
+    const e = ev(), h = { no: S.no, heat: S.heat, name: e ? e.name : '', times: Object.assign({}, S.times), laps: lapsOf(S.times, S.laps), pool: S.pool, set: curSet(), part: curPart(), at: Date.now(), sent: false };
     if (old) h.re = true;
-    S.hist = S.hist.filter(x => !(x.no === h.no && x.heat === h.heat));
+    S.hist = S.hist.filter(x => !isCur(x));
     S.hist.push(h); if (S.hist.length > 300) S.hist = S.hist.slice(-300);
     return h;
   }
   function moveTo(i) { const o = order(); if (!o || !o.length) return; const x = o[Math.max(0, Math.min(o.length - 1, i))]; S.no = x.no; S.heat = x.heat; }
-  function reset() { det = null; S.t0 = null; S.times = {}; S.laps = {}; S.pend = {}; S.fin = false; armed = {}; lapPress = null; holdEnd(); keepAwake(false); }
+  function reset() { det = null; S.t0 = null; S.times = {}; S.laps = {}; S.pend = {}; S.fin = false; armed = {}; lapPress = null; fixAt = {}; undoAt = {}; holdEnd(); keepAwake(false); }
   function go(d) {     // 組を切り替える（スライド・‹ ›）。計測が終わった組は記録してから
     if (S.t0 && !isDone()) { note('計測中は組を切り替えられません（やめるときは「設定・記録」→「計測を終える」）'); draw(); return false; }
     if (S.t0) { record(); reset(); }
@@ -13112,25 +13123,27 @@ const Timer = (function () {
   function finishNow() {     // 押していないレーンを残して計測を終える（棄権・失格・押し忘れなど）
     if (!S.t0) return; S.fin = true; S.pend = {}; record(); keepAwake(false); saveS(); note('計測を終えました（押していないレーンは記録なし）', 'ok'); draw();
   }
-  function sendQR(list, single) {
+  function sendQR(list, single, rest) {
     if (!list.length) return;
     const p = pool(), my = mine();
-    const code = tmCode2({ set: S.set ? S.set.id : '', me: 1, ppl: my.length < p.length ? 2 : 1, part: S.set ? S.set.part : 0, pool: S.pool, lanes: my }, list);
+    const h0 = list[0], sid = h0.set === undefined ? curSet() : h0.set, pt = h0.part === undefined ? curPart() : h0.part, now = sid === curSet();     // 計ったときの組分けの記号を付ける（あとで組分けが替わっても、取りちがえに気づける）
+    const code = tmCode2({ set: sid, me: 1, ppl: now && my.length < p.length ? 2 : 1, part: pt, pool: h0.pool || S.pool, lanes: now ? my : [] }, list);
     const parts = tmChunks(code);
     const ov = document.createElement('div');
     ov.className = 'tm-ov';
     const line = h => '<div class="tm-ql"><b>No.' + h.no + ' 第' + h.heat + '組</b>' + Object.keys(h.times).map(Number).sort((a, b) => a - b).map(l => '<span><small>' + l + '</small>' + tmFmt(h.times[l]) + (h.laps && h.laps[l] ? '<small class="tm-qlap">ラップ' + h.laps[l].length + '</small>' : '') + '</span>').join('') + '</div>';
     ov.innerHTML = '<div class="tm-qrbox"></div>' +
-      '<div class="tm-qrinfo"><b>' + (list.length === 1 ? 'No.' + list[0].no + '　第' + list[0].heat + '組' : list.length + '組をまとめて') + '</b><div class="tm-qn"></div>' +
+      '<div class="tm-qrinfo"><b>' + (pt && pt !== curPart() ? pt + '部　' : '') + (list.length === 1 ? 'No.' + list[0].no + '　第' + list[0].heat + '組' : list.length + '組をまとめて') + '</b><div class="tm-qn"></div>' +
       '<div class="tm-qrt' + (list.length > 1 ? ' many' : '') + '">' + list.map(line).join('') + '</div>' +
       '<p>パソコンの「組・記録」→「タイム読込」で、このQRをカメラに向けてください。' + (parts.length > 1 ? 'QRが ' + parts.length + '枚、自動で切り替わります。パソコンが全部読むまでそのまま向けてください。' : '') + '</p>' +
       (parts.length === 1 ? '<code class="tm-code">' + esc(code) + '</code>' : '') + '</div>' +
-      '<div class="tm-ovbtns"><button type="button" class="tm-btn big" data-o="close">閉じる</button>' + (single ? '' : '<button type="button" class="tm-btn big primary" data-o="sent"><span>パソコンで読めた</span><small>送信済みにする</small></button>') + '</div>';
+      '<div class="tm-ovbtns"><button type="button" class="tm-btn big" data-o="close">閉じる</button>' + (single ? (HERE && !(S.t0 && !isDone()) ? '<button type="button" class="tm-btn big primary" data-o="retake"><span>記録に入れる</span><small>この端末の本部へ</small></button>' : '') : '<button type="button" class="tm-btn big primary" data-o="sent"><span>パソコンで読めた</span><small>送信済みにする</small></button>') + '</div>';
     document.body.appendChild(ov);
     qrAnim(ov.querySelector('.tm-qrbox'), parts, ov.querySelector('.tm-qn'));
     ov.addEventListener('click', ev2 => {
       const b = ev2.target.closest('[data-o]'); if (!b) return;
-      if (b.dataset.o === 'sent') { list.forEach(h => { h.sent = true; }); saveS(); note(list.length + '組を送信済みにしました', 'ok'); }
+      if (b.dataset.o === 'retake') { list[0].sent = false; saveS(); putHere(list[0]); return; }
+      if (b.dataset.o === 'sent') { list.forEach(h => { h.sent = true; }); saveS(); note(list.length + '組を送信済みにしました' + (rest ? '。組分けが違う ' + rest + '組が残っています。もう一度送ってください' : ''), 'ok'); }
       ov.remove(); draw(); if (backToSet) { backToSet = false; settings(); }
     });
   }
@@ -13138,9 +13151,10 @@ const Timer = (function () {
     if (S.t0 && !isDone()) { note('計測中は送れません。計測が終わってから送ってください'); draw(); return; }
     const cur = record();       // いまの組も（記録があれば）入れる
     if (cur) saveS();
-    const list = unsent();
-    if (!list.length) { note('未送信の組はありません。「これまでの記録」から1組ずつQRを出せます'); draw(); if (backToSet) { backToSet = false; settings(); } return; }
-    sendQR(list.slice().sort((a, b) => a.no - b.no || a.heat - b.heat), false);
+    const all = unsent();
+    if (!all.length) { note('未送信の組はありません。「これまでの記録」から1組ずつQRを出せます'); draw(); if (backToSet) { backToSet = false; settings(); } return; }
+    const g = grpOf(all[0]), list = all.filter(h => grpOf(h) === g);
+    sendQR(list.sort((a, b) => a.no - b.no || a.heat - b.heat), false, all.length - list.length);
   }
   function scanSet(after) {
     const ov = document.createElement('div');
@@ -13163,7 +13177,7 @@ const Timer = (function () {
       const same = S.set && S.set.id === st.id;
       S.set = { id: st.id, part: st.part, ev: st.ev, at: Date.now() };
       if (pos() < 0) {    // 計っていない最初の組へ
-        const done = new Set(S.hist.map(h => h.no + '.' + h.heat)), o = order(), i = o.findIndex(x => !done.has(x.no + '.' + x.heat));
+        const done = doneKeys(), o = order(), i = o.findIndex(x => !done.has(x.no + '.' + x.heat));
         moveTo(i < 0 ? 0 : i);
       }
       saveS(); note((same ? '同じ組分けを読み込み直しました（' : '組分けを読み込みました（') + st.id + '・' + st.ev.length + '種目・' + o2n(st) + '組）', 'ok');
@@ -13173,18 +13187,25 @@ const Timer = (function () {
   }
   const o2n = st => st.ev.reduce((a, e) => a + e.heats.length, 0);
   // 同じ端末の本部から開いたとき（?timer&here）: 組分けをそのまま受け取り、押された種目・組に合わせる。計っている途中なら何も変えない
-  function putHere() {     // 同じ端末の記録入力へ渡す（入れる前に、氏名とタイムを並べて確かめる画面が出る）
+  function putHere(h) {     // 同じ端末の記録入力へ渡す（入れる前に、氏名とタイムを並べて確かめる画面が出る）
     if (S.t0 && isDone() && record()) saveS();
-    try { sessionStorage.setItem('swim-meet-app/take', '1'); } catch (er) { /* 本部の「計ったタイムを記録に入れる」から入れられる */ }
+    try { sessionStorage.setItem('swim-meet-app/take', h ? String(h.at) : '1'); } catch (er) { /* 本部の「計ったタイムを記録に入れる」から入れられる */ }
     location.href = './#program';
   }
   function takeHere() {
-    if (S.t0) return;
     let st = null; try { st = tmParseSet(localStorage.getItem('swim-meet-app/timer-local') || ''); } catch (e) { st = null; }
-    if (st && !st.err && st.ev.length && !(S.set && S.set.id === st.id)) { S.set = { id: st.id, part: st.part, ev: st.ev, at: Date.now() }; S.sel = null; }
-    const q = new URLSearchParams(location.search), no = +q.get('no'), h = +q.get('h'), o = order(); if (!o) return;
+    const q = new URLSearchParams(location.search), no = +q.get('no'), h = +q.get('h');
+    const fresh = !!(st && !st.err && st.ev.length && !(S.set && S.set.id === st.id)), other = no > 0 && !(no === S.no && h === S.heat);
+    let next = false;
+    if (S.t0) {
+      if (!S.fin && !allStopped()) { if (fresh || other) note('No.' + S.no + ' 第' + S.heat + '組の計測が続いています'); return; }     // 計っている途中なら何も変えない
+      if (!fresh && !other) return;     // 計り終えた組をもう一度見る
+      record(); reset(); next = true;     // 計り終えた組は記録に残して、押された種目・新しい組分けへ
+    }
+    if (fresh) { S.set = { id: st.id, part: st.part, ev: st.ev, at: Date.now() }; S.sel = null; }
+    const o = order(); if (!o) { saveS(); return; }
     const i = o.findIndex(x => x.no === no && x.heat === h);
-    if (i >= 0) moveTo(i); else if (pos() < 0) { const done = new Set(S.hist.map(x => x.no + '.' + x.heat)), j = o.findIndex(x => !done.has(x.no + '.' + x.heat)); moveTo(j < 0 ? 0 : j); }
+    if (i >= 0) moveTo(i); else if (pos() < 0 || next) { const done = doneKeys(), j = o.findIndex(x => !done.has(x.no + '.' + x.heat)); moveTo(j < 0 ? 0 : j); }
     saveS();
   }
   // 「設定・記録」: 計測中の操作（スタート取消・計測を終える）／パソコンへ送る（主任がまとめて）／これまでの記録／組分け／並び／プール
@@ -13273,23 +13294,25 @@ const Timer = (function () {
   }
   function stopLane(l) {
     if (!S.t0 || isDone() || S.times[l] !== undefined) return;
+    if (undoAt[l] && tmNow() - undoAt[l] < 300) return;     // 「解除」の指のはね返りで、また止めない
     S.times[l] = tmCs(tmNow() - S.t0); S.pend[l] = tmNow(); justL = 'g' + l;
     clearTimeout(justT); justT = setTimeout(() => { justL = null; }, 700);
     armed = {}; saveS(); buzz(30); draw();
   }
   function unstopLane(l) {     // まちがえて早く押したストップを解除（時計は進んだまま。ゴールしたらもう一度ストップ）
     if (!S.t0 || !pendL(l)) return;
-    delete S.times[l]; delete S.pend[l]; justL = null; buzz(20);
+    delete S.times[l]; delete S.pend[l]; undoAt[l] = tmNow(); justL = null; buzz(20);
     note(l + 'レーンのストップを解除しました。ゴールしたらもう一度「ストップ」'); armed = {}; saveS(); draw();
   }
   function stopToLap(l) {     // ラップのつもりで「ストップ」を押したとき: その時刻をラップに直して、計測を続ける（5秒以内）
     if (!S.t0 || !pendL(l)) return;
-    (S.laps[l] || (S.laps[l] = [])).push(S.times[l]); delete S.times[l]; delete S.pend[l]; lapPress = null; justL = 't' + l;
+    (S.laps[l] || (S.laps[l] = [])).push(S.times[l]); delete S.times[l]; delete S.pend[l]; lapPress = null; fixAt[l] = tmNow(); justL = 't' + l;
     clearTimeout(justT); justT = setTimeout(() => { justL = null; }, 700);
     note(l + 'レーンのストップをラップに直しました'); armed = {}; saveS(); buzz(30); draw();
   }
   function lapLane(l) {
     if (!S.t0 || isDone() || S.times[l] !== undefined) return;
+    if (fixAt[l] && tmNow() - fixAt[l] < 1500) return;     // 「ラップに直す」の2度押しを、次のラップに数えない
     const c = tmCs(tmNow() - S.t0), a = S.laps[l] || (S.laps[l] = []);
     if (a.length && c - a[a.length - 1] < LAPGAP) { lapPress = null; return; }     // 数えなかった押しから長押しになっても、消すのは1つだけ
     a.push(c); lapPress = { l, at: tmNow() }; justL = 't' + l;
@@ -13345,7 +13368,7 @@ const Timer = (function () {
       const fin = isDone();     // 全員の計測が終わったあとの取消 → 記録を直して、スタート前の画面に戻る（計り直せる）
       delete S.times[l]; delete S.pend[l]; delete S.laps[l]; if (det === +l) det = null;
       if (fin) {
-        if (nTimes()) record(); else S.hist = S.hist.filter(x => !(x.no === S.no && x.heat === S.heat));
+        if (nTimes()) record(); else S.hist = S.hist.filter(x => !isCur(x));
         reset(); buzz(40); saveS(); note(l + 'レーンのタイムを取り消しました。スタート画面に戻りました'); draw(); return;
       }
       note(l + 'レーンのタイムを取り消しました');
@@ -13389,6 +13412,7 @@ const Timer = (function () {
     if (e.detail === 0 && S.t0) {     // キーボード（指・マウスは onDown と長押し）: Enter でストップ・解除、確定後は2回押しで取消
       const k = e.target.closest('.tm-lbtn[data-lane], .tm-turn[data-turn]');
       if (k && !k.disabled) {
+        if (k.dataset.fix) { stopToLap(+k.dataset.turn); return; }
         if (k.dataset.turn) { if (tmNow() - S.t0 >= GUARD) lapLane(+k.dataset.turn); return; }
         const l = +k.dataset.lane;
         if (S.times[l] === undefined) { if (tmNow() - S.t0 >= GUARD) stopLane(l); } else if (pendL(l)) unstopLane(l); else if (arm('x' + l)) cancelLane(l);
@@ -13467,11 +13491,11 @@ function tabletMatch(P) {
   const others = [...new Set(items.filter(it => it.lane && !mineL(it)).map(it => it.lane))].sort((a, b) => a - b);
   return { name, relay, rows, missing, others, no: P.no, heat: P.heat, code: P.code };
 }
-function tabletMatchAll(P) {
-  if (P.part && P.part !== (PART ? 2 : 1)) return { err: 'このタブレットは' + P.part + '部の組分けで計っています。上部の「' + P.part + '部」に切り替えてから読み込んでください' };
+function tabletMatchAll(P, local) {
+  if (P.part && P.part !== (PART ? 2 : 1)) return { err: local ? P.part + '部で計ったタイムです。' + P.part + '部に切り替えてから入れてください' : 'このタブレットは' + P.part + '部の組分けで計っています。上部の「' + P.part + '部」に切り替えてから読み込んでください' };
   const groups = P.heats.map(h => tabletMatch({ no: h.no, heat: h.heat, times: h.times, lanes: P.lanes, pool: P.pool, code: P.code }));
   if (!groups.length) return { err: 'タイムが入っていません' };
-  if (groups.every(g => g.err)) return { err: groups.length === 1 ? groups[0].err : '読み込める組がありません（' + groups[0].err + '）' };
+  if (!local && groups.every(g => g.err)) return { err: groups.length === 1 ? groups[0].err : '読み込める組がありません（' + groups[0].err + '）' };
   const cur = P.set ? tabletSetData().id : null;
   return { groups, P, stale: !!(P.set && P.set !== cur), cur, code: P.code };
 }
@@ -13517,7 +13541,7 @@ function openTabletReader(tab, local) {      // local: この端末で計った�
       if (/^SMS1\|/.test(full)) { bad(full, 'これは組分けのQR（スマホ・タブレットで読むもの）です。「パソコンへ送る」のQRを向けてください'); return false; }
       const P = tmParse(full);
       if (P.err) { bad(full, P.err); return false; }
-      const R = tabletMatchAll(P);
+      const R = tabletMatchAll(P, !!local);
       if (R.err) { bad(full, R.err); return false; }
       paused = true; if (ctl) ctl.pause(true); showResult(R, full); return true;
     };
@@ -13539,26 +13563,28 @@ function openTabletReader(tab, local) {      // local: この端末で計った�
       const label = R.groups.length === 1 ? 'No.' + R.groups[0].no + ' 第' + R.groups[0].heat + '組' : R.groups.length + '組';
       res.innerHTML = (local ? '' : '<p class="tr-head"><b>タブレットの計測　' + label + '</b>' + (P.ppl === 2 ? '<span class="pill info">担当 ' + tmRange(P.lanes) + '</span>' : '') + (P.set ? '<span class="pill ' + (R.stale ? 'warn' : 'ok') + '">組分けの照合記号 ' + P.set + '</span>' : P.v === 2 ? '<span class="pill mute">組分けなし（手で合わせた No.・組）</span>' : '') + '</p>') +
         (R.stale ? '<div class="notice warn">' + (local ? '計ったとき' : 'このタブレット') + 'の組分け（照合記号 ' + P.set + '）は、いまの組・レーン（照合記号 ' + R.cur + '）と違います。' + (local ? '計ったあとに、組・レーンが入れ替わっています。' : '組・レーンを入れ替えた後に、タブレットで読み込み直していない可能性があります。') + '氏名とレーンが合っているか確かめてから入れてください。</div>' : '') +
+        (local && !P.set ? '<div class="notice warn">組分けなしで計ったタイムです。種目・組・氏名が合っているか確かめてから入れてください。</div>' : '') +
         '<div class="tr-tw"><table class="t tr-t"><thead><tr><th class="c">入れる</th><th class="c">レーン</th><th>氏名・チーム</th><th class="c">いまの公式タイム</th><th class="c">' + (local ? '計ったタイム' : 'タブレット') + '</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
         (R.groups.some(g => !g.err && g.rows.some(r => r.cur && r.it && !r.same)) ? '<p class="small">「上書き」は、もう公式タイムが入っているレーンです。入れ替えるときだけ印を付けてください。</p>' : '') +
         (local ? '' : '<p class="small muted">タブレットのタイムは手動計時です。おかしな値がないか確かめてから入れてください。</p>') +
         '<div class="actions"><button type="button" class="btn" id="tr-again">' + (local ? '閉じる' : '読み直す') + '</button><button type="button" class="btn primary" id="tr-ok">公式タイムに入れる</button></div>';
       const ok = res.querySelector('#tr-ok');
-      const upd = () => { const n = res.querySelectorAll('input[type=checkbox]:checked').length, any = res.querySelectorAll('input[type=checkbox]:not(:disabled)').length; ok.disabled = !n; ok.textContent = n ? '公式タイムに入れる（' + n + 'レーン）' : any ? '入れるレーンを選んでください' : '入れるレーンはありません（すべて入力済み）'; };
+      const upd = () => { const n = res.querySelectorAll('input[type=checkbox]:checked').length, any = res.querySelectorAll('input[type=checkbox]:not(:disabled)').length; ok.disabled = !n && !local; ok.classList.toggle('primary', !!n || !local); ok.textContent = n ? '公式タイムに入れる（' + n + 'レーン）' : local ? '入れずに一覧から外す' : any ? '入れるレーンを選んでください' : '入れるレーンはありません（すべて入力済み）'; };
       res.querySelectorAll('input[type=checkbox]').forEach(c => c.addEventListener('change', upd)); upd();
       res.querySelectorAll('.tr-t tbody tr').forEach(tr => tr.addEventListener('click', e => { const c = tr.querySelector('input[type=checkbox]'); if (c && !c.disabled && e.target !== c) c.click(); }));      // 行のどこを押しても印が付く
       res.querySelector('#tr-again').addEventListener('click', () => local ? close(true) : resume('タブレットのQRをカメラに向けてください'));
       ok.addEventListener('click', () => {
         const pick = [...res.querySelectorAll('input[type=checkbox]:checked')].map(c => ({ g: R.groups[+c.dataset.g], r: R.groups[+c.dataset.g].rows[+c.dataset.i] })).filter(x => x.r.it);
-        if (!pick.length) return;
+        if (!pick.length) { if (local) { local.done(R.groups.map(g => g.no + '.' + g.heat)); close(true); render(); toast('一覧から外しました。計時画面の「これまでの記録」から、また入れられます'); } return; }
         const did = commit('タブレット計測の反映（' + (R.groups.length === 1 ? 'No.' + R.groups[0].no + ' 第' + R.groups[0].heat + '組' : R.groups.filter(g => !g.err).map(g => 'No.' + g.no + '-' + g.heat).join('・')) + '）', s => {
           pick.forEach(({ g, r }) => { const o = (g.relay ? s.relays : s.entries).find(x => x.id === r.it.id); if (o) { o.officialTime = r.txt; if (r.lapTxt) o.laps = r.lapTxt; } });
         }, { allowLocked: true });
         if (!did) return;
         const last = pick[pick.length - 1].g; ui.prog = last.name; ui.progHeat = last.heat;
         lastDone = full;
-        toast(label + ': ' + pick.length + 'レーンの公式タイムを入れました');
-        if (local) { local.done(); close(true); render(); return; }
+        const left = local ? local.done(R.groups.filter(g => !g.err && (pick.some(x => x.g === g) || g.rows.every(r => r.same))).map(g => g.no + '.' + g.heat)) : 0;     // 入れた組だけを「入れた」にする
+        toast(label + ': ' + pick.length + 'レーンの公式タイムを入れました' + (left ? '（まだ入れていない組が ' + left + '組あります）' : ''));
+        if (local) { close(true); render(); return; }
         res.innerHTML = '<p class="tr-done"><b>入れました</b>　' + esc(label) + '（' + pick.length + 'レーン）</p>' +
           '<div class="actions"><button type="button" class="btn" id="tr-close">閉じる</button><button type="button" class="btn primary" id="tr-next">続けて読む</button></div>';
         res.querySelector('#tr-close').addEventListener('click', close);
@@ -13567,7 +13593,7 @@ function openTabletReader(tab, local) {      // local: この端末で計った�
     };
     m.querySelector('#tr-go').addEventListener('click', () => { const v = m.querySelector('#tr-code').value; if (v.trim()) { paused = false; got(v); } });
     m.querySelector('#tr-code').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const v = e.target.value; if (v.trim()) { paused = false; got(v); } } });
-    if (local) { paused = true; m.classList.add('tr-here'); m.querySelector('h2').textContent = '計ったタイムを記録に入れる'; showTab('read'); paused = false; if (!got(local.code)) { close(true); const P = tmParse(local.code), R = P.err ? P : tabletMatchAll(P); toast(R.err || 'タイムを読めませんでした', 'err'); } return; }
+    if (local) { paused = true; m.classList.add('tr-here'); m.querySelector('h2').textContent = '計ったタイムを記録に入れる'; showTab('read'); paused = false; if (!got(local.code)) { close(true); const P = tmParse(local.code), R = P.err ? P : tabletMatchAll(P, !!local); toast(R.err || 'タイムを読めませんでした', 'err'); } return; }
     showTab(tab === 'set' ? 'set' : 'read');
   });
 }
@@ -16827,7 +16853,7 @@ function makeSample() {
   recompute();
   render();
   if (state.entries.length) snapshot('起動時');
-  try { if (sessionStorage.getItem(PH_TAKE)) { sessionStorage.removeItem(PH_TAKE); phTake(); } } catch (e) { /* 本部から入れられる */ }
+  try { const v = sessionStorage.getItem(PH_TAKE); if (v) { sessionStorage.removeItem(PH_TAKE); phTake(v); } } catch (e) { /* 本部から入れられる */ }
   // ホーム画面・デスクトップに追加したアプリとして、オフラインでも開けるようにする
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
