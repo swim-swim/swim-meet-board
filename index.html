@@ -2,18 +2,18 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4ysGzCuLI7uErRXHSVVEAYVjMX2zZG6uiTCTOAwUCeY=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-nhO+JjCOUMQdzzcsglM/AhgeSRvadNCpJfSoBu+y1h4=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-ClvfZJbERfn38EphMxZuw82XP/HR5R5OeAzYCrwaB2c=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
 <meta name="description" content="水泳大会のエントリー・組分け・進行・記録・速報・証書・表彰をブラウザだけで運営できる無料ツール">
 <meta name="theme-color" content="#efe6da">
-<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('swim-meet-app/navpref')||'{}').theme;}catch(e){}var h=document.documentElement;h.dataset.theme=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';})();</script>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('swim-meet-app/navpref')||'{}').theme;}catch(e){}var h=document.documentElement;h.dataset.theme=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';if(navigator.standalone&&window.CSS&&CSS.supports&&CSS.supports('anchor-name','--a'))h.classList.add('topblur');if(navigator.standalone){var f=function(){var g=innerHeight>innerWidth?Math.max(screen.width,screen.height)-innerHeight:0;h.style.setProperty('--vgap0',(g>0&&g<=100?g:0)+'px');};f();addEventListener('resize',f);}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="スイム運営">
 <meta name="application-name" content="スイム運営">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="favicon.ico?v=8" sizes="16x16 32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="app-icon-32.png?v=8">
 <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=8">
@@ -1623,6 +1623,7 @@ html.tmode .app, html.tmode #print-root { display: none !important; }
 .tr-tw { max-height: 52vh; overflow: auto; }
 .tr-t tr.gh th { text-align: left; background: var(--track); font-size: 14px; padding: 6px 10px; }
 .tr-t tr.gm td { padding: 4px 10px 8px; }
+.tr-modal.tr-here :is(.tr-tabs, .tr-pane ~ .actions) { display: none; }
 /* 記録入力: レーンで絞り込み */
 .lanebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -2px 0 8px; min-width: 0; }
 .lanebar .lb-t { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
@@ -2750,12 +2751,14 @@ html.tmode .tm-btn:not(:disabled):active, html.tmode .tm-nav:not(:disabled):acti
 html.tmode .tm-pk.just, html.tmode .tm-lane.just .tm-lbtn, html.tmode .tm-turn.just, html.tmode .tm-chip.live i, html.tmode .tm-steps li.now i, html.tmode .alldone .tm-next.primary, html.tmode .tm-flash { animation: none; }
 html.tmode .tm-wrap { gap: 8px; padding: 0 var(--tm-pr) var(--tm-pb) var(--tm-pl); }
 html.tmode .tm-wrap:not(.tm-askw) { height: 100vh; height: 100dvh; min-height: 0; }
+html.topblur.tmode .tm-wrap:not(.tm-askw) { height: calc(100dvh + var(--vgap)); }
+html.topblur.tmode .tm-top { position: sticky; top: 0; z-index: 4; background: var(--bg); }      /* 上に固定した帯には、iOS がぼかしをかけない */
 html.tmode .tm-top, html.tmode .tm-race, html.tmode .tm-clockw, html.tmode .tm-pickh, html.tmode .tm-start { flex: 0 0 auto; }
 html.tmode .tm-pickl { flex: 1 1 0; min-height: 64px; }
 html.tmode .tm-runl { flex: 1 1 0; min-height: 0; }
 html.tmode :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: none !important; }
 /* T2: 上部の紺バー・設定ボタン・状態の札 */
-html.tmode .tm-top { margin: 0 calc(var(--tm-pr) * -1) 0 calc(var(--tm-pl) * -1); padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); min-height: calc(46px + env(safe-area-inset-top)); box-sizing: border-box; background: var(--frame); color: var(--ink); border-bottom: 1px solid var(--frame-line); gap: 8px; }
+html.tmode .tm-top { margin: 0 calc(var(--tm-pr) * -1) 0 calc(var(--tm-pl) * -1); padding: var(--sat0) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); min-height: calc(46px + var(--sat0)); box-sizing: border-box; background: var(--frame); color: var(--ink); border-bottom: 1px solid var(--frame-line); gap: 8px; }
 html.tmode .tm-top b { font-size: 17px; line-height: 1.2; color: var(--ink); white-space: nowrap; flex: 0 0 auto; letter-spacing: .01em; }
 html.tmode .tm-top .tm-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; color: #fbf6ef; }
 html.tmode .tm-top .tm-chip { border-radius: 11px; padding: 2px 8px; font-size: 12px; font-weight: 700; line-height: 18px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--ink); }
@@ -2793,6 +2796,13 @@ html.tmode .tm-race.tm-evbar .tm-nav { width: 48px; min-width: 48px; min-height:
 }
 html.tmode .tm-race.tm-evbar .tm-nav:not(:disabled):active { background: var(--accent-soft); }
 html.tmode .tm-race.tm-evbar .tm-nav:disabled { opacity: 1; background: var(--fill); border-color: var(--hairline); color: color-mix(in srgb, var(--muted) 78%, var(--led-bg)); }
+html.tmode .tm-race.tm-evbar .tm-nav small { display: none; font-size: 15px; font-weight: 700; color: inherit; }
+@media (min-width: 700px) and (min-height: 641px) {     /* タブレット: 指で押す所を大きく */
+  html.tmode .tm-race.tm-evbar .tm-nav { width: 118px; min-width: 118px; min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  html.tmode .tm-race.tm-evbar .tm-nav small { display: inline; }
+  html.tmode .tm-top { min-height: calc(56px + var(--sat0)); }
+  html.tmode .tm-top .tm-setb { min-height: 44px; height: 44px; font-size: 15px; }
+}
 html.tmode .tm-race.tm-evbar .tm-nav:focus-visible { outline: 3px solid var(--tm-fo); outline-offset: -3px; }
 html.tmode .tm-wrap:is(.alldone, .noact) .tm-race.tm-evbar .tm-nav[data-d="1"]:not(:disabled) { background: var(--hot); border-color: var(--hot-edge); color: var(--hot-ink); }
 @media (hover: hover) {
@@ -2829,7 +2839,7 @@ html.tmode .tm-clockw .tm-cap, html.tmode .tm-wrap.run .tm-clockw .tm-cap, html.
 html.tmode .tm-pickh { gap: 6px 8px; }
 html.tmode .tm-pickh b { font-size: 15px; color: var(--ink); }
 html.tmode .tm-pickh span { font-size: 12px; color: var(--muted); }
-html.tmode .tm-pickh .tm-btn.sm { margin: 0 0 0 auto; min-height: 36px; padding: 4px 12px; border-radius: 11px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--btn-ink); font-size: 13px; }
+html.tmode .tm-pickh .tm-btn.sm { margin: 0 0 0 auto; min-height: 40px; padding: 4px 14px; border-radius: 11px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--btn-ink); font-size: 13px; }
 @media (hover: hover) {
   html.tmode .tm-pickh .tm-btn.sm:hover { background: var(--btn-hover); }
 }
@@ -2847,7 +2857,7 @@ html.tmode .tm-pk.on:not(.empty):focus-visible { outline: 3px solid var(--tm-fo)
 html.tmode .tm-pk.empty, html.tmode .tm-pk.empty.on { border: 1px solid var(--hairline); background: repeating-linear-gradient(135deg, var(--tm-hatch-a) 0 6px, var(--tm-hatch-b) 6px 12px); color: var(--muted); opacity: 1; }
 html.tmode .tm-pk.empty.on { border-color: var(--btn-edge); }
 html.tmode .tm-pk.empty.on .tm-ck { background: transparent; color: var(--ink); }
-html.tmode .tm-start { min-height: 88px; border: 0; border-radius: 14px; background: var(--ok-fill); color: #ffffff; font-size: 32px; font-weight: 800; letter-spacing: .1em; padding: 6px 12px; }
+html.tmode .tm-start { min-height: clamp(88px, 13vh, 150px); border: 0; border-radius: 14px; background: var(--ok-fill); color: #ffffff; font-size: 32px; font-weight: 800; letter-spacing: .1em; padding: 6px 12px; }
 html.tmode .tm-start small { color: rgba(255, 255, 255, .92); font-size: 13.5px; font-weight: 600; letter-spacing: .02em; opacity: 1; }
 @media (hover: hover) {
   html.tmode .tm-start:not(:disabled):hover { background: color-mix(in srgb, var(--ok-fill) 88%, #000000); }
@@ -2862,25 +2872,38 @@ html.tmode:root .tm-runl .tm-lh { width: 100%; box-sizing: border-box; border-ra
 html.tmode:root .tm-runl .tm-lh small { color: var(--accent-ink) !important; }
 html.tmode:root .tm-runl .tm-lane.done:not(.pend) .tm-lh { background: var(--ok-fill); color: var(--accent-ink) !important; }
 html.tmode:root .tm-runl .tm-lane.pend .tm-lh { background: var(--tm-plate); color: var(--accent-ink) !important; }
-/* ラップ: 白い札に紺の字、高さ固定で状態変化でも動かない */
-html.tmode .tm-runl .tm-turn { flex: 0 0 auto; height: 52px; min-height: 52px; box-sizing: border-box; border-radius: 11px; border: 1px solid var(--btn-edge); background: var(--btn-bg); color: var(--btn-ink); padding: 3px 2px; }
-html.tmode .tm-runl .tm-turn b { font-size: min(20px, max(9px, calc((100cqi - 10px) / 5.2))) !important; }
+/* ラップ: レーンの高さの約4割。白い地に太い枠、次に押すときは黄色。状態が変わっても大きさ・場所は同じ */
+html.tmode .tm-runl .tm-turn { flex: 2 1 0; height: auto; min-height: 72px; box-sizing: border-box; border-radius: 14px; border: 3px solid var(--btn-edge); background: var(--btn-bg); color: var(--btn-ink); padding: 4px 2px; gap: 5px !important; overflow: hidden; }
+html.tmode .tm-runl .tm-turn .tm-tl { font-family: var(--font-ui); font-weight: 800; line-height: 1.12; white-space: nowrap; letter-spacing: -.02em; font-size: min(36px, calc((100cqi - 14px) / 3.4)); }
+html.tmode .tm-runl .tm-turn.fix .tm-tl { font-size: min(28px, calc((100cqi - 14px) / 4.1)); }
+html.tmode .tm-runl .tm-turn b.tm-tv { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1.02; font-size: min(46px, max(10px, calc((100cqi - 10px) / 3.9))) !important; }
+html.tmode .tm-runl .tm-turn b.tm-lockt { font-size: min(20px, max(10px, calc((100cqi - 12px) / 3.8))) !important; }
+html.tmode .tm-runl .tm-turn small.tm-tn { font-family: var(--font-num), var(--font-ui); font-weight: 700; line-height: 1.1; white-space: nowrap !important; font-size: min(24px, max(10px, calc((100cqi - 10px) / 4.4))) !important; }
+html.tmode .tm-runl .tm-turn .tm-tn i { font-style: normal; }
+html.tmode .tm-runl .tm-turn.nx { background: var(--hot); border-color: var(--hot-edge); color: var(--hot-ink); }
+html.tmode .tm-runl .tm-turn.fix { background: var(--btn-bg); border: 3px dashed var(--accent-fill); color: var(--accent); }
 @media (hover: hover) {
   html.tmode .tm-runl .tm-turn:not(:disabled):hover { background: var(--btn-hover); }
+  html.tmode .tm-runl .tm-turn.nx:not(:disabled):hover { background: color-mix(in srgb, var(--hot) 86%, #ffffff); }
 }
 html.tmode .tm-runl .tm-turn:not(:disabled):active { background: var(--fill-hover); }
+html.tmode .tm-runl .tm-turn.nx:not(:disabled):active { background: color-mix(in srgb, var(--hot) 84%, #7a5600); }
+html.tmode .tm-runl .tm-turn:focus-visible { outline: 3px solid var(--tm-fo); outline-offset: -3px; }
 html.tmode .tm-runl .tm-turn:disabled { opacity: 1; background: var(--fill); border-color: var(--hairline); color: var(--muted); }
 /* ストップ: 押すボタンは青塗り（枠は3px固定で状態変化しても位置と大きさが変わらない） */
-html.tmode .tm-lanes.tm-runl .tm-lbtn { flex: 1 1 0; min-height: 0; box-sizing: border-box; border-radius: 14px; border: 3px solid var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); padding: 6px 4px !important; gap: 3px; }
+html.tmode .tm-lanes.tm-runl .tm-lbtn { flex: 3 1 0; margin-top: 6px; min-height: 0; box-sizing: border-box; border-radius: 14px; border: 3px solid var(--accent-fill); background: var(--accent-fill); color: var(--accent-ink); padding: 6px 4px !important; gap: 3px; }
 html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); }
 @media (hover: hover) {
   html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled):hover { background: color-mix(in srgb, var(--accent-fill) 88%, #000000); border-color: color-mix(in srgb, var(--accent-fill) 88%, #000000); }
 }
 html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled):active { background: color-mix(in srgb, var(--accent-fill) 76%, #000000); border-color: color-mix(in srgb, var(--accent-fill) 76%, #000000); }
 html.tmode .tm-lanes.tm-runl .tm-lbtn:focus-visible { outline: 3px solid var(--tm-fo); outline-offset: -3px; }
-html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lt { color: var(--accent-ink) !important; font-family: var(--font-ui); font-weight: 800; white-space: nowrap !important; font-size: min(30px, calc((100cqi - 12px) / 4.2)) !important; }
+html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lt { color: var(--accent-ink) !important; font-family: var(--font-ui); font-weight: 800; white-space: nowrap !important; font-size: min(42px, calc((100cqi - 12px) / 4.2)) !important; }
 html.tmode .tm-lanes.tm-runl .tm-lane:not(.done):not(.lock) .tm-lbtn:not(:disabled) .tm-lsub { color: #ffffff; }
 html.tmode .tm-runl .tm-lno { color: var(--accent-ink); opacity: 1; font-size: min(34px, 46cqi); }
+/* 次はゴール: ストップに黄色の枠と「ゴール」の札 */
+html.tmode .tm-lanes.tm-runl .tm-lane.goal:not(.done):not(.lock) .tm-lbtn:not(:disabled) { border-color: var(--hot); box-shadow: inset 0 0 0 3px var(--hot); }
+html.tmode .tm-runl .tm-gl { background: var(--hot); color: var(--hot-ink); border-radius: 6px; padding: 2px 8px; font-weight: 800; line-height: 1.25; white-space: nowrap; font-size: min(22px, max(10px, calc((100cqi - 34px) / 3.3))); }
 /* 解除待ち（5秒間）: 電光板＋3px破線琥珀＋「解除 n」琥珀ピル */
 html.tmode .tm-lanes.tm-runl .tm-lane.pend .tm-lbtn { background: var(--now-soft); border: 3px dashed var(--hot-edge); color: var(--led-ink); }
 html.tmode .tm-lanes.tm-runl .tm-lane.pend .tm-lbtn:active { background: var(--hot); }
@@ -2909,7 +2932,7 @@ html.tmode [data-hold]::before { background: rgba(196, 42, 35, .55); background:
 /* ロック中（スタート直後3秒）: 灰色の斜線＋濃い文字 */
 html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-lbtn, html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-turn { opacity: 1; background: repeating-linear-gradient(135deg, var(--tm-hatch-a) 0 8px, var(--tm-hatch-b) 8px 16px) !important; border-style: dashed; border-color: var(--btn-edge); color: var(--ink); }
 html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-lbtn { border-width: 3px; }
-html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-turn { border-width: 1px; }
+html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-turn { border-width: 3px; }
 html.tmode .tm-runl .tm-lane.lock .tm-lt, html.tmode .tm-runl .tm-lane.lock .tm-lockh, html.tmode .tm-runl .tm-lane.lock .tm-lockc, html.tmode .tm-runl .tm-lane.lock .tm-lno { color: var(--ink) !important; }
 html.tmode .tm-runl .tm-lane.lock .tm-lno { opacity: 1; font-size: min(24px, 36cqi); }
 /* 記録なし: 静かな灰色 */
@@ -2986,7 +3009,7 @@ html.tmode .tm-det .tm-deto { color: var(--led-mut); }
 /* T9: ダイアログ・設定・QR・通知バー */
 html.tmode .tm-ov { background: var(--glass); color: var(--ink); }
 html.tmode .tm-ov.tm-set { background: rgba(52, 36, 22, .46); }
-html.tmode .tm-ov.tm-scan { background: var(--bg); color: var(--ink); height: 100vh; height: 100svh; max-height: 100vh; max-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+html.tmode .tm-ov.tm-scan { background: var(--bg); color: var(--ink); height: 100vh; height: calc(100svh + var(--vgap)); max-height: 100vh; max-height: calc(100svh + var(--vgap)); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: max(10px, var(--sat0)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
 html.tmode .tm-setbox { background: var(--glass); color: var(--ink); border: 1px solid var(--glass-edge); border-radius: 14px; }
 @media not print {
   html.tmode[data-theme="dark"] .tm-setbox { --ok: #62dc97; --warn: #ffc65c; --err: #ffa199; --accent: #f2cd9a; }
@@ -3015,7 +3038,7 @@ html.tmode .tm-set .tm-hrow .tm-hnm, html.tmode .tm-set .tm-hrow .tm-hat { color
 html.tmode .tm-set .tm-sent { color: var(--ok); }
 html.tmode .tm-set .tm-unsent { color: var(--warn); }
 html.tmode .tm-set .tm-lnum .tm-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
-html.tmode .tm-ov:not(.tm-set):not(.tm-scan) { height: 100vh; height: 100svh; max-height: 100vh; max-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+html.tmode .tm-ov:not(.tm-set):not(.tm-scan) { height: 100vh; height: calc(100svh + var(--vgap)); max-height: 100vh; max-height: calc(100svh + var(--vgap)); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: max(10px, var(--sat0)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
 html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrbox { flex: 0 0 auto; width: min(calc(100vw - 20px), 56vh); width: min(calc(100vw - 20px), 56svh); height: auto; aspect-ratio: 1; background: var(--accent-ink); color: var(--hot-ink); padding: 8px; border-radius: 14px; border: 1px solid var(--glass-edge); box-sizing: border-box; }
 html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrinfo { flex: 1 1 0; min-height: 0; width: 100%; max-width: 560px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; color: var(--ink); }
 html.tmode .tm-qrinfo > b { display: block; font-size: clamp(17px, 4.5vw, 22px); line-height: 1.25; }
@@ -3043,16 +3066,16 @@ html.tmode .tm-ov.tm-scan .tm-ovbtns .tm-btn.big:active { background: var(--acce
 html.tmode .tm-ov.tm-scan .tm-ovbtns .tm-btn.big:focus-visible { outline: 3px solid var(--tm-fo); outline-offset: -3px; }
 @media (orientation: landscape) {
   html.tmode .tm-ov:not(.tm-set):not(.tm-scan) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; justify-items: stretch; gap: 8px 14px; }
-  html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrbox { grid-column: 1; grid-row: 1 / 3; align-self: center; justify-self: center; width: min(46vw, calc(100vh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); width: min(46vw, calc(100svh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); }
+  html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrbox { grid-column: 1; grid-row: 1 / 3; align-self: center; justify-self: center; width: min(46vw, calc(100vh - 20px - var(--sat0) - env(safe-area-inset-bottom, 0px))); width: min(46vw, calc(100svh - 20px - var(--sat0) - env(safe-area-inset-bottom, 0px))); }
   html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-qrinfo { grid-column: 2; grid-row: 1; height: 100%; max-width: none; }
   html.tmode .tm-ov:not(.tm-set):not(.tm-scan) .tm-ovbtns { grid-column: 2; grid-row: 2; max-width: none; margin-top: 0; }
   html.tmode .tm-ov.tm-scan { display: grid; grid-template-columns: auto minmax(220px, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: start; justify-items: stretch; gap: 8px 12px; }
-  html.tmode .tm-ov.tm-scan .tm-cam { grid-column: 1; grid-row: 1 / 4; align-self: center; justify-self: center; flex: none; width: min(calc(100vw - 236px - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px))), calc((100vh - max(10px, env(safe-area-inset-top, 0px)) - max(10px, env(safe-area-inset-bottom, 0px))) * 4 / 3)); width: min(calc(100vw - 236px - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px))), calc((100svh - max(10px, env(safe-area-inset-top, 0px)) - max(10px, env(safe-area-inset-bottom, 0px))) * 4 / 3)); max-width: none; max-height: 100%; height: auto; aspect-ratio: 4 / 3; }
+  html.tmode .tm-ov.tm-scan .tm-cam { grid-column: 1; grid-row: 1 / 4; align-self: center; justify-self: center; flex: none; width: min(calc(100vw - 236px - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px))), calc((100vh - max(10px, var(--sat0)) - max(10px, env(safe-area-inset-bottom, 0px))) * 4 / 3)); width: min(calc(100vw - 236px - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px))), calc((100svh - max(10px, var(--sat0)) - max(10px, env(safe-area-inset-bottom, 0px))) * 4 / 3)); max-width: none; max-height: 100%; height: auto; aspect-ratio: 4 / 3; }
   html.tmode .tm-ov.tm-scan .tm-scanmsg { grid-column: 2; grid-row: 1; max-width: none; text-align: left; }
   html.tmode .tm-ov.tm-scan .tm-scanhelp { grid-column: 2; grid-row: 2; max-width: none; text-align: left; align-self: start; }
   html.tmode .tm-ov.tm-scan .tm-ovbtns { grid-column: 2; grid-row: 3; max-width: none; margin-top: 0; align-self: end; }
 }
-html.tmode .tm-flash { top: calc(env(safe-area-inset-top) + 52px); z-index: 40; border-radius: 14px; padding: 8px 14px; font-size: 14px; background: var(--led-bg); color: var(--led-ink); border: 2px solid var(--accent-fill); }
+html.tmode .tm-flash { top: calc(var(--sat0) + 52px); z-index: 40; border-radius: 14px; padding: 8px 14px; font-size: 14px; background: var(--led-bg); color: var(--led-ink); border: 2px solid var(--accent-fill); }
 html.tmode .tm-flash.ok { background: var(--ok-fill); color: #ffffff; border-color: var(--ok-fill); }
 /* T10: 最初の向き選び（1問のみ・紺のレーン札・大きな「左」「右」） */
 html.tmode .tm-ask { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 14px; padding: 16px 14px; }
@@ -3082,8 +3105,8 @@ html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: v
 }
 /* T11: 9つの画面サイズ（320x568〜1180x820）でスクロールなし・文字切れなし */
 @media (max-height: 560px) {
-  html.tmode .tm-top { min-height: calc(40px + env(safe-area-inset-top)); }
-  html.tmode .tm-flash { top: calc(env(safe-area-inset-top) + 46px); }
+  html.tmode .tm-top { min-height: calc(40px + var(--sat0)); }
+  html.tmode .tm-flash { top: calc(var(--sat0) + 46px); }
 }
 @media (max-width: 540px) {
   html.tmode { --tm-pl: max(8px, env(safe-area-inset-left)); --tm-pr: max(8px, env(safe-area-inset-right)); --tm-pb: max(8px, env(safe-area-inset-bottom)); }
@@ -3121,10 +3144,15 @@ html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: v
   html.tmode .tm-pickh span { font-size: 10.5px; }
   html.tmode .tm-pickh .tm-btn.sm { padding: 4px 9px; font-size: 12px; }
 }
+@media (max-height: 760px) and (orientation: portrait) {     /* 低い画面: ラップの3行がボタンの中に入る大きさ */
+  html.tmode .tm-runl .tm-turn { gap: 2px !important; }
+  html.tmode .tm-runl .tm-turn .tm-tl { font-size: min(24px, calc((100cqi - 14px) / 3.4)); }
+  html.tmode .tm-runl .tm-turn b.tm-tv { font-size: min(30px, max(10px, calc((100cqi - 10px) / 3.9))) !important; }
+  html.tmode .tm-runl .tm-turn small.tm-tn { font-size: min(16px, max(10px, calc((100cqi - 10px) / 4.4))) !important; }
+}
 @media (max-height: 620px) and (orientation: portrait) {
   html.tmode .tm-clockw { padding: 4px 10px; }
   html.tmode .tm-clockw .tm-clock { font-size: clamp(40px, min(16vw, 8.5vh), 60px); }
-  html.tmode .tm-runl .tm-turn { height: 46px; min-height: 46px; }
   html.tmode .tm-start { min-height: 88px; }
   html.tmode:root .tm-det { padding: 4px 6px; gap: 2px; }
   html.tmode .tm-det .tm-dett b { font-size: 26px; }
@@ -3144,13 +3172,25 @@ html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: v
   html.tmode .tm-main .tm-start { min-height: 60px; font-size: 24px; padding: 4px 10px; }
   html.tmode .tm-main .tm-start small { font-size: 12px; }
   html.tmode:root .tm-runl .tm-lh { padding: 3px 2px; font-size: min(26px, max(16px, 40cqi)); }
-  html.tmode .tm-runl .tm-turn { height: 44px; min-height: 44px; }
+  html.tmode .tm-runl .tm-turn { min-height: 64px; gap: 1px !important; }
+  html.tmode .tm-runl .tm-turn .tm-tl { font-size: min(22px, calc((100cqi - 14px) / 3.4)); }
+  html.tmode .tm-runl .tm-turn b.tm-tv { font-size: min(26px, max(10px, calc((100cqi - 10px) / 3.9))) !important; }
+  html.tmode .tm-runl .tm-turn small.tm-tn { font-size: min(16px, max(10px, calc((100cqi - 10px) / 4.4))) !important; }
   html.tmode .tm-runl .tm-lane { gap: 4px; }
   html.tmode:root .tm-det { padding: 6px 8px; gap: 4px; }
   html.tmode .tm-det .tm-detx { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
   html.tmode .tm-ask { padding: 10px 12px; }
   html.tmode .tm-ask h2 { font-size: 19px; margin-bottom: 8px; }
   html.tmode .tm-askb .tm-btn { min-height: 0; padding: 12px 10px; gap: 8px; }
+}
+/* 細いレーン（64px 以下）のラップ。上の高さの指定より後に置く */
+@container (max-width: 64px) {
+  html.tmode .tm-lanes.tm-runl .tm-lane .tm-turn, html.tmode .tm-lanes.tm-runl .tm-lane.lock .tm-turn, html.tmode .tm-runl .tm-lane .tm-turn.fix { border-width: 2px; }
+  html.tmode .tm-runl .tm-turn .tm-tl { font-size: min(18px, max(10px, calc((100cqi - 8px) / 3.05))); letter-spacing: -.06em; }
+  html.tmode .tm-runl .tm-turn.fix .tm-tl { font-size: min(15px, max(8px, calc((100cqi - 6px) / 3.9))); }
+  html.tmode .tm-runl .tm-turn b.tm-tv { font-size: max(10px, calc((100cqi - 10px) / 2.7)) !important; }
+  html.tmode .tm-runl .tm-turn .tm-tn i { display: none; }
+  html.tmode .tm-runl .tm-gl { padding: 1px 2px; font-size: 10px; letter-spacing: -.04em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.tmode .tm-btn, html.tmode .tm-nav, html.tmode .tm-pk, html.tmode .tm-start, html.tmode .tm-turn, html.tmode .tm-lbtn, html.tmode .tm-x, html.tmode .tm-step button, html.tmode .tm-seg button, html.tmode .tm-evname { transition: none; }
@@ -3162,7 +3202,11 @@ html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: v
   html.tmode .tm-runl .tm-lsub, html.tmode .tm-runl .tm-lok { font-size: 10px !important; line-height: 1.15; }
   html.tmode .tm-runl .tm-pendh .tm-pendb, html.tmode .tm-runl .tm-pendh .tm-undoc { font-size: 12px; }
   html.tmode .tm-runl .tm-lane.lock .tm-lt, html.tmode .tm-runl .tm-lane.lock .tm-lockh { font-size: 13px !important; }
-  html.tmode .tm-runl .tm-turn small, html.tmode .tm-runl .tm-turn b { font-size: 11px !important; }
+  html.tmode .tm-runl .tm-turn .tm-tl, html.tmode .tm-runl .tm-turn.fix .tm-tl { font-size: 12px; letter-spacing: -.06em; }
+  html.tmode .tm-runl .tm-turn b.tm-tv { font-size: 13px !important; }
+  html.tmode .tm-runl .tm-turn small.tm-tn, html.tmode .tm-runl .tm-turn b.tm-lockt { font-size: 10px !important; }
+  html.tmode .tm-runl .tm-turn .tm-tn i { display: none; }
+  html.tmode .tm-runl .tm-gl { font-size: 10px; padding: 1px 3px; }
   html.tmode .tm-det .tm-detr { table-layout: fixed; font-size: 13px; }
   html.tmode .tm-det .tm-detr th, html.tmode .tm-det .tm-detr td { padding: 2px 3px; }
   html.tmode .tm-det .tm-detr th:first-child { width: 32%; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
@@ -3923,7 +3967,7 @@ html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !impor
 .pop-l { flex: none; height: 162mm; margin: 0; padding: 0; list-style: none; background: #e9f6f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 98 27'%3E%3Cpath d='M8 7q3-2.4 6 0t6 0M58 5q3-2.4 6 0t6 0 6 0M30 17q3-2.4 6 0t6 0 6 0M78 19q3-2.4 6 0t6 0M4 23q3-2.4 6 0t6 0' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 98mm 27mm; }
 /* 1人分: コースロープからメダルを下げ、人数に合わせて高さを等分する */
 .pop-l li { position: relative; display: flex; align-items: center; gap: 7mm; height: calc(162mm / var(--n)); padding: 2.6mm 3mm 0 6mm; box-sizing: border-box; overflow: hidden; --mk: 42mm; }
-.pop-l li.n4 { --mk: 34mm; } .pop-l li.n2 { --mk: 44mm; }
+.pop-l li.n4 { --mk: 34mm; padding-left: 10mm; gap: 11mm; }     /* 何人の紙でも、メダルの中心と名前の始まりは同じ位置 */
 .pop-l li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.6mm; border-radius: 1.3mm; background: repeating-linear-gradient(90deg, #fff 0 .4mm, var(--pc) .4mm 9.4mm, #fff 9.4mm 10.2mm, #f6b93b 10.2mm 19.2mm, #fff 19.2mm 19.6mm); z-index: 1; }
 .pop-k { position: relative; flex: none; width: var(--mk); height: var(--mk); }
 .pop-k > svg { position: relative; width: 100%; height: 100%; z-index: 2; }
@@ -3946,12 +3990,6 @@ html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !impor
 .pop.club.rel .pop-tm { font-size: 11.5mm; }
 .pop.club.rel .pop-n { font-size: 11.2mm; line-height: 1.14; }
 .pop.rel .pop-s { font-size: 7mm; line-height: 1.35; }
-/* 1人だけの紙: 大きなメダルを上に、名前を中央に */
-.pop-l li.n1 { flex-direction: column; justify-content: center; gap: 9mm; --mk: 82mm; padding: 6mm 4mm 0; }
-.pop.rel .pop-l li.n1 { --mk: 58mm; gap: 5mm; }
-.pop-l .n1 .pop-w { flex: none; max-width: 100%; text-align: center; }
-.pop-l .n1 .pop-n { justify-content: center; }
-.pop-l .n1 .pop-n.none { margin: 0 auto; }
 /* 下の海とフッター */
 .pop-sea { flex: none; position: relative; height: 26mm; background: #e9f6f4; overflow: hidden; }
 .pop-sea > svg { position: absolute; left: 0; top: 0; width: 196mm; height: 26mm; }
@@ -4375,6 +4413,259 @@ input[list=dlGrade]::-webkit-calendar-picker-indicator { display: none !importan
 /* 大会設定「申込書の決まり」: 1画面に収め、注意事項と級の表だけが中で動く */
 .rgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .rgrid.fill { overflow: hidden; } .rgrid .rulec { display: flex; flex-direction: column; min-height: 0; margin: 0; overflow: hidden; } .rulec .fields { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rulec h3 { margin: 10px 0 4px; } .rulec textarea { flex: 1 1 0; min-height: 90px; resize: none; }
 @media (max-width: 899px) { .rgrid { grid-template-columns: minmax(0, 1fr); } .rgrid.fill { height: auto !important; max-height: none !important; overflow: visible; } .rulec .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rulec textarea { flex: none; min-height: 220px; } }
+
+/* =====================================================================
+   スマホ専用の画面（html.phone）。形と中身は phone.js
+   ・字は16px以上の入力欄（iPhone は16px未満だと、押すたびに画面が拡大する）・押す所は44px以上
+   ・--sat など: 時計・ダイナミックアイランド・下の横棒をよける幅（拡大率で割る）
+   ===================================================================== */
+/* --sat0: 時計の帯の高さ。iOS 26 からは、時計の裏まで描くアプリの上端に、ぼかしが約28px 余分にかかる（.topblur）ので、その分も下げる。帯が無いとき（0）は足さない */
+:root { --sat0: env(safe-area-inset-top, 0px); } html.topblur { --sat0: calc(env(safe-area-inset-top, 0px) + min(env(safe-area-inset-top, 0px), 28px)); }
+/* --vgap: 時計の裏まで描くアプリで、iOS が画面の高さを時計の帯のぶん短く数えるときに足す（ふつうは 0） */
+:root { --vgap: min(var(--vgap0, 0px), env(safe-area-inset-top, 0px)); }
+:root { --fz: 1; --sat: calc(var(--sat0) / var(--fz)); --sab: calc(env(safe-area-inset-bottom, 0px) / var(--fz)); --sal: calc(env(safe-area-inset-left, 0px) / var(--fz)); --sar: calc(env(safe-area-inset-right, 0px) / var(--fz)); --tabh: 60px; }
+@media screen {
+/* タブレットのアプリ（ホーム画面に追加）: 時計の下から始める */
+html:not(.phone) #app.app { padding-top: var(--sat); }
+
+html.phone { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
+html.phone body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+html.phone button, html.phone select, html.phone label { touch-action: manipulation; }
+html.phone #app.app { display: block; padding: 0 0 calc(var(--tabh) + var(--sab) + 18px); min-height: calc(var(--vh, 1vh) * 100); }
+html.phone.phnow #app.app { padding-bottom: calc(var(--tabh) + var(--sab) + 74px); }
+html.phone .app > .nav, html.phone .scrim, html.phone .app > .topbar .rope { display: none !important; }
+html.phone #main { padding: 12px max(14px, var(--sar)) 0 max(14px, var(--sal)); min-width: 0; max-width: 720px; margin: 0 auto; }
+html.phone .scene { bottom: -80px; }
+
+/* ---------- 上の帯 ---------- */
+html.phone #app .topbar.phtop { position: sticky; top: 0; z-index: 40; display: block !important; margin: 0; padding: var(--sat) 0 0; border: 0; border-radius: 0; min-height: 0; background: var(--bg); box-shadow: 0 1px 0 var(--glass-edge); }
+html.phone .ph-bar { width: 100%; display: flex; align-items: center; gap: 2px; height: 54px; padding: 0 max(8px, var(--sar)) 0 max(16px, var(--sal)); max-width: 720px; margin: 0 auto; box-sizing: border-box; }
+html.phone .ph-tt { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+html.phone .ph-tt strong { font: 700 20px/1.2 var(--font-ui); color: var(--ink); letter-spacing: .01em; white-space: nowrap; }
+html.phone .ph-tt small { margin-top: 1px; font-size: 10.5px; line-height: 1.15; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
+html.phone #app#app .ph-ib, html.phone .ph-menu .ph-ib { position: relative; flex: none; min-width: 0; max-width: none; margin: 0; box-shadow: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--ink); border-radius: 50%; padding: 0; }
+html.phone .ph-ib svg { width: 23px; height: 23px; } html.phone .ph-ib:active { background: var(--track); }
+html.phone .ph-ib .bdg:empty { display: none; } html.phone .ph-ib .bdg { position: absolute; top: 5px; right: 3px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: var(--err-fill); color: #fff; font: 700 11px/17px var(--font-ui); text-align: center; }
+html.phone .ph-part { flex: none; display: flex; align-items: center; padding: 0 3px; margin-right: 4px; border: 0; background: none; height: 44px; box-sizing: border-box; position: relative; isolation: isolate; }
+html.phone .ph-part::before { content: ""; position: absolute; inset: 5px 0; border-radius: 17px; background: var(--track); z-index: -1; }
+html.phone .ph-part b { font: 700 12px/28px var(--font-ui); padding: 0 9px; border-radius: 14px; color: var(--muted); } html.phone .ph-part b.on { background: var(--accent-fill); color: #fff; }
+/* お知らせ: ふだんは出さず、新しく来たときだけ上から出す */
+html.phone #app .tnote { display: none; }
+html.phone #app .tnote.live { display: flex; position: absolute; left: max(8px, var(--sal)); right: max(8px, var(--sar)); top: calc(var(--sat) + 2px); min-height: 50px; height: auto; box-sizing: border-box; margin: 0 auto; max-width: 560px; padding: 6px 6px 6px 16px; border: 0; border-radius: 24px; background: #2f241b; color: #fff; box-shadow: 0 8px 26px rgba(40, 25, 10, .38); align-items: center; gap: 10px; z-index: 5; animation: phnote .26s cubic-bezier(.2, .8, .2, 1); }
+html.phone #app .tnote.live.k-err { background: var(--err-fill); } html.phone #app .tnote .tn-dot { display: none; }
+html.phone #app .tnote .tn-msg { flex: 1 1 0; min-width: 0; font: 700 14px/1.45 var(--font-ui); color: #fff; white-space: normal; overflow: visible; display: block; -webkit-line-clamp: none; }
+html.phone #app .tnote .tn-btn { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #fff; color: #2f241b; font: 700 14px/1 var(--font-ui); }
+@keyframes phnote { from { opacity: 0; transform: translateY(-14px); } }
+html.nomo.phone #app .tnote.live { animation: none; }
+html.phone #app .notes { left: 10px; right: 10px; width: auto; max-width: 560px; margin: 0 auto; max-height: calc(var(--vh, 1vh) * 100 - 150px - var(--sat) - var(--sab)); border-radius: 20px; padding: 14px; } html.phone .notes .nt-i { font-size: 14px; line-height: 1.5; }
+
+/* ---------- 下のタブと「つぎ」の帯 ---------- */
+html.phone #phtab { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--bg); box-shadow: 0 -1px 0 var(--glass-edge), 0 -10px 26px rgba(70, 45, 20, .10); padding: 0 var(--sar) var(--sab) var(--sal); transition: transform .2s ease-out; }
+html.phone.phkb #phtab { transform: translateY(110%); }
+html.phone .ph-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: var(--tabh); max-width: 560px; margin: 0 auto; }
+html.phone .pt-b { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--muted); padding: 0; min-width: 0; }
+html.phone .pt-i { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 15px; } html.phone .pt-i svg { width: 23px; height: 23px; }
+html.phone .pt-l { font: 700 11px/1.2 var(--font-ui); white-space: nowrap; }
+html.phone .pt-b.on { color: var(--accent); } html.phone .pt-b.on .pt-i { background: var(--accent-soft); } html.phone .pt-b:active .pt-i { background: var(--track); }
+html.phone .pt-c { color: var(--ink); justify-content: flex-end; padding-bottom: 7px; } html.phone .pt-c .pt-i { position: absolute; left: 50%; top: -24px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; background: var(--now); color: var(--now-ink); box-shadow: 0 0 0 5px var(--bg), 0 7px 16px rgba(90, 60, 10, .28); }
+html.phone .pt-c .pt-i svg { width: 32px; height: 32px; } html.phone .pt-c:active .pt-i { background: var(--now-hover); transform: scale(.95); }
+html.phone .pt-d { position: absolute; top: 9px; left: calc(50% + 12px); width: 9px; height: 9px; border-radius: 50%; background: var(--err-fill); }
+html.phone .ph-now { display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); max-width: 536px; margin: 8px auto 0; min-height: 46px; padding: 5px 12px 5px 16px; box-sizing: border-box; border: 0; border-radius: 23px; background: var(--now); color: var(--now-ink); text-align: left; }
+html.phone .ph-now small { flex: none; font: 700 11px/1.3 var(--font-ui); color: var(--now-mut); display: flex; flex-direction: column; } html.phone .ph-now small i { font-style: normal; }
+html.phone .ph-now b { flex: 1 1 0; min-width: 0; font: 700 16px/1.3 var(--font-ui); } html.phone .ph-now svg { flex: none; width: 20px; height: 20px; } html.phone .ph-now:active { background: var(--now-hover); }
+html.phone #phtab.two .pt-c .pt-i { top: -8px; width: 52px; height: 52px; margin-left: -26px; box-shadow: none; } html.phone #phtab.two .pt-c .pt-i svg { width: 27px; height: 27px; } html.phone #phtab.two .pt-c { padding-bottom: 3px; } html.phone #phtab.two .ph-tabs { margin-top: 6px; }
+
+/* ---------- 本部 ---------- */
+html.phone .ph-hero { padding: 16px 16px 14px; border-radius: 26px; background: var(--now); color: var(--now-ink); box-shadow: 0 10px 26px rgba(90, 60, 10, .20); }
+html.phone .hh-t { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 8px; font: 700 14px/1.3 var(--font-ui); color: var(--now-mut); } html.phone .hh-t em { font-style: normal; font-size: 13px; padding: 3px 10px; border-radius: 12px; background: rgba(255, 255, 255, .72); color: #0b5a33; } html.phone .hh-t em.warn, html.phone .hh-t em.err { background: #b01a16; color: #fff; } html.phone .hh-t em.info { color: #4a3600; }
+html.phone .hh-m { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+html.phone .hh-no { min-width: 66px; height: 66px; padding: 0 8px; box-sizing: border-box; display: grid; place-items: center; border-radius: 20px; background: #211900; color: #ffd83a; font: 700 38px/1 var(--font-num), var(--font-ui); }
+html.phone .hh-n { display: block; font: 700 23px/1.3 var(--font-ui); word-break: auto-phrase; } html.phone .hh-s { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-top: 4px; font: 700 18px/1.4 var(--font-ui); } html.phone .hh-s small { font-size: 13px; } html.phone .hh-s i { font: 400 14px/1.4 var(--font-ui); }
+html.phone .hh-b { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+html.phone .hh-b button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 8px; border: 0; border-radius: 18px; font: 700 17px/1.25 var(--font-ui); } html.phone .hh-b svg { width: 23px; height: 23px; flex: none; }
+html.phone .hh-1 { background: #211900; color: #fff; } html.phone .hh-2 { background: #fff; color: #211900; } html.phone .hh-b button:active { transform: scale(.975); }
+html.phone .ph-hero.fin { background: var(--ok-fill); color: #fff; } html.phone .ph-hero.fin .hh-t { color: #dff3e6; } html.phone .ph-hero.fin .hh-1 { background: #fff; color: #0b5a33; }
+/* コースロープ: 浮き1つ＝1種目 */
+html.phone .ph-rope { position: relative; display: flex; gap: 3px; margin: 18px 4px 0; align-items: center; } html.phone .ph-rope::before { content: ""; position: absolute; left: -18px; right: -18px; top: 50%; height: 2px; margin-top: -1px; background: #5b4326; }
+html.phone .ph-rope i { position: relative; flex: 1 1 0; height: 14px; border-radius: 6px; background: #fffaf2; box-shadow: inset 0 0 0 1px #b9a48c, inset 0 -4px 0 rgba(60, 40, 15, .10); } html.phone .ph-rope i.done { background: var(--ok-fill); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18); } html.phone .ph-rope i.cur { background: var(--now); height: 20px; box-shadow: inset 0 0 0 1.5px var(--hot-edge); } html.phone .ph-rope i.doing { background: #cfe9d6; }
+html.phone .ph-rt { display: flex; justify-content: space-between; margin: 8px 0 0; padding: 7px 14px; border-radius: 16px; background: var(--glass); font-size: 13px; line-height: 1.4; color: var(--muted); } html.phone .ph-rt b { font: 700 16px/1.2 var(--font-num), var(--font-ui); color: var(--ink); }
+html.phone .ph-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; } html.phone .ph-quick button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 76px; padding: 4px 2px; border: 0; border-radius: 20px; background: var(--glass); color: var(--ink); font: 700 13px/1.2 var(--font-ui); } html.phone .ph-quick svg { width: 25px; height: 25px; color: var(--accent); } html.phone .ph-quick button:active { background: var(--fill-hover); }
+html.phone .ph-take { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; margin-top: 12px; min-height: 66px; padding: 10px 14px; box-sizing: border-box; border: 0; border-radius: 22px; background: var(--ok-fill); color: #fff; text-align: left; } html.phone .ph-take.run { background: var(--err-fill); } html.phone .ph-take b { display: block; font: 700 16px/1.35 var(--font-ui); } html.phone .ph-take small { font-size: 13px; line-height: 1.4; } html.phone .ph-take svg { width: 26px; height: 26px; } html.phone .ph-take svg:last-child { width: 20px; height: 20px; }
+html.phone .ph-warn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 12px; padding: 0 14px; box-sizing: border-box; border: 0; border-radius: 18px; background: var(--err-soft); color: var(--err); font: 700 14px/1.4 var(--font-ui); text-align: left; } html.phone .ph-warn svg { width: 20px; height: 20px; }
+html.phone .ph-sec { margin-top: 14px; padding: 14px 6px 6px; border-radius: 24px; background: var(--glass); } html.phone .ph-sec h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 10px 8px; font: 700 17px/1.3 var(--font-ui); } html.phone .ph-sec h2 small { font: 400 12px/1.3 var(--font-ui); color: var(--muted); } html.phone .ph-sec h2 em { font: 700 13px/20px var(--font-ui); min-width: 20px; padding: 0 5px; box-sizing: border-box; text-align: center; border-radius: 10px; background: var(--err-fill); color: #fff; }
+html.phone .ph-todo button { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-top: 1px solid var(--hairline); background: none; color: var(--ink); text-align: left; } html.phone .ph-todo span { font: 700 15px/1.4 var(--font-ui); } html.phone .ph-todo small { grid-row: 2; color: var(--muted); font-size: 12.5px; line-height: 1.4; } html.phone .ph-todo svg { grid-row: 1 / 3; grid-column: 2; width: 18px; height: 18px; color: var(--muted); }
+html.phone .ph-line .pl-r { display: grid; grid-template-columns: 42px 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; min-height: 50px; padding: 5px 10px; box-sizing: border-box; border: 0; border-top: 1px solid var(--hairline); background: none; color: var(--ink); text-align: left; } html.phone .pl-r:active { background: var(--fill-hover); }
+html.phone .pl-r time { font: 700 14px/1 var(--font-num), var(--font-ui); color: var(--muted); text-align: right; } html.phone .pl-n { font: 700 17px/1 var(--font-num), var(--font-ui); text-align: center; } html.phone .pl-t { font: 700 15px/1.4 var(--font-ui); word-break: auto-phrase; } html.phone .pl-r em { font: 700 14px/1 var(--font-num), var(--font-ui); color: var(--muted); white-space: nowrap; min-width: 34px; text-align: right; } html.phone .pl-r em small { font-size: 11px; margin-left: 1px; } html.phone .pl-r em svg { width: 21px; height: 21px; color: var(--ok-fill); display: inline-block; }
+html.phone .pl-r.cur { background: var(--now); color: var(--now-ink); border-radius: 16px; border-top-color: transparent; } html.phone .pl-r.cur + .pl-r { border-top-color: transparent; } html.phone .pl-r.cur time, html.phone .pl-r.cur em { color: var(--now-ink); } html.phone .pl-r.done .pl-t, html.phone .pl-r.done .pl-n { color: var(--muted); } html.phone .pl-r.empty { opacity: .62; }
+html.phone .sx { font-style: normal; } html.phone .sx.m { color: var(--male); } html.phone .sx.f { color: var(--female); } html.phone .pl-r.cur .sx.m { color: #123f61; } html.phone .pl-r.cur .sx.f { color: #7c1f36; }
+html.phone .ph-club > div { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-height: 46px; padding: 4px 10px; border-top: 1px solid var(--hairline); } html.phone .ph-club .rkn { font-style: normal; } html.phone .ph-club span { font: 700 15px/1.35 var(--font-ui); } html.phone .ph-club > div > b { font: 700 19px/1 var(--font-num), var(--font-ui); min-width: 46px; text-align: right; } html.phone .ph-club b small { font: 400 11px/1 var(--font-ui); }
+html.phone .ph-num { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px; margin-top: 12px; } html.phone .ph-num > * { padding: 12px 16px; border: 0; border-radius: 20px; background: var(--glass); color: var(--ink); text-align: left; } html.phone .ph-num small { display: block; font-size: 12px; line-height: 1.4; color: var(--muted); } html.phone .ph-num b { font: 700 24px/1.3 var(--font-num), var(--font-ui); } html.phone .ph-num i { font: 400 13px/1 var(--font-ui); }
+
+/* ---------- 最初の画面 ---------- */
+html.phone .ph-start { text-align: center; } html.phone .ph-start > img { width: 92px; height: 92px; border-radius: 22px; margin: 14px auto 12px; display: block; } html.phone .ph-start h2 { font: 700 23px/1.3 var(--font-ui); margin: 0; color: var(--ink); } html.phone .ph-start h2, html.phone .ph-start > p { text-shadow: none; }
+html.phone .ph-start { padding: 6px 16px 16px; border-radius: 28px; background: var(--glass); } html.phone .ph-start > p { margin: 6px 0 16px; font-size: 14px; line-height: 1.6; color: var(--muted); } html.phone .ph-start h3 { margin: 22px 2px 4px; font: 700 14px/1.4 var(--font-ui); color: var(--muted); text-align: left; }
+html.phone .ps-big { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 92px; padding: 12px 20px; box-sizing: border-box; border: 0; border-radius: 24px; background: var(--now); color: var(--now-ink); text-align: left; } html.phone .ps-big svg { width: 42px; height: 42px; flex: none; } html.phone .ps-big b { display: block; font: 700 22px/1.3 var(--font-ui); } html.phone .ps-big small { font-size: 13px; line-height: 1.45; color: var(--now-mut); } html.phone .ps-big:active { background: var(--now-hover); }
+html.phone .ps-i { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 64px; padding: 8px 4px; box-sizing: border-box; border: 0; border-top: 1px solid var(--hairline); background: none; color: var(--ink); text-align: left; } html.phone .ps-i svg { width: 26px; height: 26px; color: var(--accent); } html.phone .ps-i b { display: block; font: 700 16px/1.4 var(--font-ui); } html.phone .ps-i small { font-size: 13px; line-height: 1.45; color: var(--muted); } html.phone .ps-i input[type=file] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; } html.phone .ps-i:active { background: var(--fill-hover); }
+html.phone .ph-start > .ps-n { margin: 14px 0 0; font-size: 12px; }
+
+/* ---------- 窓: 下から出る ---------- */
+html.phone .modal-bg { place-items: end center; padding: 0; } html.phone .modal-bg:has(> .modal.scan) { place-items: stretch; }
+html.phone .modal-bg > .modal, html.phone .modal-out > .modal { width: 100%; max-width: 640px; box-sizing: border-box; margin: 0; max-height: calc(var(--vh, 1vh) * 100 - var(--sat) - 14px); padding: 20px 18px calc(18px + var(--sab)); border-radius: 26px 26px 0 0; overscroll-behavior: contain; animation: phup .28s cubic-bezier(.2, .85, .25, 1); }
+html.phone .modal-out { place-items: end center; padding: 0; } html.phone .modal-out > .modal { animation: phdown .13s ease-in forwards; }
+@keyframes phup { from { transform: translateY(40%); opacity: .4; } } @keyframes phdown { to { transform: translateY(30%); opacity: 0; } }
+html.phone.nomo .modal-bg > .modal { animation: none; }
+html.phone .modal h2 { font-size: 19px; } html.phone .modal .actions { position: sticky; bottom: calc(-18px - var(--sab)); margin: 16px -18px calc(-18px - var(--sab)); padding: 10px 18px calc(14px + var(--sab)); background: var(--glass-strong); flex-wrap: nowrap; z-index: 3; } html.phone .modal .actions > .btn { flex: 1 1 0; min-height: 50px; justify-content: center; font-size: 16px; border-radius: 16px; white-space: normal; }
+html.phone .modal .actions:has(> .btn:nth-of-type(3)) { gap: 8px; } html.phone .modal .actions:has(> .btn:nth-of-type(3)) > .btn { flex: 1 1 auto; padding-left: 6px; padding-right: 6px; font-size: 15px; white-space: nowrap; }
+html.phone .modal.ph-menu { padding-top: 12px; } html.phone .pm-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; } html.phone .pm-h h2 { margin: 0; font-size: 20px; } html.phone .ph-menu h3 { margin: 14px 2px 6px; font: 700 13px/1.3 var(--font-ui); color: var(--muted); }
+html.phone .pm-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } html.phone .pm-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html.phone .pm-t, html.phone .pm-i { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px 2px; border: 0; border-radius: 18px; background: var(--fill); color: var(--ink); font: 700 12px/1.3 var(--font-ui); text-align: center; } html.phone .pm-t { min-height: 64px; background: var(--track); } html.phone .pm-i { min-height: 78px; font-size: 13px; }
+html.phone .pm-t svg { width: 21px; height: 21px; } html.phone .pm-i svg { width: 27px; height: 27px; color: var(--accent); } html.phone .pm-t:disabled { opacity: .45; } html.phone .pm-t.on { background: var(--accent-fill); color: #fff; } html.phone .pm-i.on { background: var(--accent-fill); color: #fff; } html.phone .pm-i.on svg { color: #fff; } html.phone :is(.pm-t, .pm-i):active { transform: scale(.96); }
+html.phone .pm-i em { position: absolute; top: 6px; right: 10px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--err-fill); color: #fff; font: 700 11px/18px var(--font-ui); }
+html.phone .pm-r { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 52px; } html.phone .pm-r > span { font: 700 14px/1.3 var(--font-ui); } html.phone .pm-r > div { display: flex; padding: 3px; border-radius: 16px; background: var(--track); } html.phone .pm-r button { flex: 1 1 0; min-height: 40px; border: 0; border-radius: 13px; background: none; color: var(--ink); font: 700 14px/1.2 var(--font-ui); } html.phone .pm-r button.on { background: var(--accent-fill); color: #fff; }
+
+/* 検索の窓は上から（キーボードに隠れない） */
+html.phone .modal-bg:has(> .modal.fndm) { place-items: start center; padding: 0; } html.phone .modal-bg > .modal.fndm { padding: calc(var(--sat) + 10px) 16px 14px; border-radius: 0 0 26px 26px; max-height: calc(var(--vh, 1vh) * 72); animation-name: phnote; } html.phone .fndm .fnd-i { padding: 0 0 10px; }
+html.phone .modal table.ph-tbl { width: 100%; min-width: 0 !important; } html.phone .modal table.ph-tbl :is(th, td) { white-space: normal; padding: 9px 5px; font-size: 14px; } html.phone .modal table.ph-tbl th { font-size: 12px; } html.phone .modal .tablewrap:has(> .ph-inm) { background: none; border: 0; box-shadow: none; overflow: visible; }
+html.phone .modal table.ph-inm > tbody > tr { background: var(--fill) !important; } html.phone .modal table.ph-inm > tbody > tr > :is(th, td) { display: block; position: static; background: none !important; border: 0 !important; padding: 0 !important; width: auto !important; text-align: left; align-self: center; } html.phone .modal table.ph-inm > tbody > tr > :first-child { font: 700 17px/1.3 var(--font-ui); } html.phone .modal table.ph-inm > tbody > tr > :first-child::before { display: none !important; }
+/* 入賞POPの表: 性別と種目を2段にして、言葉の途中で折り返さない */
+html.phone #main .popm :is(th, td) { padding-left: 3px; padding-right: 3px; } html.phone #main .popm th:first-child { padding-left: 10px; } html.phone #main .popm tbody th button { width: 104px; padding: 0; text-align: left; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; } html.phone #main .popm th button { min-height: 42px; } html.phone #main .popm thead th button { min-width: 0; padding: 4px 0; word-break: keep-all; } html.phone #main .popm tbody th button b { display: block; font-size: 12px; } html.phone #main .popm .popc { min-width: 40px; min-height: 40px; padding: 2px; flex-wrap: wrap; gap: 0 4px; } html.phone #main .popm .popc.wait { white-space: nowrap; padding: 0; font-size: 12px; } html.phone #main .popm .popc small { white-space: nowrap; font-size: 10.5px; }
+/* 紙の確認: 時計をよける。拡大は2本指で */
+html.phone .pvfull { padding-top: var(--sat); } html.phone .pvf-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 8px max(12px, var(--sar)) 10px max(12px, var(--sal)); } html.phone .pvf-zoom { display: none; } html.phone .pvf-ttl { grid-column: 1; grid-row: 1; align-self: center; font-size: 15px; line-height: 1.35; white-space: normal; } html.phone .pvf-end { grid-column: 2; grid-row: 1; } html.phone .pvf-end .pvf-b[data-f=print] span { display: inline; } html.phone .pvf-end .pvf-b[data-f=print] { padding: 0 16px; } html.phone .pvf-nav { grid-row: 2; grid-column: 1; justify-self: start; } html.phone .pvf-mode { grid-row: 2; grid-column: 2; } html.phone .pvf-b { min-height: 44px; min-width: 44px; } html.phone .pvf-no { min-width: 62px; } html.phone .pvf-stage { padding-bottom: calc(20px + var(--sab)); scrollbar-gutter: auto; }
+/* 計時の準備・読み込み */
+html.phone .modal :is(.tr-set, .tr-body) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; } html.phone .tr-setqr { width: min(100%, 330px); max-width: none; margin: 0 auto; } html.phone .tr-setqr svg { width: 100%; height: auto; } html.phone .tr-setinfo, html.phone .tr-side { width: auto; min-width: 0; } html.phone .tr-tabs button { min-height: 52px; font-size: 14px; }
+/* 計ったタイムの確認: 1人1行（印・レーン・氏名・タイム）。決定のボタンは、いつも下に見える */
+html.phone .tr-tw { max-height: none; overflow: visible; margin: 0; } html.phone .tr-t, html.phone .tr-t tbody { display: block; } html.phone .tr-t thead { display: none; }
+html.phone .tr-t tbody tr { display: grid; grid-template-columns: 34px 42px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: 66px; padding: 8px 14px 8px 12px; margin: 0 0 8px; border-radius: 18px; background: var(--fill); box-sizing: border-box; } html.phone .tr-t tbody tr > td { display: block; border: 0; padding: 0; background: none; font-size: 14px; text-align: left; white-space: normal; }
+html.phone .tr-t tbody tr:is(.gh, .gm) { display: block; min-height: 0; background: none; padding: 0 4px; } html.phone .tr-t tr.gh th { display: block; border: 0; padding: 6px 0 2px; background: none; font-size: 16px; line-height: 1.4; } html.phone .tr-t tr.gm td { line-height: 1.5; }
+html.phone .tr-t td:nth-child(-n+3) { grid-row: 1 / 3; } html.phone .tr-t input[type=checkbox] { width: 28px; height: 28px; margin: 0; display: block; } html.phone .tr-t .lane { display: grid; place-items: center; width: 40px; height: 40px; min-width: 0; padding: 0; font-size: 20px; border-radius: 12px; }
+html.phone .tr-t td.nm { font: 700 16px/1.35 var(--font-ui); } html.phone .tr-t td.nm small { font: 500 12px/1.4 var(--font-ui); } html.phone .tr-t tbody tr > td:nth-child(5) { grid-column: 4; grid-row: 1; text-align: right; } html.phone .tr-t td:nth-child(5) b { font-size: 24px; line-height: 1.1; } html.phone .tr-t .tr-lap { display: block; max-width: 40vw; font-size: 12px; }
+html.phone .tr-t tbody tr > td:nth-child(4) { grid-column: 4; grid-row: 2; text-align: right; font-size: 12px; } html.phone .tr-t td:nth-child(4):has(> .muted) { display: none; } html.phone .tr-t td:nth-child(4)::before { content: "いま "; color: var(--muted); }
+html.phone .tr-t tr:has(> td:nth-child(4) > .muted) > td:nth-child(5) { grid-row: 1 / 3; } html.phone .modal.tr-modal:has(#tr-ok) .tr-pane ~ .actions { display: none; } html.phone .tr-result .actions > .btn:first-child { flex: 0 0 96px; }
+
+/* ---------- どの画面にも共通: 欄・ボタンの列 ---------- */
+html.phone :is(#main, .modal) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { font-size: 16px; min-height: 46px; border-radius: 13px; }
+html.phone #main .bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 max(-14px, calc(0px - var(--sar))) 10px max(-14px, calc(0px - var(--sal))); padding: 2px max(14px, var(--sar)) 2px max(14px, var(--sal)); gap: 8px; min-height: 0; height: auto; } html.phone #main .bar::-webkit-scrollbar { display: none; }
+html.phone #main .bar > * { flex: none; } html.phone #main .bar > .grow { display: none; }
+html.phone #main .btn, html.phone .modal .btn { min-height: 46px; } html.phone #main .bar .btn.rb { border-radius: 23px; padding: 0 16px; }
+html.phone #main .card { border-radius: 22px; padding: 14px; } html.phone #main .fill { max-height: none !important; height: auto !important; overflow: visible; }
+html.phone #main .seg.h { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+
+/* ---------- 表 → 札（個人・リレー・進行など） ---------- */
+html.phone #main .tablewrap:has(> .ph-cards) { overflow: visible; background: none; border: 0; box-shadow: none; padding: 0; }
+html.phone :is(#main, .modal) table.ph-cards, html.phone :is(#main, .modal) table.ph-cards > tbody { display: block; width: 100%; min-width: 0 !important; border: 0; background: none; } html.phone :is(#main, .modal) table.ph-cards > thead { display: none; }
+html.phone :is(#main, .modal) table.ph-cards > tbody > tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin: 0 0 8px; padding: 12px; border-radius: 20px; background: var(--glass); }
+html.phone :is(#main, .modal) table.ph-cards > tbody > tr > td { display: block; position: static; border: 0; padding: 0; background: none; height: auto; min-width: 0; text-align: left; font-size: 16px; } html.phone :is(#main, .modal) table.ph-cards > tbody > tr > td[data-th]:not([data-th=""])::before { content: attr(data-th); display: block; margin: 0 0 3px 2px; font: 700 12px/1.3 var(--font-ui); color: var(--muted); }
+html.phone :is(#main, .modal) table.ph-cards :is(input:not([type=checkbox]), select) { width: 100% !important; max-width: none !important; min-width: 0 !important; box-sizing: border-box; }
+html.phone :is(#main, .modal) table.ph-cards > tbody > tr.ph-row { padding: 0; gap: 0; } html.phone :is(#main, .modal) table.ph-cards > tbody > tr.ph-row > td:not(.ph-sum) { display: none; } html.phone :is(#main, .modal) table.ph-cards > tbody > tr.ph-row > td.ph-sum { grid-column: 1 / -1; }
+html.phone #main .ps-row.ps-row { width: 100% !important; max-width: none !important; min-width: 0; height: auto !important; }
+html.phone .ps-row { display: grid; grid-template-columns: minmax(96px, 1fr) fit-content(58%); gap: 10px; align-items: center; width: 100%; min-height: 64px; padding: 9px 14px; box-sizing: border-box; border: 0; border-radius: 20px; background: none; color: var(--ink); text-align: left; } html.phone .ps-row:active { background: var(--fill-hover); }
+html.phone .ps-a { min-width: 0; } html.phone .ps-a b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font: 700 17px/1.35 var(--font-ui); } html.phone .ps-a small { font: 400 12.5px/1.45 var(--font-ui); color: var(--muted); } html.phone .ps-a b small { font-size: 11.5px; }
+html.phone .ps-e { text-align: right; } html.phone .ps-e b { display: block; font: 700 14px/1.4 var(--font-ui); white-space: normal; word-break: auto-phrase; } html.phone .ps-e small { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; font: 400 13px/1.4 var(--font-ui); color: var(--muted); } html.phone .ps-e em { font: 700 16px/1.3 var(--font-num), var(--font-ui); color: var(--ok); } html.phone .ps-e em.j { color: var(--err); font-family: var(--font-ui); font-size: 14px; }
+html.phone #main tr.ph-row.warn { box-shadow: inset 5px 0 0 var(--warn-fill); } html.phone #main tr.ph-row.err { box-shadow: inset 5px 0 0 var(--err-fill); }
+html.phone :is(#main, .modal) table.ph-cards > tbody > tr.ph-row.open { padding: 0 12px 14px; gap: 10px; margin: 0 -4px 14px; box-shadow: 0 0 0 2px var(--accent-fill), 0 12px 26px rgba(70, 45, 20, .18); } html.phone :is(#main, .modal) table.ph-cards > tbody > tr.ph-row.open > td:not(.ph-sum) { display: block; } html.phone #main tr.ph-row.open .ph-sum { margin: 0 -12px; } html.phone #main tr.ph-row.open .ps-row { border-radius: 20px 20px 0 0; border-bottom: 1px solid var(--hairline); }
+}
+@media screen {
+html.phone #main#main .view, html.phone #main#main p.lead { display: none; } html.phone #main#main .vhead { margin: 0 0 8px; display: block; } html.phone #main#main .vhead:not(:has(.seg, .btn, .tabs)) { display: none; }
+html.phone #main#main .bar.rbar .btn.primary { order: -1; }
+html.phone #main#main#main td { width: auto !important; max-width: none !important; min-width: 0 !important; }
+html.phone #main#main#main .ph-cards > tbody > tr > td:is([data-th=No], [data-th=競技No]), html.phone #main#main#main [data-fill-id=sch] .ph-cards td:is([data-th=参加数], [data-th=組数], [data-th=所要時間], [data-th=終了時刻]) { display: none !important; }
+html.phone #main#main#main .ph-cards :is(input:not([type=checkbox]):not([type=radio]), select) { height: 46px !important; min-height: 46px !important; font-size: 16px; border-radius: 13px !important; margin-bottom: 6px; } html.phone #main#main#main .ph-cards .jb { min-height: 46px; height: 46px; min-width: 52px; font-size: 14px; border-radius: 13px; } html.phone #main#main#main .ph-cards .jbtns { display: flex; flex-wrap: nowrap; gap: 6px; }
+html.phone #app#app .topbar .tnote.live.live { background: #2f241b !important; border: 0 !important; } html.phone #app#app .topbar .tnote.live.live.k-err { background: var(--err-fill) !important; } html.phone #app#app .topbar .tnote.live .tn-msg { color: #fff !important; }
+/* 絞り込み: 2列。検索は横いっぱい */
+html.phone #main#main .bar.frow, html.phone #main#main .bar.entbar:not(.rbar) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow: visible; margin: 0 0 10px; padding: 0; }
+html.phone #main#main .bar > input[type=search], html.phone #main#main .bar.frow > :is(input:not([type=checkbox]), .rkshow), html.phone #main#main .bar.frow > .seg { grid-column: 1 / -1; width: 100%; box-sizing: border-box; }
+html.phone #main#main .bar.frow :is(select, input:not([type=checkbox]):not([type=radio])) { height: 46px; min-height: 46px; width: 100%; min-width: 0; font-size: 15px; } html.phone #main#main .bar.frow input:not([type=checkbox]):not([type=radio]) { font-size: 16px; } html.phone #main#main .bar.frow > label:has(> input[type=checkbox]) { height: 46px; }
+html.phone #main#main .bar.rbar { display: flex !important; flex-wrap: nowrap !important; }
+html.phone #main#main .bar.rbar .btn.rb { flex: none; width: auto; height: 46px; min-height: 46px; flex-direction: row; gap: 8px; padding: 0 16px; border-radius: 23px; } html.phone #main#main .bar.rbar .rbl { font-size: 14px; white-space: nowrap; }
+
+/* 押す所・打つ所は44px以上 */
+html.phone #main#main#main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select), html.phone .modal select, html.phone .modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]) { min-height: 44px !important; }
+html.phone :is(#main, .modal) .seg.h .segbtn { min-height: 42px; } html.phone :is(#main, .modal, .notes) .btn.btn { min-height: 44px; } html.phone .notes .btn.btn { padding: 0 14px; white-space: nowrap; font-size: 14px; } html.phone .notes .nt-i { align-items: center; } html.phone .notes .nt-i .btn.btn { flex: none; width: auto; max-width: none; } html.phone #main .issue button.link { min-height: 44px; } html.phone #main .iconbtn { min-width: 44px; min-height: 44px; } html.phone #main#main .cntp { min-height: 44px; } html.phone #main .pmark { min-height: 42px; } html.phone #main :is(.ros-tbtn, .ros-pen, .ros-add) { min-height: 42px; min-width: 38px; }
+
+/* ---------- 組・記録: 1レーン＝1枚。名前と順位が上、タイムと判定が下 ---------- */
+html.phone #main .tablewrap.pw { container-type: normal; } html.phone #main#main .tablewrap.pw { background: none; border: 0; box-shadow: none; overflow: visible; padding: 0; }
+html.phone #main#main .bar.progbar { display: grid !important; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; margin: 0 0 8px; padding: 0; overflow: visible; align-items: center !important; }
+html.phone #main#main .progbar .btn[data-act=progStep] { width: 48px; min-width: 0; height: 50px; padding: 0; border-radius: 16px; } html.phone #main#main .progbar .btn[data-act=progStep] .rbl { display: none; } html.phone #main#main .progbar .btn[data-act=progStep] .rbc svg { width: 24px; height: 24px; }
+html.phone #main#main .progbar select.progsel { grid-column: 2; grid-row: 1; width: 100% !important; max-width: none; height: 50px; min-height: 50px; margin: 0 !important; font: 700 17px/1.2 var(--font-ui); border-radius: 16px; } html.phone #main#main .progbar .btn[data-d="1"] { grid-column: 3; grid-row: 1; }
+html.phone #main#main .progbar .pkinfo { grid-column: 1 / 3; margin: 0 !important; display: flex; gap: 6px; } html.phone #main#main .progbar .pk { flex-direction: row; align-items: baseline; gap: 6px; min-height: 0; height: auto; padding: 5px 12px; border-radius: 14px; } html.phone #main#main .progbar .pill { grid-column: 3; justify-self: end; white-space: nowrap; } html.phone #main#main .progbar .pk .lb { position: static; font-size: 12px; } html.phone #main#main .progbar .pkinfo ~ .pill { margin-left: -90px; }
+html.phone #main#main > .prog { margin: 0 2px 10px !important; }
+html.phone #main#main .lhrow { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; } html.phone #main#main .heattabs { flex: 1 1 0; min-width: 0; display: block; overflow-x: auto; scrollbar-width: none; } html.phone #main#main .heattabs > .small { display: none; } html.phone #main#main .heattabs .seg.h { flex-wrap: nowrap; overflow: visible; width: max-content; min-width: 100%; box-sizing: border-box; } html.phone #main#main .heattabs .segbtn { flex: 1 0 64px; min-height: 48px; font-size: 14px; padding: 4px 8px; }
+html.phone #main#main .lanebar { flex: none; } html.phone #main#main .lanebar select { height: 48px; width: 108px; min-width: 0 !important; font-size: 14px; padding-right: 24px; }
+html.phone #main#main#main table.pt, html.phone #main#main#main table.pt > tbody { display: block !important; width: 100%; min-width: 0; border: 0; background: none; } html.phone #main#main#main table.pt > colgroup, html.phone #main#main#main table.pt tr.ph { display: none !important; }
+html.phone #main#main#main table.pt > thead, html.phone #main#main#main table.pt tr.pc { display: block !important; background: none; } html.phone #main#main#main table.pt tr.pc > th { display: none !important; } html.phone #main#main#main table.pt tr.pc > th:nth-child(2) { display: block !important; height: auto !important; padding: 0 4px 8px !important; border: 0 !important; background: none !important; text-align: left; } html.phone #main#main#main tr.pc .hd-n { display: none !important; }
+html.phone #main#main#main tr.pc .hd-h { display: flex !important; align-items: baseline; gap: 12px; font-size: 15px; color: #fff; } html.phone #main#main#main tr.pc .hd-h b { font-size: 19px; }
+html.phone #main#main#main table.pt > tbody > tr { display: grid !important; grid-template-columns: 42px minmax(0, 1fr) auto !important; grid-template-areas: "ln nm rk" "ed ed ed" !important; grid-template-rows: auto auto; gap: 8px 12px; align-items: center; align-content: center; height: auto !important; min-height: 0 !important; margin: 0 0 8px; padding: 10px 12px 12px !important; border: 0; border-radius: 20px; background: var(--glass); box-shadow: none; }
+html.phone #main#main#main table.pt > tbody > tr > td { display: block !important; width: auto !important; height: auto !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+html.phone #main#main#main table.pt > tbody > tr > td:not(.ln) { background: none !important; } html.phone #main#main#main table.pt > tbody > tr > td.ln { border-radius: 13px; overflow: hidden; }
+html.phone #main#main#main table.pt td.ln .lane { display: grid; place-items: center; width: 42px !important; height: 42px !important; border-radius: 0; font: 700 23px/1 var(--font-num), var(--font-ui); }
+html.phone #main#main#main table.pt td.nm { grid-area: nm; text-align: left; } html.phone #main#main#main table.pt td.nm .one { display: block; white-space: normal; font-size: 19px !important; line-height: 1.3; overflow: visible; } html.phone #main#main#main table.pt td.nm .one.sub { font-size: 13px !important; color: var(--muted); }
+html.phone #main#main#main table.pt td.mt { display: none !important; } html.phone #main#main#main table.pt td.rk { grid-area: rk; text-align: right; } html.phone #main#main#main table.pt td.rk b { font: 700 21px/1 var(--font-num), var(--font-ui); color: var(--ok); }
+html.phone #main#main#main table.pt td.tm { grid-area: ed; justify-self: start; width: calc(41% - 4px) !important; } html.phone #main#main#main table.pt td.jd { grid-area: ed; justify-self: end; width: calc(59% - 4px) !important; }
+html.phone #main#main#main table.pt .tbox { display: block; width: 100%; height: 50px; } html.phone #main#main#main table.pt .tbox .prev { display: none; } html.phone #main#main#main table.pt .tbox input.tin { width: 100% !important; max-width: none; height: 50px !important; min-height: 50px; font: 700 23px/1 var(--font-num), var(--font-ui); text-align: center; padding: 0 6px; border-radius: 14px; }
+html.phone #main#main#main table.pt .jbtns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; } html.phone #main#main#main table.pt .jb { width: 100%; min-width: 0; height: 50px; min-height: 50px; padding: 0; font-size: 14px; border-radius: 14px; }
+html.phone #main#main#main table.pt > tbody > tr.emp { grid-template-areas: "ln nm nm" !important; padding: 8px 12px !important; background: var(--track); } html.phone #main#main#main table.pt > tbody > tr.emp > td:nth-child(2) { grid-area: nm; }
+html.phone #main#main#main table.pt .mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; margin-top: 5px; font-size: 14px; } html.phone #main#main#main table.pt .mg { white-space: normal; font-size: 14px !important; } html.phone #main#main#main table.pt.prel td.rnm .rcat { display: inline-block; }
+html.phone .ph-pnav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; margin: 12px 0; } html.phone .ph-pnav button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border: 0; border-radius: 18px; background: var(--glass); color: var(--ink); } html.phone .ph-pnav b { font: 700 16px/1.2 var(--font-ui); } html.phone .ph-pnav svg { width: 21px; height: 21px; } html.phone .ph-pnav .pp-n { background: var(--accent-fill); color: #fff; } html.phone .ph-pnav button:active { transform: scale(.98); }
+html.phone .ph-ptools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } html.phone #main#main .ph-ptools .btn.rb { width: 100%; min-width: 0; height: 68px; flex-direction: column; gap: 5px; padding: 0 2px; border-radius: 18px; } html.phone #main#main .ph-ptools .rbl { font-size: 12.5px; }
+
+html.phone #main#main .progbar.arr > :is(select:not(.progsel), .btn:not([data-act=progStep]), label, .pmodes) { grid-column: 1 / -1; width: 100% !important; min-width: 0; height: 48px; margin: 0 !important; justify-content: center; } html.phone #main#main .progbar.arr .btn.rb:not([data-act=progStep]) { flex-direction: row; gap: 8px; border-radius: 16px; } html.phone #main#main .progbar.arr .btn.rb:not([data-act=progStep]) .rbl { font-size: 14px; }
+
+/* ---------- 速報・ランキング: 1列 ---------- */
+html.phone #main .catcols { overflow: visible; } html.phone #main .catcols .cc { column-count: 1; } html.phone #main .catb { border-radius: 20px; border: 0; margin: 0 0 10px; } html.phone #main .catb h3 { padding: 10px 16px; font-size: 16px; }
+html.phone #main .catb table.t { table-layout: auto; } html.phone #main .catb table.t td { padding: 7px 6px; font-size: 16px; } html.phone #main .catb table.t td:first-child { padding-left: 14px; width: 44px; white-space: nowrap; } html.phone #main .catb table.t td:last-child { padding-right: 16px; } html.phone #main .catb .clb { font-size: 12.5px; line-height: 1.35; } html.phone #main .catb td.num { font-size: 18px; }
+html.phone #main table.ph-tbl { width: 100%; min-width: 0 !important; } html.phone #main .tablewrap:has(> .ph-tbl) { border-radius: 20px; overflow: hidden; } html.phone #main table.ph-tbl :is(th, td) { white-space: normal; padding-left: 8px; padding-right: 8px; } html.phone #main table.ph-tbl .num { white-space: nowrap; }
+html.phone #main .flash-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+
+/* ---------- 進行スケジュール ---------- */
+html.phone #main#main .card.schtimes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px 8px; padding: 14px; } html.phone #main#main .schtimes .stime { display: block; } html.phone #main#main .schtimes .stime:is(.wide, .span2) { grid-column: span 2; }
+html.phone #main#main .schtimes .stime :is(.stlab, .stk) { height: 34px; min-height: 34px; margin-bottom: 4px; font-size: 13px; } html.phone #main#main .schtimes .stime input.stlab { font-size: 16px; font-weight: 600; padding: 0 2px; } html.phone #main#main .schtimes .stime :is(input.num, select, .btn), html.phone #main#main .schtimes .stime.ro b { height: 46px; min-height: 46px; font-size: 17px; } html.phone #main#main .schtimes .stime :is(select, .btn) { font-size: 14px; }
+html.phone #main#main .schtimes .stside { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } html.phone #main#main .schtimes .stside .btn { min-height: 46px; } html.phone #main#main .ph-cards .evw { display: grid; gap: 6px; } html.phone #main#main .ph-cards td.evc { grid-column: 1 / -1; } html.phone #main#main .ph-cards .hstl { white-space: normal; flex-wrap: wrap; font-size: 13px; gap: 4px 12px; } html.phone #main#main .ph-cards .x { width: 46px; height: 46px; font-size: 19px; }
+
+/* ---------- 会場 ---------- */
+html.phone #main .lv-bar { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; } html.phone #main .lv-bar select { width: 100%; height: 50px; font-weight: 700; } html.phone #main#main .lv-bar .lv-st { width: 48px; min-width: 0; height: 50px; padding: 0; font-size: 24px; } html.phone #main .lv-bar .lv-st[data-d="1"] { grid-column: 3; grid-row: 1; } html.phone #main .lv-now, html.phone #main .lv-hs { grid-column: 1 / -1; max-width: none; justify-content: flex-start; } html.phone #main .lv-now { border-radius: 18px; padding: 10px 16px; } html.phone #main .lv-now b { width: 100%; font-size: 20px; }
+html.phone #main .lv-hs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; } html.phone #main .lv-h { flex: 1 0 48px; min-height: 46px; font-size: 17px; }
+html.phone #main .lvgrid { grid-template-columns: minmax(0, 1fr); overflow: visible; } html.phone #main .lvc { overflow: visible; } html.phone #main .lv-list { overflow: visible; flex: none; grid-auto-rows: auto; gap: 8px; } html.phone #main .lv-r { min-height: 64px; } html.phone #main :is(.lv-seg button, .lv-modes button, .lv-sub, .lv-big) { min-height: 48px; font-size: 14px; } html.phone #main #lv-text { min-height: 190px; line-height: 1.7; }
+
+/* ---------- 記録証・賞状 ---------- */
+html.phone #main#main .bar.chead { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; padding: 0; overflow: visible; height: auto !important; min-height: 0 !important; grid-auto-rows: min-content; align-content: start; } html.phone #main#main .chead .seg { width: 100%; box-sizing: border-box; } html.phone #main#main .chead .seg:first-child { grid-column: 1 / -1; } html.phone #main#main .chead .segbtn { flex: 1 1 0; min-height: 42px; padding: 0 6px; } html.phone #main#main .chead .btn.rb { width: 100%; height: 50px; border-radius: 16px; flex-direction: row; gap: 8px; } html.phone #main#main .chead .rbl { font-size: 14px; }
+html.phone #main#main .cgrid { display: flex; flex-direction: column; gap: 10px; overflow: visible; } html.phone #main#main .cgrid > .ccol { width: auto; height: auto; max-height: none; min-width: 0; overflow: visible; } html.phone #main#main .cmid { order: -1; } html.phone #main#main .cstage { height: min(118vw, 470px); min-height: 0; } html.phone #main#main .cnav { flex-wrap: wrap; } html.phone #main#main .cnav .cwho { flex: 1 1 0; } html.phone #main#main .cnav > .btn { flex: 1 1 100%; height: 48px; flex-direction: row; gap: 8px; }
+html.phone #main#main .cfil { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } html.phone #main#main .cfil .cq { grid-column: 1 / -1; } html.phone #main#main .cfil :is(select, input) { width: 100%; min-width: 0; height: 46px; } html.phone #main#main .clist { max-height: 330px; overflow: auto; -webkit-overflow-scrolling: touch; } html.phone #main#main .crow { min-height: 56px; } html.phone #main#main .cbody { overflow: visible; max-height: none; } html.phone #main#main .crange input { height: 46px; width: 76px; }
+
+/* ---------- 設定・表彰・印刷・参加者リスト ---------- */
+html.phone #main .grid { grid-template-columns: minmax(0, 1fr) !important; } html.phone #main#main .lanestep { flex-wrap: wrap; } html.phone #main .awp { min-width: 0; flex-wrap: wrap; } html.phone #main#main .awp > * { min-width: 0; max-width: 100%; white-space: normal; }
+html.phone #main#main .dgrid, html.phone #main#main .dgrid > .dcol { display: grid; grid-template-columns: minmax(0, 1fr) !important; gap: 10px; overflow: visible; } html.phone #main#main .dgrid .dcard { width: auto; min-width: 0; grid-column: auto; height: auto; max-height: none; overflow: visible; }
+html.phone #main#main .dsteps { grid-template-columns: minmax(0, 1fr); gap: 14px; } html.phone #main#main .dcard .bar { margin: 8px 0 0; padding: 0; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; } html.phone #main#main .dcard .bar .btn.rb { width: 100%; min-width: 0; justify-content: center; padding: 0 8px; } html.phone #main#main .dcard .bar .rbl { white-space: normal; line-height: 1.25; } html.phone #main#main .dcard .afr { grid-template-columns: minmax(0, 1fr) auto; } html.phone #main#main .dcard .snapnew input { flex: 1 1 0; } html.phone #main#main .dcard .bar :is(.dsep, .grow) { display: none; } html.phone #main#main .dcard .bar > * { margin: 0 !important; } html.phone #main#main .dcard .dch { flex-wrap: wrap; } html.phone #main#main .dcard :is(h2, h3, .dch b) { white-space: normal; overflow: visible; }
+html.phone #main .seg.h .segbtn { flex: 1 0 auto; padding-left: 10px; padding-right: 10px; } html.phone #main .bar .seg.h { max-width: none; }
+/* 印刷の選ぶ帯 */
+html.phone #main#main .hubtop { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; padding: 0; overflow: visible; } html.phone #main#main .hubtop > * { width: 100%; min-width: 0; box-sizing: border-box; } html.phone #main#main .hubtop .btn.rb { flex-direction: row; height: 48px; gap: 6px; padding: 0 8px; } html.phone #main#main .hubtop .rbl { font-size: 13px; }
+html.phone #main#main .hubtop > .btn.primary { grid-column: 1 / -1; height: 52px; } html.phone #main .ros-list { max-height: 300px; } html.phone #main .ros-tbl .x { width: 44px; height: 44px; } html.phone #main .ros-tbl input { height: 44px !important; min-height: 44px !important; } html.phone #main .ros-kana { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } html.phone #main .ros-kb { min-width: 0; width: auto; min-height: 42px; font-size: 16px; }
+}
+@media screen and (max-width: 350px) {
+html.phone .ph-tt strong { font-size: 17px; } html.phone .ph-bar { padding-left: max(12px, var(--sal)); } html.phone #app#app .ph-ib { width: 40px; } html.phone .ph-part b { padding: 0 7px; } html.phone .ph-part { margin-right: 0; }
+html.phone .pm-i, html.phone .pm-t { font-size: 11px; letter-spacing: -.02em; } html.phone .hh-n { font-size: 20px; } html.phone .hh-b button { font-size: 15px; gap: 5px; } html.phone .ph-quick button { font-size: 12px; }
+html.phone #main#main .progbar { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 6px; } html.phone #main#main .progbar .btn[data-act=progStep] { width: 42px; } html.phone #main#main .progbar select.progsel { font-size: 14px; padding: 0 20px 0 8px; } html.phone #main#main .progbar .pk .lb { display: none; }
+html.phone #main .catb table.t td { font-size: 14px; padding: 6px 4px; } html.phone #main .catb table.t td:first-child { padding-left: 10px; width: 34px; } html.phone #main .catb table.t td:last-child { padding-right: 10px; } html.phone #main .catb td.num { font-size: 15px; } html.phone #main .catb .clb { font-size: 11.5px; } html.phone #main .lv-modes button { font-size: 12px; padding: 0 2px; } html.phone .ps-row { gap: 6px; padding: 9px 11px; } html.phone .ps-a b { font-size: 16px; }
+html.phone #main .popm :is(th, td) { padding-left: 1px; padding-right: 1px; } html.phone #main .popm tbody th button { width: 86px; font-size: 12.5px; } html.phone #main .popm th:first-child { padding-left: 8px; } html.phone #main .popm .popc { min-width: 36px; } html.phone #main .popm thead th button { font-size: 12px; word-break: normal; text-wrap: balance; } html.phone .modal.fndm button { padding-left: 8px; padding-right: 8px; gap: 8px; } html.phone .modal.fndm button :is(b, span) { font-size: 14px; }
+html.phone .pvf-mode .pvf-b { min-width: 0; padding: 0 6px; font-size: 13px; } html.phone .pvf-nav { gap: 0; } html.phone .pvf-nav .pvf-b { min-width: 40px; width: 40px; padding: 0; } html.phone .pvf-no { min-width: 0; padding: 0 5px; font-size: 13px; white-space: nowrap; }
+html.phone .pl-t { font-size: 14px; } html.phone .ph-line .pl-r { padding: 5px 6px; gap: 6px; grid-template-columns: 38px 24px minmax(0, 1fr) auto; }
+}
+/* 横向き: 帯を低くして中身を広く。本部は2列 */
+@media screen and (orientation: landscape) and (max-height: 520px) {
+:root { --tabh: 50px; }
+html.phone .ph-bar { height: 44px; max-width: none; } html.phone .ph-tt { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 14px; } html.phone .ph-tt small { flex: 1 1 0; }
+html.phone #main#main#main { max-width: none; padding: 10px max(14px, var(--sar)) 0 max(14px, var(--sal)); } html.phone #main#main#main .bar { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } html.phone #main > .ph-home > div > .ph-sec:first-child { margin-top: 0; }
+html.phone #main > .ph-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; align-items: start; }
+html.phone .ph-now { display: none; } html.phone.phnow #app.app { padding-bottom: calc(var(--tabh) + var(--sab) + 18px); }
+html.phone .pt-b { flex-direction: row; gap: 4px; } html.phone .pt-i { width: 40px; } html.phone .pt-l { font-size: 13px; } html.phone .pt-c { padding-bottom: 0; justify-content: center; } html.phone :is(#phtab, #phtab.two) .pt-c .pt-i { position: static; width: 40px; height: 40px; margin: 0; box-shadow: none; } html.phone :is(#phtab, #phtab.two) .pt-c .pt-i svg { width: 24px; height: 24px; } html.phone .ph-tabs { max-width: 640px; }
+html.phone #main#main#main .heats table.pt > tbody { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; } html.phone #main#main#main table.pt > tbody > tr { margin: 0; } html.phone #main .catcols .cc { column-count: 2; }
+}
+/* 計時画面の「本部へ戻る」（本部から開いたとき） */
+@media screen {
+html.tmode .tm-top .tm-put { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; height: 40px; padding: 0 14px; font-size: 15px; font-weight: 700; background: var(--ok-fill); border-color: var(--ok-fill); color: #fff; } html.tmode .tm-put .tm-badge { position: static; background: #fff; color: #0b5a33; }
+.tr-hbtn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; margin: 0 0 14px; font-size: 18px; border-radius: 16px; } .tr-hbtn svg { width: 26px; height: 26px; }
+html.tmode .tm-top .tm-home { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; height: 40px; padding: 0 14px 0 9px; font-size: 15px; font-weight: 700; } html.tmode .tm-top .tm-home i { font: 700 24px/1 var(--font-ui); margin-top: -3px; }
+@media (max-height: 460px) { html.tmode .tm-top .tm-home { min-height: 32px; height: 32px; font-size: 13px; } }
+}
 </style>
 <style id="page-style">@page { size: A4 portrait; margin: 15.5mm 7mm }</style>
 </head>
@@ -6003,7 +6294,7 @@ function paintNote() {
   const n = noteCur, it = noticeItem();
   const fresh = n && n.t > lastFlash;
   if (fresh) lastFlash = n.t;
-  slot.className = 'tnote k-' + it.kind + (fresh ? ' flash' : '');
+  slot.className = 'tnote k-' + it.kind + (fresh ? ' flash' : '') + (n && it.msg ? ' live' : '');
   if (it.act === 'openprog' && it.p) { slot.dataset.act = 'openprog'; slot.dataset.p = it.p; slot.style.cursor = 'pointer'; }
   else { delete slot.dataset.act; delete slot.dataset.p; slot.style.cursor = ''; }
   slot.innerHTML = '<span class="tn-dot"></span><span class="tn-msg">' + esc(it.msg) + '</span>' +
@@ -6039,6 +6330,7 @@ function modal(html, onMount, opt) {
   bg.addEventListener('click', e => { if (e.target === bg) close(); });
   bg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close()));
   if (onMount) onMount(bg.querySelector('.modal'), close);
+  if (isPhone()) phWatch(bg);
   try { fitFields(bg); fitSelects(bg); } catch (e) { /* なくてもよい */ }   // ダイアログの選択欄・表の欄も、選んだ文字が入る幅に
   const f = bg.querySelector('[autofocus]') || bg.querySelector('button.primary');
   if (f) f.focus();
@@ -6097,6 +6389,7 @@ const ICON_SVG = {
   search: { m: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/>' },
   // 計時の準備: スマホへ矢印が入る（組分けを渡す）／タイム読込: ストップウォッチから矢印が出てパソコンへ／QR
   tmSend: { m: '<rect x="11.5" y="3" width="9.5" height="18" rx="2.2"/><path d="M14.8 18h2.9"/><path d="M2.5 12h8.3M7.6 8.6 11 12l-3.4 3.4"/>' },
+  tmGo: { m: '<circle cx="12" cy="13.8" r="7.2"/><path d="M9.6 3h4.8M12 3v3.6M12 13.8V9.8M17.9 7.6l1.4-1.4"/>' },     // この端末で計る（矢印なし）
   tmRead: { m: '<circle cx="10.5" cy="13" r="6.8"/><path d="M8.5 3.4h4M10.5 3.4v2.8M10.5 13V9.4M15.6 7.2l1.3-1.3"/>', b: [18, 18, 'M18 15.3v4.9M15.9 18.1l2.1 2.1 2.1-2.1'] },
   tmQr: { m: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.6v2.6H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/>' },
   home: { m: '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6V19a1 1 0 0 0 1 1h3.4v-5.2h3.6V20h3.4a1 1 0 0 0 1-1V9.6"/>' },
@@ -6304,6 +6597,7 @@ function fitProgBar() {     // 記録入力の列が入りきらないとき（�
   if (pb.scrollWidth > pb.clientWidth + 1) pb.classList.add('wrapx');   // それでも入らない（狭い画面で一覧の固定＋プレビュー）→ 2段にして、種目名は切らない
 }
 function alignBars(root) {     // 消す→まとめて読む→まとめて書く（1列ごとに画面全体を測り直さない）
+  if (isPhone()) return;
   const list = [];
   (root || document).querySelectorAll('.bar').forEach(bar => {
     if (bar.classList.contains('hubbar') || bar.classList.contains('ros-bar')) return;
@@ -6333,7 +6627,8 @@ try { navPref = Object.assign(navPref, JSON.parse(lsGet(NAVPREF_KEY) || '{}')); 
 if (navPref.look !== 8) { navPref.look = 8; delete navPref.theme; try { lsSet(NAVPREF_KEY, JSON.stringify(navPref)); } catch (e) { /* ignore */ } }      // 配色を作り直した最初の1回だけ、明るい配色にそろえる
 let navOpen = false;
 const isWide = () => viewW() >= 900;
-const isPhone = () => false;   // スマホ版は廃止（PC版のみ）
+// スマホ（指で使う、短い辺が600未満の端末）と、600以下に細くした窓は、専用の画面にする（phone.js / phone.css）。メニューの「PCと同じ」で前の縮めた画面にもできる
+const isPhone = () => { if (TIMER_MODE || MONITOR_MODE || navPref.ui === 'pc') return false; if (navPref.ui === 'phone') return true; return window.matchMedia && matchMedia('(pointer: coarse)').matches ? Math.min(screen.width, screen.height) < 600 : window.innerWidth <= 600; };
 const navPinnedNow = () => navPref.pinned && isWide() && !isPhone();
 const navRound = () => (navPref.navLook || (window.matchMedia && matchMedia('(hover: none)').matches ? 'name' : 'round')) === 'round';
 function saveNavPref() { try { lsSet(NAVPREF_KEY, JSON.stringify(navPref)); } catch (e) { /* ignore */ } }
@@ -6344,6 +6639,7 @@ function applyTheme() {
   const m = $('meta[name="theme-color"]');
   if (m) m.content = resolved === 'dark' ? (PART && !TIMER_MODE ? '#3c4530' : '#463a2f') : PART && !TIMER_MODE ? '#e6ecda' : '#efe6da';
   if (PART && !TIMER_MODE) document.documentElement.dataset.part = '2'; else delete document.documentElement.dataset.part;     // 2部の色はダイアログにも効かせる
+  if (m && isPhone()) { const b = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); if (/^#[0-9a-f]{3,8}$|^rgb/i.test(b)) m.content = b; }     // スマホ: 時計の帯を、上の帯と同じ色に
 }
 applyTheme();
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) { /* 非対応 */ }
@@ -6360,7 +6656,7 @@ function applyNavLayout() {
   const left = viewW() - (pinned ? (navRound() ? 52 : 76) + 8 : 0) - (pvOn ? Math.min(330, Math.max(230, viewW() * 0.22)) : 0);
   app.classList.toggle('pvslim', pvOn && left < 640);
 }
-window.addEventListener('resize', () => { if (TIMER_MODE || MONITOR_MODE) return; applyFit(); fitCertPrev(); if ($('#toptitle')) fitTitle($('#toptitle')); if (isPhone() !== document.documentElement.classList.contains('phone') || navPinnedNow() !== $('#app').classList.contains('pinned')) { render(); return; } applyNavLayout(); if (navPinnedNow()) paintNav(true); resetProgFit(); sizeFills(); fitProgram(); bindLenses(); schedulePreview(); });
+window.addEventListener('resize', () => { if (TIMER_MODE || MONITOR_MODE) return; applyFit(); fitCertPrev(); if ($('#toptitle') && !isPhone()) fitTitle($('#toptitle')); if (isPhone() !== document.documentElement.classList.contains('phone') || navPinnedNow() !== $('#app').classList.contains('pinned')) { render(); return; } applyNavLayout(); if (navPinnedNow()) paintNav(true); resetProgFit(); sizeFills(); fitProgram(); bindLenses(); schedulePreview(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && navOpen) { navOpen = false; applyNavLayout(); } });
 
 let renderQueued = false, pvView = '';
@@ -6392,14 +6688,14 @@ function render() {
   catch (e) { console.error(e); html = '<div class="notice err">この画面の表示中にエラーが起きました: ' + esc(e.message) + '。<button class="btn sm" data-act="go" data-v="data">データ管理へ</button> でバックアップを書き出してから、ページを再読み込みしてください。</div>'; }
   $('#main').innerHTML =
     pvShell(html);
-  if (PV_VIEWS.includes(view) && !pvOver() && !previewOn() && !(view === 'program' && ui.progArrange)) {     // プレビューを出すボタンは、その画面のボタンの列の最後に（1行を使わない）
+  if (PV_VIEWS.includes(view) && !pvOver() && !previewOn() && !isPhone() && !(view === 'program' && ui.progArrange)) {     // プレビューを出すボタンは、その画面のボタンの列の最後に（1行を使わない）
     const pb = document.createElement('button'); pb.className = 'btn'; pb.dataset.act = 'pvToggle'; pb.textContent = '印刷プレビューを表示';
     roundify($('#main'));
     const bar = $('#main .bar.progbar') || $('#main .bar.rbar') || $('#main .bar'); const pm = bar && bar.querySelector(':scope > .pmodes'); if (bar) { if (pm) bar.insertBefore(pb, pm); else bar.appendChild(pb); } else { const d = document.createElement('div'); d.className = 'bar'; d.appendChild(pb); $('#main').prepend(d); }
   }
   roundify($('#main'));
-  preRows(); liftHeading();
-  fitProgBar();
+  if (isPhone()) phAdapt($('#main'));
+  if (!isPhone()) { preRows(); liftHeading(); fitProgBar(); }
   alignBars($('#main'));
   { const aw = $('#main .arr-wrap'); if (aw) bindArrPinch(aw); }
   fitFields($('#main')); fitSelects($('#main'));
@@ -6416,7 +6712,7 @@ function render() {
   { const ov = $('#main .withpv.over'), bar = ov && ov.querySelector('.pv-main .bar'); if (bar) ov.style.setProperty('--pvtop', Math.round(rectL(bar).bottom - rectL(ov).top + 8) + 'px'); }      // 重ねる紙は、ボタンの列の下から（印刷ボタンを隠さない）
   sizeFills(); fitRows();
   fitCertPrev();
-  if ($('#toptitle')) fitTitle($('#toptitle'));
+  if ($('#toptitle') && !isPhone()) fitTitle($('#toptitle'));
   fitNote();
   alignBars($('#main'));
   fitProgram();
@@ -6594,7 +6890,7 @@ function liftHeading() {
   const h = document.querySelector('#main h1.view'), t = $('#toptitle'), d = $('#topdesc');
   if (!h) { if (d) d.textContent = ''; return; }
   const lead = h.nextElementSibling && h.nextElementSibling.classList.contains('lead') ? h.nextElementSibling : (h.parentElement.querySelector(':scope > .lead'));
-  if (t) { t.textContent = h.textContent; fitTitle(t); }
+  if (t && !isPhone()) { t.textContent = h.textContent; fitTitle(t); }
   if (d) d.textContent = '';
   if (t) t.title = lead ? lead.textContent : '';
   const box = h.parentElement;
@@ -6610,6 +6906,7 @@ function fitScale() {
   const f = navPref.fit || 'auto';
   if (f === 'off') return 1;
   const k = f === 'small' ? 0.9 : f === 'large' ? 1.1 : 1;
+  if (isPhone()) return k;      // スマホは縮めない
   return Math.max(0.5, Math.min(1.8, window.innerWidth / FIT_BASE * k));
 }
 const viewW = () => window.innerWidth / FITZ, viewH = () => window.innerHeight / FITZ;   // 中の長さでの画面の幅・高さ
@@ -6654,6 +6951,7 @@ function applyFit() {
   const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:0;top:0;width:100px;height:1px;visibility:hidden;pointer-events:none';
   document.body.appendChild(p); FITZR = (p.getBoundingClientRect().width / 100) || 1; p.remove();
   if (Math.abs(FITZR - 1) < 0.002) FITZR = 1;
+  de.classList.toggle('phone', isPhone()); de.style.setProperty('--fz', String(z));     // --fz: 時計や角の丸みをよける幅（env の値）を、拡大率で割るため
   de.style.setProperty('--vh', (window.innerHeight / z / 100).toFixed(3) + 'px');
   de.style.setProperty('--vw', (window.innerWidth / z / 100).toFixed(3) + 'px');
   fitMedia();
@@ -7065,6 +7363,8 @@ function topRound() {
     '</span>';
 }
 function renderTop() {
+  if (isPhone()) { phTop(); return; }
+  { const b = $('#phtab'); if (b) b.remove(); $('#top').classList.remove('phtop'); document.documentElement.classList.remove('phnow', 'phkb'); }
   const pinned = navPinnedNow();
   const menuBtn = '<button class="iconbtn menu ' + ((pinned || navOpen) ? 'on' : '') + '" data-act="toggleNav" aria-label="画面の切り替え" aria-expanded="' + (pinned || navOpen) + '" title="画面の切り替え">' + icon('menu') + '</button>';
   const cur = NAV.flatMap(g => g[1]).find(x => x[0] === view);
@@ -7119,6 +7419,7 @@ function viewPrefsHtml(pfx) {
     '</div>';
 }
 function renderNav() {
+  if (isPhone()) { $('#nav').innerHTML = ''; phTabs(); return; }
   if (navPinnedNow()) { const n = $('#nav'); if (!n.querySelector('.nav-on')) { n.innerHTML = navPinnedHtml(); navWide = false; applyNavLayout(); paintNav(true); } else paintNav(); return; }
   const ch = D.checks || [];
   const ne = ch.filter(c => c.level === 'error').length;
@@ -7328,6 +7629,7 @@ function hqBoard() {
     '</div>';
 }
 VIEWS.home = () => {
+  if (isPhone()) return phHome();
   const d = D.dash, S = state.settings;
   if (!state.entries.length && !state.relays.length) {
     return '<h1 class="view">はじめましょう</h1><p class="lead">エントリーを取り込むと、組・レーン編成、進行スケジュール、プログラム、速報、ランキング、記録証・賞状、表彰者選出までが自動で計算されます。データはこのブラウザの中だけに保存され、外部には送信されません。</p>' +
@@ -7719,6 +8021,8 @@ function programData(name) {
   const done = items.filter(it => it.status !== '未入力').length;
   return { relay, items, heats: hs, sch, done };
 }
+const PROG_DONE = {};      // 種目 → さっき見たとき全員入っていたか。「終わりました」は、いま入れ終わったときだけ（済んだ種目を開いただけでは出さない）
+function progJustDone(name, all) { const k = (PART ? '2' : '1') + name, was = PROG_DONE[k]; PROG_DONE[k] = !!all; return was === false && !!all; }
 VIEWS.program = () => {
   const opts = programOptions();
   if (!ui.prog || opts.indexOf(ui.prog) < 0) ui.prog = opts[0] || '';
@@ -7745,7 +8049,7 @@ VIEWS.program = () => {
     '<span class="grow"></span>' + (ui.progArrange && ui.prog && p.items.length ? arrTools(p) : (p.items.some(it => it.status === '対象外') ? '<button class="btn" data-act="clearOut" data-all="0">この種目の対象外を解除</button>' : '')) +
     (ui.prog && p.items.length ? (ui.progArrange ? '<button class="btn primary" data-act="progArrange">入れ替えを終える</button>' : '<button class="btn tinted" data-act="progArrange">組・レーンを入れ替え</button>') : '') + (ui.prog && p.items.length && !ui.progArrange ? '<button class="btn" data-act="tabletSet" title="組分けをスマホ・タブレットへ送る（計時の準備）">計時の準備</button><button class="btn" data-act="tabletRead" title="スマホ・タブレットで計ったタイムをQRで読み込む">タイム読込</button><button class="btn" data-act="printProg" data-all="0">この種目を印刷</button>' : '') + '</div>' +
     (ui.prog && p.items.length ? '<div class="prog" style="margin:-4px 0 10px"><i style="width:' + pct + '%"></i></div>' : '') +
-    (allDone && ui._doneNote !== ui.prog ? (ui._doneNote = ui.prog, setTimeout(() => toast('「' + ui.prog + '」の記録入力が終わりました', null, 10000, idx < opts.length - 1 ? { label: '次の種目へ', fn: () => ACTIONS.progStep({ dataset: { d: '1' } }) } : null), 0), '') : '') +
+    (progJustDone(ui.prog, allDone) ? (setTimeout(() => toast('「' + ui.prog + '」の記録入力が終わりました', null, 10000, idx < opts.length - 1 ? { label: '次の種目へ', fn: () => ACTIONS.progStep({ dataset: { d: '1' } }) } : null), 0), '') : '') +
     (false ? '<div class="notice ok"><span class="grow">この種目の記録入力が終わりました。</span><button class="btn sm" data-act="printFlash1" data-p="' + esc(ui.prog) + '">速報を印刷</button>' + (idx < opts.length - 1 ? '<button class="btn sm primary" data-act="progStep" data-d="1">次の種目へ →</button>' : '') + '</div>' : '') +
     (ui.progArrange && ui.prog && p.items.length ? laneBar + arrangePanel(p, lanes) : flAll ? laneBar + laneAllTable(fl) :
     '<div class="lhrow' + (p.heats.length > 8 ? ' many' : '') + '">' + (p.heats.length > 1 ? heatStrip(p, curHeat) : '') + laneBar + '</div>' +
@@ -9445,9 +9749,10 @@ function viewDocs() {
   if (view === 'relays') return [docRelList()];
   return [];
 }
-function printDocs(docs, msg) {
+function printDocs(docs, msg, seen) {
   docs = docs.filter(d => d && d.pages);
   if (!docs.length) { toast('印刷するものがありません', 'err'); return; }
+  if (isPhone() && !seen) { seeDocs(docs, msg); return; }      // スマホは横にプレビューが無いので、先に紙を見せる
   updateFrameStyle();
   const root = $('#print-root');
   root.innerHTML = docs.map(d => d.html()).join('');
@@ -9515,17 +9820,17 @@ let pvTimer = 0;
 const PV_OVER = ['entries', 'relays', 'roster'];
 function pvOver() { return PV_OVER.includes(view); }
 function pvFloat() { return pvOver() && viewW() < 1600; }
-function previewOn() { if (pvOver()) return ui.pvOver === undefined ? !pvFloat() : !!ui.pvOver; return navPref.pv !== false && !(view === 'program' && ui.progArrange); }   // 組・レーンの入れ替え中は、組を多く並べるためにプレビューを出さない
+function previewOn() { if (isPhone()) return false; if (pvOver()) return ui.pvOver === undefined ? !pvFloat() : !!ui.pvOver; return navPref.pv !== false && !(view === 'program' && ui.progArrange); }   // 組・レーンの入れ替え中は、組を多く並べるためにプレビューを出さない
 // 画面に紙が出ていない印刷（クラブ得点・選手札・プログラムの全種目など）: 先に紙を見せて、その中の「印刷」で印刷する
 function seeDocs(docs, msg) {
   const s = sheetSource(docs.filter(d => d && d.pages));
   if (!s.n) { toast('印刷するものがありません', 'err'); return; }
-  updateFrameStyle(); openPvFull(0, Object.assign({}, s, { label: '紙の確認', print: () => printDocs(s.docs, msg) }));
+  updateFrameStyle(); openPvFull(0, Object.assign({}, s, { label: '紙の確認', print: () => printDocs(s.docs, msg, true) }));
 }
 // 個人・リレー・名簿の「印刷」: 1回目で画面の中に紙が出て、紙が見えているときに押すと印刷する
 function printAsk(msg) {
   const docs = viewDocs();
-  if (previewOn() || !docs.some(d => d && d.pages)) { printDocs(docs, msg); return; }
+  if (isPhone() || previewOn() || !docs.some(d => d && d.pages)) { printDocs(docs, msg); return; }
   ui.pvOver = true; render();
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pvFloat() && previewOn() && !document.querySelector('.modal, .pvfull')) { ui.pvOver = false; render(); } });
@@ -10299,7 +10604,8 @@ document.addEventListener('wheel', e => {
 document.addEventListener('keydown', e => { if (view === 'entries' && (e.key === 'PageDown' || e.key === 'PageUp') && !document.querySelector('.modal-bg') && entFit && entTurn(e.key === 'PageDown' ? 1 : -1)) e.preventDefault(); });
 window.addEventListener('hashchange', () => { if (TIMER_MODE) return; const hl = !!ui.highlight; view = (location.hash || '#home').slice(1) || 'home'; if (!hasView(view)) view = 'home'; render(); if (!ui._focusKey && !hl) window.scrollTo(0, 0); const m = $('#main'); m.classList.remove('vin'); void m.offsetWidth; m.classList.add('vin'); });
 window.addEventListener('beforeunload', e => { if (saveError) { e.preventDefault(); e.returnValue = ''; } });
-window.addEventListener('error', e => { toast('予期しないエラー: ' + (e.message || '') + '（データは保存されています。ページを再読み込みしてください）', 'err', 9000); });
+window.addEventListener('error', e => { if (/^script error\.?$/i.test(e.message || '') && !e.filename && !e.lineno) return;     // ブラウザが差し込んだ物（iPhone の「共有」など）のエラー。このアプリの物は、必ず場所が付く
+  toast('予期しないエラー: ' + (e.message || '') + '（データは保存されています。ページを再読み込みしてください）', 'err', 9000); });
 
 /* =====================================================================
    会場: 招集（来た人に ✓）・場内アナウンス（原稿を自動で作り、読み上げる）・会場モニター（別の画面に映す）
@@ -10713,11 +11019,23 @@ const { popFlags, POP_BAND, popWave, popMedal, POP_SEA, POP_TITLE } = (() => {
   const medalOther = medal(4);
   for (let r = 1; r <= 10; r++) medals[r] = r <= 3 ? medal(r) : medalOther;
   const popMedal = r => medals[r] || medalOther;
-  // 水から顔を出す子と下の海
-  const kid = (x, y, s, cap, st, arm, skin = '#f3c9a2') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="${arm}" fill="none" stroke="${skin}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 16q0-8 7-8t7 8z" fill="${st}"/><circle r="8" fill="${skin}"/><path d="M-8.5-.8C-8.8-6.6-5-9.8 0-9.8S8.8-6.6 8.5-.8C5.5-2.6-5.5-2.6-8.5-.8Z" fill="${cap}"/><path d="M-1.4-9.7h2.8v7.6h-2.8z" fill="${st}"/><path d="M-8.2.9H8.2" stroke="#2b211a" stroke-width="1"/><ellipse cx="-3.3" cy="1" rx="3" ry="2.3" fill="#fff" stroke="#2b211a" stroke-width=".9"/><ellipse cx="3.3" cy="1" rx="3" ry="2.3" fill="#fff" stroke="#2b211a" stroke-width=".9"/><circle cx="-3" cy="1.1" r="1.1" fill="#2b211a"/><circle cx="3" cy="1.1" r="1.1" fill="#2b211a"/><path d="M-2.8 4.4Q0 8 2.8 4.4Z" fill="#a83a2e"/></g>`;
+  // 下の海とコースロープ
   const wl = (y, a, l, fill, o = 0) => { let d = `M${-l + o} ${y}`; for (let x = -l + o; x < 200; x += l) d += `q${l / 4} ${-a} ${l / 2} 0t${l / 2} 0`; return `<path d="${d}V28H-30Z" fill="${fill}"/>`; };
-  const A1 = 'M-7 14Q-14 8-15-2M7 14Q14 8 15-2', A2 = 'M-7 14Q-14 11-17 5M7 14Q14 7 13-5', A3 = 'M-7 14Q-14 7-13-5M7 14Q14 11 17 5';
-  const POP_SEA = `<svg viewBox="0 0 196 26" aria-hidden="true">${wl(11, 3, 28, '#bfe4df')}${kid(27, 9.6, .84, '#e5533d', '#fff', A1)}${kid(131, 10.2, .8, '#f6b93b', '#e5533d', A3, '#e2ae82')}${kid(169, 9.6, .84, '#2a9d8f', '#f6b93b', A2)}${wl(17, 2.4, 24, '#86cbc5', 8)}<path d="M46 18.4q2.6-2.2 5.2 0t5.2 0M96 18.6q2.6-2.2 5.2 0t5.2 0M146 18.6q2.6-2.2 5.2 0t5.2 0" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><g fill="#86cbc5"><circle cx="46" cy="7" r="1.2"/><circle cx="50" cy="3.6" r=".8"/><circle cx="7" cy="6" r="1"/><circle cx="188" cy="4" r="1.1"/><circle cx="112" cy="6" r="1.1"/><circle cx="108.5" cy="3" r=".7"/></g></svg>`;
+  function ropeSvg() {
+    const k = Math.PI * 6 / 196, y = x => 8.6 + 1.1 * Math.sin(x * k), dy = x => 1.1 * k * Math.cos(x * k);
+    let d = '', s = '';
+    for (let x = -2; x <= 198; x += 4) d += (d ? 'L' : 'M') + `${f1(x)} ${f1(y(x))}`;
+    s += `<path d="${d}" fill="none" stroke="#7a5a36" stroke-width=".8"/>`;
+    const xs = [];
+    for (let x = -2; x <= 198; x += 6.4) xs.push(x);
+    xs.forEach((x, i) => {
+      const col = i < 4 || i >= xs.length - 4 ? '#e5533d' : (i % 2 ? '#ffffff' : '#f6b93b');
+      const deg = Math.atan(dy(x)) * 180 / Math.PI;
+      s += `<g transform="translate(${f1(x)} ${f1(y(x))}) rotate(${f1(deg)})"><rect x="-2.7" y="-2.6" width="5.4" height="5.2" rx="1.6" fill="${col}" stroke="#2b211a" stroke-opacity=".35" stroke-width=".3"/><path d="M-2.7 .87H2.7V1A1.6 1.6 0 0 1 1.1 2.6H-1.1A1.6 1.6 0 0 1 -2.7 1Z" fill="#2b211a" fill-opacity=".1"/></g>`;
+    });
+    return s;
+  }
+  const POP_SEA = `<svg viewBox="0 0 196 26" aria-hidden="true">${wl(11, 3, 28, '#bfe4df')}${ropeSvg()}${wl(17, 2.4, 24, '#86cbc5', 8)}<path d="M46 18.4q2.6-2.2 5.2 0t5.2 0M96 18.6q2.6-2.2 5.2 0t5.2 0M146 18.6q2.6-2.2 5.2 0t5.2 0" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><g fill="#86cbc5"><circle cx="46" cy="2.8" r="1.1"/><circle cx="49.6" cy="1.2" r=".7"/><circle cx="7" cy="2.6" r="1"/><circle cx="188" cy="2.6" r="1.1"/><circle cx="112" cy="2.8" r="1.1"/><circle cx="108.4" cy="1.1" r=".7"/></g></svg>`;
   // 題名（入賞 おめでとう）
   const POP_TITLE = '<div class="pop-t">' + [['<ruby>入<rt>にゅう</rt></ruby>', -4, 1], ['<ruby>賞<rt>しょう</rt></ruby>', 3, 0], [' '], ['お', -5, 1.2], ['め', 4, 0], ['で', -3, 1.4], ['と', 5, .2], ['う', -4, 1]].map(([c, r, y]) => c === ' ' ? '<span class="sp"></span>' : `<span style="transform:translateY(${y}mm) rotate(${r}deg)">${c}</span>`).join('') + '</div>';
   return { popFlags, POP_BAND, popWave, popMedal, POP_SEA, POP_TITLE };
@@ -10762,7 +11080,7 @@ const popHeadHtml = (bandHtml, catHtml) => {
 const popFoot = (i, total) => '<div class="pop-sea">' + POP_SEA + '<footer class="pop-f"><span class="fitline">' + esc(state.settings.meetName) + '</span>' + (total > 1 ? '<b>' + (i + 1) + ' / ' + total + '</b>' : '') + '</footer></div>';
 const popNameHtml = (ps, relay) => ps[0] ? '<div class="pop-n">' + (relay ? '<span class="fitline">' + esc(ps.join(' ')) + '</span>' : ps.map(s => '<span class="fitline">' + esc(s) + '</span>').join('')) + '</div>' : '<div class="pop-n none"></div>';
 const popRowName = (it, relay) => relay ? [it.teamDisp].concat(it.memberNames.filter(m => m.kanji).map(m => (popKana(m) || ['']).join(' '))) : popKana(it.np) || [''];
-const popWhoHtml = (it, relay) => relay ? '<div class="pop-tm fitline">' + esc(it.teamDisp) + '</div>' + it.memberNames.filter(m => m.kanji).map(m => popNameHtml(popKana(m) || [''], true)).join('') : popNameHtml(popKana(it.np) || [''], false);
+const popWhoHtml = (it, relay, noTeam) => relay ? (noTeam ? '' : '<div class="pop-tm fitline">' + esc(it.teamDisp) + '</div>') + it.memberNames.filter(m => m.kanji).map(m => popNameHtml(popKana(m) || [''], true)).join('') : popNameHtml(popKana(it.np) || [''], false);
 const popRankHtml = it => '<span class="pop-k"><i class="rb"></i>' + popMedal(it.rank) + '<span class="no"><b' + (it.rank === 1 ? ' class="o1"' : '') + '>' + it.rank + '</b>位</span></span>';
 // 紙1組分（種目×区分）
 function docPop(g) {
@@ -10794,12 +11112,12 @@ function docPopClub(g) {
     return '<div class="pop-s fitline">' + tag + popRuby(evName) + (it.cat ? '　' + popRuby(it.cat) : '') + '</div>';
   };
   return { key: 'popc:' + g.club, group: '入賞POP', title: g.club + '　入賞者', sub, pages: pages.length, sig, html(limit) {
-    const head = popHeadHtml(esc(g.club), range);
+    const head = popHeadHtml(range, '');     // クラブに渡して貼る紙なので、クラブ名は印刷しない
     return pages.slice(0, limit || pages.length).map((pg, i) => {
       const n = pg.rows.length;
       return '<section class="pg pop club' + (pg.relay ? ' rel' : '') + '"' + (PART ? ' data-part="2"' : '') + '>' +
         head +
-        '<div class="pg-b"><ol class="pg-z pop-l">' + pg.rows.map(it => '<li class="n' + n + '" style="--n:' + n + '">' + popRankHtml(it) + '<div class="pop-w">' + evLine(it) + popWhoHtml(it, pg.relay) + '</div></li>').join('') + '</ol></div>' +
+        '<div class="pg-b"><ol class="pg-z pop-l">' + pg.rows.map(it => '<li class="n' + n + '" style="--n:' + n + '">' + popRankHtml(it) + '<div class="pop-w">' + evLine(it) + popWhoHtml(it, pg.relay, true) + '</div></li>').join('') + '</ol></div>' +
         popFoot(i, pages.length) + '</section>';
     }).join('');
   } };
@@ -11351,7 +11669,7 @@ VIEWS.roster = () => {
     '<div class="ros-rhead">' + sortSel + (picked.length ? lcCount('ros', chosen.length, picked.length, '人') : '') + (list.date ? '<span class="ros-rdate">' + esc(rosFmtDate(list.date)) + '</span>' : '') + (onPrac && chosen.length ? '<button type="button" class="btn sm keep ros-pall" data-act="rosPracAll"' + (chosen.some(p => !list.att[p.key]) ? '' : ' disabled') + '>空欄を全員 ○</button>' : '') + '</div>' +
     (chosen.length
       ? '<div class="ros-twrap"><div class="ros-tscroll" id="ros-tscroll"><table class="t ros-tbl"><colgroup><col class="c-no"><col class="c-nm"><col class="c-sx"><col class="c-ag">' + (prac.length ? '<col class="c-pr">' : '') + '<col class="c-ev"><col class="c-rl"><col class="c-rle"><col class="c-gr"><col class="c-dy"><col class="c-tl"><col class="c-x"></colgroup><thead><tr><th class="num c-no">No</th>' + [['name', 'c-nm'], ['sex', 'c c-sx'], ['age', 'c-ag']].concat(prac.length ? [['prac', 'c c-pr']] : [], [['event', 'c-ev'], ['relay', 'c c-rl'], ['rle', 'c-rle'], ['grade', 'c-gr'], ['day', 'c-dy'], ['tel', 'c-tl']]).map(([k, c]) => lcTh('ros', k, c)).join('') + '<th class="c-x"></th></tr></thead><tbody>' + tbody + '</tbody></table></div></div>'
-      : picked.length ? '<div class="ros-empty"><p>条件に合う人がいません</p></div>' : '<div class="ros-empty">' + icon('roster', 'ros-empty-ic') + '<p>左から選ぶと、ここに並びます</p></div>') +
+      : picked.length ? '<div class="ros-empty"><p>条件に合う人がいません</p></div>' : '<div class="ros-empty">' + icon('roster', 'ros-empty-ic') + '<p>選ぶと、ここに並びます</p></div>') +
     '<div class="ros-rfoot"><div class="ros-tot" id="ros-tot">' + rosTotalsHtml(chosen) + '</div></div>' +
     '</section>';
 
@@ -11810,6 +12128,170 @@ LISTS.rel = { id: it => it.id, rows: () => D.rel, cols: [
   { k: 'event', label: '区分・種目', sl: '種目', sort: it => it.event ? [lcEvAt(it.event), it.event, lcIdx(lcCats(), it.cat)] : null, asc: '競技の順', desc: '逆の順', f: [{ k: 'event', label: '種目', of: it => lcOne(it.event), order: v => [lcEvAt(v), v] }, { k: 'cat', label: '区分', of: it => lcOne(it.cat), order: v => [lcIdx(lcCats(), v), v] }] },
   { k: 'mem', label: '第1泳者', sort: it => (it.memberNames[0] || {}).kanji ? lcKana(it.memberNames[0]) : null, asc: '五十音順', desc: '逆の順', f: [{ k: 'full', label: '泳者', of: it => [it.members.filter(Boolean).length >= 4 ? '4人そろい' : 'たりない'] }] }
 ].concat(lcPT.map(c => c.k === 'entryTime' ? Object.assign({}, c, { label: '申込・公式タイム', sl: '申込タイム', f: c.f.concat(lcPT[1].f) }) : c.k === 'heat' ? Object.assign({}, c, { label: '組・レーン／順位' }) : c)) };
+
+/* ---------------------------------------------------------------- スマホ専用の画面（html.phone）
+   PC の画面を縮めるのではなく、等倍で、親指だけで使える形にする。
+   ・上: 画面の名前と、1部/2部・検索・お知らせ
+   ・下: 5つのタブ（本部・組・記録・計時・順位・メニュー）。そのすぐ上に「いま」の帯（いまの種目と、次にすること）
+   ・横に長い表は1人1枚の札。押すと開いて、その場で直せる
+   ・この端末だけで「組分け → 計時 → 記録」までつながる（QR はいらない。外へは何も送らない） */
+const PH_SET = 'swim-meet-app/timer-local', PH_TAKE = 'swim-meet-app/take';
+const PH_TABS = [['home', '本部'], ['program', '組・記録'], ['', '計時'], ['ranking', '順位'], ['menu', 'メニュー']];
+const PH_TITLE = { program: '組・記録', live: '会場', prints: '印刷', data: 'データ', awards: '最優秀・優秀選手' };
+let phOpen = {}, phScrolled = false;      // 開いている札（画面ごとに1枚）
+function phTop() {
+  const cur = NAV.flatMap(g => g[1]).find(x => x[0] === view), top = $('#top'), app = $('#app');
+  if (app) app.dataset.part = PART ? '2' : '1';
+  top.className = 'topbar phtop';
+  top.innerHTML = '<div class="ph-bar">' +
+    '<div class="ph-tt"><strong id="toptitle">' + esc(view === 'home' ? '本部' : PH_TITLE[view] || (cur ? cur[1] : '')) + '</strong><small>' + esc(state.settings.meetName || 'スイム大会運営ボード') + '</small></div>' +
+    '<button type="button" class="ph-part" data-act="part" data-v="' + PARTS[PART ? 0 : 1][0] + '" aria-label="いま' + (PART ? '2部' : '1部') + '。押すと' + (PART ? '1部' : '2部') + 'に切り替え"><b' + (PART ? '' : ' class="on"') + '>1部</b><b' + (PART ? ' class="on"' : '') + '>2部</b></button>' +
+    '<button type="button" class="ph-ib" data-act="find" aria-label="なんでも検索">' + icon('search') + '</button>' +
+    '<button type="button" class="ph-ib bellbtn" id="bell" data-act="notes" aria-label="お知らせの一覧">' + icon('bell') + '<span class="bdg"></span></button></div>' +
+    '<div class="tnote" id="tnote" role="status" aria-live="polite"></div><div class="notes card" id="notes" hidden></div>';
+}
+function phTabs() {
+  let bar = $('#phtab');
+  if (!bar) { bar = document.createElement('nav'); bar.id = 'phtab'; bar.setAttribute('aria-label', '画面の切り替え'); document.body.appendChild(bar); }
+  const n = nextStep(), empty = !state.entries.length && !state.relays.length, inMenu = !PH_TABS.some(t => t[0] === view), ne = (D.checks || []).filter(c => c.level === 'error').length;
+  const strip = empty || view === 'home' || (view === 'program' && (!n.p || n.p === ui.prog)) ? '' :
+    '<button type="button" class="ph-now" data-act="nextGo"><small>つぎ<i>' + esc(n.s) + '</i></small><b>' + esc(n.t) + '</b>' + icon('next') + '</button>';
+  const html = strip + '<div class="ph-tabs">' + PH_TABS.map(([v, l]) => {
+    const on = v === view || (v === 'menu' && inMenu);
+    return '<button type="button" class="' + (v ? 'pt-b' : 'pt-b pt-c') + (on ? ' on' : '') + '" data-act="' + (!v ? 'phTimer' : v === 'menu' ? 'phMenu' : 'go') + '" data-v="' + v + '"' + (on ? ' aria-current="page"' : '') + '><span class="pt-i">' + icon(!v ? 'tmGo' : v === 'menu' ? 'menu' : v) + '</span><span class="pt-l">' + l + '</span>' + (v === 'menu' && ne ? '<i class="pt-d" aria-label="入力エラーあり"></i>' : '') + '</button>';
+  }).join('') + '</div>';
+  if (bar.__h !== html) { bar.innerHTML = html; bar.__h = html; }
+  bar.classList.toggle('two', !!strip); document.documentElement.classList.toggle('phnow', !!strip);
+}
+// メニュー: 全部の画面と、当日モード・元に戻す・表示の設定
+function phMenu() {
+  const ne = (D.checks || []).filter(c => c.level === 'error').length, L = isLocked(), F = isFinal();
+  const tool = (act, ic, l, o) => '<button type="button" class="pm-t' + (o && o.on ? ' on' : '') + '" data-act="' + act + '"' + (o && o.dis ? ' disabled' : '') + (o && o.v ? ' data-v="' + o.v + '"' : '') + (o && o.on !== undefined ? ' aria-pressed="' + !!o.on + '"' : '') + '>' + icon(ic) + '<span>' + l + '</span></button>';
+  modal('<div class="pm-h"><h2>メニュー</h2><button type="button" class="ph-ib" data-close aria-label="閉じる">' + icon('close') + '</button></div>' +
+    '<div class="pm-tools">' + tool('undo', 'undo', '元に戻す', { dis: !undoStack.length }) + tool('redo', 'redo', 'やり直す', { dis: !redoStack.length }) + tool('lock', L ? 'lock' : 'unlock', L ? '当日モード中' : '当日モード', { on: L }) + tool('finalize', 'seal', F ? '確定ずみ' : '大会確定', { on: F }) + '</div>' +
+    NAV.map(([h, items]) => '<h3>' + h + '</h3><div class="pm-g">' + items.map(([v, l]) => '<button type="button" class="pm-i' + (v === view ? ' on' : '') + '" data-act="go" data-v="' + v + '">' + icon(v) + '<span>' + esc(PH_TITLE[v] || l) + '</span>' + (v === 'check' && ne ? '<em>' + ne + '</em>' : '') + '</button>').join('') + '</div>').join('') +
+    '<h3>表示</h3>' + phViewPrefs(), (m, close) => {
+    m.classList.add('ph-menu');
+    m.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) setTimeout(() => close(true), 0); });
+  });
+}
+function phViewPrefs() {
+  const row = (l, act, items, cur) => '<div class="pm-r"><span>' + l + '</span><div>' + items.map(([v, t]) => '<button type="button" data-act="' + act + '" data-v="' + v + '" class="' + (cur === v ? 'on' : '') + '" aria-pressed="' + (cur === v) + '">' + t + '</button>').join('') + '</div></div>';
+  return '<div class="pm-set">' + row('明るさ', 'navTheme', [['light', '明るい'], ['dark', '暗い'], ['auto', '自動']], navPref.theme || 'light') +
+    row('大きさ', 'navFit', [['small', '小'], ['auto', 'ふつう'], ['large', '大']], navPref.fit === 'small' || navPref.fit === 'large' ? navPref.fit : 'auto') +
+    row('画面', 'uiMode', [['auto', 'スマホ用'], ['pc', 'PCと同じ']], 'auto') + '</div>';
+}
+// 最初の画面（まだ何も入っていないとき）と、本部
+function phHome() {
+  const mine = phMine();
+  if (!state.entries.length && !state.relays.length) {
+    return '<div class="ph-start"><img src="' + APP_ICON + '" alt=""><h2>スイム大会運営ボード</h2><p>このスマホだけで、計時も大会の運営もできます。</p>' +
+      '<button type="button" class="ps-big" data-act="phTimer">' + icon('tmGo') + '<span><b>タイムを計る</b><small>パソコンの組分けはQRで受け取れます</small></span></button>' + mine +
+      '<h3>大会のデータを入れる</h3><div class="ps-l">' +
+      '<label class="ps-i">' + icon('restore') + '<span><b>バックアップを開く</b><small>パソコンで保存したファイル（.json）</small></span><input type="file" data-file="json" accept=".json,application/json"></label>' +
+      '<button type="button" class="ps-i" data-act="go" data-v="data">' + icon('tableIn') + '<span><b>Excelから読み込む</b><small>大会運営ブック・表彰者算出ブック</small></span></button>' +
+      '<button type="button" class="ps-i" data-act="go" data-v="settings">' + icon('edit') + '<span><b>新しい大会を作る</b><small>大会名・種目・クラブを決める</small></span></button>' +
+      '<button type="button" class="ps-i" data-act="sample">' + icon('sample') + '<span><b>サンプルで試す</b><small>架空の選手で全部の機能を試せます</small></span></button></div>' +
+      '<p class="ps-n">データはこのスマホの中だけに保存されます。</p></div>';
+  }
+  const P = meetProgress(), cur = P.cur, dl = delayText(cur, P.started), d = D.dash, ev = P.rows.filter(x => x.state !== 'empty'), fin = ev.filter(x => x.state === 'done').length;
+  const rd = readiness(), bad = rd.filter(x => !x.ok && !x.soft), n = nextStep(), sx = s => esc(s).replace(/^(男子|女子|混合)/, '<i class="sx $1">$1</i>').replace('sx 男子', 'sx m').replace('sx 女子', 'sx f').replace('sx 混合', 'sx x');
+  const h = cur ? openHeat(cur) : 0, nh = cur ? Math.max(1, ...cur.its.map(it => it.heat || 1)) : 0, t0 = cur ? (cur.r.heatStarts || [])[h - 1] : null;
+  const hero = P.finished ? '<div class="ph-hero fin"><p class="hh-t">全種目が終わりました</p><b class="hh-n">' + esc(n.t) + '</b><div class="hh-b"><button type="button" class="hh-1" data-act="nextGo">' + icon('next') + '<span>' + esc(n.t) + '</span></button></div></div>'
+    : cur ? '<div class="ph-hero"><div class="hh-t"><span>いま</span>' + (dl ? '<em class="' + dl.cls + '">' + dl.t + '</em>' : '') + '</div>' +
+      '<div class="hh-m"><b class="hh-no">' + cur.r.no + '</b><div><b class="hh-n">' + esc(cur.r.name) + '</b><span class="hh-s">第' + h + '組<small> / ' + nh + '組</small><i>予定 ' + C.fmtClock(t0 !== undefined && t0 !== null ? t0 : cur.r.start) + '</i></span></div></div>' +
+      '<div class="hh-b"><button type="button" class="hh-1" data-act="phTimer" data-no="' + cur.r.no + '" data-h="' + h + '">' + icon('tmGo') + '<span>計る</span></button><button type="button" class="hh-2" data-act="openprog" data-p="' + esc(cur.r.name) + '">' + icon('program') + '<span>記録を入れる</span></button></div></div>'
+    : '<div class="ph-hero"><p class="hh-t"><span>つぎ</span></p><b class="hh-n">' + esc(n.t) + '</b><div class="hh-b"><button type="button" class="hh-1" data-act="nextGo">' + icon('next') + '<span>はじめる</span></button></div></div>';
+  const rope = ev.length ? '<div class="ph-rope" role="img" aria-label="' + ev.length + '種目のうち' + fin + '種目が終了">' + ev.map(x => '<i class="' + (x === cur ? 'cur' : x.state) + '"></i>').join('') + '</div><div class="ph-rt"><span><b>' + fin + '</b> / ' + ev.length + ' 種目</span><span>終了予定 <b>' + (D.sched.end !== null ? C.fmtClock(D.sched.end) : '—') + '</b></span></div>' : '';
+  const todo = !P.started && bad.length ? '<section class="ph-sec"><h2>開催までに<em>' + bad.length + '</em></h2><div class="ph-todo">' + bad.map(x => '<button type="button" ' + (x.go ? 'data-act="go" data-v="' + x.go + '"' : 'data-act="' + x.act + '"') + '><span>' + esc(x.fix || x.s) + '</span><small>' + esc(x.s) + '</small>' + icon('next') + '</button>').join('') + '</div></section>'
+    : bad.length ? '<button type="button" class="ph-warn" data-act="go" data-v="' + (bad[0].go || 'check') + '">' + icon('check') + '<span>' + esc(bad[0].s) + '</span>' + icon('next') + '</button>' : '';
+  const quick = '<div class="ph-quick">' + [['live', '呼び出し'], ['flash', '速報'], ['schedule', '進行'], ['entries', '選手']].map(([v, l]) => '<button type="button" data-act="go" data-v="' + v + '">' + icon(v) + '<span>' + l + '</span></button>').join('') + '</div>';
+  const line = x => '<button type="button" class="pl-r ' + x.state + (x === cur ? ' cur' : '') + '" data-act="openprog" data-p="' + esc(x.r.name) + '"' + (x === cur ? ' aria-current="true"' : '') + '><time>' + (x.r.start !== null && x.r.start !== undefined ? C.fmtClock(x.r.start) : '') + '</time><b class="pl-n">' + x.r.no + '</b><span class="pl-t">' + sx(x.r.name) + '</span><em>' + (x.state === 'done' ? icon('done') : x.state === 'empty' ? '—' : x.done ? x.done + '/' + x.n : x.n + '<small>' + (C.isRelayName(x.r.name) ? 'チーム' : '人') + '</small>') + '</em></button>';
+  const cs = clubSums(), club = cs.rows.length ? '<section class="ph-sec"><h2>クラブの得点' + (cs.hasOther ? '<small>1部・2部の合計</small>' : '') + '</h2><div class="ph-club">' + cs.rows.map(r => '<div><i class="rkn r' + Math.min(r.rank, 4) + '">' + r.rank + '</i><span>' + esc(r.name) + '</span>' + medalChips(r) + '<b>' + r.sum + '<small>点</small></b></div>').join('') + '</div></section>' : '';
+  const jd = judgeCountsOf(D.ind, D.rel), J = k => jd.ind[k] + jd.rel[k];
+  return '<h1 class="view">本部</h1><div class="ph-home"><div>' + hero + rope + mine + quick + todo + '</div><div><section class="ph-sec"><h2>きょうの流れ</h2><div class="ph-line">' + P.rows.map(line).join('') + '</div></section>' + club +
+    '<div class="ph-num"><div><small>申込</small><b>' + d.applicants + '<i>人</i></b></div><button type="button" data-act="judgeShow"><small>棄権・失格・対象外</small><b>' + J('棄権') + '<i>・</i>' + J('失格') + '<i>・</i>' + J('対象外') + '</b></button></div>' + '</div></div>';
+}
+// ---- この端末で計ったタイム（計時画面の「これまでの記録」のうち、まだ記録に入れていない組）
+function phTimerState() { try { const s = JSON.parse(localStorage.getItem(TM_KEY) || 'null'); return s && Array.isArray(s.hist) ? s : null; } catch (e) { return null; } }
+function phUnsent() { const s = phTimerState(); return s ? s.hist.filter(h => h.sent === false && h.times && Object.keys(h.times).length) : []; }
+function phMine() {
+  const u = phUnsent(), s = phTimerState();
+  const cur = s && s.t0 && !s.fin ? s.hist.find(h => h.no === s.no && h.heat === s.heat) : null, done = cur && JSON.stringify(cur.times) === JSON.stringify(s.times || {});     // 全レーンのストップが確定した組は、もう「続き」ではない
+  if (s && s.t0 && !s.fin && !done) return '<button type="button" class="ph-take run" data-act="phTimer">' + icon('tmGo') + '<span><b>計測の続きを開く</b><small>No.' + s.no + ' 第' + s.heat + '組</small></span>' + icon('next') + '</button>';
+  if (!u.length || (!state.entries.length && !state.relays.length)) return '';
+  return '<button type="button" class="ph-take" data-act="phTake">' + icon('import') + '<span><b>計ったタイムを記録に入れる</b><small>' + u.slice(0, 2).map(h => 'No.' + h.no + ' 第' + h.heat + '組').join('・') + (u.length > 2 ? ' ほか' : '') + '（' + u.length + '組）</small></span>' + icon('next') + '</button>';
+}
+function phTake() {
+  const s = phTimerState(), u = phUnsent(); if (!u.length) { toast('まだ入れていないタイムはありません'); return; }
+  const code = tmCode2({ set: s.set ? s.set.id : '', me: 1, ppl: 1, part: s.set ? s.set.part : 0, pool: s.pool === 50 ? 50 : 25, lanes: [] }, u.slice().sort((a, b) => a.no - b.no || a.heat - b.heat));
+  const f = u.slice().sort((x, y) => y.at - x.at)[0], ro = D.sched.rows.find(x => x.no === f.no && !x.isBreak);      // うしろの画面も、いま計った種目・組に合わせる
+  if (ro && view === 'program') { ui.prog = ro.name; ui.progHeat = f.heat; ui.progArrange = false; ui.progLane = '0'; ui.progLaneAll = '0'; render(); }
+  openTabletReader('read', { code, done: () => { const s2 = phTimerState(); if (!s2) return; const ids = new Set(u.map(h => h.no + '.' + h.heat + '.' + h.at)); s2.hist.forEach(h => { if (ids.has(h.no + '.' + h.heat + '.' + h.at)) h.sent = true; }); try { localStorage.setItem(TM_KEY, JSON.stringify(s2)); } catch (e) { /* 次に開いたときにもう一度出る */ } } });
+}
+function phTimer(t) {
+  let q = '?timer&here';
+  try { const set = tabletSetData(); if (set.ev.length) localStorage.setItem(PH_SET, tmSetCode(set)); else localStorage.removeItem(PH_SET); } catch (e) { /* 組分けなしで開く */ }
+  if (t && t.dataset && t.dataset.no) q += '&no=' + (+t.dataset.no) + '&h=' + (+t.dataset.h || 1);
+  save(); location.href = q;
+}
+// ---- 表を札に: 見出しの行の言葉を各欄に付け、1行目に「ひと目で分かる要約」を足す。押すと開く
+const PH_CARD = {
+  sch: id => { const o = D.sched.rows.find(x => x.row.id === id); if (!o) return null; return { b: (o.no ? o.no + '　' : '') + (o.name || '（種目なし）'), r: '', s: (o.isBreak || !o.n ? [] : [o.n + '名', o.heats + '組']).concat(o.dur !== undefined ? C.fmtDuration(o.dur) : ''), e: o.start !== undefined && o.start !== null ? C.fmtClock(o.start) : '', t: '', j: false, h: o.fixed ? '固定' : '' }; },
+  ent: id => { const it = D.ind.find(x => x.id === id); if (!it) return null; const e = it.e; return { b: it.np.kanji || '（氏名なし）', r: it.np.kana, s: [e.club, e.cat], e: e.event || '種目なし', t: e.officialTime ? readTime(e.officialTime) : e.judge || '', j: !!e.judge && !e.officialTime, h: it.heat ? it.heat + '組' + (it.lane ? it.lane + 'レーン' : '') : '', k: it.rank }; },
+  rel: id => { const it = D.rel.find(x => x.id === id); if (!it) return null; const r = it.r; return { b: it.teamDisp || '（チームなし）', r: '', s: [r.cat, (it.memberNames || []).filter(m => m && m.kanji).map(m => m.kanji.replace(/[\s　].*$/, '')).join('・')], e: r.event || '種目なし', t: r.officialTime ? readTime(r.officialTime) : r.judge || '', j: !!r.judge && !r.officialTime, h: it.heat ? it.heat + '組' + (it.lane ? it.lane + 'レーン' : '') : '', k: it.rank }; }
+};
+function phAdapt(main) {
+  if (view === 'program' && main.id === 'main') phProgram(main);
+  main.querySelectorAll('table.t').forEach(t => {
+    if (t.closest('.paper, .pgroot, .cert') || t.classList.contains('ros-tbl') || t.classList.contains('tr-t')) return;
+    const heads = [...t.querySelectorAll('thead tr:last-child > *')].map(h => h.querySelector('[data-act=addSched]') ? '' : h.textContent.replace(/[▾▴▼▲↑↓⌄]/g, '').trim());
+    if (!t.querySelector('tbody input, tbody select') || t.classList.contains('pt')) { if (!t.classList.contains('pt')) t.classList.add('ph-tbl'); return; }
+    const wrap = t.closest('[data-fill-id]'), id = wrap ? wrap.dataset.fillId : '', sum = PH_CARD[id];
+    t.classList.add('ph-cards'); if (t.closest('.modal')) t.classList.add('ph-inm');
+    [...t.tBodies].forEach(tb => [...tb.rows].forEach(tr => {
+      let i = 0; [...tr.cells].forEach(td => { if (heads[i]) td.dataset.th = heads[i]; i += td.colSpan || 1; });
+      const o = sum && tr.dataset.row ? sum(tr.dataset.row) : null; if (!o) return;
+      const td = document.createElement('td'), key = tr.dataset.row, on = phOpen[id] === key;
+      td.className = 'ph-sum'; td.innerHTML = '<button type="button" class="ps-row" data-act="phRow" data-f="' + id + '" data-id="' + esc(key) + '" aria-expanded="' + on + '"><span class="ps-a"><b>' + esc(o.b) + (o.r ? '<small>' + esc(o.r) + '</small>' : '') + '</b><small>' + o.s.filter(Boolean).map(esc).join('　') + '</small></span><span class="ps-e"><b>' + esc(o.e) + '</b><small>' + (o.t ? '<em class="' + (o.j ? 'j' : '') + '">' + esc(o.t) + '</em>' : '') + (o.k ? o.k + '位' : o.h) + '</small></span></button>';
+      tr.insertBefore(td, tr.firstChild); tr.classList.add('ph-row'); tr.classList.toggle('open', on);
+    }));
+  });
+}
+// 組・記録: ボタンは入力欄の下へ、組の送りは親指の届く所へ
+function phProgram(main) {
+  const bar = main.querySelector('.progbar'), heats = main.querySelector('.heats'); if (!bar || !heats || ui.progArrange) return;
+  const box = document.createElement('div'); box.className = 'ph-ptools';
+  bar.querySelectorAll('.btn:not([data-act=progStep])').forEach(b => box.appendChild(b));
+  const hs = [...main.querySelectorAll('.heattabs .segbtn')], at = hs.findIndex(b => b.classList.contains('on')), nx = bar.querySelector('[data-act=progStep][data-d="1"]'), pv = bar.querySelector('[data-act=progStep][data-d="-1"]');
+  const go = (d, cls) => { const h = hs[at + d]; return h ? '<button type="button" class="' + cls + '" data-act="setui" data-key="progHeat" data-v="' + h.dataset.v + '">' : (d > 0 ? nx : pv) && !(d > 0 ? nx : pv).disabled ? '<button type="button" class="' + cls + '" data-act="progStep" data-d="' + d + '">' : ''; };
+  const p = go(-1, 'pp-p'), n = go(1, 'pp-n'), nav = document.createElement('div'); nav.className = 'ph-pnav';
+  nav.innerHTML = (p ? p + icon('prev') + '<b>' + (at > 0 ? '前の組' : '前の種目') + '</b></button>' : '<span></span>') + (n ? n + '<b>' + (at + 1 < hs.length ? '次の組' : '次の種目') + '</b>' + icon('next') + '</button>' : '<span></span>');
+  heats.after(nav, box);
+}
+// 窓の中の表も、描かれるたびにスマホの形へ
+function phWatch(bg) { const go = () => { if (bg.querySelector('table.t:not(.ph-tbl):not(.ph-cards):not(.tr-t)')) phAdapt(bg); }; go(); new MutationObserver(go).observe(bg, { childList: true, subtree: true }); }
+// 指で左右にはらうと、前・次へ（組・会場の組・証書の人）
+let phSw = null;
+document.addEventListener('touchstart', e => { const t = e.touches[0]; phSw = isPhone() && e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && e.target.closest && e.target.closest('#main .heats, #main .lv-list, #main .cstage') && !e.target.closest('input, select, textarea') ? [t.clientX, t.clientY, performance.now()] : null; }, { passive: true });
+document.addEventListener('touchmove', e => { if (phSw && e.touches.length > 1) phSw = null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!phSw) return; const [x, y, t0] = phSw, t = e.changedTouches[0], dx = t.clientX - x, dy = t.clientY - y; phSw = null;
+  if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 2 || performance.now() - t0 > 700) return;
+  const d = dx < 0 ? 1 : -1, b = document.querySelector(d > 0 ? '#main .pp-n, #main [data-act=lvStep][data-d="1"], #main [data-act=certStep][data-d="1"]' : '#main .pp-p, #main [data-act=lvStep][data-d="-1"], #main [data-act=certStep][data-d="-1"]');
+  if (b && !b.disabled) b.click();
+}, { passive: true });
+Object.assign(ACTIONS, {
+  phMenu, phTake, phTimer,
+  phRow: t => { const f = t.dataset.f, id = t.dataset.id, tr = t.closest('tr'), on = !tr.classList.contains('open'); t.closest('table').querySelectorAll('tr.open').forEach(x => { x.classList.remove('open'); const b = x.querySelector('.ps-row'); if (b) b.setAttribute('aria-expanded', 'false'); }); phOpen[f] = on ? id : ''; tr.classList.toggle('open', on); t.setAttribute('aria-expanded', String(on)); if (on) requestAnimationFrame(() => tr.scrollIntoView({ block: 'nearest', behavior: motionOn() ? 'smooth' : 'auto' })); }
+});
+// 追加した行は、開いて打てる形で見せる。印刷の「見る」は紙を画面いっぱいに出す
+['addEntry', 'addRelay', 'addSched'].forEach((k, n) => { const f = ACTIONS[k], fid = ['ent', 'rel', 'sch'][n], list = () => [state.entries, state.relays, state.schedule][n];
+  ACTIONS[k] = t => { const c0 = list().length; f(t); if (!isPhone() || list().length <= c0) return; const id = list()[list().length - 1].id; phOpen[fid] = id; render(); requestAnimationFrame(() => { const tr = document.querySelector('#main tr[data-row="' + id + '"]'); if (tr) tr.scrollIntoView({ block: 'center' }); }); }; });
+{ const f = ACTIONS.hubFocus; ACTIONS.hubFocus = t => { if (!isPhone() || !t.dataset.v) return f(t); const k0 = ui.hubFocus; ui.hubFocus = t.dataset.v; let d; try { d = viewDocs(); } finally { ui.hubFocus = k0; } seeDocs(d); }; }
+// 字を打っている間は、下のタブを引っ込めて画面を広く使う
+document.addEventListener('focusin', e => { if (isPhone() && e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea')) document.documentElement.classList.add('phkb'); });
+document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea')) document.documentElement.classList.remove('phkb'); }, 60));
 
 /* =====================================================================
    ファイルに自動で控える（Chrome・Edge）と、練習モード
@@ -12397,6 +12879,8 @@ const Timer = (function () {
   const UNDO = 5000;      // ストップしてから 5秒は、同じボタンをもう一度押すと「ストップ解除」（時計は進み続け、5秒たつと確定）
   const BOUNCE = 800;     // ストップ直後 0.8秒の2度押し（指のはね返り）では解除しない
   const HOLD = 2000;      // タイムの取消は 2秒の長押し
+  const LAPGAP = 150;     // 同じレーンのラップの2度押し（1.5秒以内）は1回と数える
+  const HERE = /[?&]here(?:[=&]|$)/.test(location.search);     // 同じ端末の本部から開いた（組分けを受け取り、タイムもそのまま記録へ渡せる）
   const GUARD = 3000;     // スタート直後 3秒はゴール・ターンを受け付けない（スタートの二度押しが、同じ場所に出たゴールに入るのを防ぐ）
   function loadS() {
     let s = null;
@@ -12434,7 +12918,7 @@ const Timer = (function () {
   }
   const poolPic = side => { const ls = [1, 2, 3, 4, 5]; return '<span class="tm-pic">' + (side === 'R' ? ls.slice().reverse() : ls).map(l => '<i>' + l + '</i>').join('') + '</span>'; };
   function drawAsk() {     // 最初に1回: ゴール側に立って見たとき 1レーンはどちらか
-    root.innerHTML = '<div class="tm-wrap tm-askw"><header class="tm-top"><b>スイム計時</b></header>' +
+    root.innerHTML = '<div class="tm-wrap tm-askw"><header class="tm-top">' + (HERE ? '<button type="button" class="tm-btn tm-home" data-t="home"><i aria-hidden="true">‹</i>本部</button>' : '<b>スイム計時</b>') + '</header>' +
       '<div class="tm-ask tm-panel"><h2>ゴール側から見て、1レーンはどちら？</h2>' +
       '<div class="tm-askb"><button type="button" class="tm-btn big" data-t="ord" data-v="L">' + poolPic('L') + '<span class="tm-askd" aria-hidden="true">左</span><b>左が 1レーン</b></button><button type="button" class="tm-btn big" data-t="ord" data-v="R">' + poolPic('R') + '<span class="tm-askd" aria-hidden="true">右</span><b>右が 1レーン</b></button></div></div></div>';
   }
@@ -12456,9 +12940,9 @@ const Timer = (function () {
     const canPrev = S.set ? p > 0 : S.heat > 1, canNext = S.set ? p >= 0 && p < o.length - 1 : true;
     // 競技・組のカード: 左右にスライドで組を切り替える（‹ › でも）。計測中は切り替えない
     const race = S.set
-      ? '<div class="tm-race tm-evbar" data-swipe="1"><button type="button" class="tm-nav" data-t="mv" data-d="-1"' + (live || !canPrev ? ' disabled' : '') + ' aria-label="前の組">‹</button>' +
+      ? '<div class="tm-race tm-evbar" data-swipe="1"><button type="button" class="tm-nav" data-t="mv" data-d="-1"' + (live || !canPrev ? ' disabled' : '') + ' aria-label="前の組"><span>‹</span><small>前の組</small></button>' +
         '<div class="tm-evname' + (slide ? ' sl' + (slide > 0 ? 'n' : 'p') : '') + '">' + (e ? '<small>No.' + e.no + '</small><b>' + esc(e.name) + '</b><span class="tm-hn">第' + S.heat + '組<small> / 全' + e.heats.length + '組</small></span>' : '<b>組分けにない競技です</b>') + '</div>' +
-        '<button type="button" class="tm-nav" data-t="mv" data-d="1"' + (live || !canNext ? ' disabled' : '') + ' aria-label="次の組">›</button></div>'
+        '<button type="button" class="tm-nav" data-t="mv" data-d="1"' + (live || !canNext ? ' disabled' : '') + ' aria-label="次の組"><small>次の組</small><span>›</span></button></div>'
       : '<div class="tm-race" data-swipe="1">' +
         '<div class="tm-step"><small>No.</small><button type="button" data-t="no" data-d="-1"' + (run || S.no <= 1 ? ' disabled' : '') + ' aria-label="競技No.を減らす">−</button><b>' + S.no + '</b><button type="button" data-t="no" data-d="1"' + (run ? ' disabled' : '') + ' aria-label="競技No.を増やす">＋</button></div>' +
         '<div class="tm-step"><small>組</small><button type="button" data-t="mv" data-d="-1"' + (live || S.heat <= 1 ? ' disabled' : '') + ' aria-label="組を減らす">−</button><b>' + S.heat + '</b><button type="button" data-t="mv" data-d="1"' + (live ? ' disabled' : '') + ' aria-label="組を増やす">＋</button></div>' +
@@ -12476,26 +12960,31 @@ const Timer = (function () {
     // 1レーン＝1つの大きなボタン: ストップ →（5秒以内にもう一度で）解除 →（確定後）2秒長押しで取消
     const tfH = cs => { const x = tmFmt(cs), i = x.lastIndexOf(':'); return i < 0 ? x : '<span class="tm-tw">' + x.slice(0, i + 1) + '</span><wbr><span class="tm-tw">' + x.slice(i + 1) + '</span>'; };     // 細いレーンでは「10:」「05.14」の2行に
     const hv = k => hold && hold.k === k ? { c: ' hold', s: ' style="--hd:-' + Math.round(tmNow() - hold.at) + 'ms"' } : { c: '', s: '' };
+    const TN = turns(), knownD = !!dist();
     const lane = l => {
       const t = S.times[l], lp = S.laps[l] || [], stop = t !== undefined, lock = guard && !stop, pend = stop && pendL(l), hk = 'x' + l, lk = 'L' + l;
-      const lh = hv(lk), lapOn = live && !stop && !lock;
-      const lapB = '<button type="button" class="tm-turn' + (justL === 't' + l ? ' just' : '') + lh.c + '"' + lh.s + ' data-turn="' + l + '"' + (lapOn ? ' data-hold="' + lk + '"' : '') + (live && !stop ? '' : ' disabled') + ' aria-label="' + l + 'レーンのラップ（2秒長押しで最後のラップを取消）">' +
-        (!run ? '<small>ラップ</small><b>—</b>' : lock ? '<small>ラップ</small><b class="tm-lockt">ロック</b>' : lp.length ? '<small>ラップ' + lp.length + '</small><b>' + tfH(lp[lp.length - 1]) + '</b>' : '<small>ラップ</small><b>＋</b>') + '</button>';
+      const lh = hv(lk), lapOn = live && !stop && !lock, n = lp.length;
+      const nx = lapOn && n < TN, gl = lapOn && knownD && n >= TN, fix = pend && n < TN;     // nx: 次はターン／gl: 次はゴール（黄色＝次に押す方）／fix: ラップのつもりのストップを直せる
+      const nxt = nx ? '<i>次 </i>' + (S.pool || 25) * (n + 1) + 'm' : n && n === TN ? '✓ ' + n + '/' + TN : n ? n + '回' : stop ? 'なし' : '';
+      const lapB = '<button type="button" class="tm-turn' + (nx ? ' nx' : fix ? ' fix' : '') + (justL === 't' + l ? ' just' : '') + lh.c + '"' + lh.s + ' data-turn="' + l + '"' + (lapOn ? ' data-hold="' + lk + '"' : '') + (fix ? ' data-fix="1"' : '') + (live && !stop || fix ? '' : ' disabled') + ' aria-label="' + l + (fix ? 'レーンのストップをラップに直す' : 'レーンのラップ（2秒長押しで最後のラップを取消）') + '">' +
+        (fix ? '<span class="tm-tl">ラップに</span><span class="tm-tl">直す</span>'
+          : '<span class="tm-tl">ラップ</span>' + (lock ? '<b class="tm-lockt">ロック</b>' : (n ? '<b class="tm-tv">' + tfH(lp[n - 1]) + '</b>' : '') + (nxt ? '<small class="tm-tn">' + nxt + '</small>' : ''))) + '</button>';
       let cls = 'tm-lbtn', attr = '', inner, aria = l + 'レーン';
       if (lock) { inner = '<small class="tm-lok tm-lockh">ロック</small><span class="tm-lt">あと<b class="tm-lockc">' + Math.max(1, Math.ceil((GUARD - (tmNow() - S.t0)) / 1000)) + '</b>秒</span>'; aria += '（スタート直後のロック中）'; }
       else if (pend) { inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-pendh"><span class="tm-pendt">タップで</span><span class="tm-pendb">解除</span><b class="tm-undoc" data-until="' + (S.pend[l] + UNDO) + '">' + Math.max(1, Math.ceil((S.pend[l] + UNDO - tmNow()) / 1000)) + '</b></small>'; aria += ' ' + tmFmt(t) + '（もう一度押すとストップ解除）'; }
       else if (stop) { const h = hv(hk); cls += h.c; attr = ' data-hold="' + hk + '"' + h.s; inner = '<small class="tm-lok">✓<span> ストップ</span></small><span class="tm-lt">' + tfH(t) + '</span><small class="tm-lsub tm-holdh">' + (armed[hk] ? 'もう一度で取消' : '<span class="tm-tw">タップで</span><wbr><span class="tm-tw">結果内容</span>') + '</small>'; aria += ' ' + tmFmt(t) + '（タップで結果内容・2秒長押しで取消）'; }
       else if (done) { attr = ' disabled'; inner = '<span class="tm-lt">記録なし</span>'; }
-      else { inner = '<span class="tm-lt">ストップ</span>' + (lp.length ? '<small class="tm-lsub">ラップ ' + lp.length + '</small>' : ''); aria += 'のストップ'; }
-      return '<div class="tm-lane' + (stop ? ' done' : '') + (pend ? ' pend' : '') + (lock ? ' lock' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + lapB +
+      else { inner = (gl ? '<small class="tm-gl">ゴール</small>' : '') + '<span class="tm-lt">ストップ</span>'; aria += 'のストップ'; }
+      return '<div class="tm-lane' + (stop ? ' done' : '') + (pend ? ' pend' : '') + (lock ? ' lock' : '') + (gl ? ' goal' : '') + (justL === 'g' + l ? ' just' : '') + '"><div class="tm-lh">' + l + '<small>レーン</small></div>' + lapB +
         '<button type="button" class="' + cls + (det === l ? ' det' : '') + '" data-lane="' + l + '"' + attr + ' aria-label="' + aria + '"><span class="tm-lno" aria-hidden="true">' + l + '</span>' + inner + '</button></div>';
     };
     const body = !run ? pre : (rl.length ? '<div class="tm-lanes tm-runl" style="--n:' + rl.length + '">' + rl.map(lane).join('') + '</div>'
       : '<div class="tm-lanes tm-runl tm-nol"><div class="tm-none">' + (!my.length ? '計るレーンを上で選んでください' : 'この組は、選んだレーン（' + tmRange(my) + '）に泳ぐ選手がいません。') + '</div></div>');
     const us = unsent().length, noact = !run && !!S.set && my.length > 0 && !act.length, notime = done && !nTimes(), lasth = done && !!S.set && !canNext;
     root.innerHTML = '<div class="tm-wrap' + (run ? ' run' : '') + (done ? ' alldone' : '') + (guard ? ' guard' : '') + (noact ? ' noact' : '') + (notime ? ' notime' : '') + (lasth ? ' lasth' : '') + '">' +
-      '<header class="tm-top"><b>スイム計時</b><span class="tm-sub">' +
-        (live ? '<span class="tm-chip live"><i></i>計測中</span>' : done ? (notime ? '<span class="tm-chip">記録なし</span>' : '<span class="tm-chip ok">✓ 記録済み</span>') : '') +
+      '<header class="tm-top">' + (HERE ? '<button type="button" class="tm-btn tm-home" data-t="home"' + (live ? ' disabled' : '') + ' aria-label="本部へ戻る"><i aria-hidden="true">‹</i>本部</button>' : '<b>スイム計時</b>') + '<span class="tm-sub">' +
+        (live ? '<span class="tm-chip live"><i></i>計測中</span>' : done ? (notime ? '<span class="tm-chip">記録なし</span>' : HERE && us ? '' : '<span class="tm-chip ok">✓ 記録済み</span>') : '') +
+        (HERE && us && !live && (!run || done) ? '<button type="button" class="tm-btn tm-put" data-t="put">記録に入れる<i class="tm-badge">' + us + '</i></button>' : '') +
         (S.set ? '<span class="tm-chip ok tm-cset">組分け読込済（' + S.set.part + '部）</span>' : '<span class="tm-chip warn tm-cset">組分けなし<span class="tm-cs2">（手で合わせる）</span></span>') + '</span>' +
         '<button type="button" class="tm-btn tm-setb" data-t="set">設定・記録' + (us ? '<i class="tm-badge">' + us + '</i>' : '') + '</button></header>' +
       (flash ? '<div class="tm-flash ' + flash.cls + '">' + esc(flash.t) + '</div>' : '') + detHtml() +
@@ -12610,6 +13099,21 @@ const Timer = (function () {
     ov.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; ctl.stop(); ov.remove(); if (after) after(); else draw(); });
   }
   const o2n = st => st.ev.reduce((a, e) => a + e.heats.length, 0);
+  // 同じ端末の本部から開いたとき（?timer&here）: 組分けをそのまま受け取り、押された種目・組に合わせる。計っている途中なら何も変えない
+  function putHere() {     // 同じ端末の記録入力へ渡す（入れる前に、氏名とタイムを並べて確かめる画面が出る）
+    if (S.t0 && isDone() && record()) saveS();
+    try { sessionStorage.setItem('swim-meet-app/take', '1'); } catch (er) { /* 本部の「計ったタイムを記録に入れる」から入れられる */ }
+    location.href = './#program';
+  }
+  function takeHere() {
+    if (S.t0) return;
+    let st = null; try { st = tmParseSet(localStorage.getItem('swim-meet-app/timer-local') || ''); } catch (e) { st = null; }
+    if (st && !st.err && st.ev.length && !(S.set && S.set.id === st.id)) { S.set = { id: st.id, part: st.part, ev: st.ev, at: Date.now() }; S.sel = null; }
+    const q = new URLSearchParams(location.search), no = +q.get('no'), h = +q.get('h'), o = order(); if (!o) return;
+    const i = o.findIndex(x => x.no === no && x.heat === h);
+    if (i >= 0) moveTo(i); else if (pos() < 0) { const done = new Set(S.hist.map(x => x.no + '.' + x.heat)), j = o.findIndex(x => !done.has(x.no + '.' + x.heat)); moveTo(j < 0 ? 0 : j); }
+    saveS();
+  }
   // 「設定・記録」: 計測中の操作（スタート取消・計測を終える）／パソコンへ送る（主任がまとめて）／これまでの記録／組分け／並び／プール
   function settings() {
     if (setOv) return;
@@ -12623,6 +13127,7 @@ const Timer = (function () {
       const o = b.dataset.o, v = b.dataset.v;
       if (o === 'ok') { closeSet(); return; }
       if (o === 'scan') { closeSet(); scanSet(() => { draw(); settings(); }); return; }
+      if (o === 'take') { putHere(); return; }
       if (o === 'send') { closeSet(); backToSet = true; send(); return; }     // QR は画面いっぱいに出す（閉じたら「設定・記録」へ戻る）
       if (o === 'hq') { const h = S.hist[+b.dataset.i]; if (h) { closeSet(); backToSet = true; sendQR([h], true); } return; }
       if (o === 'hclear') { if (!armed.hclear) { armed = { hclear: 1 }; paintSet(); setTimeout(() => { if (armed.hclear) { armed = {}; if (setOv) paintSet(); } }, 3000); return; } armed = {}; S.hist = []; }
@@ -12654,6 +13159,7 @@ const Timer = (function () {
         '<button type="button" class="tm-btn big tm-cancel' + (armed.cancel ? ' arm' : '') + (hold && hold.k === 'cancel' ? ' hold' : '') + '" data-o="cancel" data-hold="cancel">' + (armed.cancel ? 'もう一度押すとスタートを取り消します' : 'スタートを取り消す（フライングなど）<small>2秒長押しで取り消し</small>') + '</button>' +
         '<button type="button" class="tm-btn big" data-o="fin">この組の計測を終える<small>押していないレーンは記録なし（棄権・失格など）。まちがえたら「計測を再開」で戻せます</small></button></div>'
       : S.t0 && S.fin && !allStopped() ? '<h3>計測を終えた組</h3><div class="tm-setrow tm-col"><button type="button" class="tm-btn big" data-o="resume">計測を再開する<small>まちがえて「計測を終える」を押したとき。時計はスタートから続いています</small></button></div>' : '') +
+      (HERE && us.length && !live ? '<h3>この端末の記録に入れる</h3><div class="tm-setrow tm-col"><button type="button" class="tm-btn big primary" data-o="take">' + icon('import') + '<span>' + us.length + '組のタイムを記録に入れる</span></button></div>' : '') +
       '<h3>① パソコンへ送る（主任がまとめて）</h3>' +
       '<div class="tm-setrow tm-col"><button type="button" class="tm-btn big primary tm-sendb" data-o="send"' + (us.length && !live ? '' : ' disabled') + '>' + icon('tmQr') + '<span>' + (us.length ? '未送信 ' + us.length + '組をQRで送る' : '未送信の組はありません') + '</span></button>' +
         '<p>パソコンの「組・記録」→「タイム読込」で、出てくるQRを読み取ります。種目の終わりや休憩のときに、まとめて送れます。' + (live ? '（計測中は送れません）' : '') + '</p></div>' +
@@ -12672,7 +13178,8 @@ const Timer = (function () {
       (S.set ? '' : '<h3>レーン数（組分けがないとき）</h3><div class="tm-setrow tm-lnum"><button type="button" class="tm-btn" data-o="nl" data-d="-1"' + (S.t0 || S.l1 <= 1 ? ' disabled' : '') + ' aria-label="レーンを減らす">−</button><b>' + S.l1 + '<small>レーン</small></b><button type="button" class="tm-btn" data-o="nl" data-d="1"' + (S.t0 || S.l1 >= MAXL ? ' disabled' : '') + ' aria-label="レーンを増やす">＋</button><span class="tm-lnh">1〜' + S.l1 + 'レーン（最大' + MAXL + '）' + (S.t0 ? '・計測中は変えられません' : '') + '</span></div>') +
       '<h3>計り方のこつ</h3>' +
       '<p>・ゴール側に立ち、計るレーンを選んで「スタート」を待ちます。合図（ピストル・笛・光）で「スタート」、タッチの瞬間にそのレーンの「ストップ」。指が触れた瞬間のタイムが入ります。</p>' +
-      '<p>・途中のタイムは各レーンの「ラップ」で何回でも取れます。押し忘れてもストップのタイムは正しく入ります。</p>' +
+      '<p>・ターンでは「ラップ」、ゴールでは「ストップ」。次に押す方が黄色になります。ラップを押し忘れても、ゴールのタイムは正しく入ります。</p>' +
+      '<p>・ラップのつもりで「ストップ」を押したら、5秒以内に「ラップに直す」。その時刻がラップになります。</p>' +
       '<p>・計るレーンが全部ストップすると時計が止まり、自動で記録されます。次の組は上の「›」（左にスライドでも同じ）。</p>' +
       '<p>・1人で押すのは3〜4レーンくらいまでがおすすめ。何人かで計るときは、全員の端末で同じ組分けを読み込み、それぞれ自分のレーンだけを選びます。</p>' +
       '<p>・手動計時なので押す人の反応の分だけずれます。念のため紙にも控えると安心です。この画面はインターネットがなくても動き、選手の名前は入りません。</p>' +
@@ -12684,6 +13191,7 @@ const Timer = (function () {
     if (!S.t0) { const sb = e.target.closest('[data-t=start]'); if (sb && !sb.disabled) { e.preventDefault(); startNow(); } return; }
     const g = e.target.closest('.tm-lbtn[data-lane], .tm-turn[data-turn]');
     if (!g || g.disabled) return;
+    if (g.dataset.fix) { e.preventDefault(); stopToLap(+g.dataset.turn); return; }
     if (tmNow() - S.t0 < GUARD) { e.preventDefault(); note('スタート直後（3秒以内）のストップ・ラップは数えません'); draw(); return; }
     if (g.dataset.turn) { e.preventDefault(); lapLane(+g.dataset.turn); return; }
     const l = +g.dataset.lane;
@@ -12701,9 +13209,17 @@ const Timer = (function () {
     delete S.times[l]; delete S.pend[l]; justL = null; buzz(20);
     note(l + 'レーンのストップを解除しました。ゴールしたらもう一度「ストップ」'); armed = {}; saveS(); draw();
   }
+  function stopToLap(l) {     // ラップのつもりで「ストップ」を押したとき: その時刻をラップに直して、計測を続ける（5秒以内）
+    if (!S.t0 || !pendL(l)) return;
+    (S.laps[l] || (S.laps[l] = [])).push(S.times[l]); delete S.times[l]; delete S.pend[l]; lapPress = null; justL = 't' + l;
+    clearTimeout(justT); justT = setTimeout(() => { justL = null; }, 700);
+    note(l + 'レーンのストップをラップに直しました'); armed = {}; saveS(); buzz(30); draw();
+  }
   function lapLane(l) {
     if (!S.t0 || isDone() || S.times[l] !== undefined) return;
-    (S.laps[l] || (S.laps[l] = [])).push(tmCs(tmNow() - S.t0)); lapPress = { l, at: tmNow() }; justL = 't' + l;
+    const c = tmCs(tmNow() - S.t0), a = S.laps[l] || (S.laps[l] = []);
+    if (a.length && c - a[a.length - 1] < LAPGAP) { lapPress = null; return; }     // 数えなかった押しから長押しになっても、消すのは1つだけ
+    a.push(c); lapPress = { l, at: tmNow() }; justL = 't' + l;
     clearTimeout(justT); justT = setTimeout(() => { justL = null; }, 700);
     armed = {}; saveS(); buzz(30); draw();
   }
@@ -12808,6 +13324,8 @@ const Timer = (function () {
     }
     if (!b || b.disabled) return;
     const t = b.dataset.t, d = +b.dataset.d || 0;
+    if (t === 'home') { location.href = './#home'; return; }
+    if (t === 'put') { putHere(); return; }
     if (t === 'ord') { S.order = b.dataset.v === 'R' ? 'R' : 'L'; saveS(); draw(); }
     else if (t === 'start') startNow();
     else if (t === 'pk') { if (S.t0) return; const l = +b.dataset.l, cur = mine(); S.sel = cur.indexOf(l) >= 0 ? cur.filter(x => x !== l) : cur.concat(l); justL = 'p' + l; clearTimeout(justT); justT = setTimeout(() => { justL = null; }, 500); saveS(); draw(); }
@@ -12824,7 +13342,7 @@ const Timer = (function () {
     root = document.createElement('div');
     root.id = 'timer-root';
     document.body.appendChild(root);
-    S = loadS();
+    S = loadS(); if (HERE) takeHere();
     if (S.set && pos() < 0) moveTo(0);
     root.addEventListener('pointerdown', onDown);
     root.addEventListener('pointerdown', swDown); window.addEventListener('pointermove', swMove); window.addEventListener('pointerup', swUp); window.addEventListener('pointercancel', swUp);
@@ -12884,13 +13402,13 @@ function tabletMatchAll(P) {
   const cur = P.set ? tabletSetData().id : null;
   return { groups, P, stale: !!(P.set && P.set !== cur), cur, code: P.code };
 }
-function openTabletReader(tab) {
+function openTabletReader(tab, local) {      // local: この端末で計ったタイム { code, done }（QR を使わずにそのまま確認へ）
   let ctl = null, lastBad = '', lastDone = '', paused = false;
   const appUrl = location.origin + location.pathname.replace(/index\.html$/, '') + '?timer';
   const SET = tabletSetData(), setCode = tmSetCode(SET), setParts = tmChunks(setCode), nHeats = SET.ev.reduce((a, e) => a + e.heats.length, 0);
   modal('<h2>スマホ・タブレット計時</h2>' +
     '<div class="tr-tabs" role="tablist"><button type="button" data-tab="set" role="tab">' + icon('tmSend') + '計時の準備（組分けを送る）</button><button type="button" data-tab="read" role="tab">' + icon('tmRead') + 'タイム読込</button></div>' +
-    '<div class="tr-pane" data-pane="set" hidden><div class="tr-set"><div class="tr-setqr"></div><div class="tr-setinfo">' +
+    '<div class="tr-pane" data-pane="set" hidden>' + (navigator.maxTouchPoints > 0 && SET.ev.length ? '<button type="button" class="btn primary tr-hbtn" data-act="phTimer">' + icon('tmGo') + '<span>この端末で計る</span></button>' : '') + '<div class="tr-set"><div class="tr-setqr"></div><div class="tr-setinfo">' +
       (SET.ev.length ? '<p class="tr-head"><b>計時用の組分け</b><span class="pill mute" title="スマホ・タブレットの「設定・記録」に出る記号と同じなら、同じ組分けです">照合記号 ' + SET.id + '</span><span class="pill info">' + SET.part + '部・' + SET.ev.length + '種目・' + nHeats + '組</span></p><p class="tr-qn small muted"></p>' +
         '<ol class="small"><li>スマホ・タブレットで計時画面を開き、「設定」→「組分けを読み込む」を押します。</li><li>このQRにカメラを向けます。QRが ' + setParts.length + '枚、自動で切り替わり、全部読めるとスマホ・タブレットの画面が閉じます。</li><li>2人以上で計るときは、全員の端末で読み込み、それぞれ計るレーンを選びます。</li><li>組・レーンを入れ替えたら、もう一度読み込みます（違う組分けで計ったタイムは、読み込むときに注意が出ます）。</li></ol>' +
         '<p class="small muted">渡すのは、競技No.・種目名・組ごとの使うレーンだけです。選手の名前は渡しません。</p>'
@@ -12941,21 +13459,22 @@ function openTabletReader(tab) {
         g.rows.forEach((r, i) => rows.push('<tr class="' + (!r.it ? 'emp' : r.same ? 'same' : r.cur ? 'over' : '') + '"><td class="c"><input type="checkbox" data-g="' + gi + '" data-i="' + i + '"' + (r.on ? ' checked' : '') + (!r.it || r.same ? ' disabled' : '') + ' aria-label="第' + g.heat + '組 ' + r.ln + 'レーンを入れる"></td><td class="c"><span class="lane">' + r.ln + '</span></td><td class="nm">' + who(g, r.it) + '</td>' +
           '<td class="c tm">' + (r.cur ? esc(r.cur) : '<span class="muted">未入力</span>') + (r.same ? ' <span class="pill ok">同じ</span>' : r.cur && r.it ? ' <span class="pill warn">上書き</span>' : '') + '</td><td class="c tm"><b>' + esc(r.txt) + '</b>' + (r.lapTxt ? '<small class="tr-lap">' + esc(r.lapTxt) + '</small>' : '') + '</td></tr>'));
         const nt = [];
-        if (g.missing.length) nt.push('タブレットに記録がないレーン: ' + g.missing.map(it => it.lane).join('・') + '（棄権・押し忘れ？ そのままにします）');
+        if (g.missing.length) nt.push((local ? '' : 'タブレットに') + '記録がないレーン: ' + g.missing.map(it => it.lane).join('・') + '（棄権・押し忘れ？ そのままにします）');
         if (g.others.length) nt.push(g.others.join('・') + 'レーンはほかの人の担当です（その人のQRで入れます）');
         if (nt.length) rows.push('<tr class="gm"><td colspan="5" class="small muted">' + nt.join('<br>') + '</td></tr>');
       });
       const label = R.groups.length === 1 ? 'No.' + R.groups[0].no + ' 第' + R.groups[0].heat + '組' : R.groups.length + '組';
-      res.innerHTML = '<p class="tr-head"><b>タブレットの計測　' + label + '</b>' + (P.ppl === 2 ? '<span class="pill info">担当 ' + tmRange(P.lanes) + '</span>' : '') + (P.set ? '<span class="pill ' + (R.stale ? 'warn' : 'ok') + '">組分けの照合記号 ' + P.set + '</span>' : P.v === 2 ? '<span class="pill mute">組分けなし（手で合わせた No.・組）</span>' : '') + '</p>' +
-        (R.stale ? '<div class="notice warn">このタブレットの組分け（照合記号 ' + P.set + '）は、いまの組・レーン（照合記号 ' + R.cur + '）と違います。組・レーンを入れ替えた後に、タブレットで読み込み直していない可能性があります。氏名とレーンが合っているか確かめてから入れてください。</div>' : '') +
-        '<div class="tr-tw"><table class="t tr-t"><thead><tr><th class="c">入れる</th><th class="c">レーン</th><th>氏名・チーム</th><th class="c">いまの公式タイム</th><th class="c">タブレット</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
+      res.innerHTML = (local ? '' : '<p class="tr-head"><b>タブレットの計測　' + label + '</b>' + (P.ppl === 2 ? '<span class="pill info">担当 ' + tmRange(P.lanes) + '</span>' : '') + (P.set ? '<span class="pill ' + (R.stale ? 'warn' : 'ok') + '">組分けの照合記号 ' + P.set + '</span>' : P.v === 2 ? '<span class="pill mute">組分けなし（手で合わせた No.・組）</span>' : '') + '</p>') +
+        (R.stale ? '<div class="notice warn">' + (local ? '計ったとき' : 'このタブレット') + 'の組分け（照合記号 ' + P.set + '）は、いまの組・レーン（照合記号 ' + R.cur + '）と違います。' + (local ? '計ったあとに、組・レーンが入れ替わっています。' : '組・レーンを入れ替えた後に、タブレットで読み込み直していない可能性があります。') + '氏名とレーンが合っているか確かめてから入れてください。</div>' : '') +
+        '<div class="tr-tw"><table class="t tr-t"><thead><tr><th class="c">入れる</th><th class="c">レーン</th><th>氏名・チーム</th><th class="c">いまの公式タイム</th><th class="c">' + (local ? '計ったタイム' : 'タブレット') + '</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
         (R.groups.some(g => !g.err && g.rows.some(r => r.cur && r.it && !r.same)) ? '<p class="small">「上書き」は、もう公式タイムが入っているレーンです。入れ替えるときだけ印を付けてください。</p>' : '') +
-        '<p class="small muted">タブレットのタイムは手動計時です。おかしな値がないか確かめてから入れてください。</p>' +
-        '<div class="actions"><button type="button" class="btn" id="tr-again">読み直す</button><button type="button" class="btn primary" id="tr-ok">公式タイムに入れる</button></div>';
+        (local ? '' : '<p class="small muted">タブレットのタイムは手動計時です。おかしな値がないか確かめてから入れてください。</p>') +
+        '<div class="actions"><button type="button" class="btn" id="tr-again">' + (local ? '閉じる' : '読み直す') + '</button><button type="button" class="btn primary" id="tr-ok">公式タイムに入れる</button></div>';
       const ok = res.querySelector('#tr-ok');
       const upd = () => { const n = res.querySelectorAll('input[type=checkbox]:checked').length, any = res.querySelectorAll('input[type=checkbox]:not(:disabled)').length; ok.disabled = !n; ok.textContent = n ? '公式タイムに入れる（' + n + 'レーン）' : any ? '入れるレーンを選んでください' : '入れるレーンはありません（すべて入力済み）'; };
       res.querySelectorAll('input[type=checkbox]').forEach(c => c.addEventListener('change', upd)); upd();
-      res.querySelector('#tr-again').addEventListener('click', () => resume('タブレットのQRをカメラに向けてください'));
+      res.querySelectorAll('.tr-t tbody tr').forEach(tr => tr.addEventListener('click', e => { const c = tr.querySelector('input[type=checkbox]'); if (c && !c.disabled && e.target !== c) c.click(); }));      // 行のどこを押しても印が付く
+      res.querySelector('#tr-again').addEventListener('click', () => local ? close(true) : resume('タブレットのQRをカメラに向けてください'));
       ok.addEventListener('click', () => {
         const pick = [...res.querySelectorAll('input[type=checkbox]:checked')].map(c => ({ g: R.groups[+c.dataset.g], r: R.groups[+c.dataset.g].rows[+c.dataset.i] })).filter(x => x.r.it);
         if (!pick.length) return;
@@ -12966,6 +13485,7 @@ function openTabletReader(tab) {
         const last = pick[pick.length - 1].g; ui.prog = last.name; ui.progHeat = last.heat;
         lastDone = full;
         toast(label + ': ' + pick.length + 'レーンの公式タイムを入れました');
+        if (local) { local.done(); close(true); render(); return; }
         res.innerHTML = '<p class="tr-done"><b>入れました</b>　' + esc(label) + '（' + pick.length + 'レーン）</p>' +
           '<div class="actions"><button type="button" class="btn" id="tr-close">閉じる</button><button type="button" class="btn primary" id="tr-next">続けて読む</button></div>';
         res.querySelector('#tr-close').addEventListener('click', close);
@@ -12974,6 +13494,7 @@ function openTabletReader(tab) {
     };
     m.querySelector('#tr-go').addEventListener('click', () => { const v = m.querySelector('#tr-code').value; if (v.trim()) { paused = false; got(v); } });
     m.querySelector('#tr-code').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const v = e.target.value; if (v.trim()) { paused = false; got(v); } } });
+    if (local) { paused = true; m.classList.add('tr-here'); m.querySelector('h2').textContent = '計ったタイムを記録に入れる'; showTab('read'); paused = false; if (!got(local.code)) { close(true); const P = tmParse(local.code), R = P.err ? P : tabletMatchAll(P); toast(R.err || 'タイムを読めませんでした', 'err'); } return; }
     showTab(tab === 'set' ? 'set' : 'read');
   });
 }
@@ -16233,6 +16754,7 @@ function makeSample() {
   recompute();
   render();
   if (state.entries.length) snapshot('起動時');
+  try { if (sessionStorage.getItem(PH_TAKE)) { sessionStorage.removeItem(PH_TAKE); phTake(); } } catch (e) { /* 本部から入れられる */ }
   // ホーム画面・デスクトップに追加したアプリとして、オフラインでも開けるようにする
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
