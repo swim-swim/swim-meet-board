@@ -1,8 +1,8 @@
 // オフラインでも全部の機能が動くように、最初に開いたときに必要なものを端末に保存する。
 // 開くときは最新を取りに行くが、つながらない・遅い（3秒以上）ときは保存済みを使う（大会会場の弱い電波でも待たされない）
-const CACHE = 'swim-meet-board-v87';
+const CACHE = 'swim-meet-board-v90';
 const OCR_CACHE = 'swim-ocr-v1';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'xlsx-0.20.3.min.js', 'icon.svg', 'favicon.ico', 'app-icon-192.png', 'app-icon-512.png', 'apple-touch-icon.png'];
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'manifest-pad.webmanifest', 'xlsx-0.20.3.min.js', 'icon.svg', 'favicon.ico', 'app-icon-192.png', 'app-icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))));
