@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-nuF+KRXyZg3Te1KfWJmP1WA0ghcEuYSRc3LdtAoaWnk=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-f+kehni8fbBLAQW0b6gaNO7mp6QLtbQJhG0Gk7xdqPQ=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -767,6 +767,7 @@ table.pts td, table.pts th { padding: 5px 8px; }
 .kpi > b { font-size: 20px; line-height: 1.2; white-space: nowrap; }
 .kpi > b em { font-size: 12px; font-style: normal; font-weight: 500; color: var(--muted); }
 .kpi > small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi small i { font-style: normal; }
 .kpi .prog { display: block; height: 6px; margin-top: 3px; }
 
 .rstrip { display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin-bottom: 8px; min-width: 0; }
@@ -919,7 +920,11 @@ td.stcell .x { margin-left: 4px; vertical-align: middle; }
 /* 本部の数字の帯は広い画面では1行（折り返して本部ボードが画面からはみ出さない） */
 @media (min-width: 700px) {
   .kstrip { flex-wrap: nowrap; }
-  .kstrip .kpi { flex: 1 1 auto; }   /* 中身の幅に合わせて分ける（定員・判定の札が切れない） */
+  .kstrip .kpi { flex: 1 0 auto; }   /* 中身の幅に合わせて分ける。数字の欄は縮めない（定員・判定の札が切れない） */
+  .kstrip .kpi:is(.now, .now + .kpi) { flex: 1 1 auto; min-width: 100px; }   /* 種目名が長いときは、いま・次の種目の欄だけを縮めて折り返す */
+  .kstrip .kpi:is(.now, .now + .kpi) > small { white-space: normal; word-break: keep-all; overflow-wrap: break-word; }
+  .kstrip .kpi small .u { display: inline-block; white-space: nowrap; }
+  .kstrip .kpi > span { white-space: nowrap; }
 
   .kpi > b { overflow: hidden; text-overflow: ellipsis; }
 }
@@ -1240,6 +1245,7 @@ html.final #main input:disabled, html.final #main select:disabled, html.final #m
 .navprefs .vpl { flex: 0 0 72px; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .navprefs .vprow .seg { flex: 1 1 auto; min-width: 0; display: flex; }
 .navprefs .vprow .segbtn { flex: 1 1 auto; min-height: 30px; padding: 3px 6px; font-size: 12px; }
+.navprefs .vpver { min-height: 22px; } .navprefs .vpver b { font-size: 12.5px; font-weight: 700; }
 .navprefs .vprow .segbtn:disabled { opacity: .45; cursor: not-allowed; }
 .nav .navsep { display: none; }
 .nav-vp { display: none; }
@@ -5117,6 +5123,13 @@ html.pad :is(#main > .empty, #main .card.empty, #main .clist .empty, #main #pv-b
 html.pad #main .chkfix-l { font-size: max(var(--t12), 12.5px); }
 html.pad #main .kstrip .kjudge .jq { font-size: max(var(--t12), 13px); }
 html.pad #main .kstrip .kpi > span, html.pad #main .kstrip .kpi > small, html.pad #main .kstrip .kpi > b em { font-size: max(var(--t12), 11.5px); }
+/* 横向きの iPad の本部の数字の帯: 数字の欄は縮めず、いま・次の種目の欄だけを縮めて折り返す（当日に「予定との差」が出ても、時刻や人数を切らない） */
+html.pad:not(.padp) #main .kstrip .kpi { flex: 0 0 auto; padding-left: 10px; padding-right: 10px; }
+html.pad:not(.padp) #main .kstrip .kpi:is(.now, .now + .kpi) { flex: 1 1 auto; min-width: 100px; }
+html.pad:not(.padp) #main .kstrip .kpi > span { white-space: nowrap; }
+html.pad:not(.padp) #main .kstrip .kpi > small { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: break-word; line-height: 1.25; }
+html.pad:not(.padp) #main .kstrip .kpi small .u { display: block; white-space: nowrap; }
+html.pad:not(.padp) #main .kstrip .kpi small .u > i { display: none; }
 html.pad #main .ros-cnt { font-size: max(var(--t12), 13px); }
 html.pad #main td.clb, html.pad #main .catb td.clb { font-size: max(var(--t12), 13px); }
 html.pad #main .hubsum { font-size: max(var(--t12), 13px); }
@@ -5182,8 +5195,11 @@ html.pad #main .lhrow.many .segbtn.hk { min-width: var(--tap); }
 html.pad #main .arrjump .hk { min-width: var(--tap); max-width: none; }
 
 html.pad #main .rchip.rchip, html.pad #main .rchips.tight .rchip.rchip { min-height: var(--tap); display: inline-flex; align-items: center; padding: 4px 12px; }
-html.pad #app .tn-btn { min-height: var(--tap); height: auto; padding: 0 12px; }
-html.pad #app .bellbtn, html.pad #app .topbar.onebar #bell { min-height: var(--tap); height: var(--tap); min-width: var(--tap); width: auto; padding: 0 10px; }
+/* 上のバーのお知らせの中のボタン: 見える大きさは枠より上下6pxずつ小さく、押せる広さは枠いっぱい */
+html.pad #app .tn-btn { position: relative; min-height: calc(var(--tap) - 12px); height: calc(var(--tap) - 12px); padding: 0 12px; }
+html.pad #app .tn-btn::after { content: ""; position: absolute; inset: -6px; }
+/* ベルは数字の桁が変わっても幅を変えない（隣のお知らせの枠が伸び縮みしないように。PC と同じ） */
+html.pad #app .bellbtn, html.pad #app .topbar.onebar #bell { min-height: var(--tap); height: var(--tap); width: 72px; padding: 0 6px; box-sizing: border-box; justify-content: center; }
 html.pad #main .pmark { min-height: var(--tap); height: auto; min-width: max(74px, var(--tap)); padding: 3px 10px; }
 html.pad #main .cntp { min-height: var(--tap); }
 html.pad #main .ros-tbtn { min-height: var(--tap); height: auto; }
@@ -5440,6 +5456,7 @@ html.pad:not(.padp) #main .progbar .pkinfo { flex-direction: column !important; 
 html.pad:not(.padp) #main .progbar .pk { flex-direction: row; align-items: baseline; gap: 7px; min-height: 0; padding: 0; background: none; box-shadow: none; line-height: 1.25; }
 html.pad:not(.padp) #main .progbar .pk .pkv b { font-size: 15px; } html.pad:not(.padp) #main .progbar .pk .lb i, html.pad:not(.padp) #main .progbar .pk.fx { display: none; }
 html.pad #main .kdial em, html.pad #main .kstrip .kpi em { font-size: max(var(--t12), 12px); }
+html.pad #main .kstrip .kjudge .jq em { font-size: 20px; }
 
 /* タブレットを縦に持ったときの「横向きで使います」（turn.js） */
 .turn { position: fixed; inset: 0; z-index: 2147483000; display: flex; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px; background: var(--bg); color: var(--ink); opacity: 1; animation: turnin .2s ease-out; }
@@ -6693,6 +6710,7 @@ function loadFrameImage(file, slot) {
 // 細工した Excel・バックアップを読んでも、アプリ全体の共通部分（Object.prototype）に値を紛れ込ませられないようにする（昔の SheetJS にあった CVE-2023-30533 のような穴への守り）
 Object.preventExtensions(Object.prototype);
 const C = Core;
+const APP_VER = '9.4';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
 const FORM_MODE = /[?&]form(?:[=&]|$)/.test(location.search);   // スマホを申込書のカメラにする画面（formlink.js）
 const TIMER_MODE = FORM_MODE || /[?&]timer(?:[=&]|$)/.test(location.search);   // タブレット計時の画面（timer.js）
 const MONITOR_MODE = !TIMER_MODE && /[?&]monitor(?:[=&]|$)/.test(location.search);   // 会場モニター（live.js）。読むだけで、保存はしない
@@ -8226,6 +8244,7 @@ function viewPrefsHtml(pfx) {
     row('navpin', '一覧', 'navpin', [['0', '閉じておく'], ['1', '丸い列', false, '丸いアイコンの列をいつも表示'], ['2', '名前つき', false, 'アイコンの下に名前も表示']], pinned && isWide() ? (navRound() ? '1' : '2') : '0', 'navPin') +
     row('navmo', '動き', 'navmo', [['on', 'なめらか'], ['off', 'なし']], motionOn() ? 'on' : 'off', 'navMotion') +
     row('navfit', '大きさ', 'navfit', [['auto', '自動'], ['small', '小'], ['large', '大'], ['off', '等倍']], fit, 'navFit', '画面に合わせて全体を自動で拡大・縮小します（どのPCでも同じ並び）') +
+    '<div class="vprow vpver"><span class="vpl">版</span><b>v' + APP_VER + '</b></div>' +
     '</div>';
 }
 function renderNav() {
@@ -8380,14 +8399,15 @@ function homeBoard() {
   const ev = P.rows.filter(x => x.state !== 'empty'), fin = ev.filter(x => x.state === 'done').length;
   const rd = readiness(), bad = rd.filter(x => !x.ok && !x.soft);
   const kpi = (label, val, sub, cls) => '<div class="kpi ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+  const two = (a, b) => a + '<i class="u"><i>・</i>' + b + '</i>';     // 「A・B」。横向きの iPad では2行に分ける（切らない）
   const strip = '<div class="card kstrip">' +
-    kpi('いま', P.finished ? '全種目 終了' : cur ? 'No.' + cur.r.no : '—', cur && !P.finished ? esc(cur.r.name) + '・' + C.fmtClock(cur.r.start) : '', 'now') +
-    kpi('次の種目', P.next ? 'No.' + P.next.r.no : '—', P.next ? esc(P.next.r.name) + '・' + C.fmtClock(P.next.r.start) : '') +
+    kpi('いま', P.finished ? '全種目 終了' : cur ? 'No.' + cur.r.no : '—', cur && !P.finished ? two(esc(cur.r.name), C.fmtClock(cur.r.start)) : '', 'now') +
+    kpi('次の種目', P.next ? 'No.' + P.next.r.no : '—', P.next ? two(esc(P.next.r.name), C.fmtClock(P.next.r.start)) : '') +
     kpi('予定との差', P.finished ? '終了' : dl ? '<span class="pill ' + dl.cls + '">' + dl.t + '</span>' : '<span class="pill ok">予定どおり</span>', '') +
     dialKpi(P, fin, ev.length) +
     kpi('競技終了予定', D.sched.end !== null ? C.fmtClock(D.sched.end) : '—', '開始 ' + esc(S.schedule.start)) +
-    (n => n.in + n.out ? '<button type="button" class="kpi kday" data-act="dayOpen" title="当日の受付"><span>受付</span><b>' + n.in + '<em> / ' + (n.in + n.out + n.yet) + ' 名</em></b><small>欠席 ' + n.out + '・まだ ' + n.yet + '</small></button>' :
-    kpi('申込者', d.applicants + '<em> 名</em>', '定員 ' + d.capacity + '・目標 ' + d.target + '（' + (d.diffTarget > 0 ? '+' : '') + d.diffTarget + '）'))(dayCount(dayPeople())) +
+    (n => n.in + n.out ? '<button type="button" class="kpi kday" data-act="dayOpen" title="当日の受付"><span>受付</span><b>' + n.in + '<em> / ' + (n.in + n.out + n.yet) + ' 名</em></b><small>' + two('欠席 ' + n.out, 'まだ ' + n.yet) + '</small></button>' :
+    kpi('申込者', d.applicants + '<em> 名</em>', two('定員 ' + d.capacity, '目標 ' + d.target + '（' + (d.diffTarget > 0 ? '+' : '') + d.diffTarget + '）')))(dayCount(dayPeople())) +
     (j => '<button type="button" class="kpi kjudge" data-act="judgeShow" title="棄権・失格・対象外の数（押すと1部・2部・合算）"><span>判定（' + (PART ? '2部' : '1部') + '）</span><b class="jrow"><i class="jq">棄権<em>' + (j.ind['棄権'] + j.rel['棄権']) + '</em></i><i class="jq">失格<em>' + (j.ind['失格'] + j.rel['失格']) + '</em></i><i class="jq">対象外<em>' + (j.ind['対象外'] + j.rel['対象外']) + '</em></i></b><small>押すと 1部・2部・合算</small></button>')(judgeCountsOf(D.ind, D.rel)) +
     '</div>';
   const ready = P.started && !bad.length ? '' : '<div class="card rstrip"><b>開催前の確認</b>' + (bad.length ? '<span class="pill warn">要確認 ' + bad.length + '</span>' : '<span class="pill ok">準備OK</span>') +
