@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4ysGzCuLI7uErRXHSVVEAYVjMX2zZG6uiTCTOAwUCeY=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-0OINVZEqD1NMkLzL6nMLB0RyNcJrSFeHIxqhoxPDK48=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4ysGzCuLI7uErRXHSVVEAYVjMX2zZG6uiTCTOAwUCeY=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-nhO+JjCOUMQdzzcsglM/AhgeSRvadNCpJfSoBu+y1h4=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -488,7 +488,7 @@ table.pt td.rk { white-space: nowrap; font-size: 13px; }
 .sheet { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; padding: 15.5mm 7mm; box-sizing: border-box; transform: scale(var(--pvk, 1)); transform-origin: 0 0; background: #fff; color: #111; }
 .sheet > .cert { width: 196mm !important; height: 266mm !important; }
 .pv-off { display: flex; justify-content: flex-end; margin: -4px 0 6px; }
-@media (max-width: 1099px) { .withpv { grid-template-columns: minmax(0, 1fr); } .pv { position: static; } .pv-body { max-height: none !important; flex-direction: row; overflow-x: auto; } .sheetbox { width: 260px; } }
+@media (max-width: 1099px) { .withpv { grid-template-columns: minmax(0, 1fr); } .withpv:not(.over) > .pv { position: static; } .withpv:not(.over) .pv-body { max-height: none !important; flex-direction: row; overflow-x: auto; } .withpv:not(.over) .sheetbox { width: 260px; } }
 /* ---------- 印刷まとめ ---------- */
 .hubgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; }
 .hubrow { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--hairline); }
@@ -1150,7 +1150,7 @@ table.pt .jb { height: 40px; min-height: 40px; min-width: 48px; padding: 0 8px; 
 .cfil select, .cfil input { width: 100%; min-width: 0; height: 40px; min-height: 40px; border-radius: 20px; padding: 0 12px; font-size: 13px; box-sizing: border-box; }
 .cfil .cq { grid-column: 1 / -1; }
 .clist { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 8px -4px 6px; padding: 0 4px; display: flex; flex-direction: column; gap: 3px; }
-.crow { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; grid-template-areas: "n b s" "n e e"; align-items: center; column-gap: 6px; text-align: left; padding: 5px 8px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.crow { display: grid; grid-template-columns: minmax(20px, auto) minmax(0, 1fr) auto; grid-template-areas: "n b s" "n e e"; align-items: center; column-gap: 5px; text-align: left; padding: 5px 6px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 .crow:hover { background: var(--fill-hover, rgba(0,0,0,.04)); }
 .crow.on { background: var(--accent-soft); border-color: var(--accent); }
 .crow.out { opacity: .5; }
@@ -2293,6 +2293,9 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 .arr.rel .pcard.rcard { padding: 4px 8px !important; }
 
 /* 入力チェック: タブ色・まとめて直すカード・1行レイアウト */
+#main .bar.chkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#main .bar.chkbar > .seg { flex: 0 0 auto; width: max-content; max-width: 100%; }
+#main .bar.chkbar > select { flex: 0 1 auto; width: auto; max-width: 100%; padding: 0 30px 0 12px; font-size: 14px; }
 .chk-err { color: var(--err); font-weight: 650; }
 .chk-warn { color: var(--warn); font-weight: 650; }
 .segbtn:has(.chk-err), .segbtn:has(.chk-warn) { opacity: 1; }
@@ -3408,8 +3411,8 @@ html.monm, html.monm body { margin: 0; height: 100%; background: #ffffff; overfl
  @media (min-width: 1000px) { .schtimes .stside .nar { display: none !important; } } 
  @media (max-width: 999px) { .schtimes .stside { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; } } @media (max-width: 999px) { .thadd .btn { display: none !important; } } 
 .schtimes .stside .btn.btn { width: 100%; height: auto; min-height: 36px; margin: 0; }
-/* 証書の文言: 名前は左、欄は右 */
-  @media (min-width: 1200px) { .cgrid { grid-template-columns: minmax(236px, 270px) minmax(0, 1fr) 346px; } }
+/* 証書の文言: 名前は左、欄は右（一覧を閉じてスクロールバーが出ても文言が切れない幅） */
+  @media (min-width: 1200px) { .cgrid { grid-template-columns: minmax(236px, 270px) minmax(0, 1fr) 372px; } }
   @media (min-width: 1200px) { .cform.row { grid-template-columns: 1fr; gap: 5px; } } @media (min-width: 1200px) { .cform.row .field { grid-column: 1 / -1; display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; gap: 4px; } } @media (min-width: 1200px) { .cform.row .field > span { font-size: 12px; font-weight: 600; overflow: visible; } }
   @media (min-width: 1200px) { .cform.row input, .cform.row select { height: 33px; min-height: 33px; padding-left: 9px; padding-right: 6px; font-size: 13.5px; } } @media (min-width: 1200px) { .cright .cchips { gap: 5px; margin-top: 7px; } } @media (min-width: 1200px) { .cright .chip-ck { min-height: 30px; padding-top: 1px; padding-bottom: 1px; } }
 /* 表彰: 区分ごとに1段（左が男子、右が女子） */
@@ -3725,6 +3728,8 @@ html.tmode .scene, html.monm .scene { display: none; } @media print { .scene { d
 html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !important; } html.nomo * { transition: none !important; }
 /* 計時画面: 押した手ごたえだけ（計測の速さには影響しない・地は不透明のまま） */
 @media screen { html.tmode:not(.nomo) :is(.tm-btn, .tm-nav, .tm-pk, .tm-start, .tm-turn, .tm-lbtn, .tm-setb, .tm-x) { transition: transform .2s var(--spring); } html.tmode:not(.nomo) :is(.tm-btn, .tm-nav, .tm-pk, .tm-start, .tm-turn, .tm-lbtn, .tm-setb, .tm-x):active:not(:disabled) { transform: scale(.97); transition-duration: .04s; } }
+/* スクロールバーを細くして砂色に合わせる */
+:where(html, body, body *) { scrollbar-width: thin; scrollbar-color: var(--btn-edge) transparent; }
 
 /* =====================================================================
    紙（印刷物とプレビュー）。A4 縦・中身 196×266mm。証書は style.css
@@ -3890,6 +3895,113 @@ html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !impor
 .rp-s { margin-bottom: 6mm; } .rp-s h3 { margin: 0 0 1mm; font-size: 14pt; color: var(--pn); } .rp-s h3 small { margin-left: 2mm; font-size: 9.5pt; font-weight: 400; color: var(--ps); } .rp-s p { margin: 1mm 0 0; font-size: 9.5pt; color: var(--ps); }
 /* 注意事項 */
 .nt-s { margin-bottom: 4.5mm; } .nt-s h3 { margin: 0 0 1mm; padding-left: 3mm; border-left: 1.6mm solid var(--pn); font-size: 14pt; line-height: 7mm; color: var(--pi, #1a1a1a); } .nt-s h3 small { margin-left: 2mm; font-size: 9.5pt; font-weight: 400; color: var(--ps); } .nt-s p { margin: 0 0 .8mm; font-size: 12pt; line-height: 7.4mm; } .nt-s p.hg { padding-left: 1em; text-indent: -1em; }
+
+/* =====================================================================
+   入賞POP（館内に貼る紙）。A4 縦・中身 196×266mm。遠くから読める大きさが第一
+   ・帯の色で種目が分かる（男子＝青・女子＝赤・そのほか＝茶・クラブ＝緑）。人と人の間はプールのコースロープ
+   ・高さ: 見出し 78 + 本文 162 + 海 26 = 266mm
+   ===================================================================== */
+.pgroot .pg.pop { --pc: #7a4519; --pcd: #57300f; --pc2: #f0dcc4; padding: 0; position: relative; overflow: hidden; line-height: 1.1; }
+.pgroot .pg.pop.sm { --pc: #1d6a9c; --pcd: #124766; --pc2: #cfe2f0; }
+.pgroot .pg.pop.sf { --pc: #c2364f; --pcd: #862136; --pc2: #f4d3da; }
+.pgroot .pg.pop.club { --pc: #2b7a4b; --pcd: #1a5231; --pc2: #cfe6d6; }
+.pgroot .pop svg { display: block; overflow: visible; }
+.pop rt { color: inherit; font-size: .3em; font-weight: 600; letter-spacing: 0; line-height: 1.1; }
+.pop-h { flex: none; height: 78mm; position: relative; text-align: center; box-sizing: border-box; }
+.pop-fl { position: absolute; left: 0; top: 0; width: 196mm; height: 20mm; }
+.pop-t { position: absolute; left: 0; right: 0; top: 15.5mm; height: 20mm; display: flex; align-items: flex-end; justify-content: center; font-size: 15mm; font-weight: 800; line-height: 1; color: var(--pc); }
+.pop-t span { display: inline-block; } .pop-t .sp { width: .35em; }
+.pop-e { position: absolute; left: 0; top: 37.5mm; width: 196mm; height: 27mm; }
+.pop-e > svg { position: absolute; left: 0; top: 0; width: 196mm; height: 27mm; }
+.pop-e > .fl { position: absolute; left: 17mm; right: 17mm; top: 0; height: 23mm; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13.4mm; font-weight: 700; padding-top: .8mm; box-sizing: border-box; white-space: nowrap; }
+.pop-e .fl > .fitline { flex: 0 1 auto; min-width: 0; font-weight: 700; }
+.pop-e i { display: inline-block; width: .4em; }
+.pop-c { position: absolute; left: 0; right: 0; top: 61mm; height: 16mm; display: flex; align-items: center; justify-content: center; gap: 6mm; font-size: 11.5mm; font-weight: 700; padding-top: 2mm; box-sizing: border-box; }
+.pop-c > .fitline { flex: 0 1 auto; }
+.pop-c svg { width: 22mm; height: 5mm; flex: none; }
+.pop-c i { flex: none; padding: .8mm 3mm; border: .7mm solid var(--pn); font-size: 7mm; font-style: normal; font-weight: 700; color: var(--pn); }
+.pop-l { flex: none; height: 162mm; margin: 0; padding: 0; list-style: none; background: #e9f6f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 98 27'%3E%3Cpath d='M8 7q3-2.4 6 0t6 0M58 5q3-2.4 6 0t6 0 6 0M30 17q3-2.4 6 0t6 0 6 0M78 19q3-2.4 6 0t6 0M4 23q3-2.4 6 0t6 0' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 98mm 27mm; }
+/* 1人分: コースロープからメダルを下げ、人数に合わせて高さを等分する */
+.pop-l li { position: relative; display: flex; align-items: center; gap: 7mm; height: calc(162mm / var(--n)); padding: 2.6mm 3mm 0 6mm; box-sizing: border-box; overflow: hidden; --mk: 42mm; }
+.pop-l li.n4 { --mk: 34mm; } .pop-l li.n2 { --mk: 44mm; }
+.pop-l li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.6mm; border-radius: 1.3mm; background: repeating-linear-gradient(90deg, #fff 0 .4mm, var(--pc) .4mm 9.4mm, #fff 9.4mm 10.2mm, #f6b93b 10.2mm 19.2mm, #fff 19.2mm 19.6mm); z-index: 1; }
+.pop-k { position: relative; flex: none; width: var(--mk); height: var(--mk); }
+.pop-k > svg { position: relative; width: 100%; height: 100%; z-index: 2; }
+.pop-k > .rb { position: absolute; left: 50%; width: calc(var(--mk) * .36); margin-left: calc(var(--mk) * -.18); bottom: 50%; height: calc(84mm / var(--n)); background: linear-gradient(90deg, var(--r1) 0 30%, #fff 30% 38%, var(--r2) 38% 62%, #fff 62% 70%, var(--r1) 70%); --r1: var(--pc); --r2: #f6b93b; }
+.pop-k .o1 { margin: 0 -.09em 0 -.06em; }
+.pop-k > .no { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: baseline; justify-content: center; font-size: calc(var(--mk) * .17); font-weight: 700; line-height: calc(var(--mk) * .9); color: #2b211a; }
+.pop-k .no b { font-size: calc(var(--mk) * .48); letter-spacing: -.03em; }
+.pop-w { flex: 1 1 0; min-width: 0; position: relative; }
+.pop-n { display: flex; flex-wrap: wrap; column-gap: .5em; font-size: 17.6mm; font-weight: 800; line-height: 1.08; white-space: nowrap; }
+.pop-n > .fitline { max-width: 100%; }
+.pop-n.none { width: 100mm; max-width: 100%; height: 18mm; border-bottom: .5mm solid #8fb9b5; }
+/* クラブごと・リレー */
+.pop-s { font-size: 8mm; font-weight: 700; line-height: 1.5; }
+.pop-s b { margin-right: .4em; color: #fff; padding: .05em .4em; border-radius: 1.5mm; background: #7a4519; }
+.pop-s b.sf { background: #c2364f; }
+.pop-s b.sm { background: #1d6a9c; }
+.pop-tm { font-size: 13mm; font-weight: 800; line-height: 1.25; color: var(--pc); }
+.pop.rel .pop-n { font-size: 12mm; line-height: 1.2; }
+.pop.rel .pop-n.none { height: 12mm; }
+.pop.club.rel .pop-tm { font-size: 11.5mm; }
+.pop.club.rel .pop-n { font-size: 11.2mm; line-height: 1.14; }
+.pop.rel .pop-s { font-size: 7mm; line-height: 1.35; }
+/* 1人だけの紙: 大きなメダルを上に、名前を中央に */
+.pop-l li.n1 { flex-direction: column; justify-content: center; gap: 9mm; --mk: 82mm; padding: 6mm 4mm 0; }
+.pop.rel .pop-l li.n1 { --mk: 58mm; gap: 5mm; }
+.pop-l .n1 .pop-w { flex: none; max-width: 100%; text-align: center; }
+.pop-l .n1 .pop-n { justify-content: center; }
+.pop-l .n1 .pop-n.none { margin: 0 auto; }
+/* 下の海とフッター */
+.pop-sea { flex: none; position: relative; height: 26mm; background: #e9f6f4; overflow: hidden; }
+.pop-sea > svg { position: absolute; left: 0; top: 0; width: 196mm; height: 26mm; }
+.pop-f { position: absolute; left: 6mm; right: 6mm; bottom: 1.6mm; z-index: 5; display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; font-size: 11pt; font-weight: 600; color: #123f40; }
+.pop-f > .fitline { flex: 0 1 auto; min-width: 0; }
+.pop-f b { flex: none; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- 画面: 種目×区分の表（押して選ぶ） */
+@media (min-width: 1100px) {
+  .withpv.pv-ranking.pop-on { grid-template-columns: minmax(0, 1fr) clamp(280px, calc(var(--vw, 1vw) * 27), 440px); }
+  .withpv.pv-ranking.pop-on.pvl { grid-template-columns: clamp(280px, calc(var(--vw, 1vw) * 27), 440px) minmax(0, 1fr) !important; }
+}
+#main .popm { width: 100%; border-collapse: separate; border-spacing: 0; overflow: visible; }
+#main .popm th, #main .popm td { padding: 2px; text-align: center; white-space: nowrap; }
+#main .popm tbody th { text-align: left; position: sticky; left: 0; z-index: 1; background: var(--glass-strong); }
+.popm th button { width: 100%; min-height: 26px; padding: 2px 8px; border: 0; border-radius: var(--rc); background: none; color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.popm tbody th button { text-align: left; }
+.popm.many .popc, .popm.many th button { min-height: 22px; padding-top: 0; padding-bottom: 0; } #main .popm.many th, #main .popm.many td { padding: 1px 2px; }
+.popm .sx-m { color: var(--male); margin-right: 4px; } .popm .sx-f { color: var(--female); margin-right: 4px; } .popm .sx-x { margin-right: 4px; }
+.popc { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 28px; padding: 2px 6px; box-sizing: border-box; border: 1px solid var(--btn-edge); border-radius: var(--rc); background: var(--btn-bg); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.popc small { font-size: 11px; color: var(--muted); }
+.popc.on { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; } .popc.on small { color: #fff; }
+.popc.half { border-style: dashed; }
+.popc.old { border-color: var(--err); } .popc.old:not(.on) small { color: var(--err); font-weight: 700; }
+.popc.wait { border-color: transparent; background: none; color: var(--muted); cursor: default; font-size: 12px; }
+.popc i { position: absolute; right: 3px; top: 2px; min-width: 13px; height: 13px; border-radius: 50%; background: #ffcf4d; color: #2b211a; font-size: 9px; font-style: normal; font-weight: 700; line-height: 13px; }
+.popm button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+/* 画面: クラブごとのボタン一覧 */
+.popclubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; overflow: auto; align-content: start; padding: 2px; }
+.popclubs .popc { justify-content: flex-start; text-align: left; min-height: 38px; padding: 6px 10px; gap: 6px; }
+.popclubs .popc span { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.popclubs .popc b, .popclubs .popc small { flex: none; white-space: nowrap; }
+.popclubs .popc i { text-align: center; }
+.popclubs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+@media (hover: hover) { .popc:not(.on):not(.wait):hover, .popm th button:hover { background: var(--btn-hover); } }
+.popmiss { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 5px 12px !important; margin-bottom: 8px; font-size: 13px; }
+.popmiss label { display: inline-flex; align-items: center; gap: 6px; } #main .popmiss input { width: 9.5em; height: 30px; min-height: 30px; padding: 2px 8px; font-size: 13px; }
+.pmark.old { border-color: var(--err); color: var(--err); font-weight: 700; }
+
+/* ---------------------------------------------------------------- 横に長い表の画面: 紙を表の上に重ねて出す（個人・リレー・名簿） */
+.withpv.over { display: block; position: relative; }
+.withpv.over > .pv { position: absolute; z-index: 30; top: var(--pvtop, 46px); right: 0; width: clamp(340px, calc(var(--vw, 1vw) * 40), 560px); max-width: 100%; box-sizing: border-box; background: var(--drawer); box-shadow: 0 10px 34px rgba(40, 24, 10, .34); }
+.withpv.over.pvl > .pv { right: auto; left: 0; }
+.withpv.over > .pv .pv-body { flex-direction: column; overflow: auto; }
+.withpv.over > .pv .sheetbox { flex: 0 0 auto; }
+.pv-head .btn.rb { height: 34px; min-height: 34px; margin-right: 4px; }
+/* ランキングの上の列: 12型でも1段に収める */
+#main .bar.rkbar.mixed { gap: 6px; }
+#main .bar.rkbar.mixed > select { padding-left: 10px; padding-right: 25px; }
+.bar.rkbar > .seg .segbtn, .bar.popbar > .seg .segbtn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
 
 /* ---------------------------------------------------------------- スマホカメラ直結（formlink.js）
    砂色・胡桃色の既存トークンのみ使用。操作部品は 48px 以上、文字は 16px 以上。 */
@@ -4206,7 +4318,11 @@ html.flmode body::before, html.flmode .scene, html.flmode .app, html.flmode #toa
 [data-fill-id="ent"] .lch.num:first-child > button, [data-fill-id="rel"] .lch.num:first-child > button { padding: 0 4px; gap: 2px; } [data-fill-id="ent"] .lch.num:first-child > button > i:not(.up):not(.dn), [data-fill-id="rel"] .lch.num:first-child > button > i:not(.up):not(.dn) { display: none; }
 [data-fill-id] .lch:is(.num, .c) > button { padding: 0 1px; gap: 2px; } [data-fill-id] .lch:is(.num, .c) > button > i:not(.up):not(.dn):not(.f) { display: none; } [data-fill-id="ent"] .lch:not(.num):not(.c) > button { padding: 0 3px; gap: 3px; }
 /* 一覧の印刷 */
-.pp.entl td, .pp.rell td { vertical-align: middle; } .pp.entl td.nm { white-space: nowrap; } .pp.entl td:not(.nm), .pp.rell td { font-size: 10.5pt; } .pp.entl td.wr, .pp.rell td.wr { white-space: normal; overflow: visible; line-height: 1.2; overflow-wrap: anywhere; } .pp.entl td.tm, .pp.rell td.tm { font-size: 11pt; font-weight: 600; } .pp.entl td, .pp.entl th, .pp.rell td, .pp.rell th { padding-left: 1.2mm; padding-right: 1.2mm; }
+.pp.entl td, .pp.rell td { vertical-align: middle; } .pp.entl td.nm { white-space: nowrap; } .pp.entl td.nm.l2 { white-space: normal; } .pp.entl td:not(.nm), .pp.rell td { font-size: 10.5pt; } .pp.entl td.wr, .pp.rell td.wr { white-space: normal; overflow: visible; line-height: 1.2; overflow-wrap: anywhere; } .pp.entl td.tm, .pp.rell td.tm { font-size: 11pt; font-weight: 600; } .pp.entl td, .pp.entl th, .pp.rell td, .pp.rell th { padding-left: 1.2mm; padding-right: 1.2mm; }
+/* 個人エントリーの幅を詰める */
+[data-fill-id="ent"] .evw { position: relative; }
+[data-fill-id="ent"] .evw > .ctag { position: absolute; top: -5px; right: 4px; height: 14px; padding: 0 4px; margin: 0; border-radius: 4px; font-size: 10px; pointer-events: none; }
+[data-fill-id="ent"] .tin { width: 70px; min-width: 70px; }
 
 /* ---------------------------------------------------------------- 申込書から作る・申込書の決まり・いろいろな申込書の読み取り */
 /* 読み取り画面: 申込書の形に合わせて行が増減する */
@@ -4234,7 +4350,7 @@ html.flmode body::before, html.flmode .scene, html.flmode .app, html.flmode #toa
 .fs-rows { display: flex; flex-direction: column; } .fs-row { display: grid; grid-template-columns: 44px 104px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 46px; } .fs-rows .fs-row { border-bottom: 1px solid var(--hairline); padding: 3px 0; } .fs-rows .fs-row:last-child { border-bottom: 0; } .fs-l { font-size: 14px; font-weight: 700; } .fs-pane > .fs-row, .fs-col > .fs-row { grid-template-columns: 44px auto minmax(0, 1fr); flex: none; min-height: 40px; }
 .fs-row.off .fs-l, .fs-row.off .fs-e { opacity: .5; } .fs-e { min-width: 0; } .fs-e > input { width: 100%; } .fs-e > input[type=date] { width: 170px; } .modal.fsetup .fs-e input { min-height: 38px; height: 38px; padding: 0 10px; font-size: 15px; border: 1px solid var(--btn-edge); background: var(--glass); border-radius: var(--rc); box-sizing: border-box; } .fs-e b.num { font-size: 17px; }
 .fs-sw { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-grid; place-items: center; } .fs-sw i { width: 38px; height: 22px; border-radius: 99px; background: var(--track); border: 1px solid var(--btn-edge); box-sizing: border-box; position: relative; } .fs-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform .16s ease-out; } .fs-sw.on i { background: var(--accent-fill); border-color: var(--accent-fill); } .fs-sw.on i::after { transform: translateX(16px); }
-.fs-times { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .fs-times label { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .fs-times span { font-size: 12px; color: var(--muted); } .fs-times input { width: 100%; } .modal.fsetup .fs-times input { padding: 0 6px; font-size: 14px; }
+.fs-times { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; } .fs-times label { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .fs-times span { font-size: 12px; color: var(--muted); } .fs-times input { width: 100%; } .modal.fsetup .fs-times input { padding: 0 8px; font-size: 14px; }
 .fs-u { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; } .fs-u .fs-n { width: 92px; text-align: right; font-variant-numeric: tabular-nums; } .fs-prac { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; } .fs-prac span { display: flex; gap: 4px; min-width: 0; } .fs-prac input[type=date] { flex: 0 0 146px; } .fs-prac input:not([type=date]) { flex: 1 1 0; min-width: 0; }
 .fs-two { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 14px; } .fs-col { min-height: 0; display: flex; flex-direction: column; gap: 6px; } .fs-col textarea, .fs-not textarea { flex: 1 1 0; min-height: 90px; width: 100%; resize: none; font-size: 15px; line-height: 1.45; padding: 8px 10px; box-sizing: border-box; }
 .fs-opts { flex: none; display: flex; flex-wrap: wrap; gap: 6px; } .fs-opts .fs-pick button { padding: 0 9px; } .fs-pick { display: inline-flex; border: 1px solid var(--btn-edge); border-radius: var(--rc); overflow: hidden; background: var(--track); } .fs-pick button { min-height: 36px; padding: 0 10px; border: 0; background: transparent; color: var(--ink); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; } .fs-pick button.on { background: var(--accent-fill); color: var(--accent-ink); }
@@ -4437,7 +4553,7 @@ const Core = (() => {
       info: { date: '', venue: '', price: '', deadline: '', practice: [], grades: [], notices: [] },
       cert: { title: '記　録　証', lines: ['あなたは本大会において', '最後まで力強い泳ぎを見せ', '見事完泳されました', 'よってその健闘を讃えこれを証します'], date: '', organizer: '大会主催者名　印', printRecord: true },
       award: { title: '賞　状', lines: ['あなたは本大会において', '極めて優秀な成績を収められました', 'よってその健闘と栄誉を讃え', 'これを賞します'], date: '', organizer: '大会主催者名　印' },
-      print: { scale: 100, offsetTop: 0, offsetLeft: 0, progMode: 'blank', certKana: true, rankShow: 0 },   // rankShow: ランキングに出す順位（0 = 全員、n = n位まで。同順位は全員）
+      print: { scale: 100, offsetTop: 0, offsetLeft: 0, progMode: 'blank', certKana: true, rankShow: 0, popRank: 3, popBy: 'ev' },   // rankShow: ランキングに出す順位（0 = 全員、n = n位まで。同順位は全員）
         // progMode: blank = 記録欄を空けて手書き用 / result = 記録入り
       dashboard: { capacity: 90, target: 80, price: 3000, tax: 10 }
     };
@@ -4805,6 +4921,10 @@ const Core = (() => {
       if (f.event && !(it.event === f.event || it.combined === f.event)) return false;
       if (f.cat && it.cat !== f.cat) return false;
       if (f.club && (relay ? it.team : it.club) !== f.club) return false;
+      if (!relay && f.name) {
+        if (normKey(it.np ? it.np.kanji : splitName(it.name).kanji) !== normKey(f.name)) return false;
+        if (str(it.club) !== str(f.club)) return false;
+      }
       if (f.status && it.status !== f.status) return false;
       if (f.q) { const k = normKey(f.q); if (normKey(relay ? it.teamDisp + it.members.join('') : it.name + it.club).indexOf(k) < 0) return false; }   // 名前・チームで検索
       const isPrize = it.rank && it.status === '完泳' && it.rank <= maxR;
@@ -4824,7 +4944,7 @@ const Core = (() => {
   // 級の並び: 6級 → 5級 → 4B級 → 4級 → … → 1級 → S6 … S1 → R → 育成
   // 級の書き方をそろえる: 「6級(6青)」「６青」→ 6 ／「6赤」→ 6A ／「6緑」→ 6B ／「R3」「RⅢ級」→ RⅢ ／「育成コース」→ 育成
   function gradeNorm(s) {
-    let t = toHalf(str(s)).replace(/Ⅲ/g, 'III').replace(/Ⅱ/g, 'II').replace(/Ⅰ/g, 'I').toUpperCase().replace(/[\s　]/g, ''), m; if (!t) return '';
+    let t = toHalf(str(s)).replace(/Ⅲ/g, 'III').replace(/Ⅱ/g, 'II').replace(/Ⅰ/g, 'I').toUpperCase().replace(/[\s　]/g, '').replace(/^(R-?)([一二三])(?=級?$)/, (_, r, n) => r + ('一二三'.indexOf(n) + 1)), m; if (!t) return '';
     if ((m = t.match(/^(\d{1,2})級?[(（]?\d{0,2}(青|赤|緑)色?[)）]?級?$/))) return m[1] + { 青: '', 赤: 'A', 緑: 'B' }[m[2]];
     if ((m = t.replace(/^R(1{2,3})(?=級?$)/, (_, x) => 'R' + 'I'.repeat(x.length)).match(/^R-?(III|II|I|[123])級?$/))) return 'R' + { I: 'Ⅰ', II: 'Ⅱ', III: 'Ⅲ', 1: 'Ⅰ', 2: 'Ⅱ', 3: 'Ⅲ' }[m[1]];
     if ((m = t.match(/^((?:S?\d{1,2}|[A-Z]\d?)[A-D]?)級?$/))) return m[1]; if (/^育成/.test(t)) return '育成'; return str(s);
@@ -5751,12 +5871,15 @@ function commit(label, fn, opt) {
   opt = opt || {};
   if (isFinal() && !opt.allowFinal) { finalBlocked(); return false; }
   if (isLocked() && !opt.allowLocked) { toast('当日モード（設定ロック）中です。上部の「当日モード」を解除してから変更してください', 'err'); render(); return false; }
-  undoStack.push({ label, data: serialize(), af: !!opt.allowFinal });
+  const pr0 = JSON.stringify(state.printed || {});
+  const item = { label, data: serialize(), af: !!opt.allowFinal };
+  undoStack.push(item);
   if (undoStack.length > 60) undoStack.shift();
   redoStack = [];
   let failed = false;
   try { fn(state); }
   catch (e) { failed = true; const u = undoStack.pop(); state = migrate(JSON.parse(u.data)); toast('変更を適用できませんでした: ' + e.message, 'err'); }
+  if (!failed && JSON.stringify(state.printed || {}) !== pr0) item.pr = true;
   if (!failed && !opt.noHist) logHistory(label, undoStack[undoStack.length - 1].data);
   state.rev++;
   meta.changesSinceBackup++; commitsSinceSnap++;
@@ -5768,16 +5891,16 @@ function commit(label, fn, opt) {
 function undo() {
   if (!undoStack.length || (!undoStack[undoStack.length - 1].af && finalBlocked())) return;      // 参加者リストの変更は、大会確定中でも戻せる
   const u = undoStack.pop();
-  redoStack.push({ label: u.label, data: serialize(), af: u.af });
-  { const cur = serialize(), lv = state.live, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(u.data)); if (lv) state.live = lv; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('元に戻す: ' + u.label, cur, true); } state.rev++;
+  redoStack.push({ label: u.label, data: serialize(), af: u.af, pr: u.pr });
+  { const cur = serialize(), lv = state.live, pr = state.printed, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(u.data)); if (lv) state.live = lv; if (!u.pr && pr) state.printed = pr; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('元に戻す: ' + u.label, cur, true); } state.rev++;
   save(); recompute(); render();
   toast('取り消しました: ' + u.label);
 }
 function redo() {
   if (!redoStack.length || (!redoStack[redoStack.length - 1].af && finalBlocked())) return;
   const r = redoStack.pop();
-  undoStack.push({ label: r.label, data: serialize(), af: r.af });
-  { const cur = serialize(), lv = state.live, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(r.data)); if (lv) state.live = lv; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('やり直し: ' + r.label, cur, true); } state.rev++;
+  undoStack.push({ label: r.label, data: serialize(), af: r.af, pr: r.pr });
+  { const cur = serialize(), lv = state.live, pr = state.printed, r0 = JSON.stringify(state.roster); state = migrate(JSON.parse(r.data)); if (lv) state.live = lv; if (!r.pr && pr) state.printed = pr; if (JSON.stringify(state.roster) !== r0) state.roster.t = Date.now(); logHistory('やり直し: ' + r.label, cur, true); } state.rev++;
   save(); recompute(); render();
   toast('やり直しました: ' + r.label);
 }
@@ -6087,12 +6210,13 @@ const RB_ACT = {
   openprog: b => { const m = b.textContent.match(/No\.\s*(\d+)/); return ['program', m ? 'No.' + m[1] + ' を入力' : '記録を入力']; },
   tabletSet: ['tmSend', '計時の準備'],
   tabletRead: ['tmRead', 'タイム読込'],
+  popPrint: ['print', '印刷'], popSet: b => b.dataset.v === 'todo' ? ['sheetEye', '未印刷'] : b.dataset.v === 'all' ? ['printAll', '全部'] : ['erase', '解除'],
   printClubSum: ['print', '印刷'], printSched: ['print', '印刷'], printFlash: ['print', '印刷'], printRank: ['print', '印刷'], printAwards: ['print', '印刷'], printProg: ['print', '印刷'],
   printCert: b => /テスト|1枚/.test(b.textContent) ? ['sheetEye', '試し印刷'] : ['printAll', '全部印刷'],
   addlane: ['plus', 'レーン追加'], dellane: ['minus', 'レーン減らす'], addEntry: ['plus', '追加'], addRelay: ['plus', '追加'],
   addSched: b => b.dataset.n ? ['plus', '休憩追加'] : ['plus', '行追加'],
   entryForm: ['table', '記入用作成'], scanForms: ['camera', '申込書'], pasteEntries: ['paste', '貼り付け'],
-  pvToggle: ['eye', 'プレビュー'],
+  pvToggle: ['eye', 'プレビュー'], pvPrint: ['print', '印刷'], printEnt: ['print', '印刷'], printRel: ['print', '印刷'],
   progStep: b => b.dataset.d === '-1' ? ['prev', '前へ'] : ['next', '次へ'],
   clearOut: ['userOk', '対象外解除'],
   progArrange: b => /終/.test(b.textContent) ? ['done', '入替終了'] : ['swap', '入れ替え'],
@@ -6106,7 +6230,7 @@ const RB_ACT = {
   hubPrint: ['printAll', 'まとめて印刷'], delayShift: ['schedule', '遅れを反映'], recOpen: ['awards', '大会記録'], printUnmark: ['erase', '印刷済みを全部外す'], hubFocus: b => b.dataset.v ? ['eye', '見る'] : ['prev', '戻る'],
   rename: ['edit', '名前変更'], certOne: ['printOne', '1人印刷'], combineOther: ['merge', '合同にする'], heatLock: b => /ロック中/.test(b.textContent) ? ['lock', 'ロック中'] : ['unlock', '組ロック'],
   hubPick: b => b.dataset.v === 'none' ? ['close', '選択を全部外す'] : ['program', '未印刷だけ選ぶ'],
-  rosterRead: ['camera', 'リストを読み取る'], rosterSee: ['eye', '見る'], rosterPrint: ['print', '印刷']
+  rosterRead: ['camera', 'リストを読み取る'], rosterPrint: ['print', '印刷']
 };
 const RB_TEXT = [[/記入済み.*読み込む/, ['tableIn', '記入済読込']], [/バックアップから復元/, ['restore', '復元']], [/Excelファイルを読み込む/, ['tableIn', 'Excel読込']]];
 const RB_SMALL = new Set(['heatLock', 'hubFocus', 'addlane', 'dellane', 'restoreSnap', 'fix']);   // 表やパネルの中の丸は少し小さく
@@ -6154,7 +6278,7 @@ function roundify(root) {
     bar.classList.add('frow');
   });
   // 丸ボタンが無い、選択欄・検索欄だけの列も同じ形にそろえる
-  (root || document).querySelectorAll('.bar:not(.progbar):not(.hubbar):not(.rbar):not(.frow):not(.ros-bar)').forEach(bar => { if (bar.querySelector(':scope > select, :scope > input, :scope > label > select, :scope > label > input')) bar.classList.add('frow'); });
+  (root || document).querySelectorAll('.bar:not(.progbar):not(.hubbar):not(.rbar):not(.frow):not(.ros-bar):not(.chkbar)').forEach(bar => { if (bar.querySelector(':scope > select, :scope > input, :scope > label > select, :scope > label > input')) bar.classList.add('frow'); });
 }
 // 丸ボタンのある列: 選択欄・検索欄・タブ・情報は、丸の中心の高さにそろえる（ラベルの分だけ下がらない。どの画面も同じ）
 // 各画面の「印刷」ボタン: その印刷物が印刷済みなら ✓ を付ける（いつ印刷したかはボタンの説明に）
@@ -6232,20 +6356,22 @@ function applyNavLayout() {
   app.classList.toggle('pinned', pinned);
   app.classList.toggle('nav-open', !pinned && navOpen);
   app.classList.toggle('navrail', pinned); app.classList.toggle('navround', pinned && navRound()); if (!pinned) navWide = false; app.classList.toggle('navwide', pinned && navWide && !$('#nav').classList.contains('swap') || pinned && navWide && app.classList.contains('navwide'));
-  let pvOn = false; try { pvOn = PV_VIEWS.includes(view) && previewOn() && viewW() >= 1100; } catch (e) { /* 読み込み途中 */ }
+  let pvOn = false; try { pvOn = PV_VIEWS.includes(view) && previewOn() && !pvFloat() && viewW() >= 1100; } catch (e) { /* 読み込み途中 */ }
   const left = viewW() - (pinned ? (navRound() ? 52 : 76) + 8 : 0) - (pvOn ? Math.min(330, Math.max(230, viewW() * 0.22)) : 0);
   app.classList.toggle('pvslim', pvOn && left < 640);
 }
 window.addEventListener('resize', () => { if (TIMER_MODE || MONITOR_MODE) return; applyFit(); fitCertPrev(); if ($('#toptitle')) fitTitle($('#toptitle')); if (isPhone() !== document.documentElement.classList.contains('phone') || navPinnedNow() !== $('#app').classList.contains('pinned')) { render(); return; } applyNavLayout(); if (navPinnedNow()) paintNav(true); resetProgFit(); sizeFills(); fitProgram(); bindLenses(); schedulePreview(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && navOpen) { navOpen = false; applyNavLayout(); } });
 
-let renderQueued = false;
+let renderQueued = false, pvView = '';
 function scheduleRender() { if (renderQueued) return; renderQueued = true; setTimeout(() => { if (!renderQueued) return; renderQueued = false; if (relWait || (selOpen && selEl && selEl.isConnected)) { renderHeld = true; return; } render(); }, 0); }
 function flushRender() { if (!renderQueued) return; renderQueued = false; render(); }
 function render() {
   if (MONITOR_MODE) { monDraw(); return; }
   if (ptrDown && performance.now() - ptrDown < 4000) { renderHeld = true; return; }
   renderHeld = false;
+  if (pvView && pvView !== view) ui.pvOver = undefined;   // 別画面へ移ったら重ねるプレビューを戻す
+  pvView = view;
   if (!(LENS.quick && LENS.quick.drag) && !(LENS.nav && LENS.nav.drag)) hideTip();   // 画面が変わったら簡易説明は消す
   const act = document.activeElement;
   const fk = act && act.dataset ? act.dataset.k : null;
@@ -6266,7 +6392,7 @@ function render() {
   catch (e) { console.error(e); html = '<div class="notice err">この画面の表示中にエラーが起きました: ' + esc(e.message) + '。<button class="btn sm" data-act="go" data-v="data">データ管理へ</button> でバックアップを書き出してから、ページを再読み込みしてください。</div>'; }
   $('#main').innerHTML =
     pvShell(html);
-  if (PV_VIEWS.includes(view) && !previewOn() && !isPhone() && !(view === 'program' && ui.progArrange)) {     // プレビューを出すボタンは、その画面のボタンの列の最後に（1行を使わない）
+  if (PV_VIEWS.includes(view) && !pvOver() && !previewOn() && !(view === 'program' && ui.progArrange)) {     // プレビューを出すボタンは、その画面のボタンの列の最後に（1行を使わない）
     const pb = document.createElement('button'); pb.className = 'btn'; pb.dataset.act = 'pvToggle'; pb.textContent = '印刷プレビューを表示';
     roundify($('#main'));
     const bar = $('#main .bar.progbar') || $('#main .bar.rbar') || $('#main .bar'); const pm = bar && bar.querySelector(':scope > .pmodes'); if (bar) { if (pm) bar.insertBefore(pb, pm); else bar.appendChild(pb); } else { const d = document.createElement('div'); d.className = 'bar'; d.appendChild(pb); $('#main').prepend(d); }
@@ -6282,11 +6408,12 @@ function render() {
   markPrintButtons();
   document.documentElement.classList.toggle('final', isFinal());
   if (isFinal()) {      // 確定中: 書き換える欄は押せないように（絞り込み・検索・表示の切り替え・参加者リストは使える）
-    if (view !== 'roster') $('#main').querySelectorAll('input, select, textarea').forEach(el => { const k = el.dataset.k || ''; if (!/^(ui:|cf:|mon:|set:print\.|set:(cert|award)\.(hand|noRank)$)/.test(k) && !el.closest('.cfil, .pv-side, .pvbar, .modal, .ros')) { el.disabled = true; } });
+    if (view !== 'roster') $('#main').querySelectorAll('input, select, textarea').forEach(el => { const k = el.dataset.k || ''; if (!/^(ui:|cf:|mon:|hub:|set:print\.|set:(cert|award)\.(hand|noRank)$)/.test(k) && !el.closest('.cfil, .pv-side, .pvbar, .modal, .ros')) { el.disabled = true; } });
     if (view !== 'roster') $('#main').insertAdjacentHTML('afterbegin', '<div class="notice final-note"><span class="grow"><b>大会確定（ロック）中</b>　見る・印刷・書き出しはできます。データは書き換えられません。</span></div>');
   }
   paintNote();
   updateFrameStyle();
+  { const ov = $('#main .withpv.over'), bar = ov && ov.querySelector('.pv-main .bar'); if (bar) ov.style.setProperty('--pvtop', Math.round(rectL(bar).bottom - rectL(ov).top + 8) + 'px'); }      // 重ねる紙は、ボタンの列の下から（印刷ボタンを隠さない）
   sizeFills(); fitRows();
   fitCertPrev();
   if ($('#toptitle')) fitTitle($('#toptitle'));
@@ -7766,6 +7893,7 @@ VIEWS.flash = () => {
 
 /* ---------------------------------------------------------------- 画面: ランキング */
 VIEWS.ranking = () => {
+  if (ui.rankMode === 'pop') return popView();
   const S = state.settings;
   const evs = S.events.filter(Boolean);
   if (!ui.rankEv || evs.indexOf(ui.rankEv) < 0) ui.rankEv = evs[0] || '';
@@ -7781,8 +7909,8 @@ VIEWS.ranking = () => {
       '</tbody></table></div>';
   }).join('');
   return '<h1 class="view">公式ランキング</h1><p class="lead">種目・区分ごとの公式順位です。同タイムは同順位になります。</p>' +
-    '<div class="bar">' + sel('ui:rankEv', ui.rankEv, evs) + sel('ui:rankCat', ui.rankCat || '', blankOpt('全区分').concat(S.categories.filter(Boolean)), 'aria-label="区分で絞り込む"') + sel('ui:rankClub', ui.rankClub || '', blankOpt('全チーム').concat(S.clubs.map(c => c.name).filter(Boolean)), 'aria-label="チームで絞り込む"') +
-      '<label class="rkshow"><span class="small muted">表示</span>' + sel('set:print.rankShow', String(RN), RANK_SHOW_OPTS, 'aria-label="ランキングの表示人数"') + '</label>' + '<span class="grow"></span><button class="btn" data-act="recOpen">大会記録</button><button class="btn" data-act="printRank">ランキングを印刷</button></div>' +
+    '<div class="bar rkbar">' + rankTabs() + sel('ui:rankEv', ui.rankEv, evs) + sel('ui:rankCat', ui.rankCat || '', blankOpt('全区分').concat(S.categories.filter(Boolean)), 'aria-label="区分で絞り込む"') + sel('ui:rankClub', ui.rankClub || '', blankOpt('全チーム').concat(S.clubs.map(c => c.name).filter(Boolean)), 'aria-label="チームで絞り込む"') +
+      sel('set:print.rankShow', String(RN), RANK_SHOW_OPTS, 'aria-label="ランキングの表示人数"') + '<span class="grow"></span><button class="btn" data-act="recOpen">大会記録</button><button class="btn" data-act="printRank">ランキングを印刷</button></div>' +
     (body ? (two ? '<div class="catcols fill" data-fill-id="rank"><div class="cc">' + body + '</div></div>' : '<div class="heats fill" data-fill-id="rank">' + body + '</div>') : '<div class="card empty">この種目のエントリーはありません。</div>');
 };
 
@@ -8028,7 +8156,7 @@ VIEWS.check = () => {
   if (missingSched.length) fixes.push(['sched', 'スケジュールにない種目を末尾に追加（' + missingSched.join('、') + '）']);
   const ne = cnt('error'), nw = cnt('warn'), ni = cnt('info');
   return '<h1 class="view">入力チェック</h1><p class="lead">打ち間違い・二重登録・リストにない名前・極端なタイムなどを、入力のたびに自動で点検しています。項目を押すと該当の行へ移動します。</p>' +
-    '<div class="bar">' + seg('chkLevel', [['', 'すべて（' + ch.length + '）'], ['error', ne ? '<span class="chk-err">エラー（' + ne + '）</span>' : 'エラー（0）'], ['warn', nw ? '<span class="chk-warn">注意（' + nw + '）</span>' : '注意（0）'], ['info', '参考（' + ni + '）']], lv) + (areas.length > 1 ? sel('ui:chkArea', ar, blankOpt('全部の場所').concat(areas), 'aria-label="場所で絞り込む"') : '') + '</div>' +
+    '<div class="bar chkbar">' + seg('chkLevel', [['', 'すべて（' + ch.length + '）'], ['error', ne ? '<span class="chk-err">エラー（' + ne + '）</span>' : 'エラー（0）'], ['warn', nw ? '<span class="chk-warn">注意（' + nw + '）</span>' : '注意（0）'], ['info', '参考（' + ni + '）']], lv) + (areas.length > 1 ? sel('ui:chkArea', ar, blankOpt('全部の場所').concat(areas), 'aria-label="場所で絞り込む"') : '') + '</div>' +
     (fixes.length ? '<div class="card chkfix"><span class="chkfix-l">まとめて直す</span>' + fixes.map(([f, l]) => '<button class="btn sm keep" data-act="fix" data-f="' + f + '" ' + (isLocked() && f !== 'time' ? 'disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div>' : '') +
     (shown.length ? '<div class="card fill" data-fill-id="chk" style="padding:4px 10px">' + shown.slice(0, 500).map((c, i) => '<div class="issue"><span class="pill ' + (c.level === 'error' ? 'err' : c.level === 'warn' ? 'warn' : 'info') + '">' + (c.level === 'error' ? 'エラー' : c.level === 'warn' ? '注意' : '参考') + '</span><span class="pill mute">' + esc(c.area) + '</span>' +
       (c.ref ? '<button class="link" data-act="jump" data-i="' + ch.indexOf(c) + '">' + esc(c.msg) + '</button>' : '<span>' + esc(c.msg) + '</span>') + '</div>').join('') +
@@ -8093,6 +8221,7 @@ function hubAll() {
   if (progFill() === 'pack') { const ns = opts.filter(n => programData(n).items.length); if (ns.length) docs.push(docProgramSet(ns, 'blank', 'pack', { key: 'progpack', listTitle: '全種目（4組ずつ・次の種目を詰める）' })); }   // 記録が入った種目だけ
   opts.forEach(n => { const d = docFlash(n); if (d.pages && d.done) docs.push(d); });
   S.events.filter(Boolean).forEach(ev => { const d = docRanking(ev, ''); if (d.n) docs.push(d); });
+  popGroups().filter(popReady).forEach(g => docs.push(g.doc));      // 入賞POP: 記録がそろった種目×区分だけ
   if (D.aw.sum.entered) docs.push(docAwards());
   docs.push(docClubSum());
   [['record', 'ind'], ['record', 'rel'], ['prize', 'ind'], ['prize', 'rel']].forEach(([k, t]) => { const d = docCerts(k, t, {}); if (d.pages) docs.push(d); });
@@ -8104,12 +8233,12 @@ function hubDocsForPreview() {
   return all.filter(d => sel.has(d.key));
 }
 // 種類のボタン: [記号, 名前, どの印刷物か]
-const HUB_KINDS = [['sched', '進行・案内', /^(sched|notice)/], ['prog', 'プログラム', /^prog:/], ['progr', '記録入り', /^progr:/], ['flash', '速報', /^flash:/], ['rank', '順位', /^rank:/], ['award', '表彰・得点', /^(awards|clubsum)/], ['certr', '記録証', /^cert:record:/], ['certp', '賞状', /^cert:prize:/], ['cards', '選手札', /^cards/], ['clublist', 'クラブ別', /^clublist:/], ['lane', '計時用紙', /^lanesheet:/], ['report', 'まとめ', /^report/]];
+const HUB_KINDS = [['sched', '進行・案内', /^(sched|notice)/], ['prog', 'プログラム', /^prog:/], ['progr', '記録入り', /^progr:/], ['flash', '速報', /^flash:/], ['rank', '順位', /^rank:/], ['pop', '入賞POP', /^popc?:/], ['award', '表彰・集計', /^(awards|clubsum|report)/], ['certr', '記録証', /^cert:record:/], ['certp', '賞状', /^cert:prize:/], ['cards', '選手札', /^cards/], ['clublist', 'クラブ別', /^clublist:/], ['lane', '計時用紙', /^lanesheet:/]];
 const hubKindDocs = (all, k) => { const h = HUB_KINDS.find(x => x[0] === k); return h ? all.filter(d => h[2].test(d.key)) : []; };
 // 選び具合: on＝全部 / part＝一部 / ''＝なし
 function hubPickState(docs, sel) { const n = docs.filter(d => sel.has(d.key)).length; return !n ? '' : n === docs.length ? 'on' : 'part'; }
 const hubPressed = st => ' aria-pressed="' + (st === 'on' ? 'true' : st === 'part' ? 'mixed' : 'false') + '"';
-const hubTodo = all => all.filter(d => d.key !== 'progpack' && !printedMap()[d.key]);
+const hubTodo = all => all.filter(d => d.key !== 'progpack' && !isPrinted(d));
 VIEWS.prints = () => {
   const all = hubAll(), sel = new Set(ui.hubSel || []), pm = printedMap();
   const chosen = all.filter(d => sel.has(d.key)), pages = chosen.reduce((a, d) => a + d.pages, 0);
@@ -8124,9 +8253,9 @@ VIEWS.prints = () => {
     '<div class="hubkinds" role="group" aria-label="種類ごとに選ぶ">' + HUB_KINDS.map(([k, n]) => { const ds = hubKindDocs(all, k), st = hubPickState(ds, sel), c = ds.filter(d => sel.has(d.key)).length;
       return '<div class="hkw' + (k === open ? ' open' : '') + '"><button type="button" class="hkt ' + st + '" data-act="hubKind" data-v="' + k + '"' + hubPressed(st) + (ds.length ? '' : ' disabled') + '><i class="hck" aria-hidden="true"></i><b>' + n + '</b></button><button type="button" class="hko" data-act="hubOpen" data-v="' + k + '" aria-expanded="' + (k === open) + '" aria-label="' + n + 'の一覧を開く" title="一覧を開く"' + (ds.length ? '' : ' disabled') + '><small>' + (st === 'part' ? c + '<br>/' + ds.length : ds.length) + '</small></button></div>'; }).join('') + '</div>' +
     (focusName ? '<div class="notice info"><span class="grow">プレビュー: <b>' + esc(focusName.group + '　' + focusName.title) + '</b> を表示中</span><button class="btn sm" data-act="hubFocus" data-v="">選んだもののプレビューに戻す</button></div>' : '') +
-    (() => { const docs = hubKindDocs(all, open), n = docs.filter(d => pm[d.key]).length, name = (HUB_KINDS.find(x => x[0] === open) || [])[1];
+    (() => { const docs = hubKindDocs(all, open), n = docs.filter(isPrinted).length, has = docs.some(d => pm[d.key]), name = (HUB_KINDS.find(x => x[0] === open) || [])[1];
       return '<div class="card hubone"><div class="hubgh"><b>' + esc(name) + '</b><small>' + docs.length + '件</small>' + (open === 'clublist' ? '<select data-k="ui:clubSort" aria-label="並び順">' + CLUB_SORT.map(([v, l]) => '<option value="' + v + '"' + (v === (ui.clubSort || '') ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>' : '') +
-        '<button type="button" class="hubdone" data-act="printUnmark" data-v="' + open + '" title="この種類の「印刷済み」を全部外します"' + (n ? '' : ' disabled') + '>印刷済み ' + n + ' / ' + docs.length + '<i aria-hidden="true">×</i></button></div>' +
+        '<button type="button" class="hubdone" data-act="printUnmark" data-v="' + open + '" title="この種類の「印刷済み」を全部外します"' + (has ? '' : ' disabled') + '>印刷済み ' + n + ' / ' + docs.length + '<i aria-hidden="true">×</i></button></div>' +
         '<div class="hubwrap fill" data-fill-id="hub"><div class="hublist" style="--hr:' + Math.ceil(docs.length / 2) + '">' + docs.map(d => '<div class="hubrow' + (sel.has(d.key) ? ' on' : '') + (ui.hubFocus === d.key ? ' focus' : '') + '"><label><input type="checkbox" data-k="hub:' + esc(d.key) + '" ' + (sel.has(d.key) ? 'checked' : '') + '><span class="hubtx"><span class="hubt">' + esc(d.title) + '</span><span class="hubm">' + (d.sub && !/^\d+枚$/.test(d.sub) ? esc(d.sub) + '・' : '') + 'A4 ' + d.pages + '枚</span></span></label>' + printedChip(d) + '<button class="btn sm" data-act="hubFocus" data-v="' + esc(d.key) + '">見る</button></div>').join('') + '</div></div></div>'; })();
 };
 
@@ -8513,12 +8642,12 @@ const ACTIONS = {
   },
   sample: () => {
     if (lockedBlocked()) return;
-    const go = () => { if (lockedBlocked()) return; snapshot('サンプル読み込み前', true); undoStack.push({ label: 'サンプル読み込み', data: serialize() }); state = migrate(makeSample()); meta.sample = true; state.rev++; logEvent('サンプルデータを読み込み'); save(); recompute(); location.hash = 'home'; render(); toast('サンプルデータを読み込みました（架空の選手です）'); };
+    const go = () => { if (lockedBlocked()) return; snapshot('サンプル読み込み前', true); undoStack.push({ label: 'サンプル読み込み', data: serialize(), pr: true }); state = migrate(makeSample()); meta.sample = true; state.rev++; logEvent('サンプルデータを読み込み'); save(); recompute(); location.hash = 'home'; render(); toast('サンプルデータを読み込みました（架空の選手です）'); };
     if (state.entries.length || state.relays.length) confirmBox('サンプルデータを読み込みますか？', '<p>今のデータはサンプルに置き換わります。今のデータは自動バックアップに控えるので、「データ管理」からいつでも戻せます。</p>', '読み込む', go);
     else go();
   },
-  printEnt: () => printDocs([docEntList()]),
-  printRel: () => printDocs([docRelList()]),
+  printEnt: () => printAsk('個人エントリーの一覧を印刷します'),
+  printRel: () => printAsk('リレーエントリーの一覧を印刷します'),
   addEntry: () => {
     const last = state.entries[state.entries.length - 1] || {};
     const id = uid();
@@ -8612,7 +8741,7 @@ const ACTIONS = {
     if (commit((lock ? 'レーンをロック' : 'ロックを解除') + '（' + name + '）', s => { const o = (relay ? s.relays : s.entries).find(x => x.id === it.id); if (!o) return; if (lock) o.seat = { p: name, h: it.heat, l: it.lane }; else delete o.seat; }))
       toast((relay ? it.teamDisp : it.np.kanji) + (lock ? ' を第' + it.heat + '組 ' + it.lane + 'レーンにロックしました（自動の組分けで動きません）' : ' のロックを解除しました（自動の組分けに戻ります）'), null, 6000, { label: '元に戻す', fn: undo });
   },
-  printClubSum: () => printDocs([docClubSum()], 'クラブ総合得点を印刷します'),
+  printClubSum: () => seeDocs([docClubSum()], 'クラブ総合得点を印刷します'),
   relMem: t => relMemDialog(t.dataset.id),
   combineOther: () => combineDialog(ui.prog, ui.arrOther),
   arrTargetOff: () => { ui.arrTarget = null; render(); },
@@ -8782,7 +8911,7 @@ const ACTIONS = {
   },
   printMark: t => {
     const k = t.dataset.key, m = printedMap();
-    if (m[k]) delete m[k]; else { const d = hubAll().find(x => x.key === k); m[k] = { at: Date.now(), by: 'manual', n: d ? d.pages : 0, total: d && d.total, full: true }; }
+    if (m[k]) delete m[k]; else { const d = hubAll().find(x => x.key === k); m[k] = { at: Date.now(), by: 'manual', n: d ? d.pages : 0, total: d && d.total, full: true }; if (d && d.sig) m[k].s = d.sig; }
     state.rev++; save(); render();
   },
   hubPrint: () => { const sel = new Set(ui.hubSel || []); printDocs(hubAll().filter(d => sel.has(d.key)), '選んだ印刷物をまとめて印刷します'); },
@@ -8797,8 +8926,8 @@ const ACTIONS = {
     commit('フレーム画像を消す', st => { const f = st.settings.certFrame = frameCfg(); if (f[slot] === 'custom') f[slot] = 'kin'; }, { allowLocked: true });
     toast('自分の画像を消しました');
   },
-  pvToggle: () => { navPref.pv = !previewOn(); saveNavPref(); render(); },
-  pvPrint: () => { const d = viewDocs(); printDocs(d, view === 'prints' ? '選んだ印刷物をまとめて印刷します' : '印刷します'); },
+  pvToggle: () => { if (pvOver()) ui.pvOver = !previewOn(); else { navPref.pv = !previewOn(); saveNavPref(); } render(); },
+  pvPrint: () => { if (view === 'roster') rosFlushActive(); const d = viewDocs(); printDocs(d, view === 'prints' ? '選んだ印刷物をまとめて印刷します' : '印刷します'); },
   entryForm: () => openEntryFormMaker(),
   printSched: () => printSchedule(),
   tabletRead: () => openTabletReader('read'),
@@ -8842,7 +8971,7 @@ const ACTIONS = {
     if (finalBlocked()) return;
     const s = getSnaps()[+t.dataset.i];
     confirmBox('この時点に戻しますか？', '<p>' + fmtDT(s.t) + '（' + esc(s.label) + '）の状態に戻します。今の状態も自動で控えます。</p>', '戻す', () => {
-      snapshot('復元前の状態', true); undoStack.push({ label: '自動バックアップから復元', data: serialize() });
+      snapshot('復元前の状態', true); undoStack.push({ label: '自動バックアップから復元', data: serialize(), pr: true });
       state = migrate(JSON.parse(s.data)); state.roster.t = Date.now(); state.rev++; save(); recompute(); logEvent('控えから復元（' + fmtDT(s.t) + ' ' + (s.title || s.label) + '）'); render(); toast('復元しました', null, 7000, { label: '元に戻す', fn: undo });
     });
   },
@@ -8852,7 +8981,7 @@ const ACTIONS = {
   }, { danger: true }),
   resetAll: () => lockedBlocked() || confirmBox('すべてのデータを消しますか？', '<p>エントリー・記録・設定・表彰データをすべて消して、最初の状態に戻します。直前の状態は自動バックアップに残ります。</p>', 'すべて消す', () => {
     if (lockedBlocked()) return;
-    snapshot('全消去前', true); undoStack.push({ label: '全消去', data: serialize() });
+    snapshot('全消去前', true); undoStack.push({ label: '全消去', data: serialize(), pr: true });
     const prevRoster = state.roster;
     state = C.emptyState();
     if (typeof rosterPruneForOther === 'function') { state.roster = rosterPruneForOther(prevRoster); rosterPushOther(state.roster); }
@@ -9057,7 +9186,7 @@ function fitCells(root) {
   tds.filter(td => td.clientWidth && td.scrollWidth > td.clientWidth + 1).forEach(td => {
     const tr = td.parentNode, h0 = rectL(tr).height, bad = () => td.scrollWidth > td.clientWidth + 1 || rectL(tr).height > h0 + 0.6;
     td.dataset.fs0 = td.style.fontSize || '';
-    if (td.classList.contains('wr')) td.classList.add('l2');
+    if (td.classList.contains('wr') || td.classList.contains('nm') && !td.querySelector('ruby')) td.classList.add('l2');      // かなだけの長い氏名も、小さくせず2行に
     let fs = parseFloat(getComputedStyle(td).fontSize);
     for (let i = 0; i < 30 && bad() && fs > 6; i++) { fs *= 0.95; td.style.fontSize = fs.toFixed(2) + 'px'; }
   });
@@ -9306,11 +9435,14 @@ function viewDocs() {
   if (view === 'schedule') return [docSchedule()];
   if (view === 'program') return ui.prog ? [docProgram(ui.prog)] : [];
   if (view === 'flash') return ui.flash ? [docFlash(ui.flash)] : [];
+  if (rankPop()) return popDocs();
   if (view === 'ranking') return ui.rankEv ? [docRanking(ui.rankEv, ui.rankCat || '', ui.rankClub || '')] : [];
   if (view === 'awards') return [docAwards()];
   if (view === 'certs') return [docCerts(ui.certKind, ui.certTarget, certF(), parseInt(ui.certFrom, 10) || 1, parseInt(ui.certTo, 10) || 0)];
   if (view === 'prints') return hubDocsForPreview();
   if (view === 'roster') return rosterDocs();
+  if (view === 'entries') return [docEntList()];
+  if (view === 'relays') return [docRelList()];
   return [];
 }
 function printDocs(docs, msg) {
@@ -9348,14 +9480,15 @@ function hubToggle(docs) {
 function printedMap() { return state.printed || (state.printed = {}); }
 function markPrinted(docs, by) {
   const m = printedMap(), at = Date.now();
-  docs.forEach(d => { if (!d || !d.key) return; const full = d.total === undefined || d.pages >= d.total; m[d.key] = { at, by, n: d.pages, total: d.total, full }; });
+  docs.forEach(d => { if (!d || !d.key || d.noMark) return; const full = d.total === undefined || d.pages >= d.total; m[d.key] = { at, by, n: d.pages, total: d.total, full }; if (d.sig) m[d.key].s = d.sig; });
   state.rev++; save();
-  if (by === 'auto') { const ts = docs.filter(d => d && d.key).map(d => (d.group ? d.group + '・' : '') + d.title + (d.total !== undefined && d.pages < d.total ? '（' + d.pages + '/' + d.total + '枚）' : '')); if (ts.length) logEvent('印刷: ' + ts.slice(0, 3).join('、') + (ts.length > 3 ? ' ほか' + (ts.length - 3) + '件' : '')); }
-  if (view === 'prints') render();
+  if (by === 'auto') { const ts = docs.filter(d => d && d.key && !d.noMark).map(d => (d.group ? d.group + '・' : '') + d.title + (d.total !== undefined && d.pages < d.total ? '（' + d.pages + '/' + d.total + '枚）' : '')); if (ts.length) logEvent('印刷: ' + ts.slice(0, 3).join('、') + (ts.length > 3 ? ' ほか' + (ts.length - 3) + '件' : '')); }
+  if (view === 'prints' || rankPop()) render();
 }
 function printedChip(d) {
   const p = printedMap()[d.key];
   if (!p) return '<button type="button" class="pmark" data-act="printMark" data-key="' + esc(d.key) + '" title="押すと「印刷済み」にします">未印刷</button>';
+  if (printedOld(d)) return '<button type="button" class="pmark old" data-act="printMark" data-key="' + esc(d.key) + '" title="印刷したあとに順位か名前が変わりました">変更あり</button>';
   const t = fmtDT(p.at), part = p.full === false ? '一部 ' + p.n + '/' + p.total : '印刷済み';
   return '<button type="button" class="pmark on' + (p.full === false ? ' part' : '') + (p.by === 'manual' ? ' man' : '') + '" data-act="printMark" data-key="' + esc(d.key) + '" title="' + (p.by === 'manual' ? '手で印を付けました' : '印刷画面を閉じた時刻') + '（押すと外します）">✓ ' + part + '<small>' + t + '</small></button>';
 }
@@ -9364,7 +9497,7 @@ function printProgram(all) {
   const names = all ? programOptions().filter(n => programData(n).items.length) : [ui.prog];
   const m = progPrintMode() === 'result' ? '記録入りの' : '手書き用の';
   const d = all ? docProgramSet(names) : docProgram(ui.prog);
-  printDocs([d], (all ? names.length + '種目の' : 'この種目の') + m + 'プログラムを印刷します（1枚に' + progPerPage() + '組' + (all && progFill() === 'pack' ? '・次の種目を詰める' : '') + '）');
+  (all ? seeDocs : printDocs)([d], (all ? names.length + '種目の' : 'この種目の') + m + 'プログラムを印刷します（1枚に' + progPerPage() + '組' + (all && progFill() === 'pack' ? '・次の種目を詰める' : '') + '）');
 }
 function printFlash() { printDocs([docFlash(ui.flash)], '速報を印刷します'); }
 function printRanking() { printDocs([docRanking(ui.rankEv, ui.rankCat || '', ui.rankClub || '')], 'ランキングを印刷します'); }
@@ -9376,13 +9509,30 @@ function printCerts(test) {
 }
 
 // ---------------------------------------------------------------- 印刷プレビュー（各印刷画面の右側。表示・非表示を切り替えられる）
-const PV_VIEWS = ['schedule', 'program', 'flash', 'ranking', 'awards', 'prints'];   // 記録証は画面の中央に大きなプレビューがある
+const PV_VIEWS = ['entries', 'relays', 'roster', 'schedule', 'program', 'flash', 'ranking', 'awards', 'prints'];   // 記録証は画面の中央に大きなプレビューがある
 let pvTimer = 0;
-function previewOn() { return navPref.pv !== false && !isPhone() && !(view === 'program' && ui.progArrange); }   // 組・レーンの入れ替え中は、組を多く並べるためにプレビューを出さない
+// 横に長い表の画面（個人・リレー・名簿）: 12型では並べると表が切れるので、紙は表の上に重ねて出す。広い画面では横に並べる
+const PV_OVER = ['entries', 'relays', 'roster'];
+function pvOver() { return PV_OVER.includes(view); }
+function pvFloat() { return pvOver() && viewW() < 1600; }
+function previewOn() { if (pvOver()) return ui.pvOver === undefined ? !pvFloat() : !!ui.pvOver; return navPref.pv !== false && !(view === 'program' && ui.progArrange); }   // 組・レーンの入れ替え中は、組を多く並べるためにプレビューを出さない
+// 画面に紙が出ていない印刷（クラブ得点・選手札・プログラムの全種目など）: 先に紙を見せて、その中の「印刷」で印刷する
+function seeDocs(docs, msg) {
+  const s = sheetSource(docs.filter(d => d && d.pages));
+  if (!s.n) { toast('印刷するものがありません', 'err'); return; }
+  updateFrameStyle(); openPvFull(0, Object.assign({}, s, { label: '紙の確認', print: () => printDocs(s.docs, msg) }));
+}
+// 個人・リレー・名簿の「印刷」: 1回目で画面の中に紙が出て、紙が見えているときに押すと印刷する
+function printAsk(msg) {
+  const docs = viewDocs();
+  if (previewOn() || !docs.some(d => d && d.pages)) { printDocs(docs, msg); return; }
+  ui.pvOver = true; render();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pvFloat() && previewOn() && !document.querySelector('.modal, .pvfull')) { ui.pvOver = false; render(); } });
 function pvShell(inner) {
   if (!PV_VIEWS.includes(view)) return inner;
   if (!previewOn()) return inner;
-  return '<div class="withpv pv-' + view + (navPref.pvSide === 'left' ? ' pvl' : '') + '"><div class="pv-main">' + inner + '</div><aside class="pv card" aria-label="プレビュー"><div class="pv-head"><b>プレビュー</b><span class="muted small" id="pv-count"></span><button type="button" class="pvzoom" id="pv-zoom" data-act="pvZoomReset" hidden>100%</button><span class="grow"></span>' +
+  return '<div class="withpv pv-' + view + (navPref.pvSide === 'left' ? ' pvl' : '') + (rankPop() ? ' pop-on' : '') + (pvFloat() ? ' over' : '') + '"><div class="pv-main">' + inner + '</div><aside class="pv card" aria-label="プレビュー"><div class="pv-head"><b>プレビュー</b><span class="muted small" id="pv-count"></span><button type="button" class="pvzoom" id="pv-zoom" data-act="pvZoomReset" hidden>100%</button><span class="grow"></span>' + (pvFloat() ? '<button type="button" class="btn primary" data-act="pvPrint">印刷</button>' : '') +
     '<button class="iconbtn sm" id="pv-big" data-act="pvBig" title="大きく見る" aria-label="大きく見る">' + icon('expand') + '</button>' +
     '<button class="iconbtn sm" data-act="pvSide" title="プレビューを' + (navPref.pvSide === 'left' ? '右' : '左') + 'に固定" aria-label="プレビューの位置を左右に切り替え">' + (navPref.pvSide === 'left' ? '→' : '←') + '</button>' +
     '<button class="iconbtn sm" data-act="pvToggle" title="プレビューを隠す" aria-label="プレビューを隠す">' + icon('close') + '</button></div><div class="pv-body fill" data-fill-id="pv" id="pv-body"><div class="empty small">作成中…</div></div></aside></div>';
@@ -9703,7 +9853,7 @@ function takeState(snapLabel, undoLabel, make) {
   try { next = state = make(); recompute(); }
   catch (e) { state = back; recompute(); toast('このファイルは壊れているため、読み込めませんでした。今のデータはそのままです', 'err', 9000); return false; }
   state = back; snapshot(snapLabel, true); state = next;
-  undoStack.push({ label: undoLabel, data: before });
+  undoStack.push({ label: undoLabel, data: before, pr: true });
   state.rev++; meta.sample = false; save(); return true;
 }
 function importJSON(file) {
@@ -10377,7 +10527,7 @@ function openAthlete(k) {
     m.addEventListener('click', e => {
       const g = e.target.closest('[data-g]'), p = e.target.closest('[data-pr]');
       if (g) { const it = a.list[+g.dataset.g]; close(); ACTIONS.openprog({ dataset: { p: it.program } }); ui.progHeat = it.heat; ui.highlight = it.id; render(); }
-      if (p) { close(); if (p.dataset.pr === 'card') printDocs([docCards([a])], '選手札を印刷します'); else { const d = docCerts('record', 'ind', { q: a.np.kanji, club: a.club, status: '完泳' }); d.key = ''; printDocs([d], '記録証を印刷します'); } }
+      if (p) { close(); if (p.dataset.pr === 'card') seeDocs([docCards([a])], '選手札を印刷します'); else { const d = docCerts('record', 'ind', { name: a.np.kanji, club: a.club, status: '完泳' }); d.noMark = true; seeDocs([d], '記録証を印刷します'); } }
     });
   });
 }
@@ -10517,6 +10667,284 @@ function newDocs() {      // 印刷まとめに足す紙
   ndMemo = { D, rev: state.rev, out }; return out.slice();
 }
 
+'use strict';
+/* ---------------------------------------------------------------- 入賞POPの飾り（旗・帯・波・メダル・海・題名の線画） */
+const { popFlags, POP_BAND, popWave, popMedal, POP_SEA, POP_TITLE } = (() => {
+  const C = ['#e5533d', '#f6b93b', '#2a9d8f', '#f08a3c', '#58a55c'];
+  const f1 = n => +n.toFixed(2);
+  // 5m フラッグ（背泳ぎの目印の旗）
+  function flags() {
+    let s = '';
+    const seg = (x0, x1, y0, sag, n, o) => {
+      const y = t => y0 + 4 * sag * t * (1 - t), W = x1 - x0;
+      let r = '', p = `M${x0} ${y0}Q${(x0 + x1) / 2} ${y0 + 2 * sag} ${x1} ${y0}`;
+      for (let i = 0; i < n; i++) {
+        const a = (i + .1) / n, b = (i + .9) / n, xa = x0 + W * a, xb = x0 + W * b, ya = y(a), yb = y(b), an = Math.atan2(yb - ya, xb - xa), h = 10.6, mx = (xa + xb) / 2 - Math.sin(an) * h, my = (ya + yb) / 2 + Math.cos(an) * h, c = C[(i + o) % 5];
+        r += `<path fill="${c}" d="M${f1(xa)} ${f1(ya)}L${f1(xb)} ${f1(yb)}L${f1(mx)} ${f1(my)}Z"/>`;
+        if (i % 2) {
+          const k = .34, q = .56, L = (u, v) => [u[0] + (mx - u[0]) * v, u[1] + (my - u[1]) * v], A = [xa, ya], B = [xb, yb], z = [L(A, k), L(B, k), L(B, q), L(A, q)];
+          r += `<path fill="#fff" opacity=".85" d="M${z.map(v => v.map(f1).join(' ')).join('L')}Z"/>`;
+        }
+      }
+      return r + `<path d="${p}" fill="none" stroke="#2b211a" stroke-width=".7"/>`;
+    };
+    s += seg(-6, 98, .6, 3.4, 10, 0) + seg(98, 202, .6, 3.4, 10, 2);
+    return `<svg class="pop-fl" viewBox="0 0 196 20" aria-hidden="true">${s}</svg>`;
+  }
+  const flagsSvg = flags();
+  const popFlags = () => flagsSvg;
+  // 種目・クラブ名の帯
+  const POP_BAND = '<svg viewBox="0 0 196 27" aria-hidden="true"><path fill="var(--pcd)" d="M0 5H20V27H0L6 16Z M196 5H176V27H196L190 16Z"/><path fill="#2b211a" opacity=".45" d="M10 23H20V27Z M186 23H176V27Z"/><path fill="var(--pc)" d="M10 0H186V23H10Z"/><path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".55" stroke-dasharray="2.6 1.7" d="M11 1.8H185M11 21.2H185"/></svg>';
+  // 区分の両わきの波
+  const wav = f => `<svg viewBox="0 0 22 5" aria-hidden="true"${f ? ' style="transform:scaleX(-1)"' : ''}><path d="M1 3.4q2.5-3.6 5 0t5 0 5 0 5 0" fill="none" stroke="var(--pc)" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+  const wavL = wav(0), wavR = wav(1);
+  const popWave = f => f ? wavR : wavL;
+  // 順位のメダル（1〜3位は金・銀・銅、4位からは帯の色）
+  function medal(r) {
+    const P = { 1: ['#c8930f', '#f8cf45', '#fde58e'], 2: ['#8e8a86', '#dedbd7', '#f3f1ef'], 3: ['#9a5a26', '#e3a273', '#f3c9a8'] }[r] || ['var(--pc)', '#fff', 'var(--pc2)'], N = 20;
+    let d = '';
+    for (let i = 0; i <= N; i++) {
+      const a = i / N * Math.PI * 2 - Math.PI / 2, x = 50 + 45 * Math.cos(a), y = 50 + 45 * Math.sin(a);
+      d += i ? `A7.4 7.4 0 0 1 ${f1(x)} ${f1(y)}` : `M${f1(x)} ${f1(y)}`;
+    }
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}Z" fill="${P[0]}"/><circle cx="50" cy="50" r="41" fill="${P[1]}"/><circle cx="50" cy="50" r="36.5" fill="none" stroke="${P[0]}" stroke-width="1.3" stroke-dasharray="1.2 2.6" stroke-linecap="round"/><path d="M22.5 76q4.6-4.4 9.2 0t9.2 0 9.2 0 9.2 0 9.2 0 9 0A38 38 0 0 1 22.5 76Z" fill="${P[2]}"/><path d="M22.5 76q4.6-4.4 9.2 0t9.2 0 9.2 0 9.2 0 9.2 0 9 0" fill="none" stroke="${P[0]}" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+  }
+  const medals = {};
+  const medalOther = medal(4);
+  for (let r = 1; r <= 10; r++) medals[r] = r <= 3 ? medal(r) : medalOther;
+  const popMedal = r => medals[r] || medalOther;
+  // 水から顔を出す子と下の海
+  const kid = (x, y, s, cap, st, arm, skin = '#f3c9a2') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="${arm}" fill="none" stroke="${skin}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7 16q0-8 7-8t7 8z" fill="${st}"/><circle r="8" fill="${skin}"/><path d="M-8.5-.8C-8.8-6.6-5-9.8 0-9.8S8.8-6.6 8.5-.8C5.5-2.6-5.5-2.6-8.5-.8Z" fill="${cap}"/><path d="M-1.4-9.7h2.8v7.6h-2.8z" fill="${st}"/><path d="M-8.2.9H8.2" stroke="#2b211a" stroke-width="1"/><ellipse cx="-3.3" cy="1" rx="3" ry="2.3" fill="#fff" stroke="#2b211a" stroke-width=".9"/><ellipse cx="3.3" cy="1" rx="3" ry="2.3" fill="#fff" stroke="#2b211a" stroke-width=".9"/><circle cx="-3" cy="1.1" r="1.1" fill="#2b211a"/><circle cx="3" cy="1.1" r="1.1" fill="#2b211a"/><path d="M-2.8 4.4Q0 8 2.8 4.4Z" fill="#a83a2e"/></g>`;
+  const wl = (y, a, l, fill, o = 0) => { let d = `M${-l + o} ${y}`; for (let x = -l + o; x < 200; x += l) d += `q${l / 4} ${-a} ${l / 2} 0t${l / 2} 0`; return `<path d="${d}V28H-30Z" fill="${fill}"/>`; };
+  const A1 = 'M-7 14Q-14 8-15-2M7 14Q14 8 15-2', A2 = 'M-7 14Q-14 11-17 5M7 14Q14 7 13-5', A3 = 'M-7 14Q-14 7-13-5M7 14Q14 11 17 5';
+  const POP_SEA = `<svg viewBox="0 0 196 26" aria-hidden="true">${wl(11, 3, 28, '#bfe4df')}${kid(27, 9.6, .84, '#e5533d', '#fff', A1)}${kid(131, 10.2, .8, '#f6b93b', '#e5533d', A3, '#e2ae82')}${kid(169, 9.6, .84, '#2a9d8f', '#f6b93b', A2)}${wl(17, 2.4, 24, '#86cbc5', 8)}<path d="M46 18.4q2.6-2.2 5.2 0t5.2 0M96 18.6q2.6-2.2 5.2 0t5.2 0M146 18.6q2.6-2.2 5.2 0t5.2 0" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><g fill="#86cbc5"><circle cx="46" cy="7" r="1.2"/><circle cx="50" cy="3.6" r=".8"/><circle cx="7" cy="6" r="1"/><circle cx="188" cy="4" r="1.1"/><circle cx="112" cy="6" r="1.1"/><circle cx="108.5" cy="3" r=".7"/></g></svg>`;
+  // 題名（入賞 おめでとう）
+  const POP_TITLE = '<div class="pop-t">' + [['<ruby>入<rt>にゅう</rt></ruby>', -4, 1], ['<ruby>賞<rt>しょう</rt></ruby>', 3, 0], [' '], ['お', -5, 1.2], ['め', 4, 0], ['で', -3, 1.4], ['と', 5, .2], ['う', -4, 1]].map(([c, r, y]) => c === ' ' ? '<span class="sp"></span>' : `<span style="transform:translateY(${y}mm) rotate(${r}deg)">${c}</span>`).join('') + '</div>';
+  return { popFlags, POP_BAND, popWave, popMedal, POP_SEA, POP_TITLE };
+})();
+
+'use strict';
+/* ---------------------------------------------------------------- 入賞POP（館内に貼る紙）
+   種目（男女）と年齢区分ごとに分けた A4 縦の紙。出すのは順位と、ひらがなの氏名だけ。級・年齢・所属・連絡先・タイムは出さない。
+   字の大きさは人数で変えない。1枚に決まった人数ずつで改ページし、1人だけの紙は作らない。
+   ふりがなの無い人は、漢字を代わりに出さず、名前の所を空ける（画面に知らせて、その場で入れられる） */
+const POP_RANKS = Array.from({ length: 10 }, (_, i) => [String(i + 1), (i + 1) + '位まで']);
+function popMax() { const n = parseInt(state.settings.print && state.settings.print.popRank, 10); return n >= 1 && n <= 10 ? n : 3; }
+function popBy() { return state.settings.print && state.settings.print.popBy === 'club' ? 'club' : 'ev'; }
+// 氏名 → ひらがなの [みょうじ, なまえ]。かな以外が混じるときは null（漢字は紙に出さない）
+function popKana(np) {
+  const src = np && (np.kana ? np.kanaParts : np.kanjiParts) || [], ps = src.map(p => C.kanaConv(p, 'hira')).filter(Boolean);
+  return ps.length && ps.every(p => /^[\u3041-\u3096\u309D\u309E\u30FB\u30FC]+$/.test(p)) ? ps : null;
+}
+// 種目と区分の漢字に、小さいふりがなを付ける（子どもが自分の種目を探せるように）
+const POP_RUBY = [['女子', 'じょし'], ['男子', 'だんし'], ['混合', 'こんごう'], ['自由形', 'じゆうがた'], ['平泳(?=ぎ)', 'ひらおよ'], ['背泳(?=ぎ)', 'せおよ'], ['背泳', 'はいえい'], ['個人', 'こじん'], ['板(?=キック)', 'いた'], ['未就学児', 'みしゅうがくじ'], ['小学生', 'しょうがくせい'], ['中学生', 'ちゅうがくせい'], ['高校生', 'こうこうせい'], ['大学生', 'だいがくせい'], ['低学年', 'ていがくねん'], ['中学年', 'ちゅうがくねん'], ['高学年', 'こうがくねん'], ['年生', 'ねんせい'], ['幼児', 'ようじ'], ['園児', 'えんじ'], ['一般', 'いっぱん'], ['成人', 'せいじん'], ['大人', 'おとな'], ['親子', 'おやこ'], ['以下', 'いか'], ['以上', 'いじょう'], ['未満', 'みまん'], ['歳', 'さい']];
+const POP_RUBY_RE = new RegExp(POP_RUBY.map(r => '(' + r[0] + ')').join('|'), 'g');
+function popRuby(s) { return esc(s).replace(POP_RUBY_RE, (m, ...a) => '<ruby>' + m + '<rt>' + POP_RUBY[a.findIndex((x, i) => i < POP_RUBY.length && x !== undefined)][1] + '</rt></ruby>'); }
+// 紙の分け方: 3人ずつ（リレーは2チームずつ）。最後の紙が1人だけのとき、種目ごとは前に足して4人、クラブごとは前から1人移して2+2
+function popSplit(n, relay, club) {
+  const per = relay ? 2 : 3, out = []; for (let i = 0; i < n; i += per) out.push([i, Math.min(n, i + per)]);
+  if (!relay && out.length > 1 && out[out.length - 1][1] - out[out.length - 1][0] === 1) {
+    if (club) { out[out.length - 2][1]--; out[out.length - 1][0]--; }
+    else { out.pop(); out[out.length - 1][1] = n; }
+  }
+  return out;
+}
+function popHash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+// 紙の共通部品（個人の長い名前は、みょうじとなまえの間で2段に。リレーは1人1段）
+const popPartBadge = () => bothParts() ? '<i>' + (PART ? '2部' : '1部') + '</i>' : '';
+const popHeadHtml = (bandHtml, catHtml) => {
+  const badge = popPartBadge();
+  const sub = catHtml || badge ? popWave() + (catHtml ? '<b class="fitline">' + catHtml + '</b>' : '') + badge + popWave(1) : '';
+  return '<header class="pop-h">' + popFlags() + POP_TITLE +
+    '<div class="pop-e">' + POP_BAND + '<div class="fl"><b class="fitline">' + bandHtml + '</b></div></div>' +
+    '<div class="pop-c">' + sub + '</div></header>';
+};
+const popFoot = (i, total) => '<div class="pop-sea">' + POP_SEA + '<footer class="pop-f"><span class="fitline">' + esc(state.settings.meetName) + '</span>' + (total > 1 ? '<b>' + (i + 1) + ' / ' + total + '</b>' : '') + '</footer></div>';
+const popNameHtml = (ps, relay) => ps[0] ? '<div class="pop-n">' + (relay ? '<span class="fitline">' + esc(ps.join(' ')) + '</span>' : ps.map(s => '<span class="fitline">' + esc(s) + '</span>').join('')) + '</div>' : '<div class="pop-n none"></div>';
+const popRowName = (it, relay) => relay ? [it.teamDisp].concat(it.memberNames.filter(m => m.kanji).map(m => (popKana(m) || ['']).join(' '))) : popKana(it.np) || [''];
+const popWhoHtml = (it, relay) => relay ? '<div class="pop-tm fitline">' + esc(it.teamDisp) + '</div>' + it.memberNames.filter(m => m.kanji).map(m => popNameHtml(popKana(m) || [''], true)).join('') : popNameHtml(popKana(it.np) || [''], false);
+const popRankHtml = it => '<span class="pop-k"><i class="rb"></i>' + popMedal(it.rank) + '<span class="no"><b' + (it.rank === 1 ? ' class="o1"' : '') + '>' + it.rank + '</b>位</span></span>';
+// 紙1組分（種目×区分）
+function docPop(g) {
+  const relay = g.relay, pages = popSplit(g.rows.length, relay);
+  const names = g.rows.map(it => popRowName(it, relay));
+  const sx = C.evSex(g.ev), evName = sx ? g.ev.replace(sx, '').trim() : g.ev;
+  return { key: 'pop:' + g.ev + '|' + g.cat, group: '入賞POP', title: g.ev + '　' + (g.cat || '区分なし'), sub: g.rows.length + (relay ? 'チーム' : '名'), pages: pages.length, sig: popHash(JSON.stringify(g.rows.map((it, i) => [it.rank, names[i]]))), html(limit) {
+    const head = popHeadHtml((sx ? popRuby(sx) + '<i></i>' : '') + popRuby(evName), g.cat ? popRuby(g.cat) : '');
+    return pages.slice(0, limit || pages.length).map(([a, b], i) => {
+      const n = b - a;
+      return '<section class="pg pop' + (relay ? ' rel' : '') + (sx === '女子' ? ' sf' : sx === '男子' ? ' sm' : '') + '"' + (PART ? ' data-part="2"' : '') + '>' +
+        head +
+        '<div class="pg-b"><ol class="pg-z pop-l">' + g.rows.slice(a, b).map(it => '<li class="n' + n + '" style="--n:' + n + '">' + popRankHtml(it) + '<div class="pop-w">' + popWhoHtml(it, relay) + '</div></li>').join('') + '</ol></div>' +
+        popFoot(i, pages.length) + '</section>';
+    }).join('');
+  } };
+}
+// 紙1組分（クラブごと。個人とリレーは別の紙）
+function docPopClub(g) {
+  const ind = g.rows.filter(it => !isRel(it)), rel = g.rows.filter(isRel);
+  const pages = popSplit(ind.length, false, true).map(([a, b]) => ({ relay: false, rows: ind.slice(a, b) }))
+    .concat(popSplit(rel.length, true, true).map(([a, b]) => ({ relay: true, rows: rel.slice(a, b) })));
+  const max = popMax(), range = max === 1 ? '1位' : '1位〜' + max + '位';
+  const sub = [ind.length ? '個人' + ind.length : '', rel.length ? 'リレー' + rel.length : ''].filter(Boolean).join('・');
+  const sig = popHash(JSON.stringify(g.rows.map(it => [it.rank, popRowName(it, isRel(it)), it.event, it.cat || ''])));
+  const evLine = it => {
+    const sx = C.evSex(it.event), evName = sx ? it.event.replace(sx, '').trim() : it.event;
+    const tag = sx ? '<b class="' + (sx === '女子' ? 'sf' : sx === '男子' ? 'sm' : 'sx') + '">' + esc(sx) + '</b>' : '';
+    return '<div class="pop-s fitline">' + tag + popRuby(evName) + (it.cat ? '　' + popRuby(it.cat) : '') + '</div>';
+  };
+  return { key: 'popc:' + g.club, group: '入賞POP', title: g.club + '　入賞者', sub, pages: pages.length, sig, html(limit) {
+    const head = popHeadHtml(esc(g.club), range);
+    return pages.slice(0, limit || pages.length).map((pg, i) => {
+      const n = pg.rows.length;
+      return '<section class="pg pop club' + (pg.relay ? ' rel' : '') + '"' + (PART ? ' data-part="2"' : '') + '>' +
+        head +
+        '<div class="pg-b"><ol class="pg-z pop-l">' + pg.rows.map(it => '<li class="n' + n + '" style="--n:' + n + '">' + popRankHtml(it) + '<div class="pop-w">' + evLine(it) + popWhoHtml(it, pg.relay) + '</div></li>').join('') + '</ol></div>' +
+        popFoot(i, pages.length) + '</section>';
+    }).join('');
+  } };
+}
+// 種目×区分／クラブごとのまとまり。wait = まだ記録の入っていない人数（0 なら貼ってよい）
+let popMemo = null;
+function popGroups() {
+  const max = popMax(), mode = popBy(), sig = [state.rev, max, mode, PART].join('|');
+  if (popMemo && popMemo.D === D && popMemo.sig === sig) return popMemo.out;
+  const S = state.settings, order = (list, x) => { const i = list.indexOf(x); return i < 0 ? 999 : i; };
+  const evGroups = () => {
+    const by = new Map();
+    D.ind.concat(D.rel).forEach(it => {
+      if (!it.event || !it.status) return;
+      const key = it.event + '|' + (it.cat || ''); let g = by.get(key);
+      if (!g) by.set(key, g = { ev: it.event, cat: it.cat || '', relay: isRel(it), n: 0, wait: 0, rows: [], miss: [] });
+      g.n++; if (it.status === '未入力') g.wait++;
+      if (it.rank && it.rank <= max) g.rows.push(it);
+    });
+    const list = [...by.values()].sort((a, b) => order(S.events, a.ev) - order(S.events, b.ev) || order(S.categories, a.cat) - order(S.categories, b.cat));
+    list.forEach(g => { g.rows.sort((a, b) => a.rankOrder - b.rankOrder); });
+    return { by, list };
+  };
+  const { by, list: evs } = evGroups();
+  if (mode !== 'club') {
+    evs.forEach(g => {
+      g.rows.forEach(it => (g.relay ? it.memberNames : [it.np]).forEach(np => { if (np.kanji && !popKana(np)) g.miss.push(np.kanji); }));
+      g.doc = docPop(g); g.key = g.doc.key;
+    });
+    popMemo = { D, sig, out: evs }; return evs;
+  }
+  const clubOf = it => isRel(it) ? it.team : it.club;
+  const clubs = new Map(), seen = new Map();
+  D.ind.concat(D.rel).forEach(it => {
+    if (!it.event || !it.status) return;
+    const club = clubOf(it); if (!club) return;
+    let g = clubs.get(club);
+    if (!g) { clubs.set(club, g = { club, ev: '', cat: '', relay: false, n: 0, wait: 0, rows: [], miss: [] }); seen.set(club, new Set()); }
+    g.n++;
+    const ek = it.event + '|' + (it.cat || ''), sk = seen.get(club);
+    if (!sk.has(ek)) { sk.add(ek); const eg = by.get(ek); if (eg) g.wait += eg.wait; }
+  });
+  let noneInd = 0, noneRel = 0;
+  [false, true].forEach(rel => evs.forEach(eg => eg.rows.forEach(it => {
+    if (isRel(it) !== rel) return;
+    const club = clubOf(it), g = club && clubs.get(club);
+    if (g) g.rows.push(it);
+    else if (!club) { if (rel) noneRel++; else noneInd++; }
+  })));
+  const clubOrder = (S.clubs || []).map(c => C.str(c && c.name));
+  const out = [...clubs.values()].sort((a, b) => order(clubOrder, a.club) - order(clubOrder, b.club));
+  out.forEach(g => {
+    g.rows.forEach(it => (isRel(it) ? it.memberNames : [it.np]).forEach(np => { if (np.kanji && !popKana(np)) g.miss.push(np.kanji); }));
+    g.doc = docPopClub(g); g.key = g.doc.key;
+  });
+  out.none = noneInd + noneRel;
+  out.noneGo = !noneInd && noneRel ? 'relays' : 'entries';
+  popMemo = { D, sig, out }; return out;
+}
+const popReady = g => !g.wait && g.rows.length > 0;
+// 印刷したあとに順位や名前が変わったものは「変更あり」（貼り替えが要る）
+function printedOld(d) { const p = printedMap()[d.key]; return !!(p && p.s && d.sig && p.s !== d.sig); }
+function isPrinted(d) { return !!printedMap()[d.key] && !printedOld(d); }
+// 選んでいるもの。まだ何も選んでいなければ「記録がそろっていて、印刷していないもの」が自動で入る
+function popPicked() {
+  const gs = popGroups(), auto = () => gs.filter(g => popReady(g) && !isPrinted(g.doc));
+  if (!ui.popSel) return auto();
+  if (!ui.popSel.length) return [];
+  const s = new Set(ui.popSel);
+  if (!gs.some(g => s.has(g.key))) return auto();
+  return gs.filter(g => s.has(g.key) && g.rows.length);
+}
+const popOne = k => C.fixName(k).split('　').filter(Boolean).length < 2;
+function popDocs() { return popPicked().map(g => g.doc); }
+function popMissing(gs) { return [...new Set(gs.flatMap(g => g.miss))]; }
+const rankPop = () => view === 'ranking' && ui.rankMode === 'pop';
+const rankTabs = () => seg('rankMode', [['', '順位表'], ['pop', '入賞POP']], ui.rankMode || '');
+const popByTabs = () => {
+  const cur = popBy();
+  return '<div class="seg h" data-seg-id="popBy" role="tablist"><span class="lens" aria-hidden="true"></span>' +
+    [['ev', '種目ごと'], ['club', 'クラブごと']].map(([v, l]) => '<button type="button" class="segbtn' + (cur === v ? ' on' : '') + '" data-seg data-act="popBy" data-v="' + v + '" role="tab" aria-selected="' + (cur === v) + '">' + l + '</button>').join('') + '</div>';
+};
+function popView() {
+  const gs = popGroups(), byClub = popBy() === 'club', picked = popPicked(), on = new Set(picked.map(g => g.key)), pages = picked.reduce((a, g) => a + g.doc.pages, 0), ready = gs.filter(popReady), todo = ready.filter(g => !isPrinted(g.doc)), miss = popMissing(picked);
+  const L = isFinal() ? ' disabled' : '';
+  const clubBtn = g => {
+    if (!g.rows.length) return '<span class="popc wait" title="記録がまだありません"><span>' + esc(g.club) + '</span><small>' + (g.wait ? 'あと' + g.wait : '−') + '</small></span>';
+    const old = printedOld(g.doc), done = !old && isPrinted(g.doc), st = g.wait ? 'あと' + g.wait : old ? '変更あり' : done ? '印刷済み' : '';
+    const nInd = g.rows.filter(it => !isRel(it)).length, nRel = g.rows.length - nInd;
+    const cnt = [nInd ? '個人' + nInd : '', nRel ? 'リレー' + nRel : ''].filter(Boolean).join('・');
+    return '<button type="button" class="popc' + (on.has(g.key) ? ' on' : '') + (g.wait ? ' half' : '') + (old ? ' old' : '') + '" data-act="popPick" data-v="' + esc(g.key) + '" aria-pressed="' + on.has(g.key) + '" aria-label="' + esc(g.club + ' ' + g.doc.sub + (st ? ' ' + st : '')) + '"><span>' + esc(g.club) + '</span><b>' + cnt + '</b>' + (st ? '<small>' + st + '</small>' : '') + (g.miss.length ? '<i title="ふりがながない人がいます">か</i>' : '') + '</button>';
+  };
+  const noneBtn = byClub && gs.none ? '<button type="button" class="popc old" data-act="go" data-v="' + (gs.noneGo || 'entries') + '"><span>クラブ未入力</span><b>' + gs.none + '人</b></button>' : '';
+  let body = '<div class="card empty">エントリーがまだありません。</div>';
+  if (byClub && (gs.length || gs.none)) body = '<div class="popclubs fill" data-fill-id="pop">' + gs.map(clubBtn).join('') + noneBtn + '</div>';
+  else if (gs.length) {
+    const evs = [...new Set(gs.map(g => g.ev))], cats = [...new Set(state.settings.categories.filter(c => gs.some(g => g.cat === c)).concat(gs.map(g => g.cat)))], at = new Map(gs.map(g => [g.ev + '|' + g.cat, g]));
+    const cell = g => {
+      if (!g) return '<td></td>';
+      if (!g.rows.length) return '<td><span class="popc wait" title="記録がまだありません">' + (g.wait ? 'あと' + g.wait : '−') + '</span></td>';
+      const old = printedOld(g.doc), done = !old && isPrinted(g.doc), st = g.wait ? 'あと' + g.wait : old ? '変更あり' : done ? '印刷済み' : '';
+      return '<td><button type="button" class="popc' + (on.has(g.key) ? ' on' : '') + (g.wait ? ' half' : '') + (old ? ' old' : '') + '" data-act="popPick" data-v="' + esc(g.key) + '" aria-pressed="' + on.has(g.key) + '" aria-label="' + esc(g.ev + ' ' + g.cat + ' ' + g.doc.sub + ' ' + st) + '"><b>' + g.rows.length + (g.relay ? '組' : '人') + '</b>' + (st ? '<small>' + st + '</small>' : '') + (g.miss.length ? '<i title="ふりがながない人がいます">か</i>' : '') + '</button></td>';
+    };
+    body = '<div class="tablewrap fill popwrap" data-fill-id="pop"><table class="t popm' + (evs.length > 14 ? ' many' : '') + '"><thead><tr><th></th>' + cats.map(c => '<th><button type="button" data-act="popLine" data-c="' + esc(c) + '">' + esc(c || '区分なし') + '</button></th>').join('') + '</tr></thead><tbody>' +
+      evs.map(e => { const x = C.evSex(e); return '<tr><th><button type="button" data-act="popLine" data-e="' + esc(e) + '">' + (x ? '<b class="sx-' + (x === '女子' ? 'f' : x === '男子' ? 'm' : 'x') + '">' + x + '</b>' + esc(e.replace(x, '')) : esc(e)) + '</button></th>' + cats.map(c => cell(at.get(e + '|' + c))).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  return '<h1 class="view">ランキング</h1><div class="bar popbar">' + rankTabs() + popByTabs() + sel('set:print.popRank', String(popMax()), POP_RANKS, 'aria-label="何位まで出すか"') + '<span class="grow"></span>' +
+    '<button class="btn" data-act="popSet" data-v="todo" title="未印刷だけ選ぶ" aria-label="未印刷だけ選ぶ"' + (todo.length ? '' : ' disabled') + '>未印刷</button><button class="btn" data-act="popSet" data-v="all" title="全部選ぶ" aria-label="全部選ぶ"' + (ready.length ? '' : ' disabled') + '>全部</button><button class="btn" data-act="popSet" data-v="none" title="選択を外す" aria-label="選択を外す"' + (picked.length ? '' : ' disabled') + '>解除</button>' +
+    '<button class="btn primary" data-act="popPrint"' + (pages ? '' : ' disabled') + '>印刷</button></div>' +
+    (miss.length ? '<div class="notice warn popmiss"><b>ふりがな未入力</b>' + miss.slice(0, 3).map(k => popOne(k)
+      ? '<label><span>氏名の間に空白</span><input data-popn="' + esc(k) + '" value="' + esc(k) + '" aria-label="' + esc(k) + ' の、みょうじとなまえの間に空白を入れる"' + L + '></label>'
+      : '<label><span>' + esc(k) + '</span><input data-popk="' + esc(k) + '" placeholder="みょうじ　なまえ" aria-label="' + esc(k) + ' のふりがな"' + L + '></label>').join('') + (miss.length > 3 ? '<span>ほか' + (miss.length - 3) + '人</span>' : '') + '</div>' : '') +
+    body;
+}
+const popKeys = () => popPicked().map(g => g.key);
+Object.assign(ACTIONS, {
+  popBy: t => {
+    const v = t.dataset.v === 'club' ? 'club' : 'ev';
+    if (v === popBy()) return;
+    const keep = ui.popSel; ui.popSel = null;
+    if (!commit('入賞POPの出し方を' + (v === 'club' ? 'クラブごと' : '種目ごと') + 'に', s => { s.settings.print = s.settings.print || {}; s.settings.print.popBy = v; }, { allowLocked: true, allowFinal: true })) ui.popSel = keep;
+  },
+  popPick: t => { const s = new Set(popKeys()), k = t.dataset.v; if (s.has(k)) s.delete(k); else s.add(k); ui.popSel = [...s]; render(); },
+  // 種目・区分の見出し: その行（列）をまとめて選ぶ。全部選んであれば外す
+  popLine: t => { if (popBy() !== 'ev') return; const { e, c } = t.dataset, s = new Set(popKeys()), l = popGroups().filter(g => (e !== undefined ? g.ev === e : g.cat === c) && popReady(g)).map(g => g.key); if (!l.length) return; const off = l.every(k => s.has(k)); l.forEach(k => { if (off) s.delete(k); else s.add(k); }); ui.popSel = [...s]; render(); },
+  popSet: t => { const v = t.dataset.v; ui.popSel = v === 'todo' ? null : v === 'none' ? [] : popGroups().filter(popReady).map(g => g.key); render(); },
+  popPrint: () => { const d = popDocs(); if (!d.length) return; ui.popSel = null; printDocs(d, '入賞POPを印刷します'); }
+});
+// ふりがなをその場で入れる: ふりがなが無い同じ氏名の人（別の種目・リレーの泳者も）にまとめて入る
+document.addEventListener('change', e => {
+  const el = e.target, n0 = el && el.dataset && el.dataset.popn;
+  if (n0) {
+    const v = C.fixName(el.value), ps = v.split('　').filter(Boolean);
+    if (ps.length !== 2 || ps.join('') !== n0.replace(/[\s　]+/g, '')) { toast('みょうじとなまえの間に、空白を1つ入れてください', 'err'); return; }
+    const put = s => { const np = C.splitName(s, state.settings.kanaStyle); return np.kanji === n0 && !popKana(np) ? v : s; };
+    commit('氏名の間に空白を入れる: ' + n0, s => { s.entries.forEach(x => { x.name = put(x.name); }); s.relays.forEach(r => { if (Array.isArray(r.members)) r.members = r.members.map(put); }); }, { allowLocked: true });
+    return;
+  }
+  const k = el && el.dataset && el.dataset.popk; if (!k || popOne(k)) return;
+  const v = C.fixName(el.value), ps = v.split('　').filter(Boolean); if (!ps.length) return;
+  if (!popKana({ kana: v, kanaParts: ps })) { toast('ひらがなかカタカナで入れてください', 'err'); return; }
+  const put = s => { const np = C.splitName(s, state.settings.kanaStyle); return np.kanji === k && !popKana(np) ? C.normName(k + '　' + v, state.settings.kanaStyle) : s; };
+  commit('ふりがなを入れる: ' + k, s => { s.entries.forEach(x => { x.name = put(x.name); }); s.relays.forEach(r => { if (Array.isArray(r.members)) r.members = r.members.map(put); }); }, { allowLocked: true });      // 当日モードでも入れられる（貼る直前に気づくため）
+});
+
 /* =====================================================================
    参加者リスト（練習会・大会当日）と A4 横の印刷物
    ・1部・2部の両方の選手をまとめて選べる。大会確定中でも編集・印刷できる
@@ -10576,13 +11004,15 @@ function rosterRename(s, a, b) {
 function rosterPull(s) { const o = otherPartState(); if (o && isObj(o.roster) && (o.roster.t || 0) > ((s.roster || {}).t || 0)) { const c = (s.roster || {}).cur || 0; s.roster = o.roster; if (c < s.roster.lists.length) s.roster.cur = c; } }
 function rosterPushOther(r) { const k = 'swim-meet-app/state' + (PART ? '' : '@2'); try { const raw = STORE.getItem(k); if (raw) { const o = parseSafe(raw); o.roster = r; STORE.setItem(k, JSON.stringify(o)); } } catch (e) { /* もう一方の部がない */ } }
 function rosterCommit(label, fn, opt) {
-  return commit(label, s => {
+  const ok = commit(label, s => {
     rosterPull(s);
     if (!isObj(s.roster) || !Array.isArray(s.roster.lists) || !s.roster.lists.length) s.roster = C.defaultRoster();
     if (!isObj(s.roster.people)) s.roster.people = {};
     fn(s.roster);
     s.roster.t = Date.now();
   }, Object.assign({ allowLocked: true, allowFinal: true }, opt));
+  if (ok && opt && opt.render === false && typeof schedulePreview === 'function') schedulePreview();
+  return ok;
 }
 
 // 全消去のあと: もう一方の部に残っている選手の分だけを残す（消した部の電話番号などを残さない）
@@ -10877,7 +11307,6 @@ VIEWS.roster = () => {
     '<span class="grow"></span>' +
     '<span class="ros-cnt" id="ros-cnt">選んだ人 <b>' + picked.length + '</b>人</span>' +
     (typeof RosterRead !== 'undefined' ? '<button type="button" class="btn" data-act="rosterRead">リストを読み取る</button>' : '') +
-    '<button type="button" class="btn" data-act="rosterSee"' + (chosen.length ? '' : ' disabled') + '>見る</button>' +
     '<button type="button" class="btn primary" data-act="rosterPrint"' + (chosen.length ? '' : ' disabled') + '>印刷</button>' +
     '</div>';
 
@@ -11080,18 +11509,11 @@ Object.assign(ACTIONS, {
     if (typeof RosterRead !== 'undefined' && RosterRead && typeof RosterRead.open === 'function') RosterRead.open();
     else toast('リスト読み取り機能はまだ準備中です');
   },
-  rosterSee: () => {
-    rosFlushActive();
-    const L = rosterDocs();
-    if (!L[0].pages) { toast('選ぶ人がいません'); return; }
-    const s = sheetSource(L);
-    openPvFull(0, Object.assign({}, s, { label: '紙の確認', print: () => printDocs(s.docs, '参加者リストを印刷します') }));
-  },
   rosterPrint: () => {
     rosFlushActive();
     const L = rosterDocs();
     if (!L[0].pages) { toast('印刷する人がいません', 'err'); return; }
-    printDocs(L, '参加者リストを印刷します');
+    printAsk('参加者リストを印刷します');
   }
 });
 
@@ -14186,8 +14608,8 @@ const Scan = (() => {
     ft.hidden = !sh;
     if (!sh) return;
     const n = unsureCount(sh), rem = dlg.querySelector('#sc-rem');
-    rem.textContent = n ? 'あと' + n + 'か所' : '確認できました';
-    rem.classList.toggle('ok', !n);
+    rem.textContent = !sh.ocrDone ? '読んでいます' : n ? 'あと' + n + 'か所' : '確認できました';
+    rem.classList.toggle('ok', sh.ocrDone && !n);
   }
   function paintFieldState(sh, f) {
     if (!dlg) return;
