@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-UmRxdZeYVUgJkIyqboQTbp7rJqOuUzE+BUQsPkRSlMk=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-7U5JC+lYDdA72TUdcjVKE0+oVR4XlxaHrnHKn/+Bltc=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -784,12 +784,6 @@ table.pts td, table.pts th { padding: 5px 8px; }
 .hp-h h2 { margin: 0; font-size: 16px; }
 .hp-b { flex: 1 1 auto; min-height: 0; overflow: auto; }
 .hpanel .evgrid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.hextra summary { cursor: pointer; font-weight: 600; font-size: 14px; }
-.hx { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 10px; }
-.hx h3 { margin: 0 0 6px; font-size: 14px; }
-.medals { display: flex; gap: 14px; font-size: 14px; } .medals b { font-size: 20px; }
-.ctargets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-.ctargets label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; }
 @media (max-width: 900px) { .hrow { grid-template-columns: minmax(0, 1fr); } .hrow.fill { height: auto; } .hpanel { max-height: none; } }
 
 /* ---------- 通知モニター（固定1行・新着は光る） ---------- */
@@ -836,29 +830,31 @@ table.t { border-radius: 14px; overflow: hidden; }
 .bar { gap: 8px; }
 .grid { gap: 10px; }
 p.small, .small.muted { text-wrap: pretty; }
-/* ---------- 本部: 売上・メダル・目標を見やすく ---------- */
-.hx { grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1fr); align-items: stretch; }
-@media (max-width: 1000px) { .hx { grid-template-columns: minmax(0, 1fr); } }
-.hxc { background: var(--track); border-radius: 16px; padding: 12px 14px; }
-.hxc h3 { font-size: 14px; margin: 0 0 8px; }
-.sales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.sk { background: var(--btn-bg); border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.sk span { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-.sk b { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.sk.big { grid-column: 1 / -1; } .sk.big b { font-size: 26px; color: var(--accent); }
-.sk.neg b { color: var(--err); } .sk.pos b { color: var(--ok); }
-.sset { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.sset .field > span { font-size: 11.5px; }
+/* 売上・集客の画面 */
+.salgrid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(min-content, 1fr); grid-template-areas: "m p" "g c" "t c"; overflow: auto; }
+#main .salgrid > .card { margin: 0; padding: 12px 16px; min-width: 0; display: flex; flex-direction: column; }
+.sal-m { grid-area: m; } .sal-p { grid-area: p; } .sal-g { grid-area: g; } .sal-t { grid-area: t; } #main .salgrid > .sal-c { grid-area: c; min-height: 220px; overflow: hidden; }
+.salh { display: flex; align-items: center; gap: 12px; min-height: 36px; } .salh h2 { margin: 0; font-size: 16px; flex: 1 1 auto; white-space: nowrap; }
+.salh .field { display: flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; } .salh .field > span { font-size: 12px; color: var(--muted); white-space: nowrap; } .salh .field input { width: 84px; text-align: right; min-height: 34px; height: 34px; }
+.salbig { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 14px; margin: 4px 0 8px; } .salbig > span { font-size: 12px; color: var(--muted); flex: 0 0 100%; } .salbig > b { font-size: 34px; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.salbar { position: relative; flex: 1 1 120px; align-self: center; height: 14px; border-radius: 7px; background: var(--track); } .salbar i { position: absolute; inset: 0 auto 0 0; border-radius: 7px; background: var(--accent-fill); } .salbar u { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
+.salfs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: auto; border-top: 1px solid var(--hairline); padding-top: 8px; }
+.salf { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding-left: 14px; border-left: 1px solid var(--hairline); } .salf:first-child { padding-left: 0; border-left: 0; } .salf span { font-size: 12px; color: var(--muted); white-space: nowrap; } .salf b { font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; } .salf.neg b, .salc em.neg { color: var(--err); } .salf.pos b, .salc em.pos { color: var(--ok); }
+.salcs { flex: 1 1 0; min-height: 160px; overflow: auto; }
+.salc { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(56px, .8fr) 56px auto 44px; align-items: center; gap: 12px; padding: 7px 4px; border-top: 1px solid var(--hairline); } .salc:first-child { border-top: 0; } .salc > b { font-size: 15px; overflow-wrap: anywhere; }
+.salcb { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; } .salcb i { display: block; height: 100%; border-radius: 4px; background: var(--accent-fill); }
+.saln { text-align: right; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; } .saln small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+.salc label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; } .salc input { width: 68px; text-align: right; min-height: 34px; height: 34px; } .salc em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.saltab { width: 100%; } .saltab .sum th, .saltab .sum td { font-weight: 700; border-top: 2px solid var(--led-line); }
+table.saltab tbody th { background: none; font-size: inherit; } table.saltab tbody tr:last-child th { border-bottom: 0; }
+.sal-g .medals2 { justify-content: flex-start; gap: 34px; margin: 4px 0 0; } .sal-g .medal { flex-direction: row; gap: 8px; } .sal-g .medal i { width: 36px; height: 36px; font-size: 15px; } .sal-g .medal b { font-size: 24px; font-variant-numeric: tabular-nums; }
+@media (max-height: 672px) { .salgrid { gap: 8px; } #main .salgrid > .card { padding: 8px 16px; } .salh { min-height: 34px; } .salbig { margin: 0 0 6px; } table.saltab th, table.saltab td { padding-top: 4px; padding-bottom: 4px; } }
+@media (max-width: 700px) { .salgrid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "m" "p" "g" "t" "c"; } .salcs { flex: 1 1 auto; } }
 .medals2 { display: flex; gap: 10px; justify-content: space-around; margin: 6px 0 8px; }
 .medal { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .medal i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 16px; }
 .medal.g i { background: #e3bd3f; color: #3b2a00; } .medal.s i { background: #c3cad2; color: #26303b; } .medal.b i { background: #d99a66; color: #3a1c04; }
 .medal b { font-size: 22px; } .medal span { font-size: 11px; color: var(--muted); }
-.ctargets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.ctargets label { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; align-items: center; gap: 8px; background: var(--btn-bg); border-radius: 12px; padding: 4px 6px 4px 12px; font-size: 13.5px; }
-.ctargets label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ctargets label em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ctargets input { text-align: right; min-height: 34px; }
 .qnav { justify-content: center; }
 
 /* ---------- 丸いメニューボタン・丸いアプリアイコン ---------- */
@@ -2301,7 +2297,6 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
   #main .hrow { margin-bottom: 6px; }
   #main .hpanel { padding: 6px 12px; }
   #main .hp-h { margin-bottom: 2px; }
-  #main .card.hextra:not([open]) { padding: 5px 14px; }
 }
 
 /* =====================================================================
@@ -2551,7 +2546,6 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
   #main .hpanel { padding: 6px 12px; }
   #main .hp-h { margin-bottom: 2px; }
   #main .hp-h .btn { height: 30px; min-height: 30px; }
-  #main .card.hextra:not([open]) { padding: 5px 14px; }
   .hpanel .evgrid { grid-auto-rows: minmax(42px, 1fr); gap: 5px; }
   .hpanel .cl2 { padding: 2px 6px; }
   .hpanel .evchip { padding: 2px 8px; min-height: 40px; font-size: 13px; }
@@ -4596,8 +4590,8 @@ html.flmode body::before, html.flmode .scene, html.flmode .app, html.flmode #toa
 .day-rl.day-rl { height: 36px; min-height: 36px; font-size: 13px; }
 @media (max-width: 860px) { .day-h { flex-wrap: wrap; } .day-l { grid-template-columns: minmax(0, 1fr); } }
 
-.kpi.kday { cursor: pointer; text-align: left; font: inherit; color: inherit; border: 0; }
-#main .kstrip .kday { border-radius: 0; } @media (hover: hover) { #main .kstrip .kday:hover { background: var(--fill-hover); } }
+.kpi.kday, .kpi.kgo { cursor: pointer; text-align: left; font: inherit; color: inherit; border: 0; }
+#main .kstrip .kday, #main .kstrip .kgo { border-radius: 0; } @media (hover: hover) { #main .kstrip .kday:hover, #main .kstrip .kgo:hover { background: var(--fill-hover); } }
 
 .modal.daam { width: min(560px, calc(100% - 32px)); } .daam > p { margin: 2px 0 12px; }
 .dayadd { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; } .dayadd .field { margin: 0; min-width: 0; grid-column: auto !important; } .dayadd .field :is(input, select) { width: 100%; height: 44px; font-size: 16px; }
@@ -4939,7 +4933,7 @@ html.pad #main .crow i, html.pad #main .crow small, html.pad #main .crow span, h
 html.pad #main .evchip b small, html.pad #main .hpanel .evchip b small, html.pad #main .hkt small, html.pad #main .hkt.part small, html.pad #main .hko small, html.pad #main .hubdone, html.pad #main .catb h3 small,
 html.pad #main .pcard .sub, html.pad #main .pcard .et, html.pad #main .rcard .rc-cat,
 html.pad #main table.pt.prel td.rnm .rcat, html.pad #main .mgrid .mg > i, html.pad #main .sq-list span, html.pad #main .sq-list .sq-mem,
-html.pad #main .hrow1 time, html.pad #main .hrow1 ul, html.pad #main .dcred, html.pad #main .sk span, html.pad #main .sset .field > span,
+html.pad #main .hrow1 time, html.pad #main .hrow1 ul, html.pad #main .dcred, html.pad #main .salf span, html.pad #main .salbig > span, html.pad #main .salc label, html.pad #main .saln small,
 html.pad #main .medal span, html.pad #main .pv-head #pv-count, html.pad #main .sheetf figcaption, html.pad #main .pvzoom,
 html.pad #main .crange, html.pad #main .lapx, html.pad #main .popc small, html.pad #main .popc.wait,
 html.pad #app .navprefs .vpl, html.pad #app .navprefs .vprow .segbtn, html.pad #app .nav h6, html.pad #app .navfoot h6,
@@ -5991,7 +5985,7 @@ const Core = (() => {
       });
     }
     const dash = computeDashboard(state, ind, rel);
-    if (dash.capacity > 0 && dash.applicants > dash.capacity) add('warn', '申込', '申込者数 ' + dash.applicants + '名が定員 ' + dash.capacity + '名を超えています', { type: 'view', view: 'dashboard' });
+    if (dash.capacity > 0 && dash.applicants > dash.capacity) add('warn', '申込', '申込者数 ' + dash.applicants + '名が定員 ' + dash.capacity + '名を超えています', { type: 'view', view: 'sales' });
 
     // ---- リレー
     const relKey = new Map(), memberEv = new Map();
@@ -6486,7 +6480,7 @@ function loadFrameImage(file, slot) {
 // 細工した Excel・バックアップを読んでも、アプリ全体の共通部分（Object.prototype）に値を紛れ込ませられないようにする（昔の SheetJS にあった CVE-2023-30533 のような穴への守り）
 Object.preventExtensions(Object.prototype);
 const C = Core;
-const APP_VER = '10.0';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
+const APP_VER = '10.1';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
 const FORM_MODE = /[?&]form(?:[=&]|$)/.test(location.search);   // スマホを申込書のカメラにする画面（formlink.js）
 const TIMER_MODE = FORM_MODE || /[?&]timer(?:[=&]|$)/.test(location.search);   // タブレット計時の画面（timer.js）
 const MONITOR_MODE = !TIMER_MODE && /[?&]monitor(?:[=&]|$)/.test(location.search);   // 会場モニター（live.js）。読むだけで、保存はしない
@@ -6941,13 +6935,14 @@ function ago(t) { if (!t) return 'まだありません'; const m = Math.round((
 
 // ---------------------------------------------------------------- 描画
 const NAV = [      // 大前提の4つ: スケジュール・プログラム → 記録の管理 → 記録の見える化
-  ['本部', [['home', '本部ボード', '本部']]],
+  ['本部', [['home', '本部ボード', '本部'], ['sales', '売上・集客', '売上']]],
   ['スケジュール・プログラム', [['settings', '大会設定', '設定'], ['entries', '個人エントリー', '個人'], ['relays', 'リレーエントリー', 'リレー'], ['roster', '参加者リスト', '名簿'], ['schedule', '進行スケジュール', '進行']]],
   ['記録の管理', [['program', 'プログラム作成・記録入力', '組・記録'], ['check', '入力チェック', 'チェック'], ['data', 'データ管理・Excel', 'データ']]],
   ['記録の見える化', [['flash', '速報', '速報'], ['ranking', 'ランキング', '順位'], ['awards', '最優秀・優秀選手', '表彰'], ['certs', '記録証・賞状', '証書'], ['prints', '印刷まとめ', '印刷']]]
 ];
 const ICON_PATHS = {
   home: 'M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z',
+  sales: 'M12 20.8a8.8 8.8 0 1 0 0-17.6 8.8 8.8 0 0 0 0 17.6zM8.6 7.4 12 12l3.4-4.6M12 12v5M9 12.4h6M9 14.8h6',
   settings: 'M5 7h9M18 7h1M5 17h3M12 17h7M16 4.5v5M10 14.5v5',
   entries: 'M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5',
   relays: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M16 11a2.5 2.5 0 1 0 0-5M17.5 14.6c1.7.5 2.8 2 3.1 4.4',
@@ -6980,6 +6975,7 @@ const ICON_SVG = {
   tmRead: { m: '<circle cx="10.5" cy="13" r="6.8"/><path d="M8.5 3.4h4M10.5 3.4v2.8M10.5 13V9.4M15.6 7.2l1.3-1.3"/>', b: [18, 18, 'M18 15.3v4.9M15.9 18.1l2.1 2.1 2.1-2.1'] },
   tmQr: { m: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.6v2.6H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/>' },
   home: { m: '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6V19a1 1 0 0 0 1 1h3.4v-5.2h3.6V20h3.4a1 1 0 0 0 1-1V9.6"/>' },
+  sales: { m: '<circle cx="12" cy="12" r="8.8"/><path d="M8.6 7.4 12 12l3.4-4.6M12 12v5M9 12.4h6M9 14.8h6"/>' },
   settings: { m: '<path d="M10.19 5.24L10.50 2.52A9.6 9.6 0 0 1 13.50 2.52L13.81 5.24A7.0 7.0 0 0 1 15.50 5.94L17.64 4.23A9.6 9.6 0 0 1 19.77 6.36L18.06 8.50A7.0 7.0 0 0 1 18.76 10.19L21.48 10.50A9.6 9.6 0 0 1 21.48 13.50L18.76 13.81A7.0 7.0 0 0 1 18.06 15.50L19.77 17.64A9.6 9.6 0 0 1 17.64 19.77L15.50 18.06A7.0 7.0 0 0 1 13.81 18.76L13.50 21.48A9.6 9.6 0 0 1 10.50 21.48L10.19 18.76A7.0 7.0 0 0 1 8.50 18.06L6.36 19.77A9.6 9.6 0 0 1 4.23 17.64L5.94 15.50A7.0 7.0 0 0 1 5.24 13.81L2.52 13.50A9.6 9.6 0 0 1 2.52 10.50L5.24 10.19A7.0 7.0 0 0 1 5.94 8.50L4.23 6.36A9.6 9.6 0 0 1 6.36 4.23L8.50 5.94A7.0 7.0 0 0 1 10.19 5.24Z"/><circle cx="12" cy="12" r="3"/>' },
   display: { m: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>' },   // 表示の設定（画面）
   entries: { m: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.2c.7-3.9 3.7-6.2 7.5-6.2s6.8 2.3 7.5 6.2"/>' },
@@ -7590,15 +7586,13 @@ function sizeFills() {
   document.querySelectorAll('.fill').forEach(el => {
     if (!big) { el.style.maxHeight = ''; return; }
     const top = rectL(el).top + window.scrollY / FITZR;
-    let below = 0;                 // 本部ボード: 下に続く欄（設定の折りたたみ）の分もあけて、1画面に収める
-    if (el.classList.contains('hrow')) for (let s = el.nextElementSibling; s; s = s.nextElementSibling) { const cs = getComputedStyle(s); if (cs.display !== 'none') below += (s.matches('details[open]') ? s.offsetHeight - ((s.querySelector(':scope > :not(summary)') || {}).offsetHeight || 0) : s.offsetHeight) + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0) + 8; }
-    el.style.maxHeight = Math.max(el.classList.contains('hrow') ? 180 : 260, viewH() - top - 16 - below) + 'px';
-    if (el.classList.contains('hrow') || el.classList.contains('cgrid') || el.classList.contains('dgrid') || el.classList.contains('lvgrid') || el.classList.contains('ros-grid') || el.classList.contains('rgrid')) el.style.height = el.style.maxHeight;   // 本部ボード: 左右のパネルを同じ高さで画面の下まで
+    el.style.maxHeight = Math.max(el.classList.contains('hrow') ? 180 : 260, viewH() - top - 16) + 'px';
+    if (el.classList.contains('hrow') || el.classList.contains('cgrid') || el.classList.contains('dgrid') || el.classList.contains('lvgrid') || el.classList.contains('ros-grid') || el.classList.contains('rgrid') || el.classList.contains('salgrid')) el.style.height = el.style.maxHeight;   // 本部ボード: 左右のパネルを同じ高さで画面の下まで
   });
   if (!big) return;
   const xo = [...document.querySelectorAll('#main details[open] > :not(summary)')].reduce((t, d) => t + d.offsetHeight, 0);
   const se = document.scrollingElement || document.documentElement;
-  const gr = document.querySelector('.hrow.fill, .cgrid.fill, .dgrid.fill, .lvgrid.fill, .ros-grid.fill, .rgrid.fill');   // まだ数px はみ出すなら、その分だけ縮めて画面の中に収める
+  const gr = document.querySelector('.hrow.fill, .cgrid.fill, .dgrid.fill, .lvgrid.fill, .ros-grid.fill, .rgrid.fill, .salgrid.fill');   // まだ数px はみ出すなら、その分だけ縮めて画面の中に収める
   if (gr) {
     const over = (se.scrollHeight - se.clientHeight) / FITZR - xo;
     if (over > 0 && over < 200) { const h = Math.max(180, parseFloat(gr.style.maxHeight) - over) + 'px'; gr.style.maxHeight = h; gr.style.height = h; }
@@ -7877,7 +7871,7 @@ document.addEventListener('touchstart', () => {}, { passive: true });   // iOS �
 
 // ---------------------------------------------------------------- 簡易説明（丸アイコンを少し押し続ける・マウスを少し乗せる）
 const PAGE_TIPS = {
-  home: 'いまの種目・遅れ・全種目の入力状況・クラブの得点とメダル', settings: '大会名・種目・区分・クラブ・レーン・時間・得点',
+  home: 'いまの種目・遅れ・全種目の入力状況・クラブの得点とメダル', sales: '売上・申込の数と目標・メダルの発注数・クラブの申込目標', settings: '大会名・種目・区分・クラブ・レーン・時間・得点',
   entries: '個人の申込を入力・Excelで配布と取り込み', relays: 'リレーのチームと泳者を入力', roster: '練習会・大会当日の参加者リストを作成・印刷', schedule: '競技の順番と開始時刻',
   program: '組・レーンを決めてプログラムを作る・公式タイムを入力', flash: '順位の速報を表示・会場モニターに映す・印刷', ranking: '種目・区分ごとの公式順位',
   certs: '記録証・賞状をA4で印刷', prints: 'すべての印刷物をプレビューし、選んでまとめて印刷', awards: '最優秀・優秀選手の選出', check: '打ち間違い・二重登録などの点検', data: 'バックアップ・復元・Excelの読み書き'
@@ -7989,7 +7983,7 @@ function ropeHtml() {
   return '<div class="rope" id="rope" aria-hidden="true">' + fl + '</div>';
 }
 // 簡易アクセス: アイコン＋短い名前のボタン（押すだけ。見て分かる・指で押しやすい大きさ）
-const QLABEL = { home: '本部', settings: '設定', entries: '個人', relays: 'リレー', roster: '名簿', schedule: '進行', program: '組・記録', flash: '速報', ranking: '順位', certs: '証書', prints: '印刷', awards: '表彰', check: 'チェック', data: 'データ' };
+const QLABEL = { home: '本部', sales: '売上', settings: '設定', entries: '個人', relays: 'リレー', roster: '名簿', schedule: '進行', program: '組・記録', flash: '速報', ranking: '順位', certs: '証書', prints: '印刷', awards: '表彰', check: 'チェック', data: 'データ' };
 function quickBar() {
   const items = NAV.flatMap(g => g[1]);
   const ne = (D.checks || []).filter(c => c.level === 'error').length;
@@ -8166,7 +8160,7 @@ function readiness() {
     { ok: isLocked(), t: isLocked() ? '当日モード（設定ロック）中です' : '当日は「当日モード」にすると設定の誤変更を防げます', s: isLocked() ? '当日モード中' : '当日モードにしていません', act: 'lock', soft: true }
   ];
 }
-// 本部ボード（重複をまとめ、1画面に収める）: 数字の帯 → 要確認（あるときだけ1行）→ 進行・入力状況 ｜ クラブ（得点・申込）→ 集客・売上・メダル（閉じた欄）
+// 本部ボード（重複をまとめ、1画面に収める）: 数字の帯 → 要確認（あるときだけ1行）→ 進行・入力状況 ｜ クラブ（得点・申込）
 function homeBoard() {
   const d = D.dash, S = state.settings, P = meetProgress(), cur = P.cur, dl = delayText(cur, P.started);
   const ev = P.rows.filter(x => x.state !== 'empty'), fin = ev.filter(x => x.state === 'done').length;
@@ -8180,7 +8174,7 @@ function homeBoard() {
     dialKpi(P, fin, ev.length) +
     kpi('競技終了予定', D.sched.end !== null ? C.fmtClock(D.sched.end) : '—', '開始 ' + esc(S.schedule.start)) +
     (n => n.in + n.out ? '<button type="button" class="kpi kday" data-act="dayOpen" title="当日の受付"><span>受付</span><b>' + n.in + '<em> / ' + (n.in + n.out + n.yet) + ' 名</em></b><small>' + two('欠席 ' + n.out, 'まだ ' + n.yet) + '</small></button>' :
-    kpi('申込者', d.applicants + '<em> 名</em>', two('定員 ' + d.capacity, '目標 ' + d.target + '（' + (d.diffTarget > 0 ? '+' : '') + d.diffTarget + '）')))(dayCount(dayPeople())) +
+    '<button type="button" class="kpi kgo" data-act="go" data-v="sales" title="売上・集客"><span>申込者</span><b>' + d.applicants + '<em> 名</em></b><small>' + two('定員 ' + d.capacity, '目標 ' + d.target + '（' + (d.diffTarget > 0 ? '+' : '') + d.diffTarget + '）') + '</small></button>')(dayCount(dayPeople())) +
     (j => '<button type="button" class="kpi kjudge" data-act="judgeShow" title="棄権・失格・対象外の数（押すと1部・2部・合算）"><span>判定（' + (PART ? '2部' : '1部') + '）</span><b class="jrow"><i class="jq">棄権<em>' + (j.ind['棄権'] + j.rel['棄権']) + '</em></i><i class="jq">失格<em>' + (j.ind['失格'] + j.rel['失格']) + '</em></i><i class="jq">対象外<em>' + (j.ind['対象外'] + j.rel['対象外']) + '</em></i></b><small>押すと 1部・2部・合算</small></button>')(judgeCountsOf(D.ind, D.rel)) +
     '</div>';
   const ready = !bad.length ? '' : '<div class="card rstrip"><b>要確認</b><span class="pill warn">' + bad.length + '</span>' +
@@ -8203,15 +8197,7 @@ function homeBoard() {
       (d.otherClubs.length ? '<div class="notice warn small"><span class="grow">リストにないチーム: ' + esc(d.otherClubs.join('、')) + '</span><button class="btn sm" data-act="fix" data-f="clubs">追加</button></div>' : '') +
       '<div class="hp-b">' + (cs.rows.length ? '<div class="cl2h"><span>順位・クラブ</span><span>メダル（金・銀・銅）</span><span>得点</span></div><div class="cl2list">' + clubRows + '</div>' : '<p class="small muted">大会設定でクラブを登録すると、申込と得点が出ます。</p>') + '</div></div>' +
     '</div>';
-  const sd = d.salesDiff, med = (cls, n, l) => '<div class="medal ' + cls + '"><i>' + l + '</i><b>' + n + '</b><span>個</span></div>';
-  const extra = '<details class="card hextra"' + (ui.homeExtra ? ' open' : '') + ' data-det="homeExtra"><summary>売上・集客・メダル・クラブの目標</summary><div class="hx">' +
-    '<section class="hxc"><h3>売上</h3><div class="sales"><div class="sk big"><span>現在の売上（税込）</span><b>' + yen(d.sales) + '</b></div>' +
-      '<div class="sk"><span>目標売上</span><b>' + yen(d.targetSales) + '</b></div><div class="sk ' + (sd < 0 ? 'neg' : 'pos') + '"><span>目標との差</span><b>' + (sd > 0 ? '+' : '') + yen(sd) + '</b></div><div class="sk"><span>参加単価（税込）</span><b>' + yen(d.priceIn) + '</b></div></div>' +
-      '<div class="sset">' + field('定員', inp('set:dashboard.capacity', S.dashboard.capacity, 'inputmode="numeric"')) + field('申込目標', inp('set:dashboard.target', S.dashboard.target, 'inputmode="numeric"')) + field('単価（税抜）', inp('set:dashboard.price', S.dashboard.price, 'inputmode="numeric"')) + field('税率 %', inp('set:dashboard.tax', S.dashboard.tax, 'inputmode="decimal"')) + '</div></section>' +
-    '<section class="hxc"><h3>メダルの発注数</h3><div class="medals2">' + med('g', d.medals.gold, '金') + med('s', d.medals.silver, '銀') + med('b', d.medals.bronze, '銅') + '</div><p class="small muted">区分×種目ごとに、申込1名以上で金・2名以上で銀・3名以上で銅を1つ。</p></section>' +
-    '<section class="hxc"><h3>クラブの申込目標</h3><div class="ctargets">' + d.clubs.map(c => '<label><span>' + esc(c.name) + '</span><em>' + c.actual + ' /</em>' + inp('clubt:' + c.name, (S.clubs.find(x => x.name === c.name) || {}).target, 'inputmode="numeric"') + '</label>').join('') + '</div></section>' +
-    '</div></details>';
-  return strip + ready + lower + extra;
+  return strip + ready + lower;
 }
 VIEWS.home = () => {
   if (isPhone()) return phHome();
@@ -8227,6 +8213,31 @@ VIEWS.home = () => {
   }
   return '<h1 class="view">本部ボード</h1><p class="lead">いまの種目・全種目の入力状況・クラブの得点をひと目で。</p>' + homeBoard();
 };
+// 売上・集客: 申込の数とお金・メダルの数・クラブの目標。大会の日の進み具合は本部ボード、こちらは申込とお金だけ
+function salesBoard() {
+  const d = D.dash, S = state.settings.dashboard, sd = d.salesDiff, sign = n => (n > 0 ? '+' : '') + n, num0 = 'inputmode="numeric"';
+  const o = otherPartState(), od = o ? C.computeDashboard(o, C.computeIndividuals(o), C.computeRelays(o)) : null, p1 = PART ? od : d, p2 = PART ? d : od;
+  const fig = (l, v, cls) => '<div class="salf ' + (cls || '') + '"><span>' + l + '</span><b>' + v + '</b></div>';
+  const top = Math.max(d.capacity, d.target, d.applicants, 1), pct = n => Math.min(100, Math.round(n / top * 1000) / 10);
+  const bar = d.capacity > 0 || d.target > 0 ? '<div class="salbar" role="img" aria-label="申込 ' + d.applicants + '名' + (d.target > 0 ? '・目標 ' + d.target + '名' : '') + (d.capacity > 0 ? '・定員 ' + d.capacity + '名' : '') + '"><i style="width:' + pct(d.applicants) + '%"></i>' + (d.target > 0 ? '<u style="left:' + pct(d.target) + '%"></u>' : '') + '</div>' : '';
+  const med = (cls, n, l) => '<div class="medal ' + cls + '"><i>' + l + '</i><b>' + n + '</b><span>個</span></div>';
+  const row = (l, x, cls) => '<tr class="' + (cls || '') + '"><th>' + l + '</th>' + (x ? [x.applicants + ' 名', yen(x.sales), x.medals.gold, x.medals.silver, x.medals.bronze] : ['—', '—', '—', '—', '—']).map(v => '<td class="num">' + v + '</td>').join('') + '</tr>';
+  const add = (a, b) => ({ applicants: a.applicants + b.applicants, sales: a.sales + b.sales, medals: { gold: a.medals.gold + b.medals.gold, silver: a.medals.silver + b.medals.silver, bronze: a.medals.bronze + b.medals.bronze } });
+  const club = c => { const t = c.target > 0 ? c.target : 0; return '<div class="salc"><b>' + esc(c.name) + '</b><span class="salcb"><i style="width:' + (t ? Math.min(100, Math.floor(c.actual / t * 100)) : 0) + '%"></i></span><span class="saln">' + c.actual + '<small>名</small></span>' +
+    '<label>目標' + inp('clubt:' + c.name, (state.settings.clubs.find(x => x.name === c.name) || {}).target, num0 + ' aria-label="' + esc(c.name) + ' の申込目標"') + '</label><em class="' + (t ? (c.diff < 0 ? 'neg' : 'pos') : '') + '">' + (t ? sign(c.diff) : '—') + '</em></div>'; };
+  return '<div class="salgrid fill" data-fill-id="sales">' +
+    '<section class="card sal-m"><div class="salh"><h2>売上</h2>' + field('単価（税抜）', inp('set:dashboard.price', S.price, num0)) + field('税率 %', inp('set:dashboard.tax', S.tax, 'inputmode="decimal"')) + '</div>' +
+      '<div class="salbig"><span>現在の売上（税込）</span><b>' + yen(d.sales) + '</b></div>' +
+      '<div class="salfs">' + fig('目標売上', d.target > 0 ? yen(d.targetSales) : '—') + fig('目標との差', d.target > 0 ? (sd > 0 ? '+' : '') + yen(sd) : '—', d.target > 0 ? (sd < 0 ? 'neg' : 'pos') : '') + fig('参加単価（税込）', yen(d.priceIn)) + '</div></section>' +
+    '<section class="card sal-p"><div class="salh"><h2>集客</h2>' + field('定員', inp('set:dashboard.capacity', S.capacity, num0)) + field('申込目標', inp('set:dashboard.target', S.target, num0)) + '</div>' +
+      '<div class="salbig"><span>申込者</span><b>' + d.applicants + ' 名</b>' + bar + '</div>' +
+      '<div class="salfs">' + fig('達成率', d.target > 0 ? Math.floor(d.applicants / d.target * 100) + ' %' : '—') + fig('目標との差', d.target > 0 ? sign(d.diffTarget) + ' 名' : '—', d.target > 0 ? (d.diffTarget < 0 ? 'neg' : 'pos') : '') + (d.capacity > 0 ? (d.vacancy < 0 ? fig('定員より多い', -d.vacancy + ' 名', 'neg') : fig('空き', d.vacancy + ' 名')) : fig('空き', '—')) + '</div></section>' +
+    '<section class="card sal-g"><div class="salh"><h2>メダルの発注数</h2><span class="small muted">区分×種目ごとに、申込1名以上で金・2名以上で銀・3名以上で銅</span></div><div class="medals2">' + med('g', d.medals.gold, '金') + med('s', d.medals.silver, '銀') + med('b', d.medals.bronze, '銅') + '</div></section>' +
+    '<section class="card sal-t"><div class="salh"><h2>1部・2部の合計</h2></div><table class="t saltab"><thead><tr><th></th><th class="num">申込</th><th class="num">売上（税込）</th><th class="num">金</th><th class="num">銀</th><th class="num">銅</th></tr></thead><tbody>' + row('1部', p1) + row('2部', p2) + (p1 && p2 ? row('合計', add(p1, p2), 'sum') : '') + '</tbody></table></section>' +
+    '<section class="card sal-c"><div class="salh"><h2>クラブの申込目標</h2></div><div class="salcs">' + (d.clubs.length ? d.clubs.map(club).join('') : '<p class="small muted">大会設定でクラブを登録すると、ここに並びます。</p>') + '</div></section>' +
+    '</div>';
+}
+VIEWS.sales = () => '<h1 class="view">売上・集客</h1>' + salesBoard();
 // クラブの総合得点を1部・2部で合算（もう一方の部のデータはこのブラウザに保存されているもの）
 function otherPartState() {
   const k = 'swim-meet-app/state' + (PART ? '' : '@2');
@@ -9312,6 +9323,7 @@ function handleValue(el) {
       if (getPath(state.settings, path) === v) return;
     }
     if (path === 'info.price') v = C.toHalf(String(val)).replace(/[^\d]/g, '').slice(0, 7);
+    if (/^dashboard\./.test(path)) { v = C.toHalf(String(val)).replace(path === 'dashboard.tax' ? /[^\d.]/g : /[^\d]/g, '').slice(0, 7); if (getPath(state.settings, path) === v) { render(); return; } }
     const free = /^info\.(date|venue|price|deadline)$/.test(path) || /^schedule\.(doorOpen|warmup|opening|start|closing|exit|intervalMin|breakMin|cycleSec|restMin)$/.test(path) || /^(cert|award|print)\./.test(path) || /^dashboard\./.test(path) || path === 'kanaStyle';
     if (path === 'kanaStyle') {      // 表記を変えたら、入力済みのフリガナもすべてそろえる
       commit('フリガナの表記を' + (v === 'hira' ? 'ひらがな' : 'カタカナ') + 'に変更', s => {
@@ -9334,7 +9346,7 @@ function handleValue(el) {
     commit('時間設定の変更', s => { s.settings.schedule[rest[0]] = sec; });
     return;
   }
-  if (kind === 'clubt') { const name = rest.join(':'); commit('クラブ目標の変更', s => { const c = s.settings.clubs.find(x => x.name === name); if (c) c.target = val; }, { allowLocked: true }); return; }
+  if (kind === 'clubt') { const name = rest.join(':'); commit('クラブ目標の変更', s => { const c = s.settings.clubs.find(x => x.name === name); if (c) c.target = C.toHalf(String(val)).replace(/[^\d]/g, '').slice(0, 5); }, { allowLocked: true }); return; }
   if (kind === 'list') { return changeList(rest[0], val, el); }
   if (kind === 'info' && rest[0] === 'notices') { const L = noticeParse(val); if (JSON.stringify(L) === JSON.stringify(state.settings.info.notices)) return; commit('注意事項の変更', s => { s.settings.info.notices = L; }, { allowLocked: true }); return; }
   if (kind === 'comb') {
@@ -11213,7 +11225,7 @@ document.addEventListener('input', e => {
     searchTimer = setTimeout(() => { ui[el.dataset.k.slice(3)] = el.value; ui.entPage = 0; if (el.dataset.k === 'ui:certQ') { ui.certPv = 1; ui.certFrom = 1; ui.certTo = ''; } render(); }, 300);
   }
 });
-document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.det) { ui[d.dataset.det] = d.open; resetProgFit(); sizeFills(); if (view === 'program') fitProgram(); if (d.open && d.classList.contains('hextra')) setTimeout(() => d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); else if (!d.open) window.scrollTo({ top: 0 }); } }, true);
+document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.det) { ui[d.dataset.det] = d.open; resetProgFit(); sizeFills(); if (view === 'program') fitProgram(); if (!d.open) window.scrollTo({ top: 0 }); } }, true);
 let enterRefocus = 0;
 document.addEventListener('keydown', e => {
   const el = e.target;
