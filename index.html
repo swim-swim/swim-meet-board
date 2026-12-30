@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-7U5JC+lYDdA72TUdcjVKE0+oVR4XlxaHrnHKn/+Bltc=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-rLg0jz+Uh8T5tM45xZxYD696ERq7e5Ioo9MbR9S5p3k=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -1917,6 +1917,12 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 .cl2d { line-height: 1.35; }
 .cl2 > .rkn { width: 24px; height: 24px; font-size: 12px; }
 .cl2s { font-size: 19px; line-height: 1.1; }
+@container (max-width: 539.9px) { .cl2list.tight .cl2 { grid-template-areas: "rk nm md sc" "rk dt md sc"; grid-template-columns: 26px minmax(0, 1fr) auto 52px; column-gap: 6px; } .tight .cl2d { gap: 0 8px; } .tight .cl2d small { margin: 0; } }
+/* 9クラブ以上: 低い画面でも10クラブまで1画面で見えるように、行を詰める */
+@media (max-height: 760px) {
+  .hpanel .cl2list.tight .cl2 { padding: 2px 6px; } .tight .cl2n { font-size: 14px; line-height: 1.15; } .tight .cl2d { font-size: 11.5px; line-height: 1.2; } .tight .cl2 > .rkn { width: 22px; height: 22px; } .tight .cl2s { font-size: 17px; line-height: 1; } .tight .mc { height: 20px; min-width: 20px; }
+}
+@media (max-height: 660px) { .hpanel .cl2list.tight .cl2 { padding: 0 6px; } .tight .cl2n { line-height: 1.06; } .tight .cl2d { line-height: 1.1; } }
 .tm-set .tm-hrow { flex-wrap: wrap; row-gap: 0; column-gap: 12px; }
 .tm-set .tm-hrow .tm-hnm { order: 9; flex: 1 1 100%; font-size: 13px; overflow-wrap: normal; }
 @media (max-height: 520px) and (orientation: landscape) { .tm-cap { display: none; } .tm-lanes .tm-lbtn { min-height: 50px; } }   /* 状態は上の札（計測中・記録済み）と時計の色で分かる */
@@ -3861,10 +3867,10 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
 
 /* 進み具合の目盛り: 済んだ所は浮き、これからの所は溝。いまの所だけ黄色 */
 .kdial { flex-direction: row !important; align-items: center; justify-content: flex-start !important; gap: 10px !important; }
-.kdial > .kd-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 11.5px; color: var(--led-mut); } .kd-t > b { font: 700 23px/1.2 var(--font-num), var(--font-ui); color: var(--led-ink); white-space: nowrap; } .kd-t > b em { font: 500 12px/1 var(--font-ui); color: var(--led-mut); }
+.kdial > .kd-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 11.5px; color: var(--led-mut); } .kd-t > span { white-space: nowrap; } .kd-t > b { font: 700 23px/1.2 var(--font-num), var(--font-ui); color: var(--led-ink); white-space: nowrap; } .kd-t > small { font: 500 12px/1.2 var(--font-ui); color: var(--led-mut); white-space: nowrap; }
 .dial { position: relative; flex: none; width: 66px; height: 66px; margin: -2px 0; } .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .dial rect { fill: var(--track); stroke: rgba(var(--ri, 74, 48, 22), .3); stroke-width: .5; } .dial rect.dn { fill: var(--accent-fill); stroke: none; } .dial rect.nw { fill: var(--now); stroke: #b98b00; }
-.dial b { position: absolute; inset: 11px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--up-bg, #fff); box-shadow: var(--up, none); font: 700 17px/1 var(--font-num), var(--font-ui); color: var(--led-ink); } .dial b small { font-size: 10px; margin-left: 1px; }
+.dial b { position: absolute; inset: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--up-bg, #fff); box-shadow: var(--up, none); font: 700 17px/1 var(--font-num), var(--font-ui); line-height: 1; color: var(--led-ink); } .dial b.n4 { font-size: 14px; } .dial b.fin { font: 700 13px/1 var(--font-ui); } .dial b small { font: 500 11px/1 var(--font-ui); margin: 0 0 2px; color: var(--led-mut); }
 @media screen {
   html:not(.nomo) .dial.go rect { animation: dialgo .5s linear both; animation-delay: calc(var(--i) * 14ms); }
   @keyframes dialgo { 0% { fill: var(--track); } 25%, 55% { fill: #f08a24; stroke: #c4660a; } }
@@ -5225,8 +5231,11 @@ html.pad.padp #main .lanerow { flex-wrap: wrap; }
 html.pad:not(.padp) #main .progbar .pkinfo { flex-direction: column !important; justify-content: center; gap: 0 !important; min-height: var(--tap); padding: 2px 11px; border-radius: 14px; background: var(--track); box-shadow: var(--well, none); box-sizing: border-box; }
 html.pad:not(.padp) #main .progbar .pk { flex-direction: row; align-items: baseline; gap: 7px; min-height: 0; padding: 0; background: none; box-shadow: none; line-height: 1.25; }
 html.pad:not(.padp) #main .progbar .pk .pkv b { font-size: 15px; } html.pad:not(.padp) #main .progbar .pk .lb i, html.pad:not(.padp) #main .progbar .pk.fx { display: none; }
-html.pad #main .kdial em, html.pad #main .kstrip .kpi em { font-size: max(var(--t12), 12px); }
+html.pad #main .dial b small, html.pad #main .kdial .kd-t > small, html.pad #main .kstrip .kpi em { font-size: max(var(--t12), 12px); }
 html.pad #main .kstrip .kjudge .jq em { font-size: 20px; }
+/* クラブの表: 下の段（申込・1部・2部）はクラブ名より小さく。9クラブ以上は行を詰めて、10クラブを1画面に */
+html.pad #main .cl2 > .cl2d { font-size: max(var(--t12), 12px); }
+html.pad #main .cl2list.tight .cl2 { padding: 1px 6px; } html.pad #main .cl2list.tight .cl2n { line-height: 1.2; } html.pad #main .cl2list.tight .cl2d { line-height: 1.2; gap: 0 5px; letter-spacing: -.01em; } html.pad #main .cl2list.tight .mc { min-width: 22px; padding: 0 1px; margin: 0 1px; }
 
 /* タブレットを縦に持ったときの「横向きで使います」（turn.js） */
 .turn { position: fixed; inset: 0; z-index: 2147483000; display: flex; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px; background: var(--bg); color: var(--ink); opacity: 1; animation: turnin .2s ease-out; }
@@ -6638,13 +6647,20 @@ function save() {
     saveError = '';
   } catch (e) {
     // 容量不足 → 古い自動バックアップを消して再試行
-    try { const sn = getSnaps(); while (sn.length > 1) { sn.pop(); lsSet(SNAP_KEY, JSON.stringify(sn)); } lsSet(KEY, json); saveError = ''; }
-    catch (e2) { saveError = 'ブラウザに保存できませんでした（' + (e2.name || e2.message) + '）。すぐに「データ管理 → バックアップを書き出す」でファイルに保存してください。'; }
+    if (freeSnaps(() => lsSet(KEY, json))) saveError = '';
+    else { saveError = 'ブラウザに保存できませんでした（' + (e.name || e.message) + '）。すぐに「データ管理 → バックアップを書き出す」でファイルに保存してください。'; }
   }
+  otRaw = '';
   try { bc && bc.postMessage({ type: 'saved', rev: state.rev, tab: TAB_ID }); } catch (e) { /* ignore */ }
   saveMeta();
 }
 function saveMeta() { try { lsSet(META_KEY, JSON.stringify(meta)); } catch (e) { /* ignore */ } }
+// 空きが足りないとき: 自動の控えを古い順に減らしながら put をためす。題名をつけた控えは最後まで残す
+function freeSnaps(put) {
+  const sn = getSnaps();
+  while (sn.length > 1 || (sn.length === 1 && !sn[0].keep)) { const k = sn.map(x => !!x.keep).lastIndexOf(false); sn.splice(k >= 0 ? k : sn.length - 1, 1); try { lsSet(SNAP_KEY, JSON.stringify(sn)); put(); return true; } catch (e) { /* もう1件減らす */ } }
+  return false;
+}
 function getSnaps() { try { return JSON.parse(lsGet(SNAP_KEY) || '[]'); } catch (e) { return []; } }
 function snapshot(label, force, opt) {
   const now = Date.now();
@@ -6662,22 +6678,25 @@ function snapshot(label, force, opt) {
 }
 
 // 複数タブ対策
-let bc = null;
+let bc = null, otRaw = '';      // otRaw = 別の窓から最後に読み込んだ中身
 try { bc = PRACTICE ? null : new BroadcastChannel('swim-meet-app' + partSuffix); } catch (e) { bc = null; }
-function onOtherTabSaved() {
+// 知らせ（BroadcastChannel）は、保存された中身より先に届くことがある。版（rev）が合わなければ、中身が届いたとき（storage）に読む
+function onOtherTabSaved(rev) {
   if (TIMER_MODE) return;
   const raw = lsGet(KEY);
-  if (!raw) return;
+  if (!raw || raw === otRaw) return;
   try {
     const s = JSON.parse(raw);
+    if (typeof rev === 'number' && s.rev !== rev) return;
+    otRaw = raw;
     if (s.rev !== state.rev || raw !== serialize()) {
       state = migrate(s); recompute(); render();
       toast('別のタブ（ウィンドウ）で変更された内容を読み込みました。同時に2か所で編集すると後の保存が優先されます', 'info', 7000);
     }
   } catch (e) { /* ignore */ }
 }
-if (bc) bc.onmessage = ev => { if (ev.data && ev.data.tab !== TAB_ID) onOtherTabSaved(); };
-window.addEventListener('storage', ev => { if (PRACTICE || TIMER_MODE) return; if (MONITOR_MODE && ev.key === PART_KEY) { location.reload(); return; } if (ev.key !== KEY) return; if (ev.newValue === null) location.reload(); else if (!bc) onOtherTabSaved(); });   // 別のタブで完全に消したら、このタブの名前も消す
+if (bc) bc.onmessage = ev => { if (ev.data && ev.data.tab !== TAB_ID) onOtherTabSaved(ev.data.rev); };
+window.addEventListener('storage', ev => { if (PRACTICE || TIMER_MODE) return; if (MONITOR_MODE && ev.key === PART_KEY) { location.reload(); return; } if (ev.key !== KEY) return; if (ev.newValue === null) location.reload(); else onOtherTabSaved(); });   // 別のタブで完全に消したら、このタブの名前も消す
 let bfBack = false;      // ブラウザの「戻る」で、とっておいた古い画面に戻ったときは読み直す（スマホで消した・送ったタイムが、古いまま残らないように）
 window.addEventListener('pageshow', ev => { if (ev.persisted && !PRACTICE) { bfBack = true; location.reload(); } });
 
@@ -6853,7 +6872,7 @@ function noticeItem() {
   try {
     const P = meetProgress();
     if (P.cur) {
-      const nxt = P.next ? '　→　次 No.' + P.next.r.no + (P.next.r.start !== null && P.next.r.start !== undefined ? ' ' + C.fmtClock(P.next.r.start) : '') : '';
+      const nxt = P.next ? '　→\u00a0次\u00a0No.' + P.next.r.no + (P.next.r.start !== null && P.next.r.start !== undefined ? '\u00a0' + C.fmtClock(P.next.r.start) : '') : '';
       return { kind: 'info', msg: 'いま No.' + P.cur.r.no + ' ' + P.cur.r.name + ' ' + P.cur.done + '/' + P.cur.n + nxt, act: 'openprog', p: P.cur.r.name, label: '開く' };
     }
     if (P.next) {
@@ -8190,12 +8209,12 @@ function homeBoard() {
   // クラブ: 1クラブ2段（上: 順位・クラブ名・メダル・得点、下: 申込・1部・2部）。画面一覧を常に表示して狭くても、名前を折り返さず全部の数字が見える
   const clubRows = cs.rows.map(r => { const c = d.clubs.find(x => x.name === r.name) || {};
     return '<div class="cl2"><span class="rkn r' + Math.min(r.rank, 4) + '">' + r.rank + '</span><b class="cl2n">' + esc(r.name) + '</b>' + medalChips(r) + '<b class="cl2s">' + r.sum + '<small>点</small></b>' +
-      '<span class="cl2d">' + (c.actual === undefined ? '' : '申込 ' + c.actual + (c.target ? '<small>/' + c.target + '</small>' : '')) + (cs.hasOther ? '<span>1部 ' + r.a + '</span><span>2部 ' + r.b + '</span>' : '') + '</span></div>'; }).join('');
+      '<span class="cl2d">' + (c.actual === undefined ? '' : '<span>申込 ' + c.actual + (c.target ? '<small>/' + c.target + '</small>' : '') + '</span>') + (cs.hasOther ? '<span>1部 ' + r.a + '</span><span>2部 ' + r.b + '</span>' : '') + '</span></div>'; }).join('');
   const lower = '<div class="hrow fill" data-fill-id="home">' +
     '<div class="card hpanel"><div class="hp-h"><h2>競技プログラム</h2><span class="muted small">' + esc(S.meetName || '') + '</span></div><div class="hp-b"><div class="evgrid evprog" style="--rows:' + Math.ceil(P.rows.length / (P.rows.length > 20 ? 3 : 2)) + '">' + P.rows.map(chip).join('') + '</div></div></div>' +
     '<div class="card hpanel"><div class="hp-h"><h2>クラブ</h2><span class="muted small">' + (cs.hasOther ? '得点は1部・2部合算' : '得点は' + part + 'のみ') + '</span><span class="grow"></span><button class="btn sm" data-act="printClubSum">' + icon('print', 'ic sm') + '印刷</button></div>' +
       (d.otherClubs.length ? '<div class="notice warn small"><span class="grow">リストにないチーム: ' + esc(d.otherClubs.join('、')) + '</span><button class="btn sm" data-act="fix" data-f="clubs">追加</button></div>' : '') +
-      '<div class="hp-b">' + (cs.rows.length ? '<div class="cl2h"><span>順位・クラブ</span><span>メダル（金・銀・銅）</span><span>得点</span></div><div class="cl2list">' + clubRows + '</div>' : '<p class="small muted">大会設定でクラブを登録すると、申込と得点が出ます。</p>') + '</div></div>' +
+      '<div class="hp-b">' + (cs.rows.length ? '<div class="cl2h"><span>順位・クラブ</span><span>メダル（金・銀・銅）</span><span>得点</span></div><div class="cl2list' + (cs.rows.length > 8 ? ' tight' : '') + '">' + clubRows + '</div>' : '<p class="small muted">大会設定でクラブを登録すると、申込と得点が出ます。</p>') + '</div></div>' +
     '</div>';
   return strip + ready + lower;
 }
@@ -8334,12 +8353,13 @@ function navFlow(on, a) {
   const end = () => { if (gone) return; gone = true; clearTimeout(fb); L.forEach(z => { try { z.cancel(); } catch (e) { /* 終わった */ } }); p.forEach(e => e.remove()); on.style.transition = 'none'; on.classList.remove('flow'); void on.offsetWidth; on.style.transition = ''; if (navFl === end) navFl = null; };
   const fb = setTimeout(end, o.duration + 160); L[2].onfinish = end; navFl = end;
 }
-// 進み具合の目盛り: 40の目盛りを、済んだ組の割合だけ浮かせる。画面を開いたとき・進んだときに、光が追いかける
+// 進み具合の目盛り: 40の目盛りを、済んだ申込種目の分だけ浮かせる。画面を開いたとき・進んだときに、光が追いかける
 let dialAt = null;
 function dialKpi(P, fin, n) {
-  const T = P.rows.reduce((t, x) => t + (x.n || 0), 0), d = P.rows.reduce((t, x) => t + (x.done || 0), 0), r = T ? d / T : 0, N = 40, on = Math.round(r * N), pc = d && d < T ? Math.min(99, Math.max(1, Math.round(r * 100))) : Math.round(r * 100);
+  const T = P.rows.reduce((t, x) => t + (x.n || 0), 0), d = P.rows.reduce((t, x) => t + (x.done || 0), 0), r = T ? d / T : 0, N = 40, on = Math.round(r * N), rem = T - d;
   const go = dialAt === null || dialAt.v !== view || dialAt.on !== on; dialAt = { v: view, on };
-  return '<div class="kpi kdial" title="記録が入った割合"><span class="dial' + (go ? ' go' : '') + '"><svg viewBox="0 0 66 66" aria-hidden="true">' + Array.from({ length: N }, (_, i) => '<rect x="31.6" y="1.4" width="2.8" height="7" rx="1.4" transform="rotate(' + (-135 + 270 * i / (N - 1)).toFixed(2) + ' 33 33)" class="' + (i < on ? 'dn' : i === on && r < 1 ? 'nw' : '') + '"' + (i <= on ? ' style="--i:' + i + '"' : ' style="animation:none"') + '/>').join('') + '</svg><b>' + pc + '<small>%</small></b></span><span class="kd-t"><span>進行</span><b>' + fin + ' / ' + n + '<em> 種目</em></b></span></div>';
+  const mid = !T ? '<b>—</b>' : d < T ? '<b' + (rem >= 1000 ? ' class="n4"' : '') + '><small>残り</small>' + rem + '</b>' : '<b class="fin">終了</b>';
+  return '<div class="kpi kdial" title="記録が入った申込種目 ' + d + ' / ' + T + '"><span class="dial' + (go ? ' go' : '') + '"><svg viewBox="0 0 66 66" aria-hidden="true">' + Array.from({ length: N }, (_, i) => '<rect x="31.6" y="1.4" width="2.8" height="7" rx="1.4" transform="rotate(' + (-135 + 270 * i / (N - 1)).toFixed(2) + ' 33 33)" class="' + (i < on ? 'dn' : i === on && r < 1 ? 'nw' : '') + '"' + (i <= on ? ' style="--i:' + i + '"' : ' style="animation:none"') + '/>').join('') + '</svg>' + mid + '</span><span class="kd-t"><span>進行（申込種目）</span><b>' + d + ' / ' + T + '</b><small>競技 ' + fin + ' / ' + n + '</small></span></div>';
 }
 function paintNav(still) {
   const nav = $('#nav'), on = nav.querySelector('.nav-on'); if (!on) return; navWatch(nav);
@@ -8953,6 +8973,39 @@ function updateFrameStyle() {
   const css = ['record', 'prize'].map(k => { const u = frameUrlFor(k); return u ? '.cframe.fr-' + k + '{background-image:url(\'' + u + '\')}' : ''; }).join('');
   if (el.textContent !== css) el.textContent = css;
 }
+// まとめて印刷するときの枠: SVG のままだと紙1枚ごとに描き直して重いので、300dpi の画像を1枚作って使い回す。作れなければ SVG のまま
+let frPrint = { key: '', urls: [], img: [], n: 0, busy: '', p: null };
+function framePrint(kinds) {
+  let el = document.getElementById('frame-print');
+  if (!el) { el = document.createElement('style'); el.id = 'frame-print'; document.head.appendChild(el); }
+  const a5 = certPaper() === 'A5', L = kinds.map(k => [k, frameUrlFor(k)]).filter(x => /^data:image\/svg\+xml/.test(x[1])), key = L.length ? a5 + L.map(x => x.join('|')).join('||') : '';
+  if (key && key === frPrint.key) return Promise.resolve();
+  if (key && key === frPrint.busy) return frPrint.p;      // 作っている途中なら、それを待つ
+  const n = ++frPrint.n; frPrint.urls.forEach(u => URL.revokeObjectURL(u)); frPrint.urls = []; frPrint.img = []; frPrint.key = ''; el.textContent = ''; frPrint.busy = key;
+  return key ? frPrint.p = frameMake(el, a5, L, key, n) : Promise.resolve();
+}
+async function frameMake(el, a5, L, key, n) {
+  const urls = [], img = [];
+  try {
+    const made = new Map(); let css = '';
+    for (const [k, u] of L) {
+      if (!made.has(u)) {
+        const im = new Image(); im.src = u; await im.decode();
+        const cv = document.createElement('canvas'); cv.width = 2480; cv.height = a5 ? 1748 : 3508; cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        const b = await new Promise(r => cv.toBlob(r, 'image/png')); cv.width = cv.height = 0; if (!b) throw new Error('png');
+        const o = URL.createObjectURL(b); urls.push(o); made.set(u, o);
+        const z = new Image(); z.src = o; await z.decode(); img.push(z);      // 読み込み終わった絵を持っておく（印刷のときに間に合うように）
+      }
+      css += '#print-root .cframe.fr-' + k + ' { background-image: url("' + made.get(u) + '"); }';
+    }
+    if (n !== frPrint.n) throw new Error('new');
+    frPrint.urls = urls; frPrint.img = img; frPrint.key = key; el.textContent = css;
+  } catch (e) { urls.forEach(u => URL.revokeObjectURL(u)); }
+  finally { if (n === frPrint.n) frPrint.busy = ''; }
+}
+// 記録証・賞状の画面で手が止まったら、枠の絵を先に作っておく（印刷を押したらすぐ出るように）
+let frWarmT = 0;
+function warmFrame(kind, n) { clearTimeout(frWarmT); if (n >= 5) frWarmT = setTimeout(() => { if (location.hash === '#certs' && !document.hidden) framePrint([kind]); }, 900); }
 function certF() { return Object.assign({}, ui.certFilter || {}, { q: ui.certQ || '' }); }
 function certList() {
   const relay = ui.certTarget === 'rel', prize = ui.certKind === 'prize';
@@ -8964,6 +9017,7 @@ VIEWS.certs = () => {
   const W = prize ? S.award : S.cert, wk = prize ? 'award' : 'cert';
   const paper = certPaper(), A5 = paper === 'A5', P = PAPER[paper];
   const list = certList();
+  warmFrame(prize ? 'prize' : 'record', list.length);
   const f = ui.certFilter || {};
   const from = Math.max(1, parseInt(ui.certFrom, 10) || 1), to = Math.min(list.length, parseInt(ui.certTo, 10) || list.length);
   const cur = list.length ? Math.min(list.length, Math.max(1, parseInt(ui.certPv, 10) || from)) : 0;
@@ -9323,7 +9377,7 @@ function handleValue(el) {
       if (getPath(state.settings, path) === v) return;
     }
     if (path === 'info.price') v = C.toHalf(String(val)).replace(/[^\d]/g, '').slice(0, 7);
-    if (/^dashboard\./.test(path)) { v = C.toHalf(String(val)).replace(path === 'dashboard.tax' ? /[^\d.]/g : /[^\d]/g, '').slice(0, 7); if (getPath(state.settings, path) === v) { render(); return; } }
+    if (/^dashboard\./.test(path)) { v = C.toHalf(String(val)).replace(path === 'dashboard.tax' ? /[^\d.]/g : /[^\d]/g, '').slice(0, 7); if (path === 'dashboard.tax') v = v.replace(/^(\d*\.?\d*).*$/, '$1'); if (getPath(state.settings, path) === v) { render(); return; } }
     const free = /^info\.(date|venue|price|deadline)$/.test(path) || /^schedule\.(doorOpen|warmup|opening|start|closing|exit|intervalMin|breakMin|cycleSec|restMin)$/.test(path) || /^(cert|award|print)\./.test(path) || /^dashboard\./.test(path) || path === 'kanaStyle';
     if (path === 'kanaStyle') {      // 表記を変えたら、入力済みのフリガナもすべてそろえる
       commit('フリガナの表記を' + (v === 'hira' ? 'ひらがな' : 'カタカナ') + 'に変更', s => {
@@ -9887,7 +9941,7 @@ const ACTIONS = {
   histCsv: () => {
     const q = v => { const c = csvCell(v); return c[0] === '"' ? c : '"' + c + '"'; };
     const rows = [['日時', '部', '操作', '件数', '詳細']].concat(HIST.map(h => [new Date(h.t).toLocaleString('ja-JP'), (h.p || 1) + '部', h.a, h.n || '', (h.d || []).join(' / ')]));
-    download('変更履歴_' + stamp() + '.csv', new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
+    download('変更履歴_' + partName() + '_' + stamp() + '.csv', new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
     toast('変更履歴を書き出しました（' + HIST.length + '件）');
   },
   printMark: t => {
@@ -10451,9 +10505,17 @@ function viewDocs() {
   if (view === 'relays') return [docRelList()];
   return [];
 }
+let prSeq = 0;
 function printDocs(docs, msg) {
   docs = docs.filter(d => d && d.pages);
   if (!docs.length) { toast('印刷するものがありません', 'err'); return; }
+  // 記録証・賞状をまとめて刷るときは、枠の絵を先に1枚だけ作って全部の紙で使い回す（500枚で約470MB → 数MB）
+  const seq = ++prSeq, crt = docs.filter(d => /^cert:/.test(d.key || ''));
+  if (crt.reduce((n, d) => n + d.pages, 0) < 5) { framePrint([]); printGo(docs, msg); return; }
+  toast('印刷の準備をしています…');
+  Promise.race([framePrint(['record', 'prize'].filter(k => crt.some(d => d.key.startsWith('cert:' + k)))), new Promise(r => setTimeout(r, 15000))]).catch(() => 0).then(() => { if (seq === prSeq) printGo(docs, msg); });
+}
+function printGo(docs, msg) {
   updateFrameStyle();
   const root = $('#print-root');
   const out = popMerge(docs); root.innerHTML = out.map(d => d.html()).join('');
@@ -10837,6 +10899,7 @@ function openPvFull(i, src) {
 }
 
 /* ---------------------------------------------------------------- ファイル入出力 */
+const partName = () => PART ? '2部' : '1部';      // ファイル名で、どちらの部かわかるように
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()); }
 function download(name, blob) {
   const a = document.createElement('a');
@@ -10844,11 +10907,11 @@ function download(name, blob) {
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-function withHistory() { const o = JSON.parse(serialize()); let i = -1, p = -1; HIST.forEach((h, k) => { if (h.a === 'すべてのデータを消去' || h.a === '次の大会を始めた' || h.a === 'やり直し: 次の大会を始める' || h.a === 'やり直し: 全消去') { p = i; i = k; } else if (h.a === '元に戻す: 次の大会を始める' || h.a === '元に戻す: 全消去') i = p; }); o.history = HIST.slice(i + 1); const f = FormSet.get(); if (f) o.form = f; return JSON.stringify(o); }   // バックアップには変更履歴も入れる（最後に全部消した後の分だけ。前の大会の名前を混ぜない）
+function withHistory() { const o = JSON.parse(serialize()); o.part = PART ? 2 : 1; let i = -1, p = -1; HIST.forEach((h, k) => { if (h.a === 'すべてのデータを消去' || h.a === '次の大会を始めた' || h.a === 'やり直し: 次の大会を始める' || h.a === 'やり直し: 全消去') { p = i; i = k; } else if (h.a === '元に戻す: 次の大会を始める' || h.a === '元に戻す: 全消去') i = p; }); o.history = HIST.slice(i + 1); const f = FormSet.get(); if (f) o.form = f; return JSON.stringify(o); }   // バックアップには変更履歴も入れる（最後に全部消した後の分だけ。前の大会の名前を混ぜない）
 function exportJSON() {
   if (PRACTICE) { toast('練習モードのデータは書き出しません（本番のバックアップと間違えないため）', 'err'); return; }
   try {
-    download('大会データ_' + stamp() + '.json', new Blob([withHistory()], { type: 'application/json' }));
+    download('大会データ_' + partName() + '_' + stamp() + '.json', new Blob([withHistory()], { type: 'application/json' }));
     meta.lastBackup = Date.now(); meta.changesSinceBackup = 0; saveMeta(); render();
     toast('バックアップを書き出しました。ダウンロードフォルダを確認してください');
   } catch (e) { toast('書き出せませんでした: ' + e.message, 'err'); }
@@ -10869,7 +10932,8 @@ function importJSON(file) {
     let s;
     try { s = parseSafe(fr.result); } catch (e) { toast('このファイルはバックアップとして読めません（JSON形式ではありません）', 'err'); return; }
     if (!s || s.app !== 'swim-meet' || !Array.isArray(s.entries)) { toast('このアプリのバックアップファイルではありません', 'err'); return; }
-    confirmBox('バックアップから復元しますか？', '<p>「' + esc(file.name) + '」: 大会名「' + esc((s.settings || {}).meetName || '') + '」、個人 ' + s.entries.length + '件、リレー ' + (Array.isArray(s.relays) ? s.relays.length : 0) + '件。</p><p>今のデータは自動バックアップに控えてから置き換えます。</p>', '復元する', () => {
+    const fp = s.part === 1 || s.part === 2 ? s.part : 0; delete s.part;
+    confirmBox('バックアップから復元しますか？', (fp && fp !== (PART ? 2 : 1) ? '<p class="err-t"><b>これは' + fp + '部の控えです。いま開いているのは' + partName() + 'です。</b></p>' : '') + '<p>「' + esc(file.name) + '」: 大会名「' + esc((s.settings || {}).meetName || '') + '」、個人 ' + s.entries.length + '件、リレー ' + (Array.isArray(s.relays) ? s.relays.length : 0) + '件。</p><p>今のデータは自動バックアップに控えてから置き換えます。</p>', '復元する', () => {
       const hist = Array.isArray(s.history) ? s.history.filter(isObj).slice(-HIST_MAX) : null; delete s.history; const form = isObj(s.form) ? FormSet.clean(s.form) : null; delete s.form;
       if (!takeState('復元前の状態', 'バックアップから復元', () => { const st = migrate(s); st.roster.t = Date.now(); return st; })) return;
       if (hist) HIST = hist;
@@ -10928,13 +10992,13 @@ function exportCsv() {
   const rows = [['氏名', 'チーム名', '区分', '種目名', 'エントリータイム', '公式タイム', '判定', 'プログラム', '組', 'レーン', '公式順位', '得点', '状態']].concat(
     D.ind.map(it => [it.e.name, it.e.club, it.e.cat, it.e.event, it.e.entryTime, it.e.officialTime, it.e.judge, it.program, it.heat || '', it.lane || '', it.rank || '', it.points === null ? '' : it.points, it.status]));
   const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
-  download('個人エントリー_' + stamp() + '.csv', new Blob([csv], { type: 'text/csv' }));
+  download('個人エントリー_' + partName() + '_' + stamp() + '.csv', new Blob([csv], { type: 'text/csv' }));
   toast('CSVを書き出しました');
 }
 // 配る用 = 見える表だけ。控え用 = 全部のデータ（設定・対象外の人なども）を隠しシートに入れ、このアプリで元に戻せる
 function exportXlsx() {
   const go = full => loadXLSX().then(X => {
-    X.writeFile(XlsxImport.buildExport(X, full), (full ? '大会の控え_' : '大会結果_') + stamp() + '.xlsx');
+    X.writeFile(XlsxImport.buildExport(X, full), (full ? '大会の控え_' : '大会結果_') + partName() + '_' + stamp() + '.xlsx');
     if (full) { meta.lastBackup = Date.now(); meta.changesSinceBackup = 0; saveMeta(); render(); }
     toast(full ? '控え用のExcelを書き出しました（全部のデータ入り。人に配らないでください）' : '配る用のExcelを書き出しました');
   }).catch(e => toast(e.message, 'err', 9000));
@@ -13199,7 +13263,7 @@ ACTIONS.autoFile = async () => {
   if (AF.on) { AF.on = false; clearTimeout(AF.t); try { await afDB('readwrite', s => s.delete(AF_KEY)); } catch (e) { /* なくてもよい */ } AF.h = null; afPaint(); toast('自動の控えを止めました'); return; }
   try {
     if (AF.h && AF.h.requestPermission) { if (await AF.h.requestPermission({ mode: 'readwrite' }) !== 'granted') return; }
-    else AF.h = await window.showSaveFilePicker({ suggestedName: '大会データ_自動' + (PART ? '_2部' : '') + '.json', types: [{ description: 'バックアップ', accept: { 'application/json': ['.json'] } }] });
+    else AF.h = await window.showSaveFilePicker({ suggestedName: '大会データ_自動_' + partName() + '.json', types: [{ description: 'バックアップ', accept: { 'application/json': ['.json'] } }] });
   } catch (e) { return; }      // 選ばずに閉じた
   AF.on = true; AF.err = ''; try { await afDB('readwrite', s => s.put(AF.h, AF_KEY)); } catch (e) { /* 次に開いたとき選び直す */ }
   await afWrite(); if (AF.on) toast('「' + AF.h.name + '」に自動で控えます');
@@ -18064,7 +18128,7 @@ const TimeLink = (() => {
     if (OFF) return true;
     const json = JSON.stringify(box);
     try { localStorage.setItem(BOX_KEY, json); return true; } catch (e) { /* 下でもう一度 */ }
-    try { const sn = getSnaps(); while (sn.length > 1) { sn.pop(); lsSet(SNAP_KEY, JSON.stringify(sn)); } localStorage.setItem(BOX_KEY, json); return true; } catch (e) { return false; }
+    return freeSnaps(() => localStorage.setItem(BOX_KEY, json));
   }
   const curPart = () => (PART ? 2 : 1);
   const forPart = it => it.part === 0 || it.part === curPart();
@@ -18312,9 +18376,10 @@ const XlsxImport = (() => {
       const rows = X.utils.sheet_to_json(app, { header: 1 });
       const json = rows.map(r => r[0] || '').join('');
       let st; try { st = parseSafe(json); } catch (e) { st = null; }
+      const fp = st && (st.part === 1 || st.part === 2) ? st.part : 0; if (st) delete st.part;
       if (st && st.app === 'swim-meet' && Array.isArray(st.entries)) return {
         title: 'このアプリのExcelから復元しますか？',
-        summary: '<p>大会名「' + esc((st.settings || {}).meetName) + '」、個人 ' + st.entries.length + '件、リレー ' + (Array.isArray(st.relays) ? st.relays.length : 0) + '件。今のデータは自動バックアップに控えてから置き換えます。</p>',
+        summary: (fp && fp !== (PART ? 2 : 1) ? '<p class="err-t"><b>これは' + fp + '部の控えです。いま開いているのは' + partName() + 'です。</b></p>' : '') + '<p>大会名「' + esc((st.settings || {}).meetName) + '」、個人 ' + st.entries.length + '件、リレー ' + (Array.isArray(st.relays) ? st.relays.length : 0) + '件。今のデータは自動バックアップに控えてから置き換えます。</p>',
         apply: target => { const keep = target.roster; Object.keys(target).forEach(k => delete target[k]); Object.assign(target, st); target.roster = keep; }      // 参加者リスト（連絡先など）は Excel に入れていないので、今の物を残す
       };
     }
@@ -18453,7 +18518,7 @@ const XlsxImport = (() => {
     // 完全復元用（このシートを消さなければ、このExcelから元どおりに戻せます。参加者リストの級・登録曜日・連絡先は入れない）
     if (full) {
       const copy = JSON.parse(serialize());
-      delete copy.roster;
+      delete copy.roster; copy.part = PART ? 2 : 1;
       const json = JSON.stringify(copy), chunks = [];
       for (let i = 0; i < json.length; i += 30000) chunks.push([json.slice(i, i + 30000)]);
       const ws = X.utils.aoa_to_sheet(chunks); X.utils.book_append_sheet(wb, ws, '_app_data');
