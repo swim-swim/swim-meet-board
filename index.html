@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-rLg0jz+Uh8T5tM45xZxYD696ERq7e5Ioo9MbR9S5p3k=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-/HeaaI9cIQatBrqwuDBKMNUspYUGGufmakD56KDhGXY=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -2322,6 +2322,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
   --info: #64441f; --info-soft: #f7eee2; --focus: rgba(123, 74, 38, .55);
   --track: #e8ddd0; --pill-rgb: 255, 255, 255; --pill-a: 1; --pill-sh: .2;
   --btn-bg: #ffffff; --btn-edge: #a08b76; --btn-ink: #221a13; --btn-hover: #f8f1e8;
+  --fld: #f6eee3; --fld-f: #ffffff; --fld-e: #8d7760 #a8937d #bfad98; --sel: #fdfaf5;      /* 入力欄のへこみ: 面の色・入力中の色・ふち（上・横・下）／ 浮いた選ぶ欄 */
   --drawer: #ffffff; --blur: none;
   --r-lg: 14px; --r: 10px; --r-sm: 8px; --rc: 9px;
   --led-bg: #ffffff; --led: #1d1610; --led-ink: #221a13; --led-mut: #5c4e41; --led-line: #e2d6c8; --dis-bg: rgba(255, 252, 248, .74); --dis-edge: #cdbca9; --dis-ink: #6f6053;
@@ -2336,6 +2337,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 :root[data-part="2"] {
   --bg: #e4e9da; --glass-edge: #c9d2b9; --glass-shade: rgba(40, 55, 25, .08); --hairline: #dde4d0; --fill: #f6f9f0; --fill-hover: #e9f0dd; --ink: #1b2118; --muted: #4b5743;
   --accent: #4a5a1c; --accent-soft: #e7eed0; --accent-fill: #56682a; --info: #465222; --info-soft: #eef3de; --focus: rgba(86, 104, 42, .55); --track: #dde4d0;
+  --fld: #f3f2e3; --fld-e: #767a5c #979a7c #b0b298; --sel: #fafcf5;
   --btn-edge: #869473; --btn-ink: #1b2118; --btn-hover: #f1f6e8; --led-ink: #1b2118; --led-mut: #4b5743; --led-line: #d8e0c9; --dis-bg: rgba(251, 254, 247, .74); --dis-edge: #bcc7aa; --dis-ink: #5b6750; --plate: #37431f; --has: #e0f1e2; --has-edge: #5a986e; --has-ink: #0b5231;
 }
 @media not print {
@@ -2349,6 +2351,7 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
     --info: #ecd9bd; --info-soft: #4d4030; --focus: rgba(242, 205, 154, .7);
     --track: #4d4033; --pill-rgb: 122, 103, 84; --pill-a: 1; --pill-sh: 0;
     --btn-bg: #4a3e33; --btn-edge: #a89480; --btn-ink: #faf5ee; --btn-hover: #5a4c3f;
+    --fld: #2a211a; --fld-f: #1f1812; --fld-e: #93806a #93806a #a89480; --sel: #4d4135;
     --drawer: #3a3027; --led-bg: #3a3027; --led: #ffffff; --led-ink: #faf5ee; --led-mut: #d8cbbb; --led-line: #64543f; --dis-bg: rgba(58, 48, 39, .7); --dis-edge: #64543f; --dis-ink: #b3a390; --hot-edge: #ffd83a; --now-soft: #5b4a1c; --plate: #7a5230; --has: #2a5540; --has-edge: #79c79b; --has-ink: #ffffff; --sheen: .05;
     --male: #a6cdec; --female: #f3aebb;
   }
@@ -2432,7 +2435,7 @@ html:not(.tmode) body::before { display: none; }
 @media (hover: hover) { .btn.rb:not(.primary):not(.tinted):not(.on):not(:disabled):hover { background: var(--btn-hover); } #app .tround .btn.rb:hover { background: transparent; } }
 input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { border-radius: 8px !important; }
 html:not(.tmode) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { transition: none; }
-#app main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { background-color: var(--btn-bg); border-color: var(--btn-edge); }
+#app main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { background-color: var(--fld); border-color: var(--fld-e); }
 #app main input.tin.bad { border-color: var(--err) !important; background-color: var(--err-soft) !important; color: var(--err) !important; }
 #app main input.tin.odd { border-color: var(--warn) !important; background-color: var(--warn-soft) !important; color: var(--warn) !important; }
 #app main td.stcell.fixed input.st { border-color: var(--accent) !important; background-color: var(--accent-soft) !important; color: var(--accent) !important; }
@@ -2462,7 +2465,7 @@ table.pt .lane { width: 32px !important; height: 32px !important; font-size: 18p
 table.pt tr.emp .lane { background: transparent; color: var(--muted); border: 1px solid var(--hairline); }
 table.pt input.tin { font-size: 21px; font-weight: 700; letter-spacing: .02em; border-width: 2px; }
 table.pt input.tin.has:not(:focus):not(.bad):not(.odd) { background: var(--has) !important; border-color: var(--has-edge) !important; color: var(--has-ink); }
-table.pt input.tin:focus { background: var(--btn-bg); border-color: var(--accent-fill) !important; box-shadow: 0 0 0 3px var(--focus) !important; }
+table.pt input.tin:focus { background: var(--fld-f); border-color: var(--accent-fill) !important; box-shadow: 0 0 0 3px var(--focus) !important; }
 #app main table.pt input.tin.bad { background: var(--err-soft); border-color: var(--err); color: var(--err); }
 table.pt tbody tr:focus-within td { background: var(--now-soft); }
 table.pt tbody tr:focus-within .lane { background: var(--now); color: var(--now-ink); }
@@ -3479,7 +3482,7 @@ html.monm, html.monm body { margin: 0; height: 100%; background: #ffffff; overfl
 .sc-lb { flex: none; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; line-height: 44px; }
 .sc-f { display: inline-flex; align-items: center; gap: 3px; min-width: 0; border-radius: var(--rc); }
 .sc-nameg .sc-f, .sc-evw .sc-f, .sc-infog .sc-f { display: flex; width: 100%; }
-.modal.scan .sc-f input, .modal.scan .sc-f select, .modal.scan .sc-cat, .modal.scan .sc-clubw select { height: 44px; min-height: 44px; padding: 0 10px; font-size: 17px; border: 1px solid var(--btn-edge); background-color: var(--btn-bg); color: var(--ink); }
+.modal.scan .sc-f input, .modal.scan .sc-f select, .modal.scan .sc-cat, .modal.scan .sc-clubw select { height: 44px; min-height: 44px; padding: 0 10px; font-size: 17px; border: 1px solid; border-color: var(--fld-e); background-color: var(--fld); color: var(--ink); }
 .modal.scan .sc-infog .sc-f input { flex: 1 1 0; min-width: 0; width: 100%; padding: 0 8px; }
 .modal.scan .sc-infog .sc-f input[type="tel"] { font-variant-numeric: tabular-nums; }
 .modal.scan .sc-f select, .modal.scan .sc-cat, .modal.scan .sc-clubw select { padding-right: 26px; background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%; }
@@ -3802,7 +3805,7 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
 
 /* =====================================================================
    浮き沈み（v9.2）
-   ・押せる物は少し浮き、押すとへこむ。選んでいる物・字を入れる欄はへこんだまま
+   ・押せる物は少し浮き、押すとへこむ。選んでいる物・字を入れる欄はへこんだまま（v10.2 で深くした）
    ・影は動かさない（押した瞬間に差し替えるだけ）。表の中の部品はぼかしのない細い影だけにして、弱いパソコンでも軽くする
    ===================================================================== */
 @media not print {
@@ -3812,7 +3815,8 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
     --up: inset 0 1px 0 rgba(var(--lt), var(--lta)), inset 0 -2px 0 rgba(var(--ri), .09), 0 1px 1px rgba(var(--ri), .18), 0 3px 6px rgba(var(--ri), .16);
     --up-s: inset 0 1px 0 rgba(var(--lt), var(--lta)), inset 0 -1px 0 rgba(var(--ri), .10), 0 1px 1px rgba(var(--ri), .16);
     --dn: inset 0 2px 4px rgba(var(--ri), .34), inset 0 0 0 .5px rgba(var(--ri), .2);
-    --well: inset 0 1px 3px rgba(var(--ri), .26), inset 0 0 0 .5px rgba(var(--ri), .08);
+    --well: inset 0 2px 4px rgba(var(--ri), .3), inset 0 -1px 0 rgba(var(--lt), calc(.7 * var(--lta)));
+    --well-s: inset 0 1px 0 rgba(var(--ri), .24), inset 0 2px 0 rgba(var(--ri), .14), inset 0 3px 0 rgba(var(--ri), .07);      /* 表の中: ぼかしなし（欄が多くても軽い） */
     --lift-c: 0 1px 2px rgba(var(--ri), .12), 0 6px 16px rgba(var(--ri), .13);
     --fill-up: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -2px 0 rgba(0, 0, 0, .16), 0 1px 1px rgba(var(--ri), .22), 0 3px 7px rgba(var(--ri), .26);
     --fill-dn: inset 0 2px 5px rgba(0, 0, 0, .42), inset 0 0 0 .5px rgba(0, 0, 0, .2);
@@ -3821,7 +3825,7 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   :root[data-part="2"] { --ri: 44, 58, 26; --up-bg: linear-gradient(180deg, #ffffff, #f8fbf2 55%, #e9f0dc) #e9f0dc; }
   :root[data-theme="dark"] {
     --ri: 0, 0, 0; --lt: 255, 236, 214; --lta: .16; --up-bg: linear-gradient(180deg, #5a4c3e, #4b3f33) #5a4c3e;
-    --well: inset 0 1px 4px rgba(0, 0, 0, .5), inset 0 0 0 .5px rgba(0, 0, 0, .3); --lift-c: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .24);
+    --well: inset 0 2px 4px rgba(0, 0, 0, .5), inset 0 -1px 0 rgba(255, 236, 214, .08); --well-s: inset 0 1px 0 rgba(0, 0, 0, .4), inset 0 2px 0 rgba(0, 0, 0, .22), inset 0 3px 0 rgba(0, 0, 0, .1); --lift-c: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .24);
   }
 
   /* 押せる物 */
@@ -3848,11 +3852,13 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   .heattabs .hk:not(.on) { background: var(--up-bg); box-shadow: var(--up); }
   .heattabs .hk.on { box-shadow: inset 0 2px 4px rgba(120, 84, 0, .42), inset 0 0 0 .5px rgba(120, 84, 0, .3); }
 
-  /* 字を入れる欄・選ぶ欄 */
-  #app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea):not(:disabled), .modal :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea):not(:disabled) { box-shadow: var(--well); }
-  #main .bar select:not(:disabled), #main .lhrow select:not(:disabled), .modal select:not(:disabled) { background-color: #fdfaf5; box-shadow: var(--up-s); }
-  :root[data-part="2"] #main .bar select:not(:disabled), :root[data-part="2"] #main .lhrow select:not(:disabled), :root[data-part="2"] .modal select:not(:disabled) { background-color: #fafcf5; }
-  :root[data-theme="dark"] #main .bar select:not(:disabled), :root[data-theme="dark"] #main .lhrow select:not(:disabled), :root[data-theme="dark"] .modal select:not(:disabled) { background-color: #4d4135; }
+  /* 字を入れる欄・選んで入れる欄: 面より少し色を落としてへこませる（色は look.css の --fld）。入力中の欄だけ明るくする。絞り込み・並び替えは押す物なので浮かせたまま */
+  #app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea):not(:disabled), .modal :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), textarea):not(:disabled), #app main select:not(:disabled), .modal select:not(:disabled) { box-shadow: var(--well); }
+  .modal :is(input:not(:where([type=checkbox], [type=radio], [type=range], [type=color], [type=file])), textarea, select):not(:disabled) { background-color: var(--fld); border-color: var(--fld-e); }
+  #app main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea):focus, .modal.modal :is(input:not(:where([type=checkbox], [type=radio], [type=range])), textarea, select):focus { background-color: var(--fld-f); border-color: var(--accent-fill); }
+  #app#app main table:not(.pt) :is(input:not(:where([type=checkbox], [type=radio], [type=range], [type=color])), textarea, select):not(:disabled):not(:focus) { border-color: var(--btn-edge); box-shadow: var(--well-s); }
+  #app #main :is(.bar, .lhrow, .cfil, .ros-lsel, .ros-rhead) select:not(:disabled):not(:focus), .modal .day-c:not(:disabled) { box-shadow: var(--up-s); }
+  #app #main :is(.bar, .lhrow, .cfil, .ros-lsel, .ros-rhead) select:not(:disabled):not(:focus), .modal .day-c.day-c:not(:disabled) { background-color: var(--sel); border-color: var(--btn-edge); }
 
   /* 上のバーの札・いまの種目 */
   #app .pplate { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
@@ -4379,7 +4385,7 @@ html.flmode body::before, html.flmode .scene, html.flmode .app, html.flmode #toa
 .ros-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 10px; min-height: 260px; overflow: hidden; }
 .ros-left, .ros-right { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; margin: 0 !important; padding: 10px !important; }
 .ros-q { flex: 0 0 auto; width: 100%; height: 38px; min-height: 38px; padding: 0 12px; font-size: 14px; margin-bottom: 6px; }
-#app main .ros-q, #app main .ros-tbl input { -webkit-appearance: none; appearance: none; border: 1px solid var(--btn-edge); background-color: var(--btn-bg); color: var(--ink); border-radius: 6px !important; box-shadow: none; outline: none; }
+#app main .ros-q, #app main .ros-tbl input { -webkit-appearance: none; appearance: none; border: 1px solid; border-color: var(--fld-e); background-color: var(--fld); color: var(--ink); border-radius: 6px !important; outline: none; }
 .ros-q::-webkit-search-decoration { -webkit-appearance: none; }
 @media (hover: hover) { #app main .ros-q:hover, #app main .ros-tbl input:hover { background-color: var(--fill-hover); } }
 #app main .ros-q:focus, #app main .ros-tbl input:focus { background-color: var(--glass-strong); border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
@@ -4644,7 +4650,7 @@ html.pad :is(.empb, .dqb, .day-t, .day-h select, .day-h .day-q, .day-h .btn, .db
 .fs-tabs { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--glass-edge); background: var(--fill); } .fs-tabs button { min-height: 44px; padding: 0 4px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: 700 14px/1.2 var(--font-ui); cursor: pointer; } .fs-tabs button.ok { color: var(--ink); } .fs-tabs button.on { color: var(--accent); border-bottom-color: var(--accent-fill); background: var(--glass); }
 .fs-pane { flex: 1 1 0; min-height: 0; overflow: auto; padding: 6px 14px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
 .fs-rows { display: flex; flex-direction: column; } .fs-row { display: grid; grid-template-columns: 44px 104px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 46px; } .fs-rows .fs-row { border-bottom: 1px solid var(--hairline); padding: 3px 0; } .fs-rows .fs-row:last-child { border-bottom: 0; } .fs-l { font-size: 14px; font-weight: 700; } .fs-pane > .fs-row, .fs-col > .fs-row { grid-template-columns: 44px auto minmax(0, 1fr); flex: none; min-height: 40px; }
-.fs-row.off .fs-l, .fs-row.off .fs-e { opacity: .5; } .fs-e { min-width: 0; } .fs-e > input { width: 100%; } .fs-e > input[type=date] { width: 170px; } .modal.fsetup .fs-e input { min-height: 38px; height: 38px; padding: 0 10px; font-size: 15px; border: 1px solid var(--btn-edge); background: var(--glass); border-radius: var(--rc); box-sizing: border-box; } .fs-e b.num { font-size: 17px; }
+.fs-row.off .fs-l, .fs-row.off .fs-e { opacity: .5; } .fs-e { min-width: 0; } .fs-e > input { width: 100%; } .fs-e > input[type=date] { width: 170px; } .modal.fsetup .fs-e input { min-height: 38px; height: 38px; padding: 0 10px; font-size: 15px; border: 1px solid; border-color: var(--fld-e); background-color: var(--fld); border-radius: var(--rc); box-sizing: border-box; } .fs-e b.num { font-size: 17px; }
 .fs-sw { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-grid; place-items: center; } .fs-sw i { width: 38px; height: 22px; border-radius: 99px; background: var(--track); border: 1px solid var(--btn-edge); box-sizing: border-box; position: relative; } .fs-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform .16s ease-out; } .fs-sw.on i { background: var(--accent-fill); border-color: var(--accent-fill); } .fs-sw.on i::after { transform: translateX(16px); }
 .fs-times { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; } .fs-times label { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .fs-times span { font-size: 12px; color: var(--muted); } .fs-times input { width: 100%; } .modal.fsetup .fs-times input { padding: 0 8px; font-size: 14px; }
 .fs-u { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; } .fs-u .fs-n { width: 92px; text-align: right; font-variant-numeric: tabular-nums; } .fs-prac { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; } .fs-prac span { display: flex; gap: 4px; min-width: 0; } .fs-prac input[type=date] { flex: 0 0 146px; } .fs-prac input:not([type=date]) { flex: 1 1 0; min-width: 0; }
@@ -4664,7 +4670,7 @@ html.pad :is(.empb, .dqb, .day-t, .day-h select, .day-h .day-q, .day-h .btn, .db
 /* 会社のリストを読む */
 .fs-bd.rr { grid-template-columns: minmax(0, 1fr); grid-template-rows: 84px minmax(0, 1fr); } .fs-bd.rr.nopic { grid-template-rows: minmax(0, 1fr); } .rr-strip { min-width: 0; overflow: hidden; display: grid; place-items: center; background: #fff; border: 1px solid var(--glass-edge); border-radius: var(--rc); } .rr-strip canvas { display: block; }
 .rr-w { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-width: thin; } .rr-t { width: 100%; table-layout: fixed; } .rr-t th { position: sticky; top: 0; z-index: 1; background: var(--fill); } .rr-t th:first-child { width: 48px; } .rr-t th:nth-child(3) { width: 130px; } .rr-t th:nth-child(4) { width: 150px; } .rr-t th:nth-child(5) { width: 210px; } .rr-t th:nth-child(6) { width: 90px; } .rr-t th:nth-child(7) { width: 110px; } .rr-t td { padding: 4px 8px; height: 48px; } .rr-t .ck { text-align: center; } .rr-t .ck input { width: 20px; height: 20px; }
-.rr-nm b { font-size: 16px; } .rr-nm small { margin-left: 10px; color: var(--muted); font-size: 13px; } .rr-nm.un small { color: var(--warn, #8a5a00); font-weight: 700; } .modal.fsetup .rr-t td input:not([type=checkbox]), .modal.fsetup .rr-t td select { width: 100%; min-width: 0; min-height: 38px; height: 38px; padding: 0 8px; font-size: 15px; box-sizing: border-box; border: 1px solid var(--btn-edge); border-radius: var(--rc); background: var(--glass); } .modal.fsetup .rr-t td input.un { background: var(--now-soft); border-color: var(--hot-edge); } .rr-t tr.cur td { background: var(--accent-soft); } .rr-t tr.off td:not(.ck) { opacity: .45; }
+.rr-nm b { font-size: 16px; } .rr-nm small { margin-left: 10px; color: var(--muted); font-size: 13px; } .rr-nm.un small { color: var(--warn, #8a5a00); font-weight: 700; } .modal.fsetup .rr-t td input:not([type=checkbox]), .modal.fsetup .rr-t td select { width: 100%; min-width: 0; min-height: 38px; height: 38px; padding: 0 8px; font-size: 15px; box-sizing: border-box; border: 1px solid; border-color: var(--fld-e); border-radius: var(--rc); background-color: var(--fld); } .modal.fsetup .rr-t td input.un { background: var(--now-soft); border-color: var(--hot-edge); } .rr-t tr.cur td { background: var(--accent-soft); } .rr-t tr.off td:not(.ck) { opacity: .45; }
 .modal.fsetup .btn.rr-un { background: var(--now-soft); border-color: var(--now); } .modal.fsetup .btn.rr-un:hover { background: var(--now); }
 .rr-oth { margin: 0; padding: 10px 14px; font-size: 14px; line-height: 1.6; color: var(--muted); } .rr-oth b { margin-right: 10px; color: var(--ink); } .rr-pick { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; font-size: 14px; font-weight: 600; } .rr-pick input { width: 20px; height: 20px; }
 input[list=dlGrade]::-webkit-calendar-picker-indicator { display: none !important; }
@@ -6489,7 +6495,7 @@ function loadFrameImage(file, slot) {
 // 細工した Excel・バックアップを読んでも、アプリ全体の共通部分（Object.prototype）に値を紛れ込ませられないようにする（昔の SheetJS にあった CVE-2023-30533 のような穴への守り）
 Object.preventExtensions(Object.prototype);
 const C = Core;
-const APP_VER = '10.1';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
+const APP_VER = '10.2';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
 const FORM_MODE = /[?&]form(?:[=&]|$)/.test(location.search);   // スマホを申込書のカメラにする画面（formlink.js）
 const TIMER_MODE = FORM_MODE || /[?&]timer(?:[=&]|$)/.test(location.search);   // タブレット計時の画面（timer.js）
 const MONITOR_MODE = !TIMER_MODE && /[?&]monitor(?:[=&]|$)/.test(location.search);   // 会場モニター（live.js）。読むだけで、保存はしない
