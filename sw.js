@@ -1,6 +1,6 @@
 // オフラインでも全部の機能が動くように、最初に開いたときに必要なものを端末に保存する。
 // 開くときは最新を取りに行くが、つながらない・遅い（3秒以上）ときは保存済みを使う（大会会場の弱い電波でも待たされない）
-const CACHE = 'swim-meet-board-v106';
+const CACHE = 'swim-meet-board-v107';
 const OCR_CACHE = 'swim-ocr-v1';
 const HELP_CACHE = 'swim-help-v1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'manifest-pad.webmanifest', 'xlsx-0.20.3.min.js', 'icon.svg', 'favicon.ico', 'app-icon-192.png', 'app-icon-512.png', 'apple-touch-icon.png'];

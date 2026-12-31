@@ -30,4 +30,10 @@
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
    SOFTWARE.
 
-3. worker.js はこのアプリの一部です。読み取りはすべて端末の中で行い、画像も結果も外へ送りません。
+3. time-1.onnx（手書きの数字を読む部品）
+   このアプリのために作った物です。学習には、次の手書き数字と書体、それに、このアプリのために線で描いた数字を使いました（元データは入っていません）。
+   NIST Special Database 19（米国国立標準技術研究所。米国政府の著作物で、著作権はありません）
+   QMNIST  https://github.com/facebookresearch/qmnist （BSD License, Copyright (c) Facebook, Inc. and its affiliates.）
+   書体（SIL Open Font License 1.1）: Hachi Maru Pop, Klee One, Slackside One, Yomogi, Yuji Boku, Yuji Mai, Yusei Magic, Zen Kurenaido
+
+4. worker.js と sheet.js はこのアプリの一部です。読み取りはすべて端末の中で行い、画像も結果も外へ送りません。

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-oZImt6rExcDGJ5BDrw5iLelJfbws0Ma6rQmDG0iaXN4=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-QGtPh6wzjw6lhL/Bvtq1u+KzY2kKiX3/F1abztYh0L0=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -2629,7 +2629,7 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
 .hk.on .fl::before { background: var(--now-ink); }
 .lhrow.many { flex-wrap: nowrap; gap: 10px; align-items: flex-start; }
 .lhrow.many .heattabs { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; }
-.lhrow.many .heattabs .seg { flex: 1 1 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(27px, 1fr)); gap: 3px; }
+.lhrow.many .heattabs .seg { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(27px, 1fr)); gap: 3px; }
 #main .lhrow.many .segbtn.hk { min-width: 0; padding: 0; width: 100%; }
 .lhrow.many .hk b { font-size: 15px; } .lhrow.many .hk .fl { width: calc(100% - 6px); height: 3px; }
 .lhrow.many .lanebar select { height: 38px; min-height: 38px; width: 104px; padding: 0 22px 0 8px; font-size: 13px; }
@@ -4712,6 +4712,53 @@ input[list=dlGrade]::-webkit-calendar-picker-indicator { display: none !importan
 /* 大会設定「申込書の決まり」: 1画面に収め、注意事項と級の表だけが中で動く */
 .rgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .rgrid.fill { overflow: hidden; } .rgrid .rulec { display: flex; flex-direction: column; min-height: 0; margin: 0; overflow: hidden; } .rulec .fields { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rulec h3 { margin: 10px 0 4px; } .rulec textarea { flex: 1 1 0; min-height: 90px; resize: none; }
 @media (max-width: 899px) { .rgrid { grid-template-columns: minmax(0, 1fr); } .rgrid.fill { height: auto !important; max-height: none !important; overflow: visible; } .rulec .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rulec textarea { flex: none; min-height: 220px; } }
+
+/* 手書きタイムの読み取り（窓）。土台は申込書の読み取り（.modal.scan）と同じ */
+.lhrow > .sheetb { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 38px; min-height: 38px; padding: 0 12px; font-size: 13px; white-space: nowrap; } .lhrow > .sheetb .ic { width: 20px; height: 20px; }
+.lhrow > .lanebar + .sheetb { margin-left: -6px; }
+/* 組が17以上: 組のボタンを1段に収めるため、2行の細いボタンにする */
+#main .lhrow.mm { gap: 8px; } #main .lhrow.mm > .sheetb { box-sizing: border-box; width: 50px; padding: 0 5px; margin-left: -2px; justify-content: center; font-size: 12px; line-height: 1.2; white-space: normal; word-break: keep-all; text-align: center; } .lhrow.mm > .sheetb .ic { display: none; } #main .lhrow.mm > .lanebar { flex: none; } html:not(.pad) #main .lhrow.mm .lanebar select { width: 96px; }
+.srd .sc-hd .iconbtn { margin-left: auto; } .srd .sc-hd .seg { margin-right: 0; }
+.sr-bd { grid-template-columns: 43% minmax(0, 1fr); }
+.sr-lw { flex: none; display: flex; align-items: center; gap: 8px; } .sr-lb { flex: none; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sr-lanes { flex: 1 1 0; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+.srd .sr-lanes .segbtn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; height: 48px; min-height: 48px; padding: 0 4px; border-radius: var(--rc); }
+.srd .sr-lanes .segbtn { border: 1px solid var(--btn-edge); background-color: var(--sel); box-shadow: var(--up-s); color: var(--ink); } .srd .sr-lanes .segbtn.on { background: var(--now); color: var(--now-ink); border-color: var(--hot-edge); }
+.srd .sr-lanes .segbtn b { font: 700 20px/1 var(--font-num), var(--font-ui); }
+.sr-lanes em { position: absolute; top: -4px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: var(--now); color: var(--now-ink); border: 1px solid var(--hot-edge); font: 700 12px/18px var(--font-num), var(--font-ui); text-align: center; }
+.sr-src { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } .sr-src > * { flex: 1 1 0; min-height: 0; } .sr-src > [hidden] { display: none; }
+.sr-pick, .sr-emp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); } .sr-pick { border: 2px dashed var(--btn-edge); border-radius: var(--rc); background: var(--glass); } .sr-emp { height: 100%; }
+:is(.sr-pick, .sr-emp) .ic { width: 52px; height: 52px; } :is(.sr-pick, .sr-emp) p { margin: 0; font-size: 17px; font-weight: 700; }
+.sr-prep { flex: none; height: 4px; border-radius: 99px; background: var(--track); overflow: hidden; } .sr-prep i { display: block; height: 100%; background: var(--accent-fill); border-radius: 99px; }
+.sr-say { flex: none; height: 158px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 8px 10px; border: 1px solid var(--glass-edge); border-radius: var(--rc); background: var(--glass); overflow: hidden; }
+.sr-say p { margin: 0; text-align: center; font-size: 19px; font-weight: 700; line-height: 1.4; } .sr-say.ok p { color: var(--ok); } .sr-say.ng p { color: var(--warn); }
+.sr-cap { flex: none; display: flex; align-items: baseline; gap: 10px; font-size: 14px; } .sr-cap span { font-weight: 600; } .sr-say img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: left center; border-radius: 4px; background: #fff; }
+.sr-top { flex: none; display: flex; align-items: center; gap: 12px; height: 46px; box-sizing: border-box; padding: 0 12px; border-bottom: 1px solid var(--hairline); background: var(--fill); } .sr-top.ask { background: var(--now-soft); }
+.sr-ln { font-size: 18px; } .sr-pr { font: 700 16px/1 var(--font-num), var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; } .srd .sr-top .iconbtn { margin-left: auto; width: 34px !important; height: 34px !important; }
+.sr-q { font-size: 15px; font-weight: 600; margin-right: auto; } .srd .sr-top .btn { height: 34px; min-height: 34px; padding: 0 14px; } .srd .sr-top .warnb { background: var(--now); color: var(--now-ink); border-color: var(--hot-edge); }
+.sr-list { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.sr-list h3 { position: sticky; top: 0; z-index: 2; margin: 0; padding: 5px 12px; font-size: 13.5px; line-height: 1.4; background: var(--fill); border-bottom: 1px solid var(--hairline); } .sr-list h3 b { color: var(--accent); }
+.sr-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) minmax(0, 150px) 104px 46px 54px; align-items: center; gap: 8px; min-height: 50px; padding: 3px 12px; border-bottom: 1px solid var(--hairline); contain: layout paint style; transition: background-color .4s; }
+.sr-h { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; } .sr-n { min-width: 0; line-height: 1.25; } .sr-n b { display: block; font-size: 15.5px; overflow-wrap: anywhere; } .sr-n small { display: block; font-size: 12.5px; color: var(--muted); } .sr-n small.y { color: var(--warn); font-weight: 700; }
+.sr-img { display: flex; align-items: center; justify-content: center; height: 44px; min-width: 0; } .sr-img img { max-width: 100%; max-height: 44px; border-radius: 4px; background: #fff; display: block; }
+.srd .sr-row input { width: 100%; height: 40px; min-height: 40px; box-sizing: border-box; padding: 0 8px; text-align: right; font: 700 20px/1 var(--font-num), var(--font-ui); font-variant-numeric: tabular-nums; border: 1px solid; border-color: var(--fld-e); border-radius: var(--rc); background-color: var(--fld); color: var(--ink); }
+.sr-x { text-align: right; font: 700 20px/1 var(--font-num), var(--font-ui); padding-right: 9px; color: var(--muted); }
+.sr-row.chk { background: var(--now-soft); } .srd .sr-row.chk input { background-color: var(--fld-f); border-color: var(--hot-edge); } .sr-row.yet .sr-n b, .sr-row.yet .sr-h { color: var(--muted); } .sr-row.yet .sr-n b { font-weight: 600; }
+.sr-row.new { background: var(--ok-soft); }
+.sr-ok { width: 44px; height: 40px; padding: 0; border: 0; background: none; color: var(--ok); font: 700 15px/1 var(--font-ui); display: grid; place-items: center; cursor: default; } .sr-ok .ic { width: 24px; height: 24px; } .sr-row.put .sr-ok { color: var(--muted); }
+.sr-row.chk .sr-ok { border: 1px solid var(--hot-edge); border-radius: var(--rc); background: var(--now); color: var(--now-ink); cursor: pointer; } .sr-row.chk .sr-ok:active { transform: translateY(1px); }
+.srd .sr-row .jb { min-width: 0; width: 54px; height: 40px; min-height: 40px; padding: 0; font-size: 13.5px; }
+.srd .sr-ft { gap: 8px; justify-content: flex-start; } .sr-ft .grow { flex: 1 1 0; } .sr-ft .btn { height: 40px; min-height: 40px; padding: 0 16px; } .sr-j b { display: inline-block; min-width: 1.3em; text-align: right; font: 700 17px/1 var(--font-num), var(--font-ui); } .srd .sr-j.y.has { background: var(--now); color: var(--now-ink); border-color: var(--hot-edge); }
+#sr-go { min-width: 190px; font-size: 16px; font-variant-numeric: tabular-nums; }
+#sr-link { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.fl-lane { padding: 7px 14px; border-radius: var(--r); background: var(--now); color: var(--now-ink); border: 1px solid var(--hot-edge); font-size: 18px; white-space: nowrap; }
+.fl-top.ln .fl-cnt { display: none; } .fl-top.ln { justify-content: flex-start; }
+@media (max-width: 1180px) { .sr-bd { grid-template-columns: 40% minmax(0, 1fr); } .sr-row { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 120px) 98px 46px 50px; gap: 6px; padding: 3px 8px; } .srd .sr-row .jb { width: 50px; } }
+@media (max-height: 700px) { .sr-say { height: 140px; } }
+@media (prefers-reduced-motion: reduce) { .sr-row { transition: none; } } html.nomo .sr-row { transition: none; }
+@media (max-width: 389px) { .fl-top.ln { gap: 6px; } .fl-top.ln .fl-lane { padding: 7px 10px; font-size: 15px; } .fl-top.ln .fl-stat { padding: 7px 8px; font-size: 13.5px; } }
+.sr-say > .btn { align-self: center; min-width: 132px; }
+.pad .sr-row .sr-ok, .pad .sr-row .jb { min-height: 47px; min-width: 47px; }
 
 /* =====================================================================
    スマホ専用の画面（html.phone）。形と中身は phone.js
@@ -7420,7 +7467,7 @@ function loadFrameImage(file, slot) {
 // 細工した Excel・バックアップを読んでも、アプリ全体の共通部分（Object.prototype）に値を紛れ込ませられないようにする（昔の SheetJS にあった CVE-2023-30533 のような穴への守り）
 Object.preventExtensions(Object.prototype);
 const C = Core;
-const APP_VER = '10.6';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
+const APP_VER = '10.7';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
 const FORM_MODE = /[?&]form(?:[=&]|$)/.test(location.search);   // スマホを申込書のカメラにする画面（formlink.js）
 const TIMER_MODE = FORM_MODE || /[?&]timer(?:[=&]|$)/.test(location.search);   // タブレット計時の画面（timer.js）
 const MONITOR_MODE = !TIMER_MODE && /[?&]monitor(?:[=&]|$)/.test(location.search);   // 会場モニター（live.js）。読むだけで、保存はしない
@@ -8147,6 +8194,7 @@ const ICON_SVG = {
   tmSend: { m: '<rect x="11.5" y="3" width="9.5" height="18" rx="2.2"/><path d="M14.8 18h2.9"/><path d="M2.5 12h8.3M7.6 8.6 11 12l-3.4 3.4"/>' },
   tmGo: { m: '<circle cx="12" cy="13.8" r="7.2"/><path d="M9.6 3h4.8M12 3v3.6M12 13.8V9.8M17.9 7.6l1.4-1.4"/>' },     // この端末で計る（矢印なし）
   tmRead: { m: '<circle cx="10.5" cy="13" r="6.8"/><path d="M8.5 3.4h4M10.5 3.4v2.8M10.5 13V9.4M15.6 7.2l1.3-1.3"/>', b: [18, 18, 'M18 15.3v4.9M15.9 18.1l2.1 2.1 2.1-2.1'] },
+  penRead: { m: '<path d="M18.5 9.5V5a1.6 1.6 0 0 0-1.6-1.6H5.6A1.6 1.6 0 0 0 4 5v14a1.6 1.6 0 0 0 1.6 1.6h4.6"/><path d="M7.4 7.6h7.7M7.4 11.4h4.4"/><path d="M19 12.2l2.2 2.2-6 6-2.9.7.7-2.9z"/>' },     // 紙にペン = 手書きのタイムを読む
   tmQr: { m: '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.6v2.6H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/>' },
   home: { m: '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6V19a1 1 0 0 0 1 1h3.4v-5.2h3.6V20h3.4a1 1 0 0 0 1-1V9.6"/>' },
   sales: { m: '<circle cx="12" cy="12" r="8.8"/><path d="M8.6 7.4 12 12l3.4-4.6M12 12v5M9 12.4h6M9 14.8h6"/>' },
@@ -10173,7 +10221,7 @@ VIEWS.program = () => {
     (ui.prog && p.items.length ? '<div class="prog" style="margin:-4px 0 10px"><i style="width:' + pct + '%"></i></div>' : '') +
     (progJustDone(ui.prog, allDone) ? (setTimeout(() => toast('「' + ui.prog + '」入力完了', null, 10000, idx < opts.length - 1 ? { label: '次の種目へ', fn: () => ACTIONS.progStep({ dataset: { d: '1' } }) } : null), 0), '') : '') +
     (ui.progArrange && ui.prog && p.items.length ? laneBar + arrangePanel(p, lanes) : flAll ? laneBar + laneAllTable(fl) :
-    '<div class="lhrow' + (p.heats.length > 8 ? ' many' : '') + '">' + (p.heats.length ? heatStrip(p, curHeat) : '') + laneBar + '</div>' +
+    '<div class="lhrow' + (p.heats.length > 8 ? ' many' : '') + (p.heats.length > 16 ? ' mm' : '') + '">' + (p.heats.length ? heatStrip(p, curHeat) : '') + laneBar + (laneSel && p.items.length ? '<button class="btn tinted sheetb" data-act="sheetRead" title="プログラムに手書きしたタイムを、レーンの冊子ごとに読み取る">' + icon('penRead') + '<span>手書き<wbr>読取</span></button>' : '') + '</div>' +
     (!ui.prog ? '<div class="card empty">種目がありません。大会設定で種目を登録してください。</div>' :
       (p.items.length ? '<div class="heats prog-h fill' + (fl ? ' lanef' : '') + '" data-fill-id="prog">' + p.heats.map(h => {
         const byLane = new Map(h.items.map(it => [it.lane, it]));
@@ -11192,7 +11240,10 @@ const ACTIONS = {
     }, { snap: '名前の一括変更前' });
     ui.renFrom = ''; ui.renTo = '';
   },
-  part: t => { if ((t.dataset.v || '') !== PART) switchPart(t.dataset.v || ''); },
+  part: t => {
+    const v = t.dataset.v || ''; if (v === PART) return; const n = SheetRead.left(); if (!n) { switchPart(v); return; }
+    confirmBox('読み取ったタイムが残っています', '<p>まだ記録に入れていない手書きタイムが <b>' + n + '件</b> あります。' + (v ? '2部' : '1部') + 'に切り替えると消えます。</p>', '切り替える', () => { SheetRead.forget(); switchPart(v); }, { danger: true });
+  },
   judge: t => { const cur = t.classList.contains('on'); handleValue({ dataset: { k: t.dataset.k }, value: cur ? '' : t.dataset.v, type: 'button' }); },
   clearOut: t => {
     const all = t && t.dataset && t.dataset.all === '1', name = ui.prog;
@@ -11405,6 +11456,7 @@ const ACTIONS = {
   tabletRead: () => openTabletReader('read'),
   tabletSet: () => openTabletReader(typeof TimeLink !== 'undefined' && TimeLink.live() ? 'link' : 'set'),
   timeBox: () => TimeLink.open(),
+  sheetRead: () => SheetRead.open(),
   printProg: t => {   // 印刷の形を選んでから印刷（ボタンの列を1行にするため、選択欄はここへ）
     const all = t.dataset.all === '1', P = state.settings.print;
     const opt = (k, v, list) => '<div class="seg pick" role="radiogroup">' + list.map(([val, lab, sub]) => '<button type="button" class="' + (v === val ? 'on' : '') + '" data-k2="' + k + '" data-v="' + val + '"><b>' + lab + '</b><small>' + sub + '</small></button>').join('') + '</div>';
@@ -11770,7 +11822,7 @@ function docProgramSet(names, mode, fill, meta) {
     const p = b.p, byLane = new Map(b.h.items.map(it => [it.lane, it]));
     const hst = p.sch && p.sch.heatStarts && p.sch.heatStarts[b.h.heat - 1] !== undefined ? '<span class="hst">' + C.fmtClock(p.sch.heatStarts[b.h.heat - 1]) + '〜</span>' : '';
     const hev = fill === 'pack' || names.length > 1 ? '<span class="hev fitline">' + (p.sch ? '<i>No.' + p.sch.no + '</i>' : '') + esc(b.name) + '</span>' : '';
-    return '<div class="blk hb"><div class="blk-h"><b class="hno">第' + b.h.heat + '組</b>' + hst + hev + '</div><table class="pp fx ptab fixrow ' + (res ? 'res' : 'blank') + (p.relay ? ' rel' : '') + '" style="--rowh:' + rowh + '">' +
+    return '<div class="blk hb" data-p="' + esc(b.name) + '" data-h="' + b.h.heat + '"><div class="blk-h"><b class="hno">第' + b.h.heat + '組</b>' + hst + hev + '</div><table class="pp fx ptab fixrow ' + (res ? 'res' : 'blank') + (p.relay ? ' rel' : '') + '" style="--rowh:' + rowh + '">' +
       colg(p.relay ? ['16mm', '31mm', '85mm', '38mm', '14mm'] : ['16mm', '49mm', '42mm', '25mm', '38mm', '14mm']) +
       '<thead><tr><th class="c">レーン</th>' + (p.relay ? '<th>チーム・区分</th><th>泳者</th>' : '<th>氏名</th><th>クラブ</th><th>区分</th>') + '<th class="c">記録</th><th class="c">順位</th></tr></thead><tbody>' +
       lanes.map(ln => {
@@ -12971,7 +13023,7 @@ function openAthlete(k) {
   });
 }
 // 検索で出す操作
-const FIND_ACTS = [['当日の受付', 'dayOpen', '', '来た 欠席 出欠 到着 棄権'], ['選手を追加', 'dayAdd', '', '当日 申込 空きレーン 飛び入り'], ['全種目の組・レーンを固定', 'seatAll', '1', 'ロック 組分け'], ['全種目の組・レーンを自動に戻す', 'seatAll', '0', 'ロック 解除 組分け'], ['計時の準備', 'tabletSet', '', 'タブレット スマホ ストップウォッチ QR PC パソコン'], ['タイム読込', 'tabletRead', '', 'タブレット スマホ QR PC パソコン'], ['遅れを反映', 'delayShift', '', '予定 時刻 うしろ ずらす'], ['会場モニターを開く', 'monOpen', '', 'スクリーン 別画面 投影'], ['大会記録', 'recOpen', '', '新記録 レコード'], ['バックアップを書き出す', 'backup', '', '保存 控え PC パソコン'], ['ファイルに自動で控える', 'autoFile', '', 'バックアップ 保存 PC パソコン'], ['Excelに書き出す', 'exportXlsx', '', '結果'], ['次の大会を始める', 'nextMeet', '', '来年 新しい大会 引き継ぎ'], ['当日モードの切り替え', 'lock', '', 'ロック'], ['練習モードを開く', 'practice', '', 'リハーサル 訓練 ためす'], ['表示の設定', 'viewPrefs', '', '配色 大きさ 色 背景 PC パソコン スマホ'], ['使い方（取説・動画）', 'help', '', '取扱説明書 マニュアル ヘルプ 動画 ビデオ 操作 使い方']];
+const FIND_ACTS = [['当日の受付', 'dayOpen', '', '来た 欠席 出欠 到着 棄権'], ['手書きタイムの読み取り', 'sheetRead', '', 'ストップウォッチ 冊子 プログラム 写真 PDF スキャン 読取 レーン'], ['選手を追加', 'dayAdd', '', '当日 申込 空きレーン 飛び入り'], ['全種目の組・レーンを固定', 'seatAll', '1', 'ロック 組分け'], ['全種目の組・レーンを自動に戻す', 'seatAll', '0', 'ロック 解除 組分け'], ['計時の準備', 'tabletSet', '', 'タブレット スマホ ストップウォッチ QR PC パソコン'], ['タイム読込', 'tabletRead', '', 'タブレット スマホ QR PC パソコン'], ['遅れを反映', 'delayShift', '', '予定 時刻 うしろ ずらす'], ['会場モニターを開く', 'monOpen', '', 'スクリーン 別画面 投影'], ['大会記録', 'recOpen', '', '新記録 レコード'], ['バックアップを書き出す', 'backup', '', '保存 控え PC パソコン'], ['ファイルに自動で控える', 'autoFile', '', 'バックアップ 保存 PC パソコン'], ['Excelに書き出す', 'exportXlsx', '', '結果'], ['次の大会を始める', 'nextMeet', '', '来年 新しい大会 引き継ぎ'], ['当日モードの切り替え', 'lock', '', 'ロック'], ['練習モードを開く', 'practice', '', 'リハーサル 訓練 ためす'], ['表示の設定', 'viewPrefs', '', '配色 大きさ 色 背景 PC パソコン スマホ'], ['使い方（取説・動画）', 'help', '', '取扱説明書 マニュアル ヘルプ 動画 ビデオ 操作 使い方']];
 function findAll(q) {
   const k = C.normKey(q), hit = s => C.normKey(s).indexOf(k) >= 0, out = [], put = (g, l, n) => l.slice(0, n).forEach(x => out.push(Object.assign({ g }, x)));
   const kata = s => String(s || '').replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)), hitK = s => C.normKey(kata(s)).indexOf(C.normKey(kata(q))) >= 0;
@@ -14542,7 +14594,7 @@ LISTS.rel = { id: it => it.id, rows: () => D.rel, cols: [
 ].concat(lcPT.map(c => c.k === 'entryTime' ? Object.assign({}, c, { label: '申込・公式タイム', sl: '申込タイム', f: c.f.concat(lcPT[1].f) }) : c.k === 'heat' ? Object.assign({}, c, { label: '組・レーン／順位' }) : c)) };
 
 /* ---------------------------------------------------------------- スマホの画面（html.phone）
-   スマホ（isPhoneDev）の役目は「タイムを計る」「申込書を撮る」の2つだけ。いつも入口（phHub）だけを出す */
+   スマホ（isPhoneDev）の役目は「タイムを計る」「紙を撮る」（申込書・手書きのプログラム）の2つだけ。いつも入口（phHub）だけを出す */
 const PH_SET = 'swim-meet-app/timer-local', PH_OWN = 'swim-meet-app/timer-local-own', PH_TAKE = 'swim-meet-app/take';
 const phHubOn = () => isPhoneDev();
 function phTop() {
@@ -14622,7 +14674,7 @@ function phHub() {
       '<button type="button" class="hb-s" data-act="hubScan"' + (run ? ' disabled' : '') + '>' + icon('tmRead') + '<span><b>組分けを受け取る</b><small>' + esc(B) + '</small></span></button>' +
       '<button type="button" class="hb-s' + (n ? ' on' : '') + '" data-act="hubSend"' + (n ? '' : ' disabled') + '>' + icon('tmSend') + '<span><b>PCへ送る</b><small>' + C + '</small></span></button>' +
     '</div>' +
-    '<button type="button" class="hb-big hb-c" data-act="hubCam">' + icon('camera') + '<span><b>申込書を撮る</b><small>PC・iPadの画面のQRを写す</small></span></button>' +
+    '<button type="button" class="hb-big hb-c" data-act="hubCam">' + icon('camera') + '<span><b>紙を撮る</b><small>申込書・手書きのプログラム</small></span></button>' +
     (left ? '<button type="button" class="hb-f" data-act="hubLeft"><span>残っている大会データ</span>' + icon('next') + '</button>' : '') +
   '</div>';
 }
@@ -17433,6 +17485,13 @@ const FormSet = (() => {
       return out;
     } finally { try { await doc.destroy(); } catch (e) { /* ignore */ } }
   }
+  // PDF を1ページずつ絵にして渡す（手書きタイムの読み取り）。渡した先が読み終わってから次へ進むので、メモリは1ページ分
+  async function pages(file, fn) {
+    const L = await pdfLib(), url = f => new URL('pdf/' + f, document.baseURI).href, task = L.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: url('cmaps/'), cMapPacked: true, standardFontDataUrl: url('fonts/'), isEvalSupported: false }); let doc;
+    try { doc = await task.promise; } catch (e) { throw new Error(e && e.name === 'PasswordException' ? 'パスワードのかかったPDFは開けません' : 'このPDFは開けませんでした'); }
+    try { for (let i = 1; i <= doc.numPages; i++) { const pg = await doc.getPage(i), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: 1650 / Math.min(v0.width, v0.height) }), c = mk(Math.round(v.width), Math.round(v.height)), x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await pg.render({ canvasContext: x, viewport: v }).promise; pg.cleanup(); if (await fn(c, i, doc.numPages) === false) return; } }
+    finally { try { await doc.destroy(); } catch (e) { /* ignore */ } }
+  }
   // 向き（90°・180°）が違う写真は、字の確からしさで正しい向きを選ぶ
   async function fromCanvas(src, prog, flat, fin, plan) {
     const pick = c => { const s = PageRead.strips(PageRead.segments(c)).filter(o => (o.x1 - o.x0) > (o.y1 - o.y0) * 3).sort((a, b) => (b.x1 - b.x0) - (a.x1 - a.x0)); return s.slice(2, 12).concat(s.slice(0, 2)).slice(0, 10).map(o => o.g); }, sure = async c => { const g = pick(c); if (g.length < 3) return 0; const r = await Ocr.lines(g); return r.reduce((n, o) => n + (o.conf || 0), 0) / r.length; };
@@ -17448,7 +17507,7 @@ const FormSet = (() => {
     return [await fromCanvas(await toCanvas(file), prog)];
   }
   async function sheet(file, prog, plan) { if (!(file instanceof HTMLCanvasElement) && (file.type === 'application/pdf' || /\.pdf$/i.test(String(file.name || '')))) return fromPdf(file, prog, plain, 20, plan); return [await fromCanvas(await toCanvas(file), prog, false, plain, plan)]; }
-  return { get, use, save, clean, ready, locate, paper, read, blank, sheet };
+  return { get, use, save, clean, ready, locate, paper, read, blank, sheet, pages, toCanvas };
 })();
 
 /* ---------------------------------------------------------------- 手書きの申込書を読み取って登録
@@ -17463,10 +17522,13 @@ function FormCam(box, opt) {
   box.innerHTML = '<div class="fc"><video playsinline muted></video><svg class="fc-g" preserveAspectRatio="xMidYMid meet"><polygon/></svg><span class="fc-hint" hidden>もう少し近づけてください</span><i class="fc-fl" aria-hidden="true"></i></div>';
   const wrap = box.firstElementChild, vid = wrap.querySelector('video'), svg = wrap.querySelector('svg'), poly = svg.querySelector('polygon'), hint = wrap.querySelector('.fc-hint'), fl = wrap.querySelector('.fc-fl');
   const work = document.createElement('canvas'), wctx = work.getContext('2d', { willReadFrequently: true });
-  let stream = null, stopped = false, paused = false, timer = 0, armed = !opt.rest, missCnt = 0, steady = 0, prevPts = null, lastPts = null, shotCenter = null, flT = 0, sharpMax = 0, sharpCnt = 0;
+  let stream = null, stopped = false, paused = false, timer = 0, armed = !opt.rest, missCnt = 0, steady = 0, prevPts = null, lastPts = null, shotCenter = null, flT = 0, sharpMax = 0, sharpCnt = 0, look = null, shotLook = null;
 
   const clearGuide = () => { svg.classList.remove('ok', 'far'); poly.setAttribute('points', ''); hint.hidden = true; prevPts = null; steady = 0; sharpMax = 0; sharpCnt = 0; };
   const centerOf = pts => [(pts[0][0] + pts[1][0] + pts[2][0] + pts[3][0]) / 4, (pts[0][1] + pts[1][1] + pts[2][1] + pts[3][1]) / 4];
+  // 紙のおおまかな明るさ（冊子をめくると、置いた場所が同じでも大きく変わる）
+  function lookOf(img) { const w = img.width, h = img.height, d = img.data, o = new Float32Array(192); for (let j = 0; j < 12; j++) for (let i = 0; i < 16; i++) { let s = 0; for (let v = 0; v < 4; v++) for (let u = 0; u < 4; u++) s += d[(((j + (v + .5) / 4) / 12 * h | 0) * w + ((i + (u + .5) / 4) / 16 * w | 0)) * 4 + 1]; o[j * 16 + i] = s / 16; } return o; }
+  const moved = () => { if (!look || !shotLook) return false; let s = 0, n = 0; for (let i = 0; i < 192; i++) { const a = Math.abs(look[i] - shotLook[i]); s += a; if (a > 34) n++; } return s / 192 > 13 || n > 22; };
   function sharpOf(img, wpts) {
     const w = img.width, h = img.height, d = img.data;
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -17516,7 +17578,7 @@ function FormCam(box, opt) {
       clearTimeout(flT); flT = setTimeout(() => fl.classList.remove('on'), 260);
     }
     const use = pts || lastPts;
-    shotCenter = use ? centerOf(use) : null;
+    shotCenter = use ? centerOf(use) : null; shotLook = look;
     armed = false; missCnt = 0; steady = 0; prevPts = null; sharpMax = 0; sharpCnt = 0;
     pause(true);
     if (opt.onShot) opt.onShot(c);
@@ -17532,6 +17594,7 @@ function FormCam(box, opt) {
       if (work.width !== cw || work.height !== ch) { work.width = cw; work.height = ch; }
       wctx.drawImage(vid, 0, 0, cw, ch);
       const img = wctx.getImageData(0, 0, cw, ch);
+      if (typeof opt.flip === 'function' ? opt.flip() : opt.flip) { look = lookOf(img); if (!armed && moved()) { armed = true; steady = 0; prevPts = null; } }
       const loc = (opt.locate || FormSet.locate)(img), wpts = loc ? loc.pts : null;
       const pts = wpts ? wpts.map(p => [p[0] / sc, p[1] / sc]) : null;
       const valid = pts && pts.every(p => isFinite(p[0]) && isFinite(p[1]));
@@ -18687,6 +18750,239 @@ const RosterRead = (() => {
   return { open, parse };
 })();
 
+/* ---------------------------------------------------------------- 手書きタイムの読み取り: 紙の見本を作る係
+   お客様にも配る普段のプログラムを、印刷とまったく同じ部品（docProgramSet）で組み、文字と線の位置（mm）を取り出す。
+   これを写真に重ねると「どのページか」が分かり、印刷の分を消して手書きだけを残せる（ocr/sheet.js）。紙に特別な印はいらない */
+const SheetPage = (() => {
+  const W = 196, H = 266, cv = document.createElement('canvas').getContext('2d');
+  // 1枚の紙 → 文字 [字, 左, 下の線, 幅の倍率, フォント, 大きさの倍率] と線 [左, 上, 幅, 高さ]
+  function prims(pg) {
+    const r0 = pg.getBoundingClientRect(), k = W / r0.width, text = [], line = [], cs = new Map(), css = el => { let c = cs.get(el); if (!c) { const s = getComputedStyle(el), f = s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily; cv.font = f; const m = cv.measureText('国'); c = { f, a: m.fontBoundingBoxAscent, d: m.fontBoundingBoxDescent, k: s.color }; cs.set(el, c); } return c; };
+    const tw = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT), rg = document.createRange();
+    const put = (s, r, c) => { cv.font = c.f; const w = cv.measureText(s).width; if (!w || !r.width) return; const z = r.width / w, y = r.top + (r.height - (c.a + c.d) * z) / 2 + c.a * z; text.push([s, (r.left - r0.left) * k, (y - r0.top) * k, c.f, z * k, c.k]); };
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { const s = n.nodeValue; if (!s.trim()) continue; const c = css(n.parentElement); rg.selectNodeContents(n); const R = rg.getClientRects(); if (R.length === 1) { put(s, R[0], c); continue; } for (let i = 0; i < s.length; i++) { if (!s[i].trim()) continue; rg.setStart(n, i); rg.setEnd(n, i + 1); const q = rg.getClientRects()[0]; if (q) put(s[i], q, c); } }
+    // 線の太さは画面では 1px に丸められるので、紙の太さ（print.css の pt）で描く
+    const pt = el => (el.classList.contains('pg-h') ? 2 : el.tagName === 'TH' ? 1.1 : el.classList.contains('wbox') ? .7 : .5) * 25.4 / 72; pg.querySelectorAll('*').forEach(el => { const s = getComputedStyle(el), B = [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].map(v => parseFloat(v) ? pt(el) : 0); if (!B.some(v => v > 0)) return; const r = el.getBoundingClientRect(), x = (r.left - r0.left) * k, y = (r.top - r0.top) * k, w = r.width * k, h = r.height * k; if (!w || !h) return; if (B[0]) line.push([x, y, w, B[0], s.borderTopColor]); if (B[2]) line.push([x, y + h - B[2], w, B[2], s.borderBottomColor]); if (B[3]) line.push([x, y, B[3], h, s.borderLeftColor]); if (B[1]) line.push([x + w - B[1], y, B[1], h, s.borderRightColor]); });
+    const zones = [], who = [...pg.querySelectorAll('.hb')].map(el => { const r = el.getBoundingClientRect(); zones.push([(r.top - r0.top) * k - 1, (r.bottom - r0.top) * k]); return { p: el.dataset.p, h: +el.dataset.h }; });
+    const blk = zones.map(z => z.slice()); zones.forEach((z, i) => { z[1] = i + 1 < zones.length ? zones[i + 1][0] : H + 9; }); if (zones[0]) zones[0][0] = -9; const TH = [...pg.querySelectorAll('.ptab thead')].map(e => { const r = e.getBoundingClientRect(); return [(r.left - r0.left) * k, (r.bottom - r0.top) * k, r.width * k, .39]; }), rule = line.filter(l => l[2] > 150 && l[3] > .6).concat(TH).map(l => [l[0], l[1] + l[3] / 2, l[0] + l[2]]).sort((a, b) => a[1] - b[1]).filter((l, i, L) => !i || l[1] - L[i - 1][1] > 2); const rings = []; pg.querySelectorAll('.lane-c').forEach(e => { rg.selectNodeContents(e); const r = rg.getBoundingClientRect(); rings.push((r.left + r.width / 2 - r0.left) * k, (r.top + r.height / 2 - r0.top) * k); }); 
+    const heads = [...pg.querySelectorAll('.hb')].map(b => { const r = b.getBoundingClientRect(), t = b.querySelector('table'); return t ? [(r.top - r0.top) * k, (t.getBoundingClientRect().top - r0.top) * k] : null; }).filter(Boolean);
+    // 氏名（チーム名）の欄: 印刷のあとに組・レーンを変えていないかを、写真の字と見比べる
+    const names = []; [...pg.querySelectorAll('.hb')].forEach((b, i) => b.querySelectorAll('tbody tr:not(.emp)').forEach(tr => { const l = tr.querySelector('.lane-c'), c = tr.children[1]; if (!l || !c) return; rg.selectNodeContents(c); const r = rg.getBoundingClientRect(); if (!r.width) return; const ch = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); const box = [(r.left - r0.left) * k, (r.top - r0.top) * k, r.width * k, r.height * k];
+      for (let n = w.nextNode(); n && ch.length < 12; n = w.nextNode()) { if (n.parentElement.closest('rt, small')) continue; const v = n.nodeValue; for (let j = 0; j < v.length && ch.length < 12; j++) { if (!v[j].trim()) continue; rg.setStart(n, j); rg.setEnd(n, j + 1); const q = rg.getBoundingClientRect(); if (q.width) ch.push([(q.left - r0.left) * k, (q.top - r0.top) * k, q.width * k, q.height * k]); } } names.push([i, +l.textContent, ...box, ch]); }));
+    return { text, line, zones, who, rings, rule, names, heads, blk };
+  }
+  // 見本の絵（1mm を s 点で）。part: 1＝文字だけ 2＝線だけ → 印刷のある所が 1 ／ part 0＝刷り上がりの濃さ（0〜255）4＝文字だけの濃さ
+  let cx = null;
+  function paint(p, s, part) {
+    const w = Math.round(W * s), h = Math.round(H * s); if (!cx) cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); if (cx.canvas.width !== w || cx.canvas.height !== h) { cx.canvas.width = w; cx.canvas.height = h; }
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.fillStyle = '#000'; const tone = !part || part === 4; if (part !== 2) p.text.forEach(([t, x, y, f, z, k]) => { cx.setTransform(z * s, 0, 0, z * s, x * s, y * s); cx.font = f; if (tone) cx.fillStyle = k; cx.fillText(t, 0, 0); }); cx.setTransform(s, 0, 0, s, 0, 0); if (part !== 1 && part !== 4) p.line.forEach(([x, y, a, b, k]) => { if (!part) cx.fillStyle = k; cx.fillRect(x, y, Math.max(a, part ? .16 : 0), Math.max(b, part ? .16 : 0)); });
+    const d = cx.getImageData(0, 0, w, h).data, o = new Uint8Array(w * h); if (!tone) for (let i = 0; i < o.length; i++) o[i] = d[i * 4] < 150 ? 1 : 0; else for (let i = 0, j = 0; i < o.length; i++, j += 4) o[i] = 255 - ((d[j] * 77 + d[j + 1] * 150 + d[j + 2] * 29) >> 8); return o;
+  }
+  // となりのマスと続いている線を1本にまとめる: [左, 上, 幅, 高さ]
+  function joined(L) {
+    const H1 = [], V1 = []; L.forEach(l => (l[2] >= l[3] ? H1 : V1).push(l.slice(0, 4))); const put = (A, a, b, c, d) => { A.sort((p, q) => p[b] - q[b] || p[a] - q[a]); const o = []; A.forEach(l => { const m = o.find(q => Math.abs(q[b] - l[b]) < .15 && l[a] <= q[a] + q[c] + .3 && l[a] + l[c] >= q[a] - .3); if (m) { const e = Math.max(m[a] + m[c], l[a] + l[c]); m[a] = Math.min(m[a], l[a]); m[c] = e - m[a]; m[d] = Math.max(m[d], l[d]); } else o.push(l); }); return o; };
+    return put(H1, 0, 1, 2, 3).concat(put(V1, 1, 0, 3, 2));
+  }
+  // 重ね合わせに使う点: 文字の上・線の上・何もない所（mm）
+  function points(p) {
+    const s = 3, w = W * s, h = H * s, t = paint(p, s, 1), l = paint(p, s, 2); let sd = 11; const rnd = n => (sd = (sd * 1103515245 + 12345) & 0x7fffffff) % n, xy = i => [(i % w + .5) / s, ((i / w | 0) + .5) / s], pick = (L, n) => { const o = []; if (!L.length) return o; for (let i = 0; i < n; i++) o.push(...xy(L[rnd(L.length)])); return o; };
+    const A = [], N = []; for (let i = 0; i < t.length; i++) if (t[i]) A.push(i); for (let y = 6; y < h - 6; y += 3) for (let x = 6; x < w - 6; x += 3) { let c = 0; for (let v = -5; v <= 5 && !c; v += 1) for (let u = -5; u <= 5; u += 1) { const j = (y + v) * w + x + u; if (t[j] || l[j]) { c = 1; break; } } if (!c) N.push(y * w + x); }
+    // 組の見出しの帯: 刷り方（種目ごと・まとめて）でここだけが違うので、字のある所とない所を別に取る
+    const hA = [], hB = []; p.heads.forEach(([a, b]) => { for (let y = Math.max(3, Math.round(a * s)); y < Math.min(h - 3, Math.round(b * s)); y++) for (let x = 3; x < Math.round(150 * s); x++) { const j = y * w + x; if (t[j]) { hA.push(j); continue; } let c = 0; for (let v = -2; v <= 2 && !c; v++) for (let u = -2; u <= 2; u++) if (t[j + v * w + u] || l[j + v * w + u]) { c = 1; break; } if (!c) hB.push(j); } });
+    // 区画（22mm ごと）: 文字と線の点を、それぞれの場所から取る
+    const cells = [], C = 22 * s; for (let cy = 0; cy < h; cy += C) for (let cx0 = 0; cx0 < w; cx0 += C) { const a = [], b = []; for (let y = cy; y < Math.min(h, cy + C); y++) for (let x = cx0; x < Math.min(w, cx0 + C); x++) { const j = y * w + x; if (t[j]) a.push(j); else if (l[j]) b.push(j); } if (a.length + b.length < 25) continue; const q = pick(a, Math.min(46, a.length)).concat(pick(b, Math.min(a.length > 30 ? 16 : 30, b.length))); let X = 0, Y = 0; for (let i = 0; i < q.length; i += 2) { X += q[i]; Y += q[i + 1]; } cells.push({ x: X / (q.length / 2), y: Y / (q.length / 2), p: Float32Array.from(q) }); }
+    return { text: Float32Array.from(pick(A, 900)), blank: Float32Array.from(pick(N, 420)), ha: Float32Array.from(pick(hA, 260)), hb: Float32Array.from(pick(hB, 260)), cells, zones: p.zones, rings: p.rings, rule: p.rule, names: p.names, lines: joined(p.line) };
+  }
+  // 今のプログラムの全部のページ（種目ごと・まとめて・詰めて の3つの刷り方。同じ形のページは1つに）
+  async function build(step) {
+    const names = programOptions().filter(n => programData(n).items.length), docs = [names.map(n => docProgramSet([n], 'blank', 'blank'))]; if (names.length > 1) docs.push([docProgramSet(names, 'blank', 'blank')], [docProgramSet(names, 'blank', 'pack')]);
+    const box = document.createElement('div'); box.className = 'pgroot'; box.style.cssText = 'position:absolute;left:-10000px;top:0;width:196mm'; document.body.appendChild(box); const out = []; let n = 0; const all = docs.flat().reduce((a, d) => a + d.pages, 0);
+    try { for (const [way, d] of docs.entries()) { box.innerHTML = d.map(x => x.html()).join(''); fitPages(box); box.classList.add('measure'); for (const pg of [...box.querySelectorAll('.pg')]) { const p = prims(pg); if (!p.zones.length) continue; p.pt = points(p); p.way = way; out.push(p); n++; if (step && n % 3 === 0) { step(n / all); await new Promise(r => setTimeout(r)); } } box.classList.remove('measure'); } } finally { box.remove(); }
+    return out;
+  }
+  return { W, H, build, paint, prims, points };
+})();
+
+/* ---------------------------------------------------------------- 手書きタイムの読み取り
+   役員がレーンごとに持つ普段のプログラムに書いたタイムを、カメラ・スマホ・写真・PDF から読んで公式タイムへ入れる。
+   1冊＝1レーン。組の範囲のどこに、どれだけ大きく書いてあっても、その組・そのレーンのタイムとして読む（計算は ocr/sheet.js）。
+   写真も読んだ結果も、この端末の中だけで使う。写真は保存しない */
+const SheetRead = (() => {
+  const SURE = .96, NAME_OK = .45, KEEP_MS = 5 * 60 * 1000;
+  let dlg = null, closeFn = null, cam = null, linkOn = false, joined = false, lane = 0, focusK = '', said = null, run = 0, offO = null;
+  // ---- 計算の係（ocr/sheet.js）
+  let wk = null, st = 'idle', seq = 0, idle = 0, P = null, pkey = '', prep = 0; const pend = new Map();
+  const post = (m, tr) => new Promise((res, rej) => { if (!wk) { rej(new Error('off')); return; } const id = ++seq; pend.set(id, { res, rej }); try { wk.postMessage(Object.assign(m, { id }), tr || []); } catch (e) { pend.delete(id); rej(e); } });
+  function dead() { st = 'dead'; if (wk) { try { wk.terminate(); } catch (e) { /* ignore */ } wk = null; } const p = [...pend.values()]; pend.clear(); p.forEach(x => x.rej(new Error('dead'))); paintSay(); }
+  const sig = () => tmHash(JSON.stringify([D.ind, D.rel].map(L => L.map(i => [i.program, i.heat, i.lane, i.cat, i.club, i.np ? i.np.kanji + i.np.kana : i.teamDisp])) .concat([D.sched.rows.map(r => [r.no, r.name, r.start]), state.settings.info, state.settings.lanes, state.settings.print])));
+  let going = null;
+  function ready() {      // 部品と、今のプログラムの見本をそろえる（組分けが変わっていなければ、作り直さない）
+    clearTimeout(idle); if (going) return going; const k = sig(); if (st === 'on' && k === pkey) return Promise.resolve(true);
+    if (location.protocol === 'file:' || typeof Worker === 'undefined') { st = 'dead'; paintSay(); return Promise.resolve(false); }
+    going = (async () => {
+      try {
+        st = 'prep'; prep = 0; paintSay(); if (!wk) { wk = new Worker('ocr/sheet.js'); wk.onmessage = e => { const m = e.data || {}, p = pend.get(m.id); if (!p) return; pend.delete(m.id); if (m.ok) p.res(m.res); else p.rej(new Error(m.err)); }; wk.onerror = () => dead(); }
+        const L = post({ type: 'load' }); L.catch(() => {}); P = await SheetPage.build(v => { prep = v; paintSay(); }); await post({ type: 'pages', T: P.map(p => p.pt) }); P.forEach(p => { p.pt = null; }); await L; pkey = k; st = 'on'; paintSay(); return true;
+      } catch (e) { dead(); return false; } finally { going = null; }
+    })(); return going;
+  }
+  const release = () => { clearTimeout(idle); idle = setTimeout(() => { if (dlg || pend.size) return; if (wk) { wk.terminate(); wk = null; } P = null; pkey = ''; if (st !== 'dead') st = 'idle'; }, KEEP_MS); };
+  // ---- プログラム（組の一覧）と、読んだ結果。結果は窓を閉じても残り、また開けば続きから
+  let H = [], HK = new Map(), box = {}, meet = '';
+  const B = () => box[PART ? 1 : 0] || (box[PART ? 1 : 0] = { raw: new Map(), row: new Map(), no: new Set(), way: new Map() });
+  const rk = (l, k) => l + '|' + k, lanes = () => C.laneList(state.settings).slice().sort((a, b) => a - b);
+  function index() {
+    const m = JSON.stringify([state.settings.info && state.settings.info.name, state.settings.info && state.settings.info.date]); if (m !== meet) { Object.values(box).forEach(b => b.raw.forEach(drop)); box = {}; meet = m; }
+    H = []; HK = new Map(); programOptions().forEach(n => { const p = programData(n); p.heats.forEach(h => { const o = { k: n + '|' + h.heat, p: n, h: h.heat, no: p.sch ? p.sch.no : 0, relay: p.relay, at: H.length, L: new Map() }; h.items.forEach(it => { if (it.lane && it.event) o.L.set(it.lane, it); }); H.push(o); HK.set(o.k, o); }); });
+    B().row.forEach((r, key) => { const h = HK.get(r.k), it = h && h.L.get(r.l); if (!h) { B().row.delete(key); return; } if ((it ? it.id : '') !== r.id && r.id !== undefined) { r.id = it ? it.id : ''; r.st = 'chk'; r.why = it ? '組・レーンが変わりました' : '空きレーン'; return; }
+      // 読んだあと・入れたあとに、記録がほかの所で変わっていたら、だまって上書きしない
+      if (!it) return; if (r.jud) { if (r.done && src(it).judge !== r.jud) B().row.delete(key); return; } const c = curOf(it); if (c === null) r.done = false; else if (c !== r.cs && (r.st === 'ok' || r.done)) { r.st = 'chk'; r.done = false; r.why = '今の記録 ' + C.fmtTime(c / 100); } });
+  }
+  const drop = z => { if (z.img) URL.revokeObjectURL(z.img); if (z.pic) URL.revokeObjectURL(z.pic); };
+  const itOf = r => { const h = HK.get(r.k); return h ? h.L.get(r.l) || null : null; }, src = it => it.r && it.r.id === it.id ? it.r : it.e || it.r;
+  const parse = v => C.parseTime(v, { threeDigit: state.settings.threeDigit }), curOf = it => { const p = parse(C.str(src(it).officialTime)); return p.kind === 'time' ? Math.round(p.sec * 100) : null; };
+  const isPut = r => { const it = itOf(r); return !!it && r.st !== 'chk' && (r.jud ? src(it).judge === r.jud : r.cs !== null && curOf(it) === r.cs && src(it).judge !== '棄権'); };
+  const isLeft = r => !!itOf(r) && (r.jud || r.cs !== null) && !isPut(r), left = () => [...B().row.values()].filter(isLeft).length;      // まだ記録に入っていない読み取り（黄色も）
+  const isReady = r => !!itOf(r) && r.st !== 'chk' && (r.jud || r.cs !== null) && !isPut(r);
+  // そのタイムは、その種目としてありえるか（申込タイムがあれば、それとくらべる）
+  function likely(it, p, cs) { const t = cs / 100, e = it.pe && it.pe.kind === 'time' ? it.pe.sec : 0; if (e) return t > e * .62 && t < e * 1.6; const d = tmDist(p) || 25, v = d / t; return v < 2.7 && v > .22; }
+  function judge(l, k, z) {      // 読んだ1組分 → 一覧の1行
+    const h = HK.get(k), it = h && h.L.get(l), C0 = z.best ? z.best.c : [], c0 = C0[0], wrote = !!(c0 && z.best.n >= 2); if (!h) return null;
+    if (!it) return c0 && c0.cs !== null && c0.p > .5 && z.best.n >= 3 ? { l, k, id: '', cs: c0.cs, st: 'chk', why: '空きレーン' } : null;
+    let c = c0 && c0.cs !== null ? c0 : null, why = '', sure = !!c && c.p > SURE && !c.odd && !z.more; if (c && !likely(it, h.p, c.cs)) { const a = C0.find(x => x.cs !== null && x !== c && x.p > c.p * .08 && likely(it, h.p, x.cs)); if (a) c = a; else if (it.pe && it.pe.kind === 'time') why = '申込 ' + C.fmtTime(it.pe.sec); sure = false; }
+    if (c && !why && it.pe && it.pe.kind === 'time' && (c.cs < it.pe.sec * 76 || c.cs > it.pe.sec * 132)) { why = '申込 ' + C.fmtTime(it.pe.sec); sure = false; }      // 申込と3割ちがうタイムは、読めていても確かめてもらう
+    const nm = z.nm.get(l), cur = curOf(it), j = src(it).judge; if (nm !== undefined && nm < NAME_OK) { why = '氏名が紙と違います'; sure = false; } if (cur !== null && c && cur !== c.cs) { why = '今の記録 ' + C.fmtTime(cur / 100); sure = false; } if (j && c) { why = j + 'になっています'; sure = false; }
+    if (!c) return { l, k, id: it.id, cs: null, st: 'chk', why: wrote ? '読めません' : '空欄' }; return { l, k, id: it.id, cs: c.cs, st: sure ? 'ok' : 'chk', why };
+  }
+  // ほかのレーンの冊子らしいか（空きレーンにタイムがある・申込タイムと合わない）
+  function otherLane(l) {
+    const b = B(); if (b.no.has(l)) return 0; const Z = [...b.raw].filter(([key, z]) => key.startsWith(l + '|') && z.best && z.best.c[0].cs !== null && z.best.c[0].p > .6 && z.best.n >= 3).map(([key, z]) => [HK.get(key.slice(key.indexOf('|') + 1)), z.best.c[0].cs / 100]).filter(x => x[0]); if (Z.length < 3) return 0;
+    const sc = L => { let s = 0, no = 0; Z.forEach(([h, t]) => { const it = h.L.get(L); if (!it) { no++; s -= 1.5; return; } const e = it.pe && it.pe.kind === 'time' ? Math.abs(Math.log(t / it.pe.sec)) : -1; s += e < 0 ? .2 : e < .12 ? 1 : e < .25 ? .3 : e > .45 ? -.5 : 0; }); return { L, s, no }; };
+    const A = lanes().map(sc), me = A.find(a => a.L === l) || sc(l), top = A.filter(a => a.L !== l).sort((a, z) => z.s - a.s)[0]; return top && !top.no && top.s - me.s >= Math.max(2.5, Z.length * .4) ? top.L : 0;
+  }
+  function moveLane(a, z) { const b = B(), done = new Set(); [...b.raw].forEach(([key, v]) => { if (!key.startsWith(a + '|')) return; const k = key.slice(key.indexOf('|') + 1); b.raw.delete(key); b.row.delete(key); const old = b.raw.get(rk(z, k)); if (old) drop(old); b.raw.set(rk(z, k), v); done.add(k); }); done.forEach(k => { const r = judge(z, k, b.raw.get(rk(z, k))); if (r) b.row.set(rk(z, k), r); }); lane = z; }
+  // ---- 1枚ずつ順番に読む
+  const Q = []; let busy = false;
+  const cut = (g, w, h, a, scale) => { const [x0, y0, x1, y1] = a.map((v, i) => Math.max(0, Math.min(i % 2 ? h : w, Math.round(v)))), W = x1 - x0, T = y1 - y0; if (W < 4 || T < 4) return Promise.resolve(''); const c = document.createElement('canvas'), x = c.getContext('2d'), m = x.createImageData(W, T); c.width = W; c.height = T; for (let y = 0; y < T; y++) for (let u = 0; u < W; u++) { const i = (y * W + u) * 4; m.data[i] = m.data[i + 1] = m.data[i + 2] = g[(y0 + y) * w + x0 + u]; m.data[i + 3] = 255; } x.putImageData(m, 0, 0); let o = c; if (scale < 1) { o = document.createElement('canvas'); o.width = Math.round(W * scale); o.height = Math.round(T * scale); const q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, o.width, o.height); } return new Promise(r => o.toBlob(b => { c.width = o.width = 0; r(b ? URL.createObjectURL(b) : ''); }, 'image/jpeg', .82)); };
+  // 「No.5 第1〜4組」
+  const nameOf = who => { const G = []; who.forEach(w => { const g = G[G.length - 1]; if (g && g.p === w.p) g.b = w.h; else G.push({ p: w.p, a: w.h, b: w.h }); }); return G.map(g => { const h = HK.get(g.p + '|' + g.a); return (h && h.no ? 'No.' + h.no + ' ' : '') + '第' + g.a + (g.b > g.a ? '〜' + g.b : '') + '組'; }).join('・'); };
+  async function readOne(src0, l) {
+    if (!(await ready())) return { ok: false, s: 'この開き方では読み取れません' }; const c = await FormSet.toCanvas(src0), k = Math.min(1, 2600 / Math.max(c.width, c.height)); let o = c; if (k < 1) { o = document.createElement('canvas'); o.width = Math.round(c.width * k); o.height = Math.round(c.height * k); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height); }
+    const im = o.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, o.width, o.height); c.width = o.width = 0; const f = await post({ type: 'find', im }, [im.data.buffer]); if (!f || f.v < .4) return { ok: false, s: 'プログラムのページが見つかりません' };
+    // 形のよく似たページがあるので、氏名の欄がいちばん合うページを選ぶ（はじめの1つで合えば、それで決まり）
+    const one = async (c, probe) => { const tp = SheetPage.paint(P[c.i], 6, 4), o = await post({ type: 'read', i: c.i, H: c.H, tp, probe }, [tp.buffer]), n = o.nm.map(x => x[2]).sort((a, z) => a - z); return [o, n.length ? n[n.length >> 1] : .6]; };
+    // 見出しの形だけがちがう、そっくりなページ（種目ごとの刷り方とまとめた刷り方など）は、余りの黒がいちばん少ないほう。この冊子の刷り方が分かったあとは、同じ刷り方を先に
+    let L = [f].concat(f.more); const near = L.filter(c => c.v > f.v - .06), way = B().way.get(l), like = near.find(c => P[c.i].way === way); if (like) L = [like].concat(L.filter(c => c !== like)); else if (near.length > 1) { for (const c of near) { const [o, v] = await one(c, 1); c.k = v >= .62 ? o.ink : 1e9 - v; } near.sort((a, z) => a.k - z.k); L = near.concat(L.filter(c => !near.includes(c))); }
+    let p = null, r = null, best = -1; for (const c of L) { const q = P[c.i], [o, v] = await one(c); if (v > best) { best = v; p = q; r = o; } if (best >= .62) break; } if (best < .4) return { ok: false, s: '今のプログラムと違う紙です' }; B().way.set(l, p.way);
+    const b = B(), S = r.s, hit = []; for (let i = 0; i < p.who.length; i++) {
+      const w = p.who[i], key = w.p + '|' + w.h, id = rk(l, key), z = r.zones[i], zn = p.blk[i] || p.zones[i], best = z.best, n = new Map(); r.nm.forEach(x => { if (x[0] === i) n.set(x[1], x[2]); }); const raw = { best, more: z.more, nm: n, img: '', pic: '' }, old = b.raw.get(id), row = judge(l, key, raw), was = b.row.get(id);
+      // 同じ紙をもう一度写したとき: 人が確かめた行・確かな行は、あやしい読みで上書きしない
+      if (was && (was.st === 'fix' || was.st === 'ok' && (!row || row.st !== 'ok') || was.st === 'chk' && was.cs !== null && row && row.cs === null)) { hit.push(key); continue; }
+      const q = best && best.n >= 2 ? best.box : null, pad = 2; raw.img = q ? await cut(r.g, r.w, r.h, [(q[0] - pad) * S, (q[1] - pad) * S, (q[2] + pad) * S, (q[3] + pad) * S], Math.min(1, 96 / ((q[3] - q[1] + 2 * pad) * S))) : ''; raw.pic = await cut(r.g, r.w, r.h, [0, Math.max(0, Math.min(zn[0], q ? q[1] - 1 : 999)) * S, r.w, Math.max(zn[1], q ? q[3] + 1 : 0) * S], .67); if (old) drop(old); b.raw.set(id, raw); if (row) b.row.set(id, row); else b.row.delete(id); hit.push(key);
+    }
+    return { ok: true, s: nameOf(p.who), hit };
+  }
+  function add(x, l) { return new Promise(res => { Q.push({ x, l: l || lane, res }); pump(); }); }
+  async function pump() {
+    if (busy) return; busy = true; while (Q.length) { const q = Q.shift(), my = run; say('読んでいます', 'busy'); let r; try { r = await readOne(q.x, q.l); } catch (e) { r = { ok: false, s: st === 'dead' ? '読み取りの部品を開けません' : String(e && e.message || '').slice(0, 40) || '読み取れませんでした' }; } q.res(r); if (!dlg || my !== run) continue; say(r.s, r.ok ? 'ok' : 'ng'); if (r.ok) afterRead(q.l, r.hit); if (cam && Q.length < 3 && curSrc() === 'cam') cam.pause(false); } busy = false;
+  }
+  // ---- 画面
+  const curSrc = () => (ui.sheetSrc === 'phone' || ui.sheetSrc === 'file') ? ui.sheetSrc : 'cam', $ = s => dlg && dlg.querySelector(s);
+  const laneRows = l => H.filter(h => h.L.has(l) || B().row.has(rk(l, h.k))), cnt = l => { let all = 0, got = 0, chk = 0; H.forEach(h => { const r = B().row.get(rk(l, h.k)); if (h.L.has(l)) { all++; if (r || B().raw.has(rk(l, h.k))) got++; } if (r && r.st === 'chk') chk++; }); return { all, got, chk, yet: all - got }; };
+  function say(t, k, act) { said = { t, k, act }; paintSay(); }
+  function paintSay() {
+    const el = $('#sr-say'); if (!el) return; const z = focusK && B().raw.get(rk(lane, focusK)), bar = $('.sr-prep'); bar.hidden = st !== 'prep'; bar.firstElementChild.style.width = Math.round(prep * 100) + '%';
+    const h = z && HK.get(focusK), it = h && h.L.get(lane), msg = st === 'dead' ? { t: location.protocol === 'file:' ? '公開ページ（https）で開くと使えます' : '読み取りの部品を開けません', k: 'ng' } : said || { t: st === 'prep' ? '準備しています' : !lane ? '' : curSrc() === 'cam' ? '1ページずつ写す' : curSrc() === 'phone' ? (joined ? '1ページずつ写す' : '') : '1冊ぶんをまとめて入れられます', k: '' };
+    const pic = z && z.pic, s = pic ? '<div class="sr-cap"><b>第' + h.h + '組</b><span>' + esc(it ? (h.relay ? it.teamDisp : it.np.kanji) : '空きレーン') + '</span></div><img src="' + z.pic + '" alt="第' + h.h + '組の紙">' : '<p>' + (msg.k === 'ok' ? '✓ ' : '') + esc(msg.t) + '</p>' + (msg.act ? '<button type="button" class="btn keep" data-sayact>' + icon('undo') + esc(msg.act.label) + '</button>' : ''); if (el.dataset.h === s) return; el.dataset.h = s; const swap = () => { if (el.dataset.h !== s) return; el.className = 'sr-say ' + (pic ? 'pic' : msg.k); el.innerHTML = s; if (pic) el.lastElementChild.replaceWith(im); }, im = pic ? new Image() : null;
+    if (pic) { im.alt = '第' + h.h + '組の紙'; im.src = z.pic; im.decode().then(swap, swap); } else swap(); /* 行を移るたびに白く抜けないよう、写真の用意ができてから替える */
+  }
+  function paintLanes() { const el = $('#sr-lanes'); if (!el) return; el.innerHTML = lanes().map(l => { const c = cnt(l); return '<button type="button" class="segbtn hk' + (l === lane ? ' on' : '') + (c.all && !c.yet && !c.chk ? ' dn' : '') + '" data-l="' + l + '" aria-pressed="' + (l === lane) + '" aria-label="' + l + 'レーン 読み取り ' + c.got + '/' + c.all + '組' + (c.chk ? ' 確かめる ' + c.chk : '') + '"><b>' + l + '</b><i class="fl" aria-hidden="true" style="--p:' + (c.all ? Math.round(c.got / c.all * 100) : 0) + '%"></i>' + (c.chk ? '<em>' + c.chk + '</em>' : '') + '</button>'; }).join(''); }
+  function rowHTML(h) {
+    const it = h.L.get(lane), id = rk(lane, h.k), r = B().row.get(id), z = B().raw.get(id), put = r && isPut(r), s = !r ? (it && (curOf(it) !== null || src(it).judge) ? 'put' : 'yet') : r.st === 'chk' ? 'chk' : put ? 'put' : 'ok';
+    const cur = it ? curOf(it) : null, val = r ? (r.jud ? '' : r.bad !== undefined ? r.bad : r.cs !== null ? C.fmtTime(r.cs / 100) : '') : cur !== null ? C.fmtTime(cur / 100) : '', jud = r ? r.jud : it && src(it).judge === '棄権' ? '棄権' : '', sub = r && r.st === 'chk' && r.why && it ? '<small class="y">' + esc(r.why) + '</small>' : it && it.pe && it.pe.kind === 'time' ? '<small>申込 ' + C.fmtTime(it.pe.sec) + '</small>' : it ? '<small>' + esc(h.relay ? it.cat : it.club) + '</small>' : '', who = it ? (h.relay ? it.teamDisp : it.np.kanji) : '空きレーン';
+    return '<div class="sr-row ' + s + '" data-k="' + esc(h.k) + '"><span class="sr-h">第' + h.h + '組</span><span class="sr-n"><b>' + esc(who) + '</b>' + sub + '</span><span class="sr-img">' + (z && z.img ? '<img src="' + z.img + '" alt="">' : '') + '</span>' + (it ? '<input inputmode="decimal" autocomplete="off" value="' + esc(val) + '" aria-label="第' + h.h + '組 ' + esc(who) + ' タイム"><button type="button" class="sr-ok" data-ok' + (s === 'chk' ? '' : ' tabindex="-1"') + ' aria-label="' + (s === 'chk' ? 'このタイムでよい' : s === 'put' ? '記録に入っています' : s === 'ok' ? '読み取りました' : 'まだ') + '">' + (s === 'chk' ? 'OK' : s === 'yet' ? '' : icon('done')) + '</button><button type="button" class="jb' + (jud === '棄権' ? ' on j-dns' : '') + '" data-dns aria-pressed="' + (jud === '棄権') + '">棄権</button>' : '<span class="sr-x">' + esc(r && r.cs !== null ? C.fmtTime(r.cs / 100) : '') + '</span><button type="button" class="sr-ok" data-del aria-label="この読み取りを消す">' + icon('close') + '</button><span></span>') + '</div>';
+  }
+  function paintList() {
+    const el = $('#sr-list'); if (!el) return; if (!lane) { el.innerHTML = ''; paintFoot(); return; } let last = '';
+    el.innerHTML = laneRows(lane).map(h => (h.p !== last ? (last = h.p, '<h3 data-p="' + esc(h.p) + '">' + (h.no ? '<b>No.' + h.no + '</b> ' : '') + esc(h.p) + '</h3>') : '') + rowHTML(h)).join('') || '<div class="sr-emp"><p>' + lane + 'レーンを泳ぐ人はいません</p></div>'; paintFoot();
+  }
+  const rowEl = k => [...dlg.querySelectorAll('.sr-row')].find(e => e.dataset.k === k);
+  function paintRow(k) { const h = HK.get(k), e = h && rowEl(k); if (!e) { paintList(); return; } const t = document.createElement('div'); t.innerHTML = rowHTML(h); e.replaceWith(t.firstElementChild); }
+  function paintFoot() {
+    const c = lane ? cnt(lane) : { all: 0, got: 0, chk: 0, yet: 0 }, all = [...B().row.values()].filter(isReady).length, o = lane ? otherLane(lane) : 0; const top = $('#sr-top'); if (!top) return;
+    const s = o ? '<span class="sr-q"><b>' + o + 'レーン</b>の冊子のようです</span><button type="button" class="btn warnb" data-mv="' + o + '">' + o + 'レーンにする</button><button type="button" class="btn" data-mv="0">このまま</button>' : lane ? '<b class="sr-ln">' + lane + 'レーン</b><span class="sr-pr">' + c.got + ' / ' + c.all + ' 組</span><button type="button" class="iconbtn" data-clear' + (c.got ? '' : ' disabled') + ' aria-label="' + lane + 'レーンの読み取りを消す" title="' + lane + 'レーンの読み取りを消す">' + icon('trash') + '</button>' : ''; if (top.dataset.h !== s) { top.dataset.h = s; top.innerHTML = s; top.classList.toggle('ask', !!o); }
+    const jb = (id, n, t) => { const b = $(id); b.disabled = !n; b.querySelector('b').textContent = n; b.classList.toggle('has', !!n); b.setAttribute('aria-label', t + ' ' + n + '組。押すとその行へ'); }; jb('#sr-chk', c.chk, '確かめる'); jb('#sr-yet', c.yet, 'まだ'); const g = $('#sr-go'); g.disabled = !all; g.textContent = all ? all + '件を記録に入れる' : '記録に入れる'; paintLanes();
+  }
+  const show = (e, near) => { const L = $('#sr-list'), a = e.getBoundingClientRect(), b = L.getBoundingClientRect(); if (a.top < b.top + 34 || a.bottom > b.bottom - 8 || !near) L.scrollTo({ top: L.scrollTop + a.top - b.top - (near ? b.height * .35 : 34), behavior: motionOn() ? 'smooth' : 'auto' }); };
+  function afterRead(l, hit) {
+    if (l !== lane) { paintFoot(); return; } const typing = dlg.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'; const was = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.sr-row') : null, wk0 = was && was.dataset.k;
+    const add = hit.filter(k => !rowEl(k) && B().row.has(rk(lane, k))); if (add.length) { const t = $('#sr-list').scrollTop; paintList(); $('#sr-list').scrollTop = t; if (typing && wk0) { const e = rowEl(wk0); if (e) e.querySelector('input').focus({ preventScroll: true }); } } else { hit.forEach(k => { if (k !== wk0 && rowEl(k)) paintRow(k); }); paintFoot(); }
+    if (!typing) { const f = hit.map(rowEl).find(Boolean); if (f) show(f); hit.map(rowEl).filter(Boolean).forEach(e => { e.classList.add('new'); setTimeout(() => e.classList.remove('new'), 900); }); }
+  }
+  // 次の「確かめる」行（無ければ、ふつうに次の行）へ
+  function jump(kind, from) { const L = laneRows(lane), i0 = from ? L.findIndex(h => h.k === from) + 1 : 0, ok = h => { const r = B().row.get(rk(lane, h.k)); return h.L.has(lane) && (kind === 'yet' ? !r && !B().raw.has(rk(lane, h.k)) : r && r.st === 'chk'); }, h = L.slice(i0).concat(L.slice(0, i0)).find(ok); if (!h) return false; const e = rowEl(h.k); if (!e) return false; show(e, true); const i = e.querySelector('input'); i.focus({ preventScroll: true }); i.select(); return true; }
+  function put(k, v) {      // 打ち直したタイム
+    const id = rk(lane, k), it = HK.get(k).L.get(lane), was = B().row.get(id), p = parse(v); if (!it) return true; if (!v.trim()) { if (was) { was.cs = null; was.jud = ''; was.st = 'chk'; was.why = '空欄'; delete was.bad; } return true; }
+    const r = was || { l: lane, k, id: it.id, why: '' }; if (p.kind !== 'time') { r.cs = null; r.bad = v; r.st = 'chk'; r.why = p.msg || 'タイムではありません'; r.jud = ''; B().row.set(id, r); return false; } delete r.bad; r.cs = Math.round(p.sec * 100); r.jud = ''; r.st = 'fix'; r.why = ''; B().row.set(id, r); return true;
+  }
+  function onKey(e) {
+    if (!dlg || document.querySelectorAll('.modal-bg').length > 1) return; const i = document.activeElement, row = i && i.closest && i.closest('.sr-row');
+    if (e.key === 'Enter' && row && i.tagName === 'INPUT' && !e.isComposing) { e.preventDefault(); const k = row.dataset.k, wasY = row.classList.contains('chk'); if (!put(k, i.value)) { paintRow(k); paintFoot(); const n = rowEl(k).querySelector('input'); n.focus(); n.select(); n.classList.add('sc-shake'); return; } paintRow(k); paintFoot(); if (jump('chk', k)) return; const L = [...dlg.querySelectorAll('.sr-row input')], n = wasY ? null : L[L.indexOf(rowEl(k).querySelector('input')) + 1]; if (n) { show(n.closest('.sr-row'), true); n.focus({ preventScroll: true }); n.select(); } else ($('#sr-go').disabled ? rowEl(k).querySelector('input') : $('#sr-go')).focus(); return; }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && row && i.tagName === 'INPUT') { e.preventDefault(); const L = [...dlg.querySelectorAll('.sr-row input')], n = L[L.indexOf(i) + (e.key === 'ArrowDown' ? 1 : -1)]; if (n) { show(n.closest('.sr-row'), true); n.focus({ preventScroll: true }); n.select(); } return; }
+    if (e.key === ' ' && curSrc() === 'cam' && cam && lane && (!i || i.tagName !== 'INPUT' && i.tagName !== 'BUTTON')) { e.preventDefault(); cam.shoot(); }
+  }
+  function goIn() {
+    index(); const L = [...B().row.values()].filter(isReady); if (!L.length) return; const ls = [...new Set(L.map(r => r.l))].sort((a, b) => a - b), M = new Map(L.map(r => [r.id, r]));
+    const did = commit('手書きタイムの読み取り（' + ls.join('・') + 'レーン）', s => { [s.entries, s.relays].forEach(A => A.forEach(o => { const r = M.get(o.id); if (!r) return; if (r.jud) { o.judge = r.jud; return; } o.officialTime = C.fmtTime(r.cs / 100); if (o.judge === '棄権') o.judge = ''; delete o.laps; })); }, { allowLocked: true }); if (!did) { paintList(); return; } L.forEach(r => { r.done = true; });
+    index(); focusK = ''; paintList(); say(L.length + '件を記録に入れました', 'ok', { label: '取り消す', fn: () => { undo(); L.forEach(r => { r.done = false; }); index(); paintList(); say('取り消しました', ''); } });
+  }
+  function stopSrc() { if (cam) { cam.stop(); cam = null; } if (linkOn) { linkOn = false; try { FormLink.park(); } catch (e) { /* ignore */ } } }
+  function mount() {
+    if (!dlg) return; const s = curSrc(); dlg.querySelectorAll('[data-src]').forEach(b => { const on = b.dataset.src === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }); $('#sr-camw').hidden = s !== 'cam' || !lane; $('#sr-linkw').hidden = s !== 'phone' || !lane; $('#sr-filew').hidden = s !== 'file' || !lane; $('#sr-pick').hidden = !!lane; if (s !== 'cam' || !lane) { if (cam) { cam.stop(); cam = null; } } if (s !== 'phone' && linkOn) { linkOn = false; try { FormLink.park(); } catch (e) { /* ignore */ } } if (!lane) return;
+    if (s === 'cam' && !cam) cam = FormCam($('#sr-cambox'), { facing: isPad() ? 'environment' : 'user', auto: true, flip: true, locate: i => FormSet.paper(i), onShot: c => { add(c); if (cam) setTimeout(() => { if (cam && Q.length < 3) cam.pause(false); }, 0); }, onMsg: (t, k) => say(t, k === 'ng' ? 'ng' : '') });
+    if (s === 'phone') { if (!linkOn) { linkOn = true; FormLink.host($('#sr-link'), { mode: 'page', lane, onPhoto: b => add(b), onState: s => { joined = s === 'open'; paintSay(); } }); } else FormLink.lane(lane); }
+  }
+  async function files(list) {
+    const L = [...(list || [])], l = lane, my = run; let n = 0, bad = 0; for (const f of L) { if (!dlg || my !== run) return; const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''); try { if (pdf) await FormSet.pages(f, async (c, i, all) => { if (!dlg || my !== run) return false; say(i + ' / ' + all + ' ページ', 'busy'); const r = await add(c, l); if (r.ok) n++; else bad++; return true; }); else { const r = await add(f, l); if (r.ok) n++; else bad++; } } catch (e) { bad++; say(String(e && e.message || '開けませんでした'), 'ng'); } }
+    if (dlg && my === run && n + bad > 1) say(n + 'ページ読みました' + (bad ? '（読めない ' + bad + 'ページ）' : ''), bad ? 'ng' : 'ok');
+  }
+  function setLane(l) { if (l === lane) return; lane = l; focusK = ''; said = null; paintLanes(); paintList(); $('#sr-list').scrollTop = 0; mount(); paintSay(); }
+  function open() {
+    if (dlg || finalBlocked()) return; index(); if (!H.length) { toast('組分けのある種目がありません', 'err'); return; } lane = lanes().indexOf(lane) >= 0 ? lane : 0; focusK = ''; said = null; const s = curSrc(), sb = (k, t) => '<button type="button" class="segbtn' + (s === k ? ' on' : '') + '" data-seg data-src="' + k + '" role="tab" aria-selected="' + (s === k) + '">' + t + '</button>';
+    closeFn = modal('<div class="sc-hd"><h2>手書きタイムの読み取り</h2><div class="seg h" data-seg-id="sheetSrc" role="tablist"><span class="lens" aria-hidden="true"></span>' + sb('cam', 'この' + devName() + 'のカメラ') + sb('phone', 'スマホのカメラ') + sb('file', '写真・PDF') + '</div><button type="button" class="iconbtn" data-close aria-label="閉じる" title="閉じる">' + icon('close') + '</button></div>' +
+      '<div class="sc-bd sr-bd"><div class="sc-l"><div class="sr-lw"><span class="sr-lb">レーン</span><div class="sr-lanes" id="sr-lanes" role="group" aria-label="冊子のレーン"></div></div>' +
+      '<div class="sr-src"><div class="sr-pick" id="sr-pick">' + icon('book') + '<p>冊子のレーンを選ぶ</p></div><div class="sc-camw" id="sr-camw" hidden><div class="sc-cambox" id="sr-cambox"></div><button type="button" class="sc-shoot" id="sr-shoot">撮る</button></div><div class="sc-linkw" id="sr-linkw" hidden><div id="sr-link"></div></div><div class="sc-filew" id="sr-filew" hidden><label class="sc-drop" id="sr-drop"><b>写真・PDFを選ぶ・ここにドロップ</b><input type="file" accept="image/*,application/pdf,.pdf" multiple hidden id="sr-files"></label></div></div>' +
+      '<div class="sr-prep" hidden><i></i></div><div class="sr-say" id="sr-say" aria-live="polite"></div></div>' +
+      '<div class="sc-r"><div class="sr-top" id="sr-top"></div><div class="sr-list" id="sr-list"></div><div class="sc-ft sr-ft"><button type="button" class="btn keep sr-j y" id="sr-chk" disabled>確かめる <b>0</b></button><button type="button" class="btn keep sr-j" id="sr-yet" disabled>まだ <b>0</b></button><span class="grow"></span><button type="button" class="btn primary keep" id="sr-go" disabled>記録に入れる</button></div></div></div>', (m) => {
+      dlg = m; m.classList.add('scan', 'srd'); m.parentNode.classList.add('scan-bg'); const mo = new MutationObserver(() => { if (!m.isConnected) { mo.disconnect(); if (dlg === m) shut(); } }); mo.observe(document.body, { childList: true });
+      m.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => { if (b.dataset.src === curSrc()) return; ui.sheetSrc = b.dataset.src; save(); said = null; mount(); bindLenses(); paintSay(); }));
+      $('#sr-lanes').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) setLane(+b.dataset.l); }); $('#sr-shoot').addEventListener('click', () => { if (cam) cam.shoot(); });
+      const fi = $('#sr-files'), dr = $('#sr-drop'); fi.addEventListener('change', () => { const f = fi.files ? [...fi.files] : []; fi.value = ''; files(f); }); dr.addEventListener('dragover', e => { e.preventDefault(); dr.classList.add('over'); }); dr.addEventListener('dragleave', () => dr.classList.remove('over')); dr.addEventListener('drop', e => { e.preventDefault(); dr.classList.remove('over'); files(e.dataTransfer && e.dataTransfer.files); });
+      const L = $('#sr-list'); L.addEventListener('focusin', e => { const r = e.target.closest('.sr-row'); focusK = r ? r.dataset.k : ''; paintSay(); }); L.addEventListener('focusout', () => setTimeout(() => { if (dlg && !L.contains(document.activeElement)) { focusK = ''; paintSay(); } }, 0));
+      L.addEventListener('change', e => { const r = e.target.closest('.sr-row'); if (!r || e.target.tagName !== 'INPUT') return; put(r.dataset.k, e.target.value); setTimeout(() => { if (!dlg) return; const a = document.activeElement, on = a && a.closest && a.closest('.sr-row'); if (on && on.dataset.k === r.dataset.k && a.tagName === 'INPUT') return; if (rowEl(r.dataset.k)) paintRow(r.dataset.k); paintFoot(); }, 0); });
+      L.addEventListener('click', e => { const row = e.target.closest('.sr-row'), b = e.target.closest('button'); if (!row) return; const k = row.dataset.k, id = rk(lane, k); if (!b) { const i = row.querySelector('input'); if (i && e.target !== i) { i.focus({ preventScroll: true }); i.select(); } return; }
+        if (b.dataset.del !== undefined) { B().row.delete(id); paintList(); return; } const i = row.querySelector('input');
+        if (b.dataset.dns !== undefined) { const it = HK.get(k).L.get(lane), r = B().row.get(id) || { l: lane, k, id: it.id, cs: null, why: '' }; const on = r.jud === '棄権' || !B().row.has(id) && src(it).judge === '棄権'; if (on) { r.jud = ''; r.st = r.cs !== null ? 'fix' : 'chk'; r.why = r.cs !== null ? '' : '空欄'; } else { r.jud = '棄権'; r.st = 'fix'; r.why = ''; delete r.bad; } B().row.set(id, r); paintRow(k); paintFoot(); rowEl(k).querySelector('[data-dns]').focus({ preventScroll: true }); return; }
+        if (b.dataset.ok !== undefined && row.classList.contains('chk')) { if (put(k, i.value) && !i.value.trim()) { i.focus(); return; } paintRow(k); paintFoot(); if (!B().row.get(id) || B().row.get(id).st === 'chk' || !jump('chk', k)) rowEl(k).querySelector('input').focus({ preventScroll: true }); } });
+      $('#sr-top').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mv !== undefined) { const a = lane, z = +b.dataset.mv; if (z) { const ks = [...B().raw.keys()].filter(q => q.startsWith(a + '|')).map(q => q.slice(q.indexOf('|') + 1)); moveLane(a, z); paintList(); mount(); afterRead(z, ks); say(a + 'レーン → ' + z + 'レーン', 'ok'); } else { B().no.add(a); paintFoot(); } return; } if (b.dataset.clear !== undefined) { const l = lane, c = cnt(l); confirmBox(l + 'レーンの読み取りを消しますか？', '<p>読み取った <b>' + c.got + '組</b> を消します。記録に入れたタイムは残ります。</p>', '消す', () => { const o = B(); [...o.raw].forEach(([key, z]) => { if (key.startsWith(l + '|')) { drop(z); o.raw.delete(key); } }); [...o.row.keys()].forEach(key => { if (key.startsWith(l + '|')) o.row.delete(key); }); o.no.delete(l); focusK = ''; said = null; paintList(); paintSay(); }, { danger: true }); } });
+      $('#sr-say').addEventListener('click', e => { if (e.target.closest('[data-sayact]') && said && said.act) said.act.fn(); }); $('#sr-chk').addEventListener('click', () => jump('chk', focusK)); $('#sr-yet').addEventListener('click', () => jump('yet', focusK)); $('#sr-go').addEventListener('click', goIn); document.addEventListener('keydown', onKey); window.addEventListener('beforeunload', leave);
+      paintLanes(); paintList(); mount(); paintSay(); ready(); setTimeout(() => bindLenses(), 0);
+    });
+  }
+  // まだ記録に入れていないタイムがあるまま、ページを閉じる・読み直すのを止める
+  function leave(e) { if (left()) { e.preventDefault(); e.returnValue = ''; } }
+  function shut() { const n = left(); stopSrc(); dlg = null; closeFn = null; run++; focusK = ''; document.removeEventListener('keydown', onKey); if (!n) window.removeEventListener('beforeunload', leave); else toast('記録に入れていないタイムが ' + n + '件 あります', 'warn', 8000, { label: '続ける', fn: open }); release(); }
+  // 会場でネットが無くても使えるように、つながっているうちに読み取りの部品を端末へ入れておく（17MB・1回だけ。節約モードのときはしない）
+  async function keep() {
+    try {
+      const n = navigator, sw = n.serviceWorker; if (!sw || !sw.controller || !n.onLine || (n.connection && n.connection.saveData) || typeof caches === 'undefined') return; const c = await caches.open('swim-ocr-v1');
+      for (const f of ['ort.wasm.min.js', 'ort-wasm-simd-threaded.mjs', 'time-1.onnx', 'ort-wasm-simd-threaded.wasm']) if (!(await c.match('ocr/' + f))) await c.add('ocr/' + f); if (!(await caches.match('ocr/sheet.js'))) { const r = await fetch('ocr/sheet.js'); await r.text(); }
+    } catch (e) { /* つながらない・空きが無い: 次に開いたときにまた試す */ }
+  }
+  const forget = () => { box = {}; window.removeEventListener('beforeunload', leave); };
+  return { open, add, keep, left, forget, _st: () => ({ st, H: H.length, lane, raw: B().raw.size, row: [...B().row.values()], pages: P && P.length }), _dead: dead };
+})();
+
 /* ---------------------------------------------------------------- スマホ直結（WebRTC・サーバーなし）
    同じ Wi-Fi（またはテザリング）上の PC とスマホを QR 2回だけで直接つなぐ。
    外部 STUN/TURN は使わない。KIND='form' は申込書写真、KIND='time' は計時データ。 */
@@ -19018,14 +19314,14 @@ const makeLink = (BASE, KIND) => {
   // スマホのカメラが申込書を見つけられるように、ひな形（記入前の申込書の絵と欄の場所）を送る
   let hFormOf = null;
   function sendForm() {
-    if (hSt !== 'open' || !hDc) return; const page = hOpt && hOpt.mode === 'page', t = page ? null : FormSet.get(), sig = page ? 'page' : t || 'old'; if (hFormOf === sig) return; hFormOf = sig;
-    if (!t) { safeSend(hDc, JSON.stringify({ t: 'f', m: page ? 'page' : 'old' })); return; } const s = JSON.stringify(t), n = Math.ceil(s.length / 15000); for (let i = 0; i < n; i++) if (!safeSend(hDc, JSON.stringify({ t: 'f', m: 'tpl', i, n, s: s.slice(i * 15000, (i + 1) * 15000) }))) return;
+    if (hSt !== 'open' || !hDc) return; const page = hOpt && hOpt.mode === 'page', t = page ? null : FormSet.get(), sig = page ? 'page' + (hOpt.lane || '') : t || 'old'; if (hFormOf === sig) return; hFormOf = sig;
+    if (!t) { safeSend(hDc, JSON.stringify({ t: 'f', m: page ? 'page' : 'old', l: page && hOpt.lane || 0 })); return; } const s = JSON.stringify(t), n = Math.ceil(s.length / 15000); for (let i = 0; i < n; i++) if (!safeSend(hDc, JSON.stringify({ t: 'f', m: 'tpl', i, n, s: s.slice(i * 15000, (i + 1) * 15000) }))) return;
   }
   function deliver(id, blob, gen) {
     hCount++; paintHostCount();
     const fn = hOpt.onPhoto;
-    const reply = ok => { if (gen === hGen) safeSend(hDc, JSON.stringify({ t: 'r', id, ok })); };
-    Promise.resolve().then(() => fn(blob)).then(ok => reply(!!ok), () => reply(false));
+    const reply = (ok, s) => { if (gen === hGen) safeSend(hDc, JSON.stringify({ t: 'r', id, ok, s })); };      // s: 読めたページ（「No.5 第1〜4組」。氏名は送らない）
+    Promise.resolve().then(() => fn(blob)).then(r => reply(!!(r && r.ok !== undefined ? r.ok : r), r && r.s ? String(r.s).slice(0, 40) : undefined), () => reply(false));
   }
   function flushPend() {
     if (hPend) setTimeout(() => {
@@ -19262,7 +19558,7 @@ const makeLink = (BASE, KIND) => {
     let pc = null, dc = null, cam = null, readCam = null, wake = null, wantWake = false, pingIv = 0, discT = 0;
     let run = 0, qrT = 0;      // run: 片付けたあとに、待っていた続きが動かないようにする印
     let step = 'ask', autoOn = true, sentN = 0, nextId = 1, lastPong = 0;
-    let sending = false, pendingEnc = 0, waitReply = null, look = 'old', parts = [];
+    let sending = false, pendingEnc = 0, waitReply = null, look = 'old', laneNo = 0, parts = [];
     const queue = [];
 
     function keepAwake(on) {
@@ -19297,7 +19593,7 @@ const makeLink = (BASE, KIND) => {
       '<div class="fl-ov fl-stepa"><button type="button" class="fl-start" data-fl="start">カメラを使う</button><p class="fl-err" hidden></p></div>' +
       '<div class="fl-ov fl-stepb" hidden><div class="fl-qr2"></div><div class="fl-qr2b"><p class="fl-qr2cap">この画面をPCのカメラに見せる</p><button type="button" class="fl-again" data-fl="again">もう一度読む</button></div></div>' +
       '<div class="fl-hud" hidden>' +
-        '<div class="fl-top"><span class="fl-cnt">送信 <b class="fl-sn">0</b>枚</span><span class="fl-stat" hidden></span></div>' +
+        '<div class="fl-top"><b class="fl-lane" hidden></b><span class="fl-cnt">送信 <b class="fl-sn">0</b>枚</span><span class="fl-stat" hidden></span></div>' +
         '<div class="fl-bar">' +
           '<div class="fl-barl"><button type="button" class="fl-auto on" data-fl="auto" role="switch" aria-checked="true"><span>自動</span><i class="fl-sw" aria-hidden="true"></i></button></div>' +
           '<button type="button" class="fl-shutter" data-fl="shoot" aria-label="撮る"></button>' +
@@ -19310,7 +19606,7 @@ const makeLink = (BASE, KIND) => {
     const readEl = root.querySelector('.fl-read'), readMsg = root.querySelector('.fl-rmsg');
     const stepA = root.querySelector('.fl-stepa'), startBtn = root.querySelector('[data-fl="start"]'), errEl = root.querySelector('.fl-err');
     const stepB = root.querySelector('.fl-stepb'), qr2Box = root.querySelector('.fl-qr2');
-    const hud = root.querySelector('.fl-hud'), snEl = root.querySelector('.fl-sn'), statEl = root.querySelector('.fl-stat');
+    const hud = root.querySelector('.fl-hud'), snEl = root.querySelector('.fl-sn'), laneEl = root.querySelector('.fl-lane'), statEl = root.querySelector('.fl-stat');
     const autoBtn = root.querySelector('[data-fl="auto"]'), qEl = root.querySelector('.fl-q');
     const dropEl = root.querySelector('.fl-drop');
 
@@ -19336,7 +19632,7 @@ const makeLink = (BASE, KIND) => {
     }
     function openReader() {
       cleanup();
-      offerSdp = null; step = 'read'; sentN = 0; snEl.textContent = '0'; showStat(''); look = 'old'; parts = [];
+      offerSdp = null; step = 'read'; sentN = 0; snEl.textContent = '0'; showStat(''); look = 'old'; laneNo = 0; laneEl.hidden = true; laneEl.parentNode.classList.remove('ln'); parts = [];
       startBtn.disabled = false; startBtn.textContent = 'カメラを使う'; errEl.hidden = true;
       stepA.hidden = true; stepB.hidden = true; hud.hidden = true; dropEl.hidden = true;
       readEl.hidden = false;
@@ -19417,7 +19713,7 @@ const makeLink = (BASE, KIND) => {
         const ok = await sendBlob(blob);
         if (step !== 'cam' || ok === null) break;
         sentN++; snEl.textContent = String(sentN);
-        showStat(ok ? '✓ 読み取れました' : '紙が見えません', ok ? 'ok' : 'ng');
+        showStat(ok.ok ? '✓ ' + (ok.s || '読み取れました') : ok.s || '紙が見えません', ok.ok ? 'ok' : 'ng');
       }
       sending = false;
       paintQueue();
@@ -19437,7 +19733,7 @@ const makeLink = (BASE, KIND) => {
           return;
         }
         if (queue.length < MAX_Q) queue.push(blob);
-        paintQueue();
+        paintQueue(); if (laneNo && autoOn && queue.length < MAX_Q && cam && cam.pause) cam.pause(false);      // 冊子は続けてめくるので、送り終わりを待たずに次を撮る
         pump();
       }, () => {
         pendingEnc--; paintQueue();
@@ -19466,7 +19762,7 @@ const makeLink = (BASE, KIND) => {
       let camErr = '';
       try {
         cam = FormCam(camBox, {
-          facing: 'environment', auto: true, locate: i => look === 'page' ? FormSet.paper(i) : FormSet.locate(i),
+          facing: 'environment', auto: true, flip: () => laneNo > 0, locate: i => look === 'page' ? FormSet.paper(i) : FormSet.locate(i),
           onShot: cv => enqueueShot(cv),
           onMsg: (t, cls) => {
             if (cls !== 'ng') return;
@@ -19507,11 +19803,11 @@ const makeLink = (BASE, KIND) => {
             let m; try { m = JSON.parse(e.data); } catch (er) { return; }
             if (m && m.t === 'f') {
               if (m.m === 'tpl') { if (!(m.n > 0 && m.n < 400 && m.i >= 0 && m.i < m.n) || typeof m.s !== 'string') return; if (m.i === 0) parts = []; parts[m.i] = m.s; if (parts.filter(x => x !== undefined).length === m.n) { let t = null; try { t = JSON.parse(parts.join('')); } catch (er) { /* ignore */ } parts = []; if (FormSet.use(t)) { look = 'tpl'; FormSet.ready(); } } }
-              else { FormSet.use(null); look = m.m === 'page' ? 'page' : 'old'; } return;
+              else { FormSet.use(null); look = m.m === 'page' ? 'page' : 'old'; } laneNo = m.m === 'page' && m.l > 0 && m.l < 100 ? m.l | 0 : 0; laneEl.hidden = !laneNo; laneEl.parentNode.classList.toggle('ln', !!laneNo); laneEl.textContent = laneNo ? laneNo + 'レーン' : ''; return;
             }
             if (m && m.t === 'w') { showStat('PCの画面待ち', 'busy'); return; }
             if (m && m.t === 'r' && waitReply && m.id === waitReply.id) {
-              const r = waitReply; waitReply = null; r.resolve(!!m.ok);
+              const r = waitReply; waitReply = null; r.resolve({ ok: !!m.ok, s: typeof m.s === 'string' ? m.s.slice(0, 40) : '' });
             }
           };
           if (dc.readyState === 'open') enterCam();
@@ -19550,7 +19846,8 @@ const makeLink = (BASE, KIND) => {
     if (!offerSdp) openReader();
   }
 
-  return { host, stop, park, state, send, hook, join, phone, pack, unpack };
+  const laneTo = n => { hOpt.lane = n; sendForm(); };
+  return { host, lane: laneTo, stop, park, state, send, hook, join, phone, pack, unpack };
 };
 const FormLink = makeLink('?form#', 'form');
 
@@ -20925,6 +21222,7 @@ function makeSample() {
   try { const v = sessionStorage.getItem(PH_TAKE); if (v) { sessionStorage.removeItem(PH_TAKE); if (!isPhoneDev()) phTake(v); } } catch (e) { /* 本部から入れられる */ }
   // ホーム画面・デスクトップに追加したアプリとして、オフラインでも開けるようにする
   if (navigator.serviceWorker && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!isPhoneDev()) setTimeout(() => SheetRead.keep(), 15000);
 })();
 </script>
 </body>
