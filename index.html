@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-EVdaGYCXhM39XHZIcoHUoLmLlxObqq6JFcy62ooRgq8=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-oZImt6rExcDGJ5BDrw5iLelJfbws0Ma6rQmDG0iaXN4=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -2616,22 +2616,22 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
 }
 @media (hover: hover) { .hpanel .evprog .evchip:not(.cur):hover { background: var(--fill-hover); } }
 
-/* 組のボタン: 数字＋浮き（泳ぐ人の数。入力ずみは塗る） */
+/* 組のボタン: 数字＋細い進み具合の線 */
 .heattabs .seg { background: transparent; padding: 0; gap: 4px; border-radius: 0; flex-wrap: wrap; }
 .heattabs .seg > .lens { display: none !important; }
 #main .heattabs .segbtn.hk, .arrjump .hk { display: grid; justify-items: center; align-content: center; gap: 4px; height: 38px; min-height: 38px; min-width: 58px; padding: 0 8px; border: 1px solid var(--btn-edge); border-radius: 6px; background: var(--btn-bg); color: var(--ink); cursor: pointer; }
 .hk b { font: 700 14px/1 var(--font-num), var(--font-ui); font-family: var(--font-num), var(--font-ui); }
-.hk .fl { display: flex; justify-content: center; gap: 2px; width: 100%; height: 5px; }
-.hk .fl u { flex: 0 1 6px; min-width: 0; height: 5px; border-radius: 2px; box-sizing: border-box; border: 1px solid var(--muted); text-decoration: none; }
-.hk .fl u.on { background: var(--ok); border-color: var(--ok); }
+.hk .fl { position: relative; display: block; width: min(100%, 44px); height: 4px; border-radius: 2px; overflow: hidden; background: rgba(92, 78, 65, .24); background: color-mix(in srgb, var(--muted) 26%, transparent); }
+.hk .fl::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); border-radius: 2px; background: var(--ok); }
 #main .heattabs .segbtn.hk.dn { background: var(--ok-soft); border-color: transparent; }
 #main .heattabs .segbtn.hk.on, .arrjump .hk.on { background: var(--now); border-color: var(--now); color: var(--now-ink); }
-.hk.on .fl u { border-color: var(--now-mut); } .hk.on .fl u.on { background: var(--now-ink); border-color: var(--now-ink); }
+.hk.on .fl { background: rgba(90, 67, 0, .24); background: color-mix(in srgb, var(--now-mut) 26%, transparent); }
+.hk.on .fl::before { background: var(--now-ink); }
 .lhrow.many { flex-wrap: nowrap; gap: 10px; align-items: flex-start; }
 .lhrow.many .heattabs { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; }
 .lhrow.many .heattabs .seg { flex: 1 1 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(27px, 1fr)); gap: 3px; }
 #main .lhrow.many .segbtn.hk { min-width: 0; padding: 0; width: 100%; }
-.lhrow.many .hk b { font-size: 15px; } .lhrow.many .hk .fl { width: calc(100% - 4px); gap: 1px; } .lhrow.many .hk .fl u { flex-basis: 4px; border: 0; border-radius: 1px; } .lhrow.many .hk .fl u:not(.on) { height: 2px; align-self: flex-end; background: currentColor; opacity: .75; }   /* 細いボタンでは枠を描く幅がないので、低い線と塗りで */
+.lhrow.many .hk b { font-size: 15px; } .lhrow.many .hk .fl { width: calc(100% - 6px); height: 3px; }
 .lhrow.many .lanebar select { height: 38px; min-height: 38px; width: 104px; padding: 0 22px 0 8px; font-size: 13px; }
 .heats.paged .pc .hd-n { display: none; } .heats:not(.paged) .pc .hd-h { display: none; }
 .hd-h { display: flex; width: 100%; overflow: hidden; align-items: baseline; gap: .85em; font-size: 14px; color: var(--ink); white-space: nowrap; } .hd-h b { font-size: 1.143em; } .hd-h .num { font-family: var(--font-num), var(--font-ui); font-size: 1.143em; }
@@ -3263,12 +3263,20 @@ html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: v
 .xlpick span { font-size: 13px; font-weight: 500; }
 
 /* ================= v8 ================= */
-/* コースロープ（上部バーの下の端）: 浮き1つ＝1種目 */
+/* 進行の線（上部バーの下の端）: 記録が入った申込種目の割合を1本の線で示す */
 #app .topbar { padding-bottom: max(8px, var(--rope, 0px)); }
-.rope { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; display: flex; gap: 2px; padding: 0 2px; box-sizing: border-box; pointer-events: none; overflow: hidden; }
-.rope i { flex: 1 1 0; min-width: 0; border-radius: 3px 3px 0 0; background: #c9b8a4; }
-.rope i.done { background: #1d8a4c; }
-.rope i.cur { background: var(--now); }
+.rope { position: absolute; left: 16px; right: 16px; bottom: 4px; height: 4px; display: block; padding: 0; border-radius: 3px; background: #d8cbba; pointer-events: none; overflow: hidden; }
+.rope .rf { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(90deg, #35a862, #14713d); transform: translateX(max(calc(var(--r) * 1% - 100%), calc(14px - 100%))); }
+.rope .rf::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 14px; border-radius: 3px; background: var(--now); }
+.rope .rf.fin::after { display: none; }
+@media not print {
+  :root[data-theme="dark"] .rope { background: rgba(255, 255, 255, .16); }
+  :root[data-theme="dark"] .rope .rf { background: linear-gradient(90deg, #2f9a62, #6fe3a3); }
+}
+@media screen {
+  html:not(.nomo) .rope .rf.go { animation: ropego .6s cubic-bezier(.2, .8, .25, 1) both; }
+  @keyframes ropego { from { transform: translateX(max(calc(var(--r0) * 1% - 100%), calc(14px - 100%))); } }
+}
 
 /* 印刷まとめ: 押した種類は塗って ✓。もう一度押すと外れる。一部だけなら薄い色で 3/14 */
 .hubtop { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -3614,7 +3622,7 @@ html.tmode .scene, html.monm .scene { display: none; } @media print { .scene { d
 /* ---------- 浮いたガラスの枠 ---------- */
 #app .topbar { margin: 6px 8px 0; top: 6px; border: 1px solid var(--gl-line); border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, var(--sheen, .3)), rgba(255, 255, 255, 0) 60%), var(--gl); box-shadow: var(--gl-sh); padding: 5px 8px 11px; }
 #app[data-part="2"] .topbar { border-bottom: 1px solid var(--gl-line); }
-#app .rope { left: 16px; right: 16px; bottom: 4px; height: 4px; padding: 0; gap: 3px; } #app .rope i { border-radius: 4px; }
+#app .rope { left: 16px; right: 16px; bottom: 4px; height: 4px; padding: 0; }
 .app.pinned.side-left { grid-template-columns: 84px minmax(0, 1fr); } .app.pinned.side-right { grid-template-columns: minmax(0, 1fr) 84px; }
 #app.navrail .nav { overflow: visible; width: 76px; top: calc(var(--toph, 52px) + 14px); height: calc(var(--vh, 1vh) * 100 - var(--toph, 52px) - 24px); max-height: none; margin: 8px 0 0 8px; padding: 0; border: 1px solid var(--gl-line); border-radius: 20px; background: linear-gradient(180deg, rgba(255, 255, 255, var(--sheen, .3)), rgba(255, 255, 255, 0) 60%), var(--gl); box-shadow: var(--gl-sh); z-index: 20; contain: layout style; }
 #app.navrail.side-right .nav { justify-self: end; margin: 8px 8px 0 0; }
@@ -3890,15 +3898,23 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   .nav-on { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
 }
 
-/* 進み具合の目盛り: 済んだ所は浮き、これからの所は溝。いまの所だけ黄色 */
+/* 進み具合の輪: 溝の中を緑の輪が伸び、先端にいまの点 */
 .kdial { flex-direction: row !important; align-items: center; justify-content: flex-start !important; gap: 10px !important; }
 .kdial > .kd-t { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 11.5px; color: var(--led-mut); } .kd-t > span { white-space: nowrap; } .kd-t > b { font: 700 23px/1.2 var(--font-num), var(--font-ui); color: var(--led-ink); white-space: nowrap; } .kd-t > small { font: 500 12px/1.2 var(--font-ui); color: var(--led-mut); white-space: nowrap; }
-.dial { position: relative; flex: none; width: 66px; height: 66px; margin: -2px 0; } .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.dial rect { fill: var(--track); stroke: rgba(var(--ri, 74, 48, 22), .3); stroke-width: .5; } .dial rect.dn { fill: var(--accent-fill); stroke: none; } .dial rect.nw { fill: var(--now); stroke: #b98b00; }
+.dial { position: relative; flex: none; width: 66px; height: 66px; margin: -2px 0; border-radius: 50%; background: var(--track); box-shadow: inset 0 1.5px 3px rgba(var(--ri, 74, 48, 22), .42), inset 0 -1px 1px rgba(255, 255, 255, .75); } .dial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dial .dp { fill: none; stroke: url(#dialg); stroke-width: 6.4; stroke-linecap: round; stroke-dasharray: calc(var(--d) * 1px) calc(var(--c) * 1px); }
+.dial .g0 { stop-color: #35a862; } .dial .g1 { stop-color: #0f6b38; }
+.dial .dh { transform-origin: 33px 33px; transform: rotate(var(--a)); } .dial .dh circle { fill: var(--now); }
 .dial b { position: absolute; inset: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--up-bg, #fff); box-shadow: var(--up, none); font: 700 17px/1 var(--font-num), var(--font-ui); line-height: 1; color: var(--led-ink); } .dial b.n4 { font-size: 14px; } .dial b.fin { font: 700 13px/1 var(--font-ui); } .dial b small { font: 500 11px/1 var(--font-ui); margin: 0 0 2px; color: var(--led-mut); }
+@media not print {
+  :root[data-theme="dark"] .dial { box-shadow: inset 0 1.5px 3px rgba(var(--ri, 0, 0, 0), .42), inset 0 -1px 1px rgba(255, 255, 255, .08); }
+  :root[data-theme="dark"] .dial .g0 { stop-color: #6fe3a3; } :root[data-theme="dark"] .dial .g1 { stop-color: #2f9a62; }
+}
 @media screen {
-  html:not(.nomo) .dial.go rect { animation: dialgo .5s linear both; animation-delay: calc(var(--i) * 14ms); }
-  @keyframes dialgo { 0% { fill: var(--track); } 25%, 55% { fill: #f08a24; stroke: #c4660a; } }
+  html:not(.nomo) .dial.go .dp { animation: dialdp .7s cubic-bezier(.2, .8, .25, 1) both; }
+  html:not(.nomo) .dial.go .dh { animation: dialdh .7s cubic-bezier(.2, .8, .25, 1) both; }
+  @keyframes dialdp { from { stroke-dasharray: calc(var(--d0) * 1px) calc(var(--c) * 1px); } }
+  @keyframes dialdh { from { transform: rotate(var(--a0)); } }
 }
 
 /* サイドの印: 先の端が先に着き、あとの端が追いかける（水のように伸びてまとまる） */
@@ -5479,14 +5495,15 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
 @media print { .turn { display: none !important; } }
 
 /* =====================================================================
-   上部バーのアイランド（つぎの案内・お知らせ・要確認を1つのカプセルにまとめる）
+   上部バーのアイランド（つぎの案内・お知らせ・要確認を1つの形にまとめる）
+   ・後ろの板（.isp）・泡（.ibu）・くびれ（.ink）だけを transform で動かし、ボタン位置は動かさない
    ・スマホ（phone.js）には #isl がないため、既存の .nextb/.tnote/.bellbtn はそのまま残す
    ===================================================================== */
 @media not print {
   /* 開いたパネルが本文・サイド一覧より上に出るようにする（モーダル 100・ドロワー 60 の下） */
   #app .topbar { z-index: 50; }
 
-  /* 色トークン（明るい配色・2部・暗い配色・エラー） */
+  /* 透明な入れ物と色トークン（明るい配色・2部・暗い配色・エラー） */
   #app .topbar .isl {
     --isl: #5a3e28;
     --isl-ink: #ffffff;
@@ -5494,11 +5511,12 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
     --isl-line: rgba(255, 255, 255, .2);
     --isl-btn: #fffaf2;
     --isl-btn-ink: #2b1c10;
+    --ibu: 108px;
     position: relative;
     flex: 1 1 0;
     min-width: 0;
     width: 100%;
-    max-width: 760px;
+    max-width: 680px;
     margin: 0 auto;
     height: 44px;
     display: grid;
@@ -5507,10 +5525,7 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
     gap: 6px;
     padding: 0 5px 0 0;
     box-sizing: border-box;
-    border-radius: 22px;
-    background: var(--isl);
     color: var(--isl-ink);
-    box-shadow: 0 2px 8px rgba(50, 30, 10, .28), inset 0 1px 0 rgba(255, 255, 255, .14);
   }
   :root[data-part="2"] #app .topbar .isl {
     --isl: #424f26;
@@ -5531,28 +5546,101 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
   #app .topbar .isl.open,
   #app .topbar .isl.grow { z-index: 90; }
 
-  /* お知らせ到着時の光のリング（拡大せず周囲だけ光らせる） */
-  #app .topbar .isl::after {
-    content: "";
+  /* 後ろの板: 円4つと四角2つを重ねて1枚に見せる（形は island.js が transform で決める） */
+  #app .topbar .isl .isp {
     position: absolute;
-    inset: 0;
-    z-index: 3;
-    border-radius: inherit;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 1;
     pointer-events: none;
+  }
+  #app .topbar .isl .isp > i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: var(--isl);
+    transform-origin: 0 0;
+    transition: background-color .2s linear;
+  }
+  #app .topbar .isl .isp > .c { width: 0; height: 0; border-radius: 50%; }
+  #app .topbar .isl .isp > .q { width: 100px; height: 100px; transform: scale(0); }
+  /* 板の中身（一覧・長い知らせ） */
+  #app .topbar .isl .isk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    color: var(--isl-ink);
+    z-index: 1;
+    pointer-events: none;
+  }
+  #app .topbar .isl.open .isk,
+  #app .topbar .isl.grow .isk { pointer-events: auto; }
+
+  /* 右の泡（要確認があるときに分かれて見える） */
+  #app .topbar .isl .ibu {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: var(--ibu);
+    border-radius: 999px;
+    background: var(--isl);
+    z-index: 1;
+    pointer-events: none;
+    transition: background-color .2s linear;
+  }
+  #app .topbar .isl.open:not(.join) .ibu,
+  #app .topbar .isl.grow:not(.join) .ibu,
+  #app .topbar .isl:not(.join) #bell:not(.has) ~ .ibu { visibility: hidden; }
+  @media (hover: hover) {
+    #app .topbar .isl:not(.open):not(.grow) #bell.has:hover ~ .ibu {
+      background-image: linear-gradient(rgba(255, 255, 255, .12) 0 0);
+    }
+  }
+  #app .topbar .isl:not(.open):not(.grow) #bell.has:active ~ .ibu {
+    transform: scale(1.03, 1.06);
+  }
+
+  /* 板と泡をつなぐくびれ */
+  #app .topbar .isl .ink {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    height: 100%;
+    width: 50px;
+    right: calc(var(--ibu) - 22px);
+    fill: var(--isl);
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    transition: fill .2s linear;
+  }
+
+  /* 展開時の影 */
+  #app .topbar .isl .ish {
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    top: -5px;
+    border-radius: 27px;
+    box-shadow: 0 18px 44px rgba(50, 30, 10, .42);
     opacity: 0;
-    box-shadow: 0 0 0 3px var(--now), 0 0 14px 2px var(--now);
+    pointer-events: none;
+    z-index: 0;
   }
-  #app .topbar .isl.err::after {
-    box-shadow: 0 0 0 3px #ffd9d4, 0 0 14px 2px #ffd9d4;
-  }
+  #app .topbar .isl.open .ish,
+  #app .topbar .isl.grow .ish { opacity: 1; }
 
   /* 左の案内・お知らせ本文 */
   #app .topbar .isl #tnote.tnote {
     position: relative;
     z-index: 2;
+    justify-self: end;
     flex: none !important;
     min-width: 0 !important;
-    max-width: none;
+    max-width: 100%;
     width: auto;
     height: 100%;
     min-height: 0;
@@ -5575,6 +5663,29 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
     display: none !important;
     animation: none !important;
   }
+
+  /* 入れ替わる前の字の写し */
+  #app .topbar .isl .tngh {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0 4px 0 18px;
+    border: 0;
+    border-radius: 22px;
+    background: none !important;
+    color: inherit !important;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    overflow: hidden;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 2;
+  }
+  #app .topbar .isl .tngh::after { content: none !important; display: none !important; }
+
   #app .topbar .isl .tnote .tn-ic {
     flex: none;
     width: 22px;
@@ -5586,10 +5697,19 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
     place-items: center;
     font: 800 13px/1 var(--font-ui);
   }
+  #app .topbar .isl .tnote .tn-ic svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   #app .topbar .isl.err .tnote .tn-ic { background: rgba(0, 0, 0, .22); }
 
   #app .topbar .isl .tnote .tn-msg {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
     font-size: 14px;
     font-weight: 600;
@@ -5758,7 +5878,8 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
     align-items: center;
     justify-content: center;
     gap: 5px;
-    width: 100%;
+    margin-left: 10px;
+    width: calc(100% - 10px);
     min-width: 0 !important;
     max-width: none;
     height: 34px;
@@ -5789,6 +5910,18 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
   @media (hover: hover) {
     #app .topbar .isl.err #bell.islb:hover { background: rgba(0, 0, 0, .28); }
   }
+  /* 泡に分かれている時は枠・背景を透明に（後ろの .ibu が形になる） */
+  #app .topbar .isl:not(.open):not(.grow) #bell.islb.has {
+    border-color: transparent;
+    background: transparent;
+  }
+  @media (hover: hover) {
+    #app .topbar .isl:not(.open):not(.grow) #bell.islb.has:hover { background: transparent; }
+  }
+  #app .topbar .isl:not(.open):not(.grow) #bell.islb.has:active {
+    transform: none;
+    background: transparent;
+  }
   #app .topbar .isl #bell.islb .ic { width: 16px; height: 16px; flex: none; }
   #app .topbar .isl #bell.islb .bdg {
     min-width: 20px;
@@ -5814,32 +5947,28 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
   #app .topbar .isl.open #bell.islb .bdg { display: none; }
 
   /* 狭い幅（520px 未満） */
-  #app .topbar .isl.nar { grid-template-columns: minmax(0, 1fr) 112px 62px; }
+  #app .topbar .isl.nar { grid-template-columns: minmax(0, 1fr) 112px 66px; --ibu: 66px; }
   #app .topbar .isl.nar #nextb.nextb:not(:disabled) { padding: 0 8px 0 10px; font-size: 14px; }
   #app .topbar .isl.nar #bell.islb { padding: 0 6px; gap: 3px; }
   #app .topbar .isl.nar:not(.open) #bell.islb .bl { display: none; }
   #app .topbar .isl.nar.open #bell.islb .ic { display: none; }
   #app .topbar .isl.nar.open #bell.islb .bl { display: inline; }
 
-  /* 展開パネル: カプセルの下にそのまま伸びる。スクロールは内側の .nt-s だけ */
+  /* 展開パネル: 入れ物（.isk）の中にそのまま並べる。スクロールは内側の .nt-s だけ */
   #app .topbar .isl .notes {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: static;
     width: auto;
     max-width: none;
     max-height: none;
     margin: 0;
     padding: 52px 12px 12px;
     border: 0;
-    border-radius: 22px;
-    background: var(--isl);
+    border-radius: 0;
+    background: none;
     color: var(--isl-ink);
-    z-index: 1;
     overflow: hidden;
     box-sizing: border-box;
-    box-shadow: 0 18px 44px rgba(50, 30, 10, .42);
+    box-shadow: none;
   }
   #app .topbar .isl .notes .nt-s {
     margin: 0;   /* 印刷の「注意事項」と同じ名前の余白を打ち消す */
@@ -5928,60 +6057,69 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
     box-shadow: none !important;
   }
 
-  /* 長いお知らせ: 2行に入らないときはカプセルの下へ伸ばして全文を見せる */
+  /* 長いお知らせ: 2行に入らないときは板の下へ伸ばして全文を見せる */
   #app .topbar .isl .tmore {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1;
+    position: static;
     padding: 52px 18px 14px;
-    border-radius: 22px;
-    background: var(--isl);
+    border-radius: 0;
+    background: none;
     color: var(--isl-ink);
     font: 600 15px/1.5 var(--font-ui);
     text-align: left;
     overflow-wrap: anywhere;
     box-sizing: border-box;
-    box-shadow: 0 18px 44px rgba(50, 30, 10, .42);
+    box-shadow: none;
     cursor: pointer;
   }
   #app .topbar .isl .tmore[hidden] { display: none; }
 }
 
-/* 動き（変形と透明度だけ） */
+/* 動き（表示の設定「なめらか」＝ html:not(.nomo) のときだけ）。transform と opacity だけにする（ぼかし・色の変化は毎コマ描き直しになる） */
 @media screen {
-  html:not(.nomo) #app .topbar .isl .notes,
-  html:not(.nomo) #app .topbar .isl .tmore {
-    transform-origin: top center;
-    animation: islo .24s var(--spring) both;
+  html:not(.nomo) #app .topbar .isl .ibu {
+    transition: background-color .2s linear, transform .12s cubic-bezier(.2, .8, .25, 1);
   }
-  html:not(.nomo) #app .topbar .isl.pop::after {
-    animation: islr .32s ease-out;
+  html:not(.nomo) #app .topbar .isl #bell.islb { transition: none; }
+  html:not(.nomo) #app .topbar .isl .ish { transition: opacity .06s linear; }
+  html:not(.nomo) #app .topbar .isl.open .ish,
+  html:not(.nomo) #app .topbar .isl.grow .ish { transition: opacity .2s linear .16s; }
+  html:not(.nomo) #app .topbar .isl.opening .notes :is(h3, .nt-i, p),
+  html:not(.nomo) #app .topbar .isl.opening .tmore {
+    animation: isli .3s cubic-bezier(.2, .8, .25, 1) calc(140ms + var(--i, 0) * 24ms) backwards;
   }
-  html:not(.nomo) #app .topbar .isl .tnote.flash .tn-msg {
-    animation: tnin .26s cubic-bezier(.2, .8, .25, 1) both;
+  html:not(.nomo) #app .topbar .isl.shutn .notes[hidden],
+  html:not(.nomo) #app .topbar .isl.shutm .tmore[hidden] {
+    display: block !important;
+    pointer-events: none;
+    animation: islx .06s linear forwards;
+  }
+  html:not(.nomo) #app .topbar .isl .tngh {
+    animation: tngo .11s linear forwards;
+  }
+  html:not(.nomo) #app .topbar .isl .tnote.flash .tn-msg,
+  html:not(.nomo) #app .topbar .isl .tnote.flash .tn-btn {
+    animation: tni .28s cubic-bezier(.2, .8, .25, 1) .13s backwards;
+  }
+  html:not(.nomo) #app .topbar .isl .tnote.flash .tn-ic {
+    animation: tnic .36s var(--spring) .17s backwards;
   }
 }
-@keyframes islo { from { opacity: 0; transform: translateY(-10px) scale(.97); } }
-@keyframes islr { 0% { opacity: 0; } 35% { opacity: .85; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  #app .topbar .isl .notes,
-  #app .topbar .isl .tmore,
-  #app .topbar .isl.pop::after,
-  #app .topbar .isl .tnote.flash .tn-msg { animation: none !important; }
-}
+@keyframes isli { from { opacity: 0; transform: translateY(-10px) scale(.97); } }
+@keyframes islx { from { opacity: 1; } to { opacity: 0; } }
+@keyframes tngo { to { opacity: 0; transform: translateY(-7px) scale(.96); } }
+@keyframes tni { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+@keyframes tnic { from { transform: scale(.4); opacity: 0; } }
 
 /* iPad（pad.css より後に勝つ強さで指定する） */
 @media screen {
   html:not(.pad) #app:not(.pinned) .topbar .isl { height: 40px; }   /* 一覧を固定しない2段のバー: 右のボタンと同じ高さ（バーを高くしない） */
   html.pad #app .topbar .isl {
     height: max(44px, var(--tap));
-    border-radius: calc(max(44px, var(--tap)) / 2);
   }
+  html.pad #app .topbar .isl:not(.nar) { grid-template-columns: minmax(0, 1fr) 128px 118px; --ibu: 118px; }   /* 字が大きい分、要確認の枠を広く */
   html.pad #app .topbar .isl #tnote.tnote {
     min-width: 0 !important;
-    max-width: none;
+    max-width: 100%;
     width: auto;
     flex: none !important;
     min-height: 0;
@@ -6003,11 +6141,12 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
   html.pad #app .topbar .isl #bell.islb {
     min-width: 0 !important;
     max-width: none;
-    width: 100%;
+    margin-left: 10px;
+    width: calc(100% - 10px);
     min-height: 0;
     height: calc(var(--tap) - 8px);
     border-radius: calc((var(--tap) - 8px) / 2);
-    padding: 0 8px;
+    padding: 0 6px;
     font-size: max(var(--t13), 14px);
   }
   html.pad #app .topbar .isl.nar #bell.islb { padding: 0 6px; }
@@ -6030,7 +6169,6 @@ html.nomo .turn, html.nomo .turn-d { animation: none; } html.nomo .turn-d { tran
   html.pad #app .topbar .isl .notes,
   html.pad #app .topbar .isl .tmore {
     padding-top: calc(max(44px, var(--tap)) + 8px);
-    border-radius: calc(max(44px, var(--tap)) / 2);
   }
   html.pad #app .topbar .isl .notes .nt-s {
     max-height: min(calc(var(--vh, 1vh) * 70 - max(44px, var(--tap)) - 20px), 456px);
@@ -7282,7 +7420,7 @@ function loadFrameImage(file, slot) {
 // 細工した Excel・バックアップを読んでも、アプリ全体の共通部分（Object.prototype）に値を紛れ込ませられないようにする（昔の SheetJS にあった CVE-2023-30533 のような穴への守り）
 Object.preventExtensions(Object.prototype);
 const C = Core;
-const APP_VER = '10.5';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
+const APP_VER = '10.6';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
 const FORM_MODE = /[?&]form(?:[=&]|$)/.test(location.search);   // スマホを申込書のカメラにする画面（formlink.js）
 const TIMER_MODE = FORM_MODE || /[?&]timer(?:[=&]|$)/.test(location.search);   // タブレット計時の画面（timer.js）
 const MONITOR_MODE = !TIMER_MODE && /[?&]monitor(?:[=&]|$)/.test(location.search);   // 会場モニター（live.js）。読むだけで、保存はしない
@@ -7664,7 +7802,8 @@ function todoNow() {
   return a;
 }
 // 通知モニター: 回転せず1行で固定表示（スマホ用のフォールバック）
-let lastFlash = 0, bellN = 0, lastNextKey = null, islPopT = 0;
+let lastFlash = 0, bellN = 0, lastNextKey = null, notesWasOpen = false;
+const ISL_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.8 3.8 7.4-8.6"/></svg>';
 function noticeItem() {
   if (noteCur) return { kind: noteCur.kind === 'err' ? 'err' : 'new', msg: noteCur.msg, note: noteCur.action ? noteCur.id : null, label: noteCur.action ? noteCur.action.label : '' };
   if (saveError) return { kind: 'err', msg: '保存エラー: ' + saveError, act: 'backup', label: '今すぐ書き出す' };
@@ -7687,7 +7826,7 @@ function noticeItem() {
   return { kind: 'ok', msg: '✓ 自動保存済み' };
 }
 // 上部のお知らせ: 1行に入らないときは2行に（…で切らない）。アイランドで2行に入らないときは下に伸ばす。幅が変わったら測り直す
-function fitNote() {
+function fitNote(noShape, still) {
   const slot = $('#tnote'), isl = $('#isl'), more = isl && $('#tmore');
   const hideMore = () => {
     if (more && !more.hidden) more.hidden = true;
@@ -7698,12 +7837,16 @@ function fitNote() {
     if (iw > 0) isl.classList.toggle('nar', iw < 520);
     if (!isl.__ro && window.ResizeObserver) {
       let iw0 = iw;
-      isl.__ro = new ResizeObserver(() => { const w = isl.clientWidth; if (Math.abs(w - iw0) > 0.5) { iw0 = w; fitNote(); } });
+      isl.__ro = new ResizeObserver(() => { const w = isl.clientWidth; if (Math.abs(w - iw0) > 0.5) { iw0 = w; fitNote(false, true); } });
       isl.__ro.observe(isl);
     }
   }
   const m = slot && slot.querySelector('.tn-msg');
-  if (!m) { hideMore(); return; }
+  if (!m) {
+    hideMore();
+    if (isl && !noShape && typeof islShape === 'function') islShape(still ? { still: true } : undefined);
+    return;
+  }
   if (m.classList.contains('nx')) {
     hideMore();
     m.title = m.textContent; m.classList.remove('two', 'three');
@@ -7711,18 +7854,18 @@ function fitNote() {
     if (nl && nl.scrollWidth > nl.clientWidth + 1) m.classList.add('two');
   } else if (isl) {
     if (m.__full === undefined) m.__full = m.textContent;
-    const full = m.__full, w = m.clientWidth;
+    const full = m.__full, nb = $('#nextb'), w = nb ? nb.offsetLeft : m.clientWidth;
     // 同じ幅で判定ずみなら本文を書き直さない（ライブ領域の重複読み上げを防ぐ）
     if (m.__over === undefined || m.__w !== w) {
       if (m.textContent !== full) m.textContent = full;
       m.title = full; m.classList.remove('two', 'three');
-      if (m.scrollWidth > w + 1) m.classList.add('two');
+      if (m.scrollWidth > m.clientWidth + 1) m.classList.add('two');
       const over = m.classList.contains('two') && m.scrollHeight > m.clientHeight + 1;
       if (over) {
         const short = m.dataset.s || (isl.classList.contains('err') ? '確かめてください' : 'お知らせ');
         m.classList.remove('two');
         if (m.textContent !== short) m.textContent = short;
-        if (m.scrollWidth > w + 1) m.classList.add('two');
+        if (m.scrollWidth > m.clientWidth + 1) m.classList.add('two');
       }
       m.__w = w;
       m.__over = over;
@@ -7740,6 +7883,7 @@ function fitNote() {
     if (m.classList.contains('two') && m.scrollHeight > m.clientHeight + 1) m.classList.add('three');      // 2行でも入らなければ3行（「…」で切らない）
   }
   if (!isl && !slot.__ro && window.ResizeObserver) { let w0 = slot.clientWidth; slot.__ro = new ResizeObserver(() => { const w = slot.clientWidth; if (Math.abs(w - w0) > 0.5) { w0 = w; fitNote(); } }); slot.__ro.observe(slot); }
+  if (isl && !noShape && typeof islShape === 'function') islShape(still ? { still: true } : undefined);
 }
 function shutMore() {
   const isl = $('#isl'), more = isl && $('#tmore');
@@ -7747,7 +7891,9 @@ function shutMore() {
   const m = $('#tnote .tn-msg');
   if (m) m.__shut = true;
   more.hidden = true;
-  isl.classList.remove('grow');
+  isl.classList.remove('grow', 'opening');
+  if (motionOn()) isl.classList.add('shutm');
+  if (typeof islShape === 'function') islShape();
 }
 function paintNote() {
   const slot = $('#tnote'); if (!slot) return;
@@ -7788,7 +7934,7 @@ function paintNote() {
   let kind = 'next', bodyHtml = '', nextChanged = false;
   if (n) {
     kind = n.kind === 'err' ? 'err' : 'new';
-    const ic = n.kind === 'err' ? '!' : '✓';
+    const ic = n.kind === 'err' ? '!' : ISL_OK;
     bodyHtml = '<span class="tn-ic">' + ic + '</span><span class="tn-msg">' + esc(n.msg) + '</span>' +
       (n.action ? '<button type="button" class="tn-btn" data-note="' + n.id + '" title="' + esc(n.action.label) + '" aria-label="' + esc(n.action.label) + '">' + esc(shortAct(n.action.label)) + '</button>' : '');
   } else if (saveError) {
@@ -7804,7 +7950,35 @@ function paintNote() {
     lastNextKey = nKey;
     bodyHtml = '<span class="tn-msg nx"><small>つぎ<i>' + esc(nx.s) + '</i></small><span class="nl"><b>' + esc(pt.noun) + '</b>' + (pt.name ? '<em>' + esc(pt.name) + '</em>' : '') + '</span></span>';
   }
-  const doFlash = fresh || (nextChanged && motionOn());
+  const prevHtml = slot.__html, swap = !!(prevHtml && prevHtml !== bodyHtml);
+  const doFlash = fresh || ((swap || nextChanged) && motionOn());
+  // 字が入れ替わるときは、前の字の写しをふわっと消す
+  if (swap && motionOn()) {
+    isl.querySelectorAll('.tngh').forEach(x => x.remove());
+    const rI = rectL(isl), rT = rectL(slot);
+    const g = document.createElement('div');
+    g.className = 'tnote tngh';
+    g.setAttribute('aria-hidden', 'true');
+    g.style.left = (rT.left - rI.left).toFixed(1) + 'px';
+    g.style.width = slot.offsetWidth + 'px';
+    g.innerHTML = slot.innerHTML;
+    g.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    g.querySelectorAll('[data-act]').forEach(el => el.removeAttribute('data-act'));
+    g.querySelectorAll('[data-note]').forEach(el => el.removeAttribute('data-note'));
+    g.querySelectorAll('[role]').forEach(el => el.removeAttribute('role'));
+    g.querySelectorAll('[title]').forEach(el => el.removeAttribute('title'));
+    g.querySelectorAll('button').forEach(b => {
+      const sp = document.createElement('span');
+      sp.className = b.className;
+      sp.innerHTML = b.innerHTML;
+      b.replaceWith(sp);
+    });
+    isl.appendChild(g);
+    let gDone = false;
+    const gEnd = () => { if (gDone) return; gDone = true; clearTimeout(gTm); g.remove(); };
+    const gTm = setTimeout(gEnd, 260);
+    g.addEventListener('animationend', gEnd, { once: true });
+  }
   if (doFlash && slot.classList.contains('flash')) { slot.classList.remove('flash'); void slot.offsetWidth; }
   slot.className = 'tnote k-' + kind + (doFlash ? ' flash' : '') + (n && n.msg ? ' live' : '');
   if (slot.__html !== bodyHtml) { slot.innerHTML = bodyHtml; slot.__html = bodyHtml; }
@@ -7818,14 +7992,10 @@ function paintNote() {
     if (nb.getAttribute('aria-label') !== nx.t) nb.setAttribute('aria-label', nx.t);
     nb.__nk = nKey;
   }
+  const more = $('#tmore'), wasMore = !!(more && !more.hidden);
   isl.classList.toggle('err', kind === 'err');
   isl.classList.toggle('open', notesOpen);
-  if (fresh && motionOn()) {
-    isl.classList.remove('pop'); void isl.offsetWidth; isl.classList.add('pop');
-    clearTimeout(islPopT);
-    islPopT = setTimeout(() => { const x = $('#isl'); if (x) x.classList.remove('pop'); }, 320);
-  }
-  fitNote();
+  fitNote(true);
   const bell = $('#bell');
   if (bell) {
     const cnt = list.length, hasErr = list.some(x => x.kind === 'err');
@@ -7841,6 +8011,8 @@ function paintNote() {
     bellN = cnt;
   }
   const panel = $('#notes');
+  const openN = notesOpen && !notesWasOpen, shutN = !notesOpen && notesWasOpen;
+  notesWasOpen = notesOpen;
   if (panel) {
     panel.hidden = !notesOpen;
     if (notesOpen) {
@@ -7851,8 +8023,21 @@ function paintNote() {
         (!saveError ? '<div class="nt-i ok"><span class="grow">✓ 自動保存済み' + (meta.lastBackup ? '・バックアップ ' + esc(ago(meta.lastBackup)) : '') + '</span></div>' : '') +
         '</div>';
       if (panel.__html !== pHtml) { panel.innerHTML = pHtml; panel.__html = pHtml; }
+      panel.querySelectorAll('h3, .nt-i, p').forEach((el, i) => el.style.setProperty('--i', String(Math.min(9, i))));
     }
   }
+  const openM = !wasMore && !!(more && !more.hidden), shutM = wasMore && (!more || more.hidden) && !notesOpen;
+  if (openN || openM) {
+    isl.classList.remove('shutn', 'shutm');
+    if (motionOn()) isl.classList.add('opening');
+  } else if (shutN) {
+    isl.classList.remove('opening', 'shutm');
+    if (motionOn()) isl.classList.add('shutn');
+  } else if (shutM) {
+    isl.classList.remove('opening', 'shutn');
+    if (motionOn()) isl.classList.add('shutm');
+  }
+  if (typeof islShape === 'function') islShape({ swap, bump: fresh ? (kind === 'err' ? 150 : 95) : 0 });
 }
 setInterval(() => { if (!document.hidden) paintNote(); }, 60000);
 document.addEventListener('click', e => {
@@ -8967,14 +9152,23 @@ function renderTop() {
     '<div class="tnote" id="tnote" data-act="notes" role="status" aria-live="polite"></div>' +
     nextBtn() +
     '<button type="button" class="islb" id="bell" data-act="notes" aria-expanded="false" aria-controls="notes" title="要確認とお知らせ">' + icon('bell') + '<span class="bl"></span><span class="bdg"></span></button>' +
+    '<i class="ibu" aria-hidden="true"></i>' +
+    '<svg class="ink" viewBox="0 0 50 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C14 0 17 13 25 13S36 0 50 0V44C36 44 33 31 25 31S14 44 0 44Z"/></svg>' +
+    '<i class="ish" aria-hidden="true"></i>' +
+    '<div class="isp" aria-hidden="true"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="q"></i><i class="q"></i></div>' +
+    '<div class="isk" id="isk">' +
     '<div class="notes" id="notes" hidden></div>' +
-    '<div class="tmore" id="tmore" data-act="notes" role="status" hidden></div></div></div></div>' + ropeHtml();
+    '<div class="tmore" id="tmore" data-act="notes" role="status" hidden></div>' +
+    '</div></div></div></div>' + ropeHtml();
 }
-// コースロープ: 上部バーの下の端。浮き1つ＝1種目。終わった種目は色が付き、いまの種目は黄色（どの画面でも大会の進みが分かる）
+// 進行の線（上部バーの下の端）: 記録が入った申込種目の割合を1本の線で示す
+let ropeAt = 0;
 function ropeHtml() {
-  let fl = '';
-  try { const P = meetProgress(); fl = P.rows.filter(x => x.state !== 'empty').map(x => '<i' + (x === P.cur ? ' class="cur"' : x.state === 'done' ? ' class="done"' : '') + '></i>').join(''); } catch (e) { fl = ''; }
-  return '<div class="rope" id="rope" aria-hidden="true">' + fl + '</div>';
+  let T = 0, d = 0;
+  try { const P = meetProgress(); T = P.rows.reduce((t, x) => t + (x.n || 0), 0); d = P.rows.reduce((t, x) => t + (x.done || 0), 0); } catch (e) { T = 0; d = 0; }
+  const r = T ? Math.min(1, d / T) : 0, p = +(r * 100).toFixed(1), p0 = ropeAt, go = p !== p0;
+  ropeAt = p;
+  return '<div class="rope" id="rope" aria-hidden="true">' + (T ? '<i class="rf' + (r >= 1 ? ' fin' : '') + (go ? ' go' : '') + '" style="--r:' + p.toFixed(1) + ';--r0:' + p0.toFixed(1) + '"></i>' : '') + '</div>';
 }
 // 簡易アクセス: アイコン＋短い名前のボタン（押すだけ。見て分かる・指で押しやすい大きさ）
 const QLABEL = { home: '本部', sales: '売上', settings: '設定', entries: '個人', relays: 'リレー', roster: '名簿', schedule: '進行', program: '組・記録', flash: '速報', ranking: '順位', certs: '証書', prints: '印刷', awards: '表彰', check: 'チェック', data: 'データ' };
@@ -9343,13 +9537,17 @@ function navFlow(on, a) {
   const end = () => { if (gone) return; gone = true; clearTimeout(fb); L.forEach(z => { try { z.cancel(); } catch (e) { /* 終わった */ } }); p.forEach(e => e.remove()); on.style.transition = 'none'; on.classList.remove('flow'); void on.offsetWidth; on.style.transition = ''; if (navFl === end) navFl = null; };
   const fb = setTimeout(end, o.duration + 160); L[2].onfinish = end; navFl = end;
 }
-// 進み具合の目盛り: 40の目盛りを、済んだ申込種目の分だけ浮かせる。画面を開いたとき・進んだときに、光が追いかける
+// 進み具合の輪: 済んだ申込種目の割合を1本の輪で示す。画面を開いたとき・進んだときに滑らかに伸びる
 let dialAt = null;
 function dialKpi(P, fin, n) {
-  const T = P.rows.reduce((t, x) => t + (x.n || 0), 0), d = P.rows.reduce((t, x) => t + (x.done || 0), 0), r = T ? d / T : 0, N = 40, on = Math.round(r * N), rem = T - d;
-  const go = dialAt === null || dialAt.v !== view || dialAt.on !== on; dialAt = { v: view, on };
+  const T = P.rows.reduce((t, x) => t + (x.n || 0), 0), d = P.rows.reduce((t, x) => t + (x.done || 0), 0), r = T ? Math.min(1, d / T) : 0, rem = T - d;
+  const C = +(2 * Math.PI * 28.2).toFixed(2);
+  const fresh = dialAt === null || dialAt.v !== view, r0 = fresh ? 0 : dialAt.r, go = r !== r0;
+  dialAt = { v: view, r };
   const mid = !T ? '<b>—</b>' : d < T ? '<b' + (rem >= 1000 ? ' class="n4"' : '') + '><small>残り</small>' + rem + '</b>' : '<b class="fin">終了</b>';
-  return '<div class="kpi kdial" title="記録が入った申込種目 ' + d + ' / ' + T + '"><span class="dial' + (go ? ' go' : '') + '"><svg viewBox="0 0 66 66" aria-hidden="true">' + Array.from({ length: N }, (_, i) => '<rect x="31.6" y="1.4" width="2.8" height="7" rx="1.4" transform="rotate(' + (-135 + 270 * i / (N - 1)).toFixed(2) + ' 33 33)" class="' + (i < on ? 'dn' : i === on && r < 1 ? 'nw' : '') + '"' + (i <= on ? ' style="--i:' + i + '"' : ' style="animation:none"') + '/>').join('') + '</svg>' + mid + '</span><span class="kd-t"><span>進行（申込種目）</span><b>' + d + ' / ' + T + '</b><small>競技 ' + fin + ' / ' + n + '</small></span></div>';
+  const dp = r > 0 ? '<circle class="dp" cx="33" cy="33" r="28.2" transform="rotate(-90 33 33)" style="--d:' + (C * r).toFixed(2) + ';--c:' + C.toFixed(2) + ';--d0:' + (C * r0).toFixed(2) + '"/>' : '';
+  const dh = T && r < 1 ? '<g class="dh" style="--a:' + (360 * r).toFixed(2) + 'deg;--a0:' + (360 * r0).toFixed(2) + 'deg"><circle cx="33" cy="4.8" r="2.4"/></g>' : '';
+  return '<div class="kpi kdial" title="記録が入った申込種目 ' + d + ' / ' + T + '"><span class="dial' + (go ? ' go' : '') + '"><svg viewBox="0 0 66 66" aria-hidden="true"><defs><linearGradient id="dialg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></linearGradient></defs>' + dp + dh + '</svg>' + mid + '</span><span class="kd-t"><span>進行（申込種目）</span><b>' + d + ' / ' + T + '</b><small>競技 ' + fin + ' / ' + n + '</small></span></div>';
 }
 function paintNav(still) {
   const nav = $('#nav'), on = nav.querySelector('.nav-on'); if (!on) return; navWatch(nav);
@@ -9504,6 +9702,199 @@ document.addEventListener('toggle', e => {
   detHit = null;
   [...d.children].forEach(el => { if (el.tagName !== 'SUMMARY' && el.animate) el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2, .8, .25, 1)' }); });
 }, true);
+
+// 上の帯（島）の形: 円4つと四角2つを transform だけで動かし、1枚の板がばねで伸び縮みして見えるようにする（描き直しが起きないので軽い）。ボタンは動かさない
+// 項目ごとのばね（[反応の秒, 収まり, 始めるまでの待ち秒]）
+const ISP = {
+  open: { l: [.26, .88], x: [.26, .88], r: [.22, .90], h: [.40, .80] },                         // 先に横へ、あとから下へ
+  shut: { l: [.36, .92, .04], x: [.36, .92, .04], r: [.36, .78, .20], h: [.30, .97, .04] },     // 先に縮み、あとから しずくが分かれる
+  move: { l: [.34, .78], x: [.34, .78], r: [.42, .78], h: [.42, .80] }
+};
+const isl0 = { el: null, s: null, t: 0, end: 0, an: [], key: '', was: '', tm: 0, press: false, join: false };
+// ばね: 位置と速さから、目標へ向かう t 秒後の [位置, 速さ]
+function spr(s, t) {
+  const d = s.d || 0;
+  if (t < d) return [s.x, 0];
+  const u = t - d, w = 2 * Math.PI / s.r, z = s.z, k = w * Math.sqrt(1 - z * z), A = s.x - s.to, B = (s.v + z * w * A) / k, e = Math.exp(-z * w * u), c = Math.cos(k * u), n = Math.sin(k * u);
+  return [s.to + e * (A * c + B * n), e * ((B * k - z * w * A) * c - (A * k + z * w * B) * n)];
+}
+// 板の部品（円4つ・縦いっぱいの四角・横いっぱいの四角）の transform。l r = 左右の引っこみ、h = 高さ、o = ふくらみ、q = 角の丸み
+function islParts(l, r, h, o, W, q) {
+  const oc = Math.max(-3, o), x0 = l - oc, x1 = Math.max(x0 + 1, W - r + oc), y0 = -oc * .8, y1 = Math.max(y0 + 1, h + oc);
+  const rad = Math.max(.5, Math.min(q + oc, (x1 - x0) / 2, (y1 - y0) / 2)), k = (rad / q).toFixed(4), d = rad * 2;
+  const at = (x, y, sx, sy) => 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + sx + ',' + sy + ')';
+  return [at(x0, y0, k, k), at(x1 - d, y0, k, k), at(x0, y1 - d, k, k), at(x1 - d, y1 - d, k, k),
+    at(x0 + rad - .5, y0, (Math.max(0, x1 - x0 - d + 1) / 100).toFixed(4), ((y1 - y0) / 100).toFixed(4)),
+    at(x0, y0 + rad - .5, ((x1 - x0) / 100).toFixed(4), (Math.max(0, y1 - y0 - d + 1) / 100).toFixed(4))];
+}
+function islStop() {
+  clearTimeout(isl0.tm); isl0.tm = 0;
+  isl0.an.forEach(a => { try { a.onfinish = null; a.cancel(); } catch (e) { /* 終了ずみ */ } });
+  isl0.an = [];
+}
+function islShape(opt) {
+  opt = opt || {};
+  const isl = $('#isl'), parts = isl ? [...isl.querySelectorAll('.isp > i')] : [];
+  if (!isl || parts.length !== 6 || MONITOR_MODE || !isl.clientWidth) return;
+  const W = isl.clientWidth, H = isl.clientHeight;
+  const tn = $('#tnote'), bell = $('#bell'), notes = $('#notes'), more = $('#tmore');
+  if (!tn || !bell) return;
+  const panel = notes && !notes.hidden ? notes : (more && !more.hidden ? more : null);
+  const open = !!panel;
+  const tnL = tn.offsetLeft;
+  const B = bell.offsetWidth + 10;
+  const split = bell.classList.contains('has') && !open;
+  const l = open ? 0 : Math.max(0, Math.floor(tnL / 16) * 16);
+  const rSplit = B + 6;
+  const r = split ? rSplit : 0;
+  const h = open ? Math.max(H, panel.offsetHeight) : H;
+  const o = (open ? 5 : 0) + (isl0.press ? 2.5 : 0);
+  const x = l, q = Math.min(H / 2, 24);
+  const key = [l, r, h, o, W, H, open ? 1 : 0, tnL].join('|');
+  const sameEl = isl0.el === isl;
+  if (sameEl && key === isl0.key && !opt.bump && !opt.swap) return;
+
+  const now = performance.now();
+  const alive = !!(isl0.s && now < isl0.end);
+  const wasOpen = isl0.was.indexOf('o') >= 0;
+  const wasSplit = isl0.was.indexOf('s') >= 0;
+  const first = !isl0.s;
+  let cur;
+  if (first) {
+    const nb = $('#nextb'), l0 = nb ? Math.max(0, nb.offsetLeft - 24) : l;
+    cur = { l: [l0, 0], r: [0, 0], h: [H, 0], o: [0, 0], x: [l0, 0] };
+  } else if (alive) {
+    const dt = Math.max(0, (now - isl0.t) / 1000);
+    cur = {
+      l: spr(isl0.s.l, dt),
+      r: spr(isl0.s.r, dt),
+      h: spr(isl0.s.h, dt),
+      o: spr(isl0.s.o, dt),
+      x: spr(isl0.s.x, dt)
+    };
+  } else {
+    cur = {
+      l: [isl0.s.l.to, 0],
+      r: [isl0.s.r.to, 0],
+      h: [isl0.s.h.to, 0],
+      o: [isl0.s.o.to, 0],
+      x: [isl0.s.x.to, 0]
+    };
+  }
+  if (opt.swap) cur.x = [x, 0];
+  if (opt.bump) cur.o[1] += opt.bump;
+
+  const sp = !wasOpen && open ? ISP.open : (wasOpen && !open ? ISP.shut : ISP.move);
+  const mk = (c, to, p) => ({ x: c[0], v: c[1], to, r: p[0], z: p[1], d: Math.abs(c[1]) > 5 ? 0 : p[2] || 0 });   // 動いている途中で向きが変わったら、待たずに続ける
+  const next = {
+    l: mk(cur.l, l, opt.swap && !alive && sp === ISP.move && l > cur.l[0] ? [.34, .78, .07] : sp.l),   // 字が短くなる時は、前の字が消えてから縮む
+    r: mk(cur.r, r, sp.r),
+    h: mk(cur.h, h, sp.h),
+    o: mk(cur.o, o, [.36, .5]),
+    x: mk(cur.x, x, sp.x)
+  };
+  const ink = isl.querySelector('.ink'), ibu = isl.querySelector('.ibu'), ish = isl.querySelector('.ish');
+  const neckS = rv => Math.pow(Math.max(0, Math.min(1, (rSplit - rv) / 44)), .7);
+  const moved = [...parts, tn, ink].filter(Boolean), hint = v => moved.forEach(e => { e.style.willChange = v; });   // 動く部品
+  const place = () => {
+    islParts(l, r, h, o, W, q).forEach((t, i) => { parts[i].style.transform = t; });
+    tn.style.transform = 'translateX(' + (x - tnL).toFixed(1) + 'px)';
+    if (ink) { const v = neckS(r); ink.style.transform = 'scaleY(' + v.toFixed(3) + ')'; ink.style.opacity = v > .02 ? '1' : '0'; }
+  };
+  const d2 = q * 2 + 'px';
+  if (parts[0].style.width !== d2) parts.slice(0, 4).forEach(e => { e.style.width = e.style.height = d2; });
+  if (ish && open) ish.style.height = (h + 10) + 'px';
+
+  islStop();
+  isl0.el = isl;
+  isl0.s = next;
+  isl0.key = key;
+  isl0.was = (open ? 'o' : '') + (split ? 's' : '');
+
+  const noMove = !first && !alive && !opt.bump &&
+    Math.abs(cur.l[0] - l) < .05 && Math.abs(cur.r[0] - r) < .05 &&
+    Math.abs(cur.h[0] - h) < .05 && Math.abs(cur.o[0] - o) < .05 && Math.abs(cur.x[0] - x) < .05;
+  if (opt.still || noMove || !motionOn() || document.hidden || !tn.animate) {
+    isl0.end = 0;
+    isl.classList.remove('opening', 'shutn', 'shutm', 'join');
+    hint('');
+    place();
+    return;
+  }
+
+  const maxD = Math.max(next.l.d, next.r.d, next.h.d, next.o.d, next.x.d);
+  const DUR = Math.round((maxD + .62) * 1000), N = Math.round(DUR / (1000 / 60));
+  const kfP = [[], [], [], [], [], []], kfTn = [], kfInk = [];
+  for (let i = 0; i <= N; i++) {
+    const last = i === N, sec = (i / N) * (DUR / 1000);
+    const lv = last ? l : spr(next.l, sec)[0];
+    const rv = last ? r : spr(next.r, sec)[0];
+    const hv = last ? h : spr(next.h, sec)[0];
+    const ov = last ? o : spr(next.o, sec)[0];
+    const xv = last ? x : spr(next.x, sec)[0];
+    islParts(lv, rv, hv, ov, W, q).forEach((t, j) => kfP[j].push({ transform: t }));
+    kfTn.push({ transform: 'translateX(' + (xv - tnL).toFixed(1) + 'px)' });
+    if (ink) {
+      const sv = neckS(rv);
+      kfInk.push({ transform: 'scaleY(' + sv.toFixed(3) + ')', opacity: sv > .02 ? 1 : 0 });
+    }
+  }
+  hint('transform');
+  isl0.join = !split && (wasSplit || (alive && isl0.join));
+  isl.classList.toggle('join', isl0.join);   // 泡が板に吸い込まれるまで、泡を残す
+
+  const aOpt = { duration: DUR, easing: 'linear', fill: 'forwards' };
+  // 動かない部品には動きを付けない（付けると、変化が無くても毎コマ計算が走る）
+  const an = [], run = (e, kf) => { if (kf.some(f => f.transform !== kf[0].transform)) an.push(e.animate(kf, aOpt)); else { e.style.transform = kf[0].transform; if ('opacity' in kf[0]) e.style.opacity = kf[0].opacity; } };
+  parts.forEach((e, i) => run(e, kfP[i]));
+  run(tn, kfTn);
+  if (ink) run(ink, kfInk);
+  // 泡が分かれ始める時だけ短い弾みをつける
+  if (ibu && !wasSplit && split && ibu.animate) {
+    const bd = 420, bN = Math.round(bd / (1000 / 60)), bSp = { x: .92, v: 0, to: 1, r: .32, z: .58 }, kfBu = [];
+    for (let i = 0; i <= bN; i++) {
+      const sc = i === bN ? 1 : spr(bSp, i / 60)[0];
+      kfBu.push({ transform: 'scale(' + sc.toFixed(4) + ')' });
+    }
+    an.push(ibu.animate(kfBu, { duration: bd, delay: Math.round(next.r.d * 1000), easing: 'linear' }));
+  }
+
+  isl0.t = now;
+  isl0.end = now + DUR;
+  isl0.an = an;
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(isl0.tm); isl0.tm = 0;
+    if (isl0.el !== isl) return;
+    isl0.end = 0;
+    isl.classList.remove('opening', 'shutn', 'shutm', 'join');
+    place();
+    isl0.an.forEach(a => { try { a.onfinish = null; a.cancel(); } catch (e) { /* 終了ずみ */ } });
+    isl0.an = [];
+    hint('');
+  };
+  if (an[0]) an[0].onfinish = finish;
+  isl0.tm = setTimeout(finish, DUR + 120);
+}
+// 押している間のわずかなふくらみ
+document.addEventListener('pointerdown', e => {
+  if (e.button && e.button !== 0) return;
+  const t = e.target && e.target.closest && e.target.closest('#isl #tnote, #isl #bell');
+  if (!t || isl0.press) return;
+  isl0.press = true;
+  islShape();
+}, true);
+const islRelease = () => {
+  if (!isl0.press) return;
+  isl0.press = false;
+  islShape();
+};
+document.addEventListener('pointerup', islRelease, true);
+document.addEventListener('pointercancel', islRelease, true);
+window.addEventListener('blur', islRelease);
 
 /* ---------------------------------------------------------------- 画面: 大会設定 */
 VIEWS.settings = () => {
@@ -9796,12 +10187,12 @@ VIEWS.program = () => {
           }).join('') + '</tbody></table></div>';
       }).join('') + '</div>' : '<div class="card empty">この種目のエントリーはありません。</div>')));
 };
-// 組のボタン: 数字の下の印は泳ぐ人（入力ずみは塗る）。8組をこえたら数字だけにして1段に並べる
+// 組のボタン: 数字の下の細い線で、その組の入力の進み具合を示す。8組をこえたら数字だけにして1段に並べる
 function heatStrip(p, cur) {
   const many = p.heats.length > 8;
   return '<div class="heattabs' + (many ? ' many' : '') + '" hidden><span class="small muted">組</span><div class="seg h" data-seg-id="progHeat" role="tablist"><span class="lens" aria-hidden="true"></span>' + p.heats.map(h => {
-    const its = h.items.filter(it => it.status), n = its.length, dn = its.filter(it => it.status !== '未入力').length, on = h.heat === cur;
-    return '<button type="button" class="segbtn hk' + (on ? ' on' : '') + (n && dn === n ? ' dn' : '') + '" data-seg data-act="setui" data-key="progHeat" data-v="' + h.heat + '" role="tab" aria-selected="' + on + '" aria-label="第' + h.heat + '組 入力 ' + dn + '/' + n + '" title="' + esc(heatTitle(p, h, true)) + '"><b>' + (many ? h.heat : '第' + h.heat + '組') + '</b><i class="fl" aria-hidden="true">' + its.map(it => '<u' + (it.status !== '未入力' ? ' class="on"' : '') + '></u>').join('') + '</i></button>';
+    const its = h.items.filter(it => it.status), n = its.length, dn = its.filter(it => it.status !== '未入力').length, on = h.heat === cur, pct = n ? Math.round(dn / n * 100) : 0;
+    return '<button type="button" class="segbtn hk' + (on ? ' on' : '') + (n && dn === n ? ' dn' : '') + '" data-seg data-act="setui" data-key="progHeat" data-v="' + h.heat + '" role="tab" aria-selected="' + on + '" aria-label="第' + h.heat + '組 入力 ' + dn + '/' + n + '" title="' + esc(heatTitle(p, h, true)) + '"><b>' + (many ? h.heat : '第' + h.heat + '組') + '</b><i class="fl" aria-hidden="true" style="--p:' + pct + '%"></i></button>';
   }).join('') + '</div></div>';
 }
 // 「第3組　5〜6歳　8:47」（その組がいつ・だれかをひと目で）
