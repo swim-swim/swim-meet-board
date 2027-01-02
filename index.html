@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-9bUe23SCrXpWdRmxI3ScZFiJW/wmYw6MS1sGIXc8lUc=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V9dQrOrQCL809J19Q+5EYzKIwZi8g9t1uRI6kvqwaCQ=' 'sha256-v+lcYkzn1CY9y8hL6j4xY6JMp8JdW85HNSCTZp+x0CE=' 'sha256-DqdmFDvRFrVmfMlRXPpubdJAN60Yn8vs+2Val1RciEY=' https://swim-swim.github.io/swim-meet-board/xlsx-0.20.3.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スイム大会運営ボード</title>
@@ -478,8 +478,10 @@ table.pt td.rk { white-space: nowrap; font-size: 13px; }
 .pv-head .iconbtn, .pv-head .iconbtn.sm { width: 30px !important; height: 30px !important; flex: 0 0 30px; font-size: 14px; }
 .pv-head .iconbtn .ic { width: 16px; height: 16px; }
 .pv-body { display: flex; flex-direction: column; gap: 6px; overflow: auto; padding: 2px; }
-.sheetbox { position: relative; width: 100%; overflow: hidden; border-radius: 0; box-shadow: 0 0 0 1px rgba(10,34,51,.2); background: #fff; flex: 0 0 auto; }
-.sheet { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; padding: 15.5mm 7mm; box-sizing: border-box; transform: scale(var(--pvk, 1)); transform-origin: 0 0; background: #fff; color: #111; }
+.sheetbox { position: relative; width: 100%; overflow: hidden; border-radius: 0; box-shadow: 0 0 0 1px rgba(10,34,51,.2); background: #fff; flex: 0 0 auto; contain: layout paint style; }
+.pv-body.wait .sheetbox { content-visibility: hidden; }      /* 画面を出した最初の1コマは、紙の中身を計算しない（枠の大きさは決まっているので動かない） */
+@property --pvk { syntax: '<number>'; inherits: false; initial-value: 1; }      /* 倍率は紙だけが受け取る（中の部品に配ると、全部が計算し直しになる） */
+.sheet { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; padding: 15.5mm 7mm; box-sizing: border-box; --pvk: inherit; transform: scale(var(--pvk, 1)); transform-origin: 0 0; background: #fff; color: #111; }
 .sheet > .cert { width: 196mm !important; height: 266mm !important; }
 .pv-off { display: flex; justify-content: flex-end; margin: -4px 0 6px; }
 @media (max-width: 1099px) { .withpv { grid-template-columns: minmax(0, 1fr); } .withpv:not(.over) > .pv { position: static; } .withpv:not(.over) .pv-body { max-height: none !important; flex-direction: row; overflow-x: auto; } .withpv:not(.over) .sheetbox { width: 260px; } }
@@ -2184,17 +2186,24 @@ html.tm-lock, html.tm-lock body { overflow: hidden; overscroll-behavior: none; }
 /* 左2列（No・氏名/チーム）を固定（不透明背景＋エラー/注意色を重ねる） */
 [data-fill-id="ent"] table.t th:nth-child(1), [data-fill-id="ent"] table.t td:nth-child(1),
 [data-fill-id="rel"] table.t th:nth-child(1), [data-fill-id="rel"] table.t td:nth-child(1) {
-  position: sticky; left: 0; width: 36px; min-width: 36px; max-width: 36px; z-index: 2;
+  width: 36px; min-width: 36px; max-width: 36px;
   background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--glass);
+}
+.llw.sx [data-fill-id="ent"] table.t th:nth-child(1), .llw.sx [data-fill-id="ent"] table.t td:nth-child(1),
+.llw.sx [data-fill-id="rel"] table.t th:nth-child(1), .llw.sx [data-fill-id="rel"] table.t td:nth-child(1) {
+  position: sticky; left: 0; z-index: 2;
 }
 [data-fill-id="ent"] table.t th:nth-child(2), [data-fill-id="ent"] table.t td:nth-child(2),
 [data-fill-id="rel"] table.t th:nth-child(2), [data-fill-id="rel"] table.t td:nth-child(2) {
-  position: sticky; left: 36px; z-index: 2;
   background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--glass);
   box-shadow: inset -1px 0 0 var(--hairline);
 }
-[data-fill-id="ent"] table.t th:nth-child(1), [data-fill-id="ent"] table.t th:nth-child(2),
-[data-fill-id="rel"] table.t th:nth-child(1), [data-fill-id="rel"] table.t th:nth-child(2) { z-index: 4; }
+.llw.sx [data-fill-id="ent"] table.t th:nth-child(2), .llw.sx [data-fill-id="ent"] table.t td:nth-child(2),
+.llw.sx [data-fill-id="rel"] table.t th:nth-child(2), .llw.sx [data-fill-id="rel"] table.t td:nth-child(2) {
+  position: sticky; left: 36px; z-index: 2;
+}
+.llw.sx [data-fill-id="ent"] table.t th:nth-child(1), .llw.sx [data-fill-id="ent"] table.t th:nth-child(2),
+.llw.sx [data-fill-id="rel"] table.t th:nth-child(1), .llw.sx [data-fill-id="rel"] table.t th:nth-child(2) { z-index: 4; }
 [data-fill-id="ent"] table.t tr.err td:nth-child(1), [data-fill-id="ent"] table.t tr.err td:nth-child(2),
 [data-fill-id="rel"] table.t tr.err td:nth-child(1), [data-fill-id="rel"] table.t tr.err td:nth-child(2) {
   background: linear-gradient(var(--err-soft), var(--err-soft)), linear-gradient(var(--glass-strong), var(--glass-strong)), var(--glass);
@@ -2440,7 +2449,7 @@ html:not(.tmode) body::before { display: none; }
 .btn.primary, .btn.rb.primary, .btn.rb.on { background: var(--accent-fill); color: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
 .btn.tinted, .btn.rb.tinted { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
 .btn.rb.danger { background: var(--btn-bg); }
-.btn:active:not(:disabled), .btn.rb:active:not(:disabled), .chip:active, .iconbtn:active:not(:disabled), .jb:active, .evchip:active, .ritem:active, .rchip:active, .x:active { transform: translateY(1px) !important; filter: none !important; box-shadow: none; }
+.btn:is(:active, .pr):not(:disabled), .btn.rb:is(:active, .pr):not(:disabled), .chip:is(:active, .pr), .iconbtn:is(:active, .pr):not(:disabled), .jb:is(:active, .pr), .evchip:is(:active, .pr), .ritem:is(:active, .pr), .rchip:is(:active, .pr), .x:is(:active, .pr) { transform: translateY(1px) !important; filter: none !important; box-shadow: none; }
 #app .tround .btn.rb { box-shadow: none; }
 @media (hover: hover) { .btn.rb:not(.primary):not(.tinted):not(.on):not(:disabled):hover { background: var(--btn-hover); } #app .tround .btn.rb:hover { background: transparent; } }
 input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { border-radius: 8px !important; }
@@ -2590,7 +2599,7 @@ select.progsel, .progbar select { border-radius: var(--rc) !important; }
 .nextb small i { font-style: normal; font-variant-numeric: tabular-nums; }
 .nextb b { font-size: 15.5px; line-height: 1.2; font-weight: 700; }
 @media (hover: hover) { .nextb:hover { background: var(--now-hover); border-color: var(--now-hover); } }
-.nextb:active { transform: translateY(1px); }
+.nextb:is(:active, .pr) { transform: translateY(1px); }
 .nextb:focus-visible { outline: 3px solid var(--accent-fill); outline-offset: 1px; }
 /* 上部バー: 画面や通知件数で各枠の位置・幅が動かないように固定 */
 #app .topbar .tl .brand { flex: 1 1 auto; }
@@ -3249,6 +3258,7 @@ html.tmode .tm-seg button.on .tm-pic i { background: var(--accent-ink); color: v
 .pvf-stage.grab { cursor: grabbing; }
 .pvf-grid { flex: none; display: grid; gap: 8px 20px; margin: auto; align-items: start; }
 .pvf-f { margin: 0; min-width: 0; }
+.pvf-f, .pvf-page, .pvf-page > * { --pvk: inherit; }
 .pvf-page { position: relative; width: calc(var(--w) * var(--pvk)); height: calc(var(--h) * var(--pvk)); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(70, 45, 20, .3), 0 2px 6px rgba(70, 45, 20, .2); }
 .pvf-page > * { position: absolute; left: 0; top: 0; margin: 0; transform: scale(var(--pvk, 1)); transform-origin: 0 0; }
 .pvf-grid.multi .pvf-f.on .pvf-page { box-shadow: 0 0 0 3px var(--vf); }
@@ -3591,7 +3601,7 @@ html.nomo .fc-fl.on, html.nomo .sc-wait, html.nomo .sc-shake, html.nomo .sc-ocrp
 /* はじめの画面: 始め方を選ぶ札 */
 .onboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(150px, 1fr) minmax(220px, 1.35fr); gap: 14px; margin-top: 4px; min-height: min(640px, calc(var(--vh, 1vh) * 100 - var(--toph, 64px) - 44px)); }
 .onboard.ob5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .onboard.ob5 .ob:not(.ob1) { padding: 18px 14px; } .onboard.ob5 .ob:not(.ob1) b { font-size: 17px; } .onboard.ob5 .ob:not(.ob1) span { min-height: 4.8em; }
-.ob { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px 20px; box-sizing: border-box; border: 1px solid var(--hairline); border-radius: 22px; background: var(--glass); color: var(--ink); text-align: left; font: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(70, 45, 20, .10), 0 10px 26px rgba(70, 45, 20, .10); transition: transform .2s var(--spring), box-shadow .2s, background .15s; }
+.ob { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px 20px; box-sizing: border-box; border: 1px solid var(--hairline); border-radius: 22px; background: var(--glass); color: var(--ink); text-align: left; font: inherit; cursor: pointer; box-shadow: 0 1px 2px rgba(70, 45, 20, .10), 0 10px 26px rgba(70, 45, 20, .10); transition: transform var(--spring-t) var(--spring), box-shadow .2s, background .15s; }
 .ob .ic { width: 38px; height: 38px; margin-bottom: auto; color: var(--accent); }
 .ob b { font: 700 19px/1.35 var(--font-ui); color: var(--ink); }
 .ob span { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
@@ -3613,7 +3623,10 @@ html.nomo .fc-fl.on, html.nomo .sc-wait, html.nomo .sc-shake, html.nomo .sc-ocrp
    ・動かすのは位置・大きさ・透明度だけ。画面に描き直しが起きないので、メモリや CPU の少ないパソコンでも滑らか
    ・表の地は白に近い色のまま。透けるのは枠（上部バー・画面一覧）だけ
    ===================================================================== */
-:root { --spring: cubic-bezier(.3, 1.35, .45, 1); --out: cubic-bezier(.2, .8, .25, 1); --gl: rgba(252, 247, 240, .84); --gl-line: rgba(255, 255, 255, .95); --gl-sh: 0 0 0 .5px rgba(80, 52, 26, .28), 0 1px 2px rgba(60, 38, 16, .16), 0 10px 26px rgba(60, 38, 16, .24); --hv: rgba(255, 255, 255, .92); --panel: rgba(255, 253, 250, .97); --navw: #fdfaf6; --plate-g: rgba(255, 252, 248, .93); }
+:root { --spring: cubic-bezier(.3, 1.35, .45, 1); --out: cubic-bezier(.2, .8, .25, 1); --spring-t: .28s; --out-t: .28s; --gl: rgba(252, 247, 240, .84); --gl-line: rgba(255, 255, 255, .95); --gl-sh: 0 0 0 .5px rgba(80, 52, 26, .28), 0 1px 2px rgba(60, 38, 16, .16), 0 10px 26px rgba(60, 38, 16, .24); --hv: rgba(255, 255, 255, .92); --panel: rgba(255, 253, 250, .97); --navw: #fdfaf6; --plate-g: rgba(255, 252, 248, .93); }
+@supports (transition-timing-function: linear(0, 1)) { :root {      /* ばねの動きを、そのまま曲線にした物（札・印・ボタン = --spring、窓 = --out） */
+  --spring: linear(0, .0787, .2456, .4313, .6, .7369, .8394, .911, .9578, .9861, 1.0016, 1.0088, 1.011, 1.0106, 1.0088, 1.0068, 1.0048, 1.0032, 1.002, 1.0011, 1.0006, 1); --spring-t: .42s;
+  --out: linear(0, .0596, .186, .3294, .4656, .584, .6819, .7601, .821, .8677, .9029, .9292, .9487, .963, .9734, .9809, .9864, .9903, .9931, .9951, .9966, .9976, 1); --out-t: .44s; } }
 @media not print { :root[data-part="2"] { --gl: rgba(247, 250, 241, .84); --panel: rgba(253, 255, 250, .97); --navw: #f9fcf5; --plate-g: rgba(251, 254, 247, .93); } }
 @media not print { :root[data-theme="dark"] { --gl: rgba(66, 54, 43, .88); --gl-line: rgba(255, 240, 222, .2); --gl-sh: 0 8px 22px rgba(0, 0, 0, .34); --hv: rgba(255, 244, 230, .16); --panel: rgba(58, 48, 39, .97); --navw: #3a3027; --plate-g: rgba(58, 48, 39, .94); } }
 /* 色の段（縞）が出ないようにする、目に見えないほど薄いざらつき（2.5%）。模様ではない */
@@ -3732,28 +3745,29 @@ html.tmode .scene, html.monm .scene { display: none; } @media print { .scene { d
 
 /* ---------- 動き ---------- */
 @media screen {
-  html:not(.nomo) .nav-on { transition: transform .3s var(--spring); }
-  html:not(.nomo) .nav-hv { transition: transform .24s var(--spring), opacity .16s linear; }
-  html:not(.nomo) .nav a .ic, html:not(.nomo) .nav-vp .ic { transition: transform .22s var(--spring) !important; }
+  html:not(.nomo) .nav-on { transition: transform var(--spring-t) var(--spring); }
+  html:not(.nomo) .nav-hv { transition: transform var(--spring-t) var(--spring), opacity .16s linear; }
+  html:not(.nomo) .nav a .ic, html:not(.nomo) .nav-vp .ic { transition: transform var(--spring-t) var(--spring) !important; }
   @media (hover: hover) { html:not(.nomo) .nav a:hover .ic, html:not(.nomo) .nav-vp:hover .ic { transform: scale(1.16); } }
-  html:not(.nomo) #app.navrail .nav { transition: none; } html:not(.nomo) #app.navrail .nav.mv { transition: width .3s var(--spring), background-color .26s linear; } html:not(.nomo) #app.navwide .nav.mv { transition: width .3s var(--spring), background-color .05s linear; } html:not(.nomo) .navedge svg { transition: transform .3s var(--spring); }
+  html:not(.nomo) #app.navrail .nav { transition: none; } html:not(.nomo) #app.navrail .nav.mv { transition: width .3s var(--spring), background-color .26s linear; } html:not(.nomo) #app.navwide .nav.mv { transition: width .3s var(--spring), background-color .05s linear; } html:not(.nomo) .navedge svg { transition: transform var(--spring-t) var(--spring); }
   html:not(.nomo) .navin > *, html:not(.nomo) .navin .seg > *, html:not(.nomo) .navft > * { transition: opacity .13s linear; } html:not(.nomo) .nav.swap .navin > *, html:not(.nomo) .nav.swap .navin .seg > *, html:not(.nomo) .nav.swap .navft > * { opacity: 0; transition-duration: .06s !important; }
-  html:not(.nomo) .sw { transition: background-color .2s linear; } html:not(.nomo) .sw::after { transition: transform .26s var(--spring); }
-  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .segbtn, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .nav-pinb, .nav-pinx, .lv-modes button, .ros-tbtn, .ros-add, .ros-kb, .hko, .crow, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b, summary, .navwide .nav-n, label.btn) { transition: transform .2s var(--spring), background-color .1s linear, border-color .1s linear, color .1s linear, opacity .13s linear !important; }
-  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .nav-pinb, .nav-pinx, .lv-modes button, .ros-tbtn, .ros-add, .ros-kb, .hko, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b, label.btn):active:not(:disabled) { transform: scale(.955) !important; transition-duration: .05s !important; }
-  html:not(.nomo) :is(.crow, summary, .navwide .nav-n):active:not(:disabled) { transform: scale(.985) !important; transition-duration: .05s !important; }
+  html:not(.nomo) .sw { transition: background-color .2s linear; } html:not(.nomo) .sw::after { transition: transform var(--spring-t) var(--spring); }
+  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .segbtn, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .nav-pinb, .nav-pinx, .lv-modes button, .ros-tbtn, .ros-add, .ros-kb, .hko, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b, summary, .navwide .nav-n, label.btn) { transition: transform var(--spring-t) var(--spring), background-color .1s linear, border-color .1s linear, color .1s linear, opacity .13s linear !important; }
+  html:not(.nomo) :is(.btn, .chip, .iconbtn, .jb, .evchip, .ritem, .x, .rchip, .nextb, .bellbtn, .hkt, .hk, .navedge, .nav-pinb, .nav-pinx, .lv-modes button, .ros-tbtn, .ros-add, .ros-kb, .hko, .tr-tabs button, .fs-tabs button, .tm-seg button, .pm-r button, .pt-b, label.btn):is(:active, .pr):not(:disabled) { transform: scale(.955) !important; transition-duration: .05s !important; }
+  html:not(.nomo) :is(.crow, summary, .navwide .nav-n):is(:active, .pr):not(:disabled) { transform: scale(.985) !important; transition-duration: .05s !important; }
+  html:not(.nomo) :is(.crow, .ros-pick) { transition: transform var(--spring-t) var(--spring), background-color .28s linear; }
+  html:not(.nomo) :is(.crow, .ros-pick):is(:active, .pr):not(.on) { background-color: var(--fill-hover); transition-duration: .05s, 0s; }
   /* レンズのない切り替え: 選んだ印を前の場所から滑らせる土台（絶対配置の印がレイアウトに影響しないように relative にする） */
   .lv-modes, .tr-tabs, .fs-tabs, .tm-seg, .pm-r > div, .ros-tabs, .heattabs .seg { position: relative; }
   .slg { isolation: isolate; }
   .slm { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
-  .slg > .on, .slg > .segbtn.on, html:not(.nomo) .slg > .on, html:not(.nomo) .slg > .segbtn.on { position: relative; z-index: 1; background: transparent !important; border-color: transparent !important; box-shadow: none !important; transition: transform .2s var(--spring), color .2s linear !important; }
+  .slg > .on, .slg > .segbtn.on, html:not(.nomo) .slg > .on, html:not(.nomo) .slg > .segbtn.on { position: relative; z-index: 1; background: transparent !important; border-color: transparent !important; box-shadow: none !important; transition: transform var(--spring-t) var(--spring), color .2s linear !important; }
   .pm-r > div.slg > :not(.slm), .ros-tabs.slg > :not(.slm), .fs-tabs.slg > :not(.slm) { position: relative; z-index: 1; }
   .heattabs .seg.slg > .segbtn:not(.on) { z-index: 0; }
-  html:not(.nomo) .tapd { animation: tapd .24s var(--spring); }
-  html:not(.nomo) .vi { animation: vi .2s var(--out) both; } html:not(.nomo) .ccol.vi { animation-name: vio; }      /* 長い一覧の入った板は、大きさを変えずに現れる（毎コマ並べ直さない） */
-  html:not(.nomo) .modal { animation: mdin .24s var(--spring); } html:not(.nomo) .modal.fromb { animation: mdinb .26s var(--spring); } html:not(.nomo) .modal-out { animation: fdout .13s linear forwards; } html:not(.nomo) .modal-out > .modal { animation: mdout .13s ease-in forwards; }
+  html:not(.nomo) .tapd { animation: tapd var(--spring-t) var(--spring); }
+  html:not(.nomo) .modal { animation: mdin var(--out-t) var(--out), mdfd .12s linear; } html:not(.nomo) .modal.fromb { animation: mdinb var(--out-t) var(--out), mdfd .12s linear; } html:not(.nomo) .modal-out { animation: fdout .16s linear forwards; } html:not(.nomo) .modal-out > .modal { animation: mdout .16s ease-in forwards; }
   html:not(.nomo) .okv { animation: okv .95s linear both; } html:not(.nomo) .okv svg { animation: okvs .3s var(--spring) both; }
-  html:not(.nomo) input[type=checkbox], html:not(.nomo) input[type=radio] { transition: transform .2s var(--spring); }
+  html:not(.nomo) input[type=checkbox], html:not(.nomo) input[type=radio] { transition: transform var(--spring-t) var(--spring); }
   html:not(.nomo) :is(input[type=checkbox], input[type=radio]):active:not(:disabled), html:not(.nomo) label:active > :is(input[type=checkbox], input[type=radio]):not(:disabled) { transform: scale(.84); transition-duration: .05s; }
   #main.vin { animation: none !important; }
 }
@@ -3762,12 +3776,12 @@ html.tmode .scene, html.monm .scene { display: none; } @media print { .scene { d
 .okv { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; border-radius: inherit; background: var(--ok-fill, #1f7a46); color: #fff; pointer-events: none; }
 .okv svg { width: 22px; height: 22px; }
 .modal-out { position: fixed; inset: 0; display: grid; place-items: center; z-index: 99; padding: 16px; pointer-events: none; }
-@keyframes tapd { from { transform: scale(.955); } } @keyframes vi { from { opacity: 0; transform: scale(.972); } } @keyframes vio { from { opacity: 0; } }
-@keyframes mdin { from { opacity: 0; transform: scale(.94) translateY(10px); } } @keyframes mdinb { from { opacity: 0; transform: scale(.9); } } @keyframes mdout { to { opacity: 0; transform: scale(.97); } } @keyframes fdout { to { opacity: 0; } }
+@keyframes tapd { from { transform: scale(.955); } }
+@keyframes mdin { from { transform: scale(.95) translateY(14px); } } @keyframes mdinb { from { transform: scale(.84); } } @keyframes mdfd { from { opacity: 0; } } @keyframes mdout { to { opacity: 0; transform: scale(.94); } } @keyframes fdout { to { opacity: 0; } }
 @keyframes okv { 0% { opacity: 0; } 10%, 78% { opacity: 1; } 100% { opacity: 0; } } @keyframes okvs { from { transform: scale(.3); } }
 html.nomo .modal, html.nomo .modal-bg, html.nomo .toast { animation: none !important; } html.nomo * { transition: none !important; }
 /* 計時画面: 押した手ごたえだけ（計測の速さには影響しない・地は不透明のまま） */
-@media screen { html.tmode:not(.nomo) :is(.tm-btn, .tm-nav, .tm-pk, .tm-start, .tm-turn, .tm-lbtn, .tm-setb) { transition: transform .2s var(--spring); } html.tmode:not(.nomo) :is(.tm-btn, .tm-nav, .tm-pk, .tm-start, .tm-turn, .tm-lbtn, .tm-setb):active:not(:disabled) { transform: scale(.97); transition-duration: .04s; } }
+@media screen { html.tmode:not(.nomo) :is(.tm-btn, .tm-nav, .tm-pk, .tm-start, .tm-turn, .tm-lbtn, .tm-setb) { transition: transform var(--spring-t) var(--spring); } html.tmode:not(.nomo) :is(.tm-btn, .tm-nav, .tm-pk, .tm-start, .tm-turn, .tm-lbtn, .tm-setb):active:not(:disabled) { transform: scale(.97); transition-duration: .04s; } }
 /* スクロールバーを細くして砂色に合わせる */
 :where(html, body, body *) { scrollbar-width: thin; scrollbar-color: var(--btn-edge) transparent; }
 
@@ -3864,9 +3878,9 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   .btn.btn.primary:not(:disabled), .btn.rb.on:not(:disabled), .btn.solid:not(:disabled), #app .tround .btn.rb.rb-s.on:not(:disabled) .rbc { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
   .btn.tinted:not(:disabled) { box-shadow: var(--up); background-image: linear-gradient(180deg, rgba(var(--lt), calc(.7 * var(--lta))), rgba(var(--lt), 0) 70%); }
   @media (hover: hover) { .btn:not(.rb-s):not(.primary):not(.tinted):not(.solid):not(.on):not(:disabled):hover, .iconbtn:not(:disabled):hover, .bellbtn:hover, .evchip.evchip:not(.done):not(.doing):not(.todo):not(.empty):hover { background: var(--btn-hover); } }
-  .btn.btn.btn:not(.rb-s):not(.primary):not(.solid):not(.on):active:not(:disabled), .iconbtn.iconbtn:active:not(:disabled), .bellbtn.bellbtn:active, .rchip.rchip:active, .evchip.evchip:not(.done):not(.doing):not(.todo):not(.empty):active, #app .tround .btn.rb.rb-s:not(.on):active:not(:disabled) .rbc { background: var(--track); box-shadow: var(--dn) !important; }
-  .evchip.evchip:active { box-shadow: var(--dn) !important; }
-  .btn.primary:active:not(:disabled), .btn.solid:active:not(:disabled), .btn.rb.on:active:not(:disabled) { box-shadow: var(--fill-dn) !important; }
+  .btn.btn.btn:not(.rb-s):not(.primary):not(.solid):not(.on):is(:active, .pr):not(:disabled), .iconbtn.iconbtn:is(:active, .pr):not(:disabled), .bellbtn.bellbtn:is(:active, .pr), .rchip.rchip:is(:active, .pr), .evchip.evchip:not(.done):not(.doing):not(.todo):not(.empty):is(:active, .pr), #app .tround .btn.rb.rb-s:not(.on):is(:active, .pr):not(:disabled) .rbc { background: var(--track); box-shadow: var(--dn) !important; }
+  .evchip.evchip:is(:active, .pr) { box-shadow: var(--dn) !important; }
+  .btn.primary:is(:active, .pr):not(:disabled), .btn.solid:is(:active, .pr):not(:disabled), .btn.rb.on:is(:active, .pr):not(:disabled) { box-shadow: var(--fill-dn) !important; }
   :is(.btn, .iconbtn):disabled { box-shadow: none; }
 
   /* 切り替え: 溝の中を、浮いた札がすべる */
@@ -3877,7 +3891,7 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   /* 選んだらへこむ */
   .jb:not(.on):not(:disabled) { background: var(--up-bg); box-shadow: var(--up-s); }
   .jb.on { box-shadow: var(--fill-dn) !important; }
-  .jb:active:not(:disabled) { box-shadow: var(--dn) !important; }
+  .jb:is(:active, .pr):not(:disabled) { box-shadow: var(--dn) !important; }
   .heattabs .hk:not(.on) { background: var(--up-bg); box-shadow: var(--up); }
   .heattabs .hk.on { box-shadow: inset 0 2px 4px rgba(120, 84, 0, .42), inset 0 0 0 .5px rgba(120, 84, 0, .3); }
 
@@ -3892,7 +3906,7 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   /* 上のバーの札・いまの種目 */
   #app .pplate { background-image: var(--fill-hi); box-shadow: var(--fill-up); }
   #app .nextb:not(:disabled) { background-image: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(150, 108, 0, .24), 0 1px 1px rgba(var(--ri), .2), 0 3px 7px rgba(120, 84, 0, .26); }
-  #app .nextb:active:not(:disabled) { box-shadow: inset 0 2px 5px rgba(120, 84, 0, .5); }
+  #app .nextb:is(:active, .pr):not(:disabled) { box-shadow: inset 0 2px 5px rgba(120, 84, 0, .5); }
   #main .kstrip .kpi.now { background-image: linear-gradient(180deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 60%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 0 rgba(150, 108, 0, .2), 0 2px 5px rgba(120, 84, 0, .22); }
 
   /* 面 */
@@ -3940,7 +3954,7 @@ html.phone .bg-ft { margin-top: 10px; padding-top: 8px; }
   .lv-modes button:not(.on):not(:disabled) { background: var(--up-bg); box-shadow: var(--up); }
   .lv-modes { box-shadow: none; }
   .lv-modes:not(.slg) button.on { box-shadow: var(--fill-dn); } .lv-modes .slm { box-shadow: var(--fill-dn); }
-  :is(.lv-modes button, .ros-kb):active:not(:disabled) { box-shadow: var(--dn) !important; }
+  :is(.lv-modes button, .ros-kb):is(:active, .pr):not(:disabled) { box-shadow: var(--dn) !important; }
 }
 
 /* ---------- 計時の画面: 押す物は厚みのある札、選んだレーン・止めたレーンはへこむ（影だけ。大きさ・動きは変えない） ---------- */
@@ -3962,7 +3976,7 @@ html:not(.pad):not(.phone) #main .btn[data-act="certOne"] { height: 40px; min-he
 @media not print {
   html.phone #main .hb-big:not(:disabled) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), inset 0 -6px 0 rgba(0, 0, 0, .15), 0 4px 10px rgba(var(--ri), .3); }
   html.phone #main .hb-s:not(:disabled) { box-shadow: inset 0 -4px 0 rgba(var(--ri), .12), 0 2px 6px rgba(var(--ri), .24); }
-  html.phone #main .hb-big:not(:disabled):active { box-shadow: var(--fill-dn) !important; } html.phone #main .hb-s:not(:disabled):active { box-shadow: var(--dn) !important; }
+  html.phone #main .hb-big:not(:disabled):is(:active, .pr) { box-shadow: var(--fill-dn) !important; } html.phone #main .hb-s:not(:disabled):is(:active, .pr) { box-shadow: var(--dn) !important; }
 }
 
 /* =====================================================================
@@ -4440,6 +4454,8 @@ html.flmode body::before, html.flmode .scene, html.flmode .app, html.flmode #toa
 .ros-pick { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; width: 100%; min-height: 44px; padding: 5px 10px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--btn-bg); color: var(--ink); text-align: left; cursor: pointer; flex: 0 0 auto; }
 .ros-pick.hi { background: var(--accent-soft); border-color: var(--accent); }
 @media (hover: hover) { .ros-pick:hover { background: var(--fill-hover); border-color: var(--btn-edge); } .ros-pick.hi:hover { background: var(--accent-soft); } }
+.ros-pick:focus-visible { box-shadow: inset 0 0 0 3px var(--focus) !important; }      /* 枠を内側に描く（端で切れない） */
+@supports (content-visibility: auto) { .ros-list > .ros-pick { content-visibility: auto; contain-intrinsic-size: auto 46px; } }      /* 画面外の人は計算を省く（2行の標準高さ 46px） */
 .ros-pn { font-size: 15px; font-weight: 700; line-height: 1.2; }
 .ros-ps { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 11.5px; color: var(--muted); line-height: 1.25; }
 .ros-ps em { font-style: normal; }
@@ -4589,9 +4605,9 @@ html.flmode body::before, html.flmode .scene, html.flmode .app, html.flmode #toa
 .lch > button > i.f.up::after { top: -6px; }
 @media (hover: hover) { .lch > button:hover { background: var(--fill-hover); } .lch.on > button:hover { background: var(--accent-soft); } }
 .lch > button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.lcpop { position: fixed; z-index: 70; width: 264px; max-width: calc(100vw - 16px); max-height: min(440px, calc(100vh - 16px)); display: flex; flex-direction: column; background: var(--glass-strong); color: var(--ink); border: 1px solid var(--glass-edge); border-radius: 14px; box-shadow: 0 2px 6px rgba(50, 30, 10, .16), 0 16px 40px rgba(50, 30, 10, .24); padding: 8px; font: 13px/1.35 var(--font-ui); animation: lcin .15s cubic-bezier(.2, .8, .3, 1); transform-origin: 20px 0; }
-@keyframes lcin { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
-@media (prefers-reduced-motion: reduce) { .lcpop { animation: none; } }
+.lcpop { position: fixed; z-index: 70; width: 264px; max-width: calc(100vw - 16px); max-height: min(440px, calc(100vh - 16px)); display: flex; flex-direction: column; background: var(--glass-strong); color: var(--ink); border: 1px solid var(--glass-edge); border-radius: 14px; box-shadow: 0 2px 6px rgba(50, 30, 10, .16), 0 16px 40px rgba(50, 30, 10, .24); padding: 8px; font: 13px/1.35 var(--font-ui); animation: lcin var(--spring-t) var(--spring), mdfd .1s linear; transform-origin: 20px 0; }
+@keyframes lcin { from { transform: translateY(-6px) scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .lcpop { animation: none; } } html.nomo .lcpop { animation: none; }
 .lcpop button { appearance: none; font: inherit; color: var(--ink); cursor: pointer; border: 1px solid transparent; background: transparent; border-radius: 9px; min-height: 36px; }
 .lcpop button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .lcpop button:disabled { opacity: .4; cursor: default; }
@@ -5309,13 +5325,19 @@ html.pad.padp #main [data-fill-id="ent"] .nin { min-width: 112px; }
 html.pad.padp #main [data-fill-id="ent"] .tin { width: 78px; min-width: 78px; }
 html.pad.padp #main [data-fill-id="ent"] .jbtns { gap: 3px; }
 html.pad.padp #main [data-fill-id="ent"] table.t :is(th, td):nth-child(1),
-html.pad #main [data-fill-id="rel"] table.t :is(th, td):nth-child(1) { position: sticky; left: 0; padding-left: 2px; padding-right: 2px; box-sizing: border-box; width: calc(var(--tap) + 4px); min-width: calc(var(--tap) + 4px); max-width: calc(var(--tap) + 4px); z-index: 2; background: var(--glass); }
+html.pad #main [data-fill-id="rel"] table.t :is(th, td):nth-child(1) { padding-left: 2px; padding-right: 2px; box-sizing: border-box; width: calc(var(--tap) + 4px); min-width: calc(var(--tap) + 4px); max-width: calc(var(--tap) + 4px); background: var(--glass); }
+html.pad.padp #main .llw.sx [data-fill-id="ent"] table.t :is(th, td):nth-child(1),
+html.pad #main .llw.sx [data-fill-id="rel"] table.t :is(th, td):nth-child(1) { position: sticky; left: 0; z-index: 2; }
 html.pad.padp #main [data-fill-id="ent"] table.t th:nth-child(1) .lch > button,
 html.pad #main [data-fill-id="rel"] table.t th:nth-child(1) .lch > button { width: 100%; min-width: 0; padding: 0 2px; justify-content: center; }
 html.pad.padp #main [data-fill-id="ent"] table.t :is(th, td):nth-child(2),
-html.pad #main [data-fill-id="rel"] table.t :is(th, td):nth-child(2) { position: sticky; left: calc(var(--tap) + 4px); z-index: 2; background: var(--glass); box-shadow: inset -1px 0 0 var(--hairline); }
+html.pad #main [data-fill-id="rel"] table.t :is(th, td):nth-child(2) { background: var(--glass); box-shadow: inset -1px 0 0 var(--hairline); }
+html.pad.padp #main .llw.sx [data-fill-id="ent"] table.t :is(th, td):nth-child(2),
+html.pad #main .llw.sx [data-fill-id="rel"] table.t :is(th, td):nth-child(2) { position: sticky; left: calc(var(--tap) + 4px); z-index: 2; }
 html.pad.padp #main [data-fill-id="ent"] table.t thead th:nth-child(1), html.pad.padp #main [data-fill-id="ent"] table.t thead th:nth-child(2),
-html.pad #main [data-fill-id="rel"] table.t thead th:nth-child(1), html.pad #main [data-fill-id="rel"] table.t thead th:nth-child(2) { z-index: 4; background: var(--fill); }
+html.pad #main [data-fill-id="rel"] table.t thead th:nth-child(1), html.pad #main [data-fill-id="rel"] table.t thead th:nth-child(2) { background: var(--fill); }
+html.pad.padp #main .llw.sx [data-fill-id="ent"] table.t thead th:nth-child(1), html.pad.padp #main .llw.sx [data-fill-id="ent"] table.t thead th:nth-child(2),
+html.pad #main .llw.sx [data-fill-id="rel"] table.t thead th:nth-child(1), html.pad #main .llw.sx [data-fill-id="rel"] table.t thead th:nth-child(2) { z-index: 4; }
 html.pad.padp #main [data-fill-id="ent"] table.t tr.err td:nth-child(1), html.pad.padp #main [data-fill-id="ent"] table.t tr.err td:nth-child(2),
 html.pad #main [data-fill-id="rel"] table.t tr.err td:nth-child(1), html.pad #main [data-fill-id="rel"] table.t tr.err td:nth-child(2) { background: linear-gradient(var(--err-soft), var(--err-soft)), var(--glass); }
 html.pad.padp #main [data-fill-id="ent"] table.t tr.warn td:nth-child(1), html.pad.padp #main [data-fill-id="ent"] table.t tr.warn td:nth-child(2),
@@ -6478,8 +6500,13 @@ const Core = (() => {
   'use strict';
 
   // ---------------------------------------------------------------- 文字の正規化
+  // 同じ字を何度も調べ直さないための覚え書き（結果は書きかえない）
+  const MEMO_MAX = 6000;
+  function memoStr(f) { const m = new Map(); return s => { if (typeof s !== 'string') return f(s); let v = m.get(s); if (v === undefined) { v = f(s); if (m.size >= MEMO_MAX) m.clear(); m.set(s, v); } return v; }; }
   function toHalf(s) {
-    return String(s)
+    const t = String(s);
+    if (/^[\x00-\x7f]*$/.test(t)) return t;
+    return t
       .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
       .replace(/[．。]/g, '.').replace(/[：]/g, ':').replace(/[，、]/g, '.')
       .replace(/　/g, ' ')
@@ -6489,11 +6516,12 @@ const Core = (() => {
   const JA = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator('ja', { sensitivity: 'accent' }) : { compare: (a, b) => a < b ? -1 : a > b ? 1 : 0 };
   const str = v => (v === null || v === undefined) ? '' : String(v).trim();
   // 照合用キー（全角/半角・空白・波ダッシュ・m/M の違いを吸収）
-  function normKey(s) {
+  function normKeyRaw(s) {
     let t = str(s);
     try { t = t.normalize('NFKC'); } catch (e) { /* ignore */ }
     return t.replace(/[\s　]+/g, '').replace(/[〜～~]/g, '~').replace(/[ー－−‐-]/g, '-').toLowerCase();
   }
+  const normKey = memoStr(normKeyRaw);
   const SPECIAL = { 'DNS': 'DNS', 'DSQ': 'DSQ', '棄権': '棄権', '失格': '失格' };
 
   // ---------------------------------------------------------------- タイム
@@ -6502,7 +6530,19 @@ const Core = (() => {
    *  28.78 / 1:32.22 / 1.32.22 / 00.30.00 / 1分32秒22 / 132.22(=1:32.22) / Excel時刻値 / 全角
    *  返り値 {kind:'empty'|'time'|'special'|'error', sec, special, msg}
    */
+  const parseTimeMemo = new Map();
   function parseTime(raw, opt) {
+    if (typeof raw !== 'string') return Object.freeze(parseTimeRaw(raw, opt));
+    const key = (((opt && opt.threeDigit) || 'mss') === 'mss' ? '1' : '0') + raw;
+    let v = parseTimeMemo.get(key);
+    if (v === undefined) {
+      v = Object.freeze(parseTimeRaw(raw, opt));
+      if (parseTimeMemo.size >= MEMO_MAX) parseTimeMemo.clear();
+      parseTimeMemo.set(key, v);
+    }
+    return v;
+  }
+  function parseTimeRaw(raw, opt) {
     const rule = (opt && opt.threeDigit) || 'mss';
     if (raw === null || raw === undefined) return { kind: 'empty' };
     if (typeof raw === 'number') {
@@ -7279,9 +7319,10 @@ const Core = (() => {
     return out.filter(x => { const k = x.level + x.msg; if (seen.has(k)) return false; seen.add(k); return true; });
   }
   function hasLooseChars(v) { return typeof v === 'string' && /[０-９．：，　]/.test(v); }
-  function fixName(s) {
+  function fixNameRaw(s) {
     return str(s).replace(/[ 　\t]+/g, '　').replace(/^　|　$/g, '');
   }
+  const fixName = memoStr(fixNameRaw);
   // ---- フリガナ: 氏名は「苗字　名前　ミョウジ　ナマエ」（3つ目以降がフリガナ）。リレーの泳者も同じ形。
   //  半角カナは全角に直し、設定（カタカナ／ひらがな）にそろえる
   function kanaConv(t, style) {
@@ -7290,10 +7331,17 @@ const Core = (() => {
     if (style === 'hira') return t.replace(/[\u30A1-\u30F6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
     return t.replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
   }
+  const splitNameMemo = new Map();
   function splitName(name, style) {
+    const isStr = typeof name === 'string';
+    const key = isStr ? (style || '') + '\u0001' + name : '';
+    if (isStr) { const hit = splitNameMemo.get(key); if (hit !== undefined) return hit; }
     const parts = fixName(name).split('　').filter(Boolean);
-    const kanaParts = parts.slice(2).map(k => kanaConv(k, style));
-    return { kanji: parts.slice(0, 2).join('　'), kana: kanaParts.join('　'), kanjiParts: parts.slice(0, 2), kanaParts };
+    const kanaParts = Object.freeze(parts.slice(2).map(k => kanaConv(k, style)));
+    const kanjiParts = Object.freeze(parts.slice(0, 2));
+    const res = Object.freeze({ kanji: kanjiParts.join('　'), kana: kanaParts.join('　'), kanjiParts, kanaParts });
+    if (isStr) { if (splitNameMemo.size >= MEMO_MAX) splitNameMemo.clear(); splitNameMemo.set(key, res); }
+    return res;
   }
   // 入力された氏名のフリガナ部分だけを設定の表記にそろえる（漢字の部分はそのまま）
   function normName(name, style) {
@@ -7694,7 +7742,7 @@ function loadFrameImage(file, slot) {
 // 細工した Excel・バックアップを読んでも、アプリ全体の共通部分（Object.prototype）に値を紛れ込ませられないようにする（昔の SheetJS にあった CVE-2023-30533 のような穴への守り）
 Object.preventExtensions(Object.prototype);
 const C = Core;
-const APP_VER = '11.1';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
+const APP_VER = '11.2';   // 「表示」に出す版。sw.js の CACHE と、取扱説明書の版もそろえる
 const FORM_MODE = /[?&]form(?:[=&]|$)/.test(location.search);   // スマホを申込書のカメラにする画面（formlink.js）
 const TIMER_MODE = FORM_MODE || /[?&]timer(?:[=&]|$)/.test(location.search);   // タブレット計時の画面（timer.js）
 const MONITOR_MODE = !TIMER_MODE && /[?&]monitor(?:[=&]|$)/.test(location.search);   // 会場モニター（live.js）。読むだけで、保存はしない
@@ -7720,6 +7768,8 @@ function switchPart(v) {
 const TAB_ID = Math.random().toString(36).slice(2);
 const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (sel, root) => (root || document).querySelector(sel);
+// 画面の中を探す。先回り（keep.js）の間は、作っている途中の見えない箱の中だけを見る
+const mqa = s => warming ? [...$('#main').querySelectorAll(s)] : [...document.querySelectorAll(s)], mq = s => warming ? $('#main').querySelector(s) : document.querySelector(s);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 let state = C.emptyState();
@@ -7935,7 +7985,7 @@ function histDiff(a, b) {
     const ma = new Map((A || []).map(x => [x.id, x])), mb = new Map((B || []).map(x => [x.id, x]));
     mb.forEach((x, id) => { const o = ma.get(id); const who = histName(x) || histName(o) || '（名前なし）', ev = C.str(x.event || (o && o.event));
       if (!o) { out.push(kind + '追加: ' + who + (ev ? '（' + ev + '）' : '')); return; }
-      Object.keys(H_FIELD).forEach(k => { if (!(k in x) && !(k in o)) return; const va = JSON.stringify(o[k] === undefined ? '' : o[k]), vb = JSON.stringify(x[k] === undefined ? '' : x[k]); if (va !== vb) out.push(who + (ev ? '（' + ev + '）' : '') + ': ' + H_FIELD[k] + ' ' + histVal(k, o[k]) + ' → ' + histVal(k, x[k])); }); });
+      Object.keys(H_FIELD).forEach(k => { if (!(k in x) && !(k in o)) return; if (o[k] === x[k]) return; const va = JSON.stringify(o[k] === undefined ? '' : o[k]), vb = JSON.stringify(x[k] === undefined ? '' : x[k]); if (va !== vb) out.push(who + (ev ? '（' + ev + '）' : '') + ': ' + H_FIELD[k] + ' ' + histVal(k, o[k]) + ' → ' + histVal(k, x[k])); }); });
     ma.forEach((o, id) => { if (!mb.has(id)) out.push(kind + '削除: ' + (histName(o) || '（名前なし）') + (o.event ? '（' + o.event + '）' : '')); });
   };
   rows(a.entries, b.entries, '個人'); rows(a.relays, b.relays, 'リレー');
@@ -8354,7 +8404,7 @@ function modal(html, onMount, opt) {
   const guard = opt && opt.guard;
   const close = force => {
     if (!force && guard && guard() === false) return;
-    document.removeEventListener('keydown', onKey); if (!bg.isConnected) return; if (!motionOn()) { bg.remove(); return; } if (bg.contains(document.activeElement)) document.activeElement.blur(); bg.className = 'modal-out'; bg.removeAttribute('id'); bg.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); setTimeout(() => bg.remove(), 130);
+    document.removeEventListener('keydown', onKey); if (!bg.isConnected) return; if (!motionOn()) { bg.remove(); return; } if (bg.contains(document.activeElement)) document.activeElement.blur(); bg.className = 'modal-out'; bg.removeAttribute('id'); bg.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); setTimeout(() => bg.remove(), 160);
   };      // すぐ下の画面を触れる。見た目だけ短く消える
   const onKey = e => { if (e.key === 'Escape') { const all = document.querySelectorAll('.modal-bg'); if (all[all.length - 1] === bg) close(); } };
   document.addEventListener('keydown', onKey);
@@ -8479,12 +8529,16 @@ const ICON_SVG = {
 };
 ICON_SVG.prints = ICON_SVG.printAll;
 let icSeq = 0;
+let icCtx = ''; const icCnt = new Map();
 const icon = (k, cls) => {
   const head = '<svg class="' + (cls || 'ic') + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
   const s = ICON_SVG[k];
   if (!s) return head + '<path d="' + ICON_PATHS[k] + '"/></svg>';
   if (!s.b) return head + s.m + '</svg>';
-  const id = 'icm' + (++icSeq), [cx, cy, g] = s.b, mk = (n, inner) => '<mask id="' + id + n + '" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/>' + inner + '</mask>';
+  let id;
+  if (icCtx) { const nm = String(k).replace(/[^A-Za-z0-9]/g, '_'), c = (icCnt.get(nm) || 0) + 1; icCnt.set(nm, c); id = 'icm-' + icCtx + '-' + nm + '-' + c; }
+  else id = 'icm' + (++icSeq);
+  const [cx, cy, g] = s.b, mk = (n, inner) => '<mask id="' + id + n + '" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/>' + inner + '</mask>';
   return head + '<defs>' + mk('a', '<circle cx="' + cx + '" cy="' + cy + '" r="6.7" fill="#000" stroke="none"/>') + mk('b', '<path d="' + g + '" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>') + '</defs>' +
     '<g mask="url(#' + id + 'a)">' + s.m + '</g><circle cx="' + cx + '" cy="' + cy + '" r="5.4" fill="currentColor" stroke="none" mask="url(#' + id + 'b)"/></svg>';
 };
@@ -8614,7 +8668,7 @@ function roundify(root) {
 function markPrintButtons() {
   const keyOf = { printProg: () => (progPrintMode() === 'result' ? 'progr:' : 'prog:') + ui.prog, printFlash: () => 'flash:' + ui.flash, printRank: () => 'rank:' + ui.rankEv + (ui.rankCat ? '|' + ui.rankCat : ''), printSched: () => 'sched', printAwards: () => 'awards', printClubSum: () => 'clubsum', rosterPrint: () => { const r = state.roster, l = r && r.lists && r.lists[r.cur]; return l ? 'roster:' + l.id : ''; } };
   const m = state.printed || {};
-  document.querySelectorAll('#main [data-act]').forEach(b => {
+  mqa('#main [data-act]').forEach(b => {
     const f = keyOf[b.dataset.act]; if (!f || b.dataset.all === '1') return;
     let p = null; try { p = m[f()]; } catch (e) { p = null; }
     b.classList.toggle('printed', !!p);
@@ -8622,7 +8676,7 @@ function markPrintButtons() {
   });
 }
 function fitProgBar() {     // 記録入力の列が入りきらないとき（画面一覧の固定＋プレビューなど）だけ詰める: 丸を小さく・「入力 x/y」を隠す（種目欄と組タブに ✓ が出る）。種目名は切らない
-  const pb = document.querySelector('#main .progbar'); if (!pb) return;
+  const pb = mq('#main .progbar'); if (!pb) return;
   pb.classList.remove('tight', 'tighter', 'wrapx'); pb.style.removeProperty('--selneed');
   const sel = pb.querySelector('select.progsel'); let need = 0;
   if (sel && sel.selectedOptions[0]) { const cs = getComputedStyle(sel), cv = fitProgBar.c || (fitProgBar.c = document.createElement('canvas').getContext('2d')); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; need = Math.ceil(cv.measureText(sel.selectedOptions[0].text).width + 64); }
@@ -8711,6 +8765,58 @@ let renderQueued = false, pvView = '', rqT = 0;
 function renderNext() { if (!renderQueued) return; clearTimeout(rqT); const go = () => { clearTimeout(rqT); flushRender(); }; rqT = setTimeout(go, 90); requestAnimationFrame(() => setTimeout(go, 0)); }
 function scheduleRender() { if (renderQueued) return; renderQueued = true; rqT = setTimeout(() => { if (!renderQueued) return; renderQueued = false; if (relWait || (selOpen && selEl && selEl.isConnected)) { renderHeld = true; return; } render(); }, 0); }
 function flushRender() { if (!renderQueued) return; renderQueued = false; render(); }
+// 画面の中身を作って、大きさを合わせる（warm = 手の空いた時の先回り。見えない所で作るだけで、上の帯・選んだ印・動き・データには触らない）
+function drawMain(warm, fillScroll) {
+  if (!warm) LZ.clear();
+  const fn = hasView(view) ? VIEWS[view] : VIEWS.home;
+  let html;
+  icCtx = view; icCnt.clear();
+  try { html = fn(); }
+  catch (e) { if (warm) throw e; console.error(e); html = '<div class="notice err">この画面の表示中にエラーが起きました: ' + esc(e.message) + '。<button class="btn sm" data-act="go" data-v="data">データ管理へ</button> でバックアップを書き出してから、ページを再読み込みしてください。</div>'; }
+  finally { icCtx = ''; }
+  keepPaint($('#main'), pvShell(html));      // 変わった所だけを替える（keep.js）
+  llPre(); liftHeading(warm);      // 画面名は先に外す（あとで外すと、もう一度計算し直しになる）
+  if (PV_VIEWS.includes(view) && !pvOver() && !previewOn() && !(view === 'program' && ui.progArrange) && !mq('#main [data-act="pvToggle"]')) {     // プレビューを出すボタンは、その画面のボタンの列の最後に（1行を使わない）
+    const pb = document.createElement('button'); pb.className = 'btn'; pb.dataset.act = 'pvToggle'; pb.textContent = '印刷プレビューを表示';
+    roundify($('#main'));
+    const bar = mq('#main .bar.progbar') || mq('#main .bar.rbar') || mq('#main .bar'); const pm = bar && bar.querySelector(':scope > .pmodes'); if (bar) { if (pm) bar.insertBefore(pb, pm); else bar.appendChild(pb); } else { const d = document.createElement('div'); d.className = 'bar'; d.appendChild(pb); $('#main').prepend(d); }
+  }
+  roundify($('#main'));
+  if (!isPhone()) { preRows(); fitProgBar(); }
+  alignBars($('#main'));
+  { const aw = mq('#main .arr-wrap'); if (aw) bindArrPinch(aw); }
+  fitFields($('#main')); fitSelects($('#main'));
+  $('#main').querySelectorAll('.cl2n').forEach(n => { n.classList.remove('wrap'); n.style.fontSize = ''; let f = 15; while (n.scrollWidth > n.clientWidth + 1 && f > 12) { f -= 1; n.style.fontSize = f + 'px'; } if (n.scrollWidth > n.clientWidth + 1) n.classList.add('wrap'); });   // クラブ名: 入りきらないときだけ小さく、それでも無理なら折り返す（…で切らない）
+  markPrintButtons();
+  if (!warm) {
+    document.documentElement.classList.toggle('final', isFinal());
+    if (isFinal()) {      // 確定中: 書き換える欄は押せないように（絞り込み・検索・表示の切り替え・参加者リストは使える）
+      if (view !== 'roster') $('#main').querySelectorAll('input, select, textarea').forEach(el => { const k = el.dataset.k || ''; if (!/^(ui:|cf:|mon:|hub:|hubp:|hf:|hq:|hs:|set:print\.|set:(cert|award)\.(hand|noRank)$)/.test(k) && !el.closest('.cfil, .pv-side, .pvbar, .modal, .ros')) { el.disabled = true; } });
+      if (view !== 'roster') $('#main').insertAdjacentHTML('afterbegin', '<div class="notice final-note"><span class="grow"><b>大会確定（ロック）中</b>　見る・印刷・書き出しはできます。データは書き換えられません。</span></div>');
+    }
+    paintNote();
+    updateFrameStyle();
+  }
+  { const ov = mq('#main .withpv.over'), bar = ov && ov.querySelector('.pv-main .bar'); if (bar) ov.style.setProperty('--pvtop', Math.round(rectL(bar).bottom - rectL(ov).top + 8) + 'px'); }      // 重ねる紙は、ボタンの列の下から（印刷ボタンを隠さない）
+  sizeFills(); fitRows();
+  fitCertPrev();
+  if (!warm) fitNote();
+  alignBars($('#main'));
+  fitProgram();
+  if (!warm) {
+    schedulePreview();
+    document.querySelectorAll('.fill[data-fill-id]').forEach(el => { if (fillScroll[el.dataset.fillId]) el.scrollTop = fillScroll[el.dataset.fillId]; });
+  }
+  llAfter(); if (!warm) qxAfter(); gtFit($('#main'));
+  if (!warm) { const vp = $('#vp-body'); if (vp) vp.innerHTML = viewPrefsHtml('m-'); }
+  wlAfter();
+  if (!warm) {
+    if (view === 'prints') hubShape();
+    bindLenses();
+    rollNums($('#main'), viSeen !== view);
+    moveIn($('#main'));
+  }
+}
 function render() {
   if (MONITOR_MODE) { monDraw(); return; }
   if (ptrDown && performance.now() - ptrDown < 4000) { renderHeld = true; return; }
@@ -8730,47 +8836,7 @@ function render() {
   renderNav();
   applyNavLayout(); if (typeof dayRef === 'function') dayRef();
   { const h = $('#top').offsetHeight + 'px', de = document.documentElement; if (de.style.getPropertyValue('--toph') !== h) de.style.setProperty('--toph', h); }
-  LZ.clear();
-  const fn = hasView(view) ? VIEWS[view] : VIEWS.home;
-  let html;
-  try { html = fn(); }
-  catch (e) { console.error(e); html = '<div class="notice err">この画面の表示中にエラーが起きました: ' + esc(e.message) + '。<button class="btn sm" data-act="go" data-v="data">データ管理へ</button> でバックアップを書き出してから、ページを再読み込みしてください。</div>'; }
-  keepPaint($('#main'), pvShell(html));      // 変わった所だけを替える（keep.js）
-  llPre(); liftHeading();      // 画面名は先に外す（あとで外すと、もう一度計算し直しになる）
-  if (PV_VIEWS.includes(view) && !pvOver() && !previewOn() && !(view === 'program' && ui.progArrange) && !$('#main [data-act="pvToggle"]')) {     // プレビューを出すボタンは、その画面のボタンの列の最後に（1行を使わない）
-    const pb = document.createElement('button'); pb.className = 'btn'; pb.dataset.act = 'pvToggle'; pb.textContent = '印刷プレビューを表示';
-    roundify($('#main'));
-    const bar = $('#main .bar.progbar') || $('#main .bar.rbar') || $('#main .bar'); const pm = bar && bar.querySelector(':scope > .pmodes'); if (bar) { if (pm) bar.insertBefore(pb, pm); else bar.appendChild(pb); } else { const d = document.createElement('div'); d.className = 'bar'; d.appendChild(pb); $('#main').prepend(d); }
-  }
-  roundify($('#main'));
-  if (!isPhone()) { preRows(); fitProgBar(); }
-  alignBars($('#main'));
-  { const aw = $('#main .arr-wrap'); if (aw) bindArrPinch(aw); }
-  fitFields($('#main')); fitSelects($('#main'));
-  $('#main').querySelectorAll('.cl2n').forEach(n => { n.classList.remove('wrap'); n.style.fontSize = ''; let f = 15; while (n.scrollWidth > n.clientWidth + 1 && f > 12) { f -= 1; n.style.fontSize = f + 'px'; } if (n.scrollWidth > n.clientWidth + 1) n.classList.add('wrap'); });   // クラブ名: 入りきらないときだけ小さく、それでも無理なら折り返す（…で切らない）
-  markPrintButtons();
-  document.documentElement.classList.toggle('final', isFinal());
-  if (isFinal()) {      // 確定中: 書き換える欄は押せないように（絞り込み・検索・表示の切り替え・参加者リストは使える）
-    if (view !== 'roster') $('#main').querySelectorAll('input, select, textarea').forEach(el => { const k = el.dataset.k || ''; if (!/^(ui:|cf:|mon:|hub:|hubp:|hf:|hq:|hs:|set:print\.|set:(cert|award)\.(hand|noRank)$)/.test(k) && !el.closest('.cfil, .pv-side, .pvbar, .modal, .ros')) { el.disabled = true; } });
-    if (view !== 'roster') $('#main').insertAdjacentHTML('afterbegin', '<div class="notice final-note"><span class="grow"><b>大会確定（ロック）中</b>　見る・印刷・書き出しはできます。データは書き換えられません。</span></div>');
-  }
-  paintNote();
-  updateFrameStyle();
-  { const ov = $('#main .withpv.over'), bar = ov && ov.querySelector('.pv-main .bar'); if (bar) ov.style.setProperty('--pvtop', Math.round(rectL(bar).bottom - rectL(ov).top + 8) + 'px'); }      // 重ねる紙は、ボタンの列の下から（印刷ボタンを隠さない）
-  sizeFills(); fitRows();
-  fitCertPrev();
-  fitNote();
-  alignBars($('#main'));
-  fitProgram();
-  schedulePreview();
-  document.querySelectorAll('.fill[data-fill-id]').forEach(el => { if (fillScroll[el.dataset.fillId]) el.scrollTop = fillScroll[el.dataset.fillId]; });
-  llAfter(); qxAfter(); gtFit($('#main'));
-  const vp = $('#vp-body'); if (vp) vp.innerHTML = viewPrefsHtml('m-');
-  wlAfter();
-  if (view === 'prints') hubShape();
-  bindLenses();
-  rollNums($('#main'), viSeen !== view);
-  moveIn($('#main'));
+  drawMain(false, fillScroll);
   if (fk) {
     const el = document.querySelector('[data-k="' + CSS.escape(fk) + '"]');
     if (el && dirtyVal !== null && el.value !== dirtyVal) { el.value = dirtyVal; el.dataset.dirty = '1'; el.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -8795,6 +8861,7 @@ function render() {
     const fel = document.querySelector('[data-k="' + CSS.escape(ui._focusKey) + '"]');
     if (fel) { fel.focus(); if (fel.select) fel.select(); if (fel.scrollIntoView) fel.scrollIntoView({ block: 'center' }); }
   }
+  if (!warmT) warmLater(1500);
 }
 // プログラム・記録入力: レーンで絞り込み中以外は、いつも1組ずつ（組のタブで切り替え）表示して、どの種目・組でも同じ大きさで入力できるようにする
 // 名前・チームなどは省略（…）しない: 入りきらなければ文字を少し小さくし、それでも無理なら2行にする
@@ -8809,7 +8876,7 @@ function fitProgCells(root) {
   });
 }
 function resetProgFit() {
-  const el = document.querySelector('.heats.prog-h'), tabs = document.querySelector('.heattabs');
+  const el = mq('.heats.prog-h'), tabs = mq('.heattabs');
   if (el) {
     if (el.classList.contains('lanef')) el.classList.remove('paged');      // 組の表は、いまの1組だけを並べたまま測る
     el.querySelectorAll('.pw table').forEach(t => { t.style.removeProperty('--rowx'); t.style.removeProperty('--rz'); });
@@ -8818,8 +8885,8 @@ function resetProgFit() {
   if (tabs) tabs.hidden = true;
 }
 function fitProgram() {
-  document.querySelectorAll('.arr').forEach(fitProgCells);
-  const el = document.querySelector('.heats.prog-h'), tabs = document.querySelector('.heattabs');
+  mqa('.arr').forEach(fitProgCells);
+  const el = mq('.heats.prog-h'), tabs = mq('.heattabs');
   if (!el) return;
   resetProgFit();
   el.querySelectorAll('.pw table').forEach(t => { t.style.zoom = ''; });
@@ -8941,12 +9008,13 @@ function fitSelects(root, rows) {
     while (inp.scrollWidth > inp.clientWidth + 1 && f > base * 0.6) { f = Math.max(base * 0.6, f - 1); inp.style.fontSize = f.toFixed(1) + 'px'; }
   });
 }
-function liftHeading() {
-  const h = document.querySelector('#main h1.view'), t = $('#toptitle'), d = $('#topdesc');
-  if (!h) { if (d) d.textContent = ''; if (t && liftHeading.v === view) t.textContent = liftHeading.t; return; }      // 画面名が前と同じ（のこし描き）
+function liftHeading(warm) {
+  const m = liftHeading.m || (liftHeading.m = new Map());
+  const h = mq('#main h1.view'), t = $('#toptitle'), d = $('#topdesc');
+  if (!h) { if (!warm) { if (d) d.textContent = ''; if (t && m.has(view)) t.textContent = m.get(view); } return; }      // 画面名が前と同じ（のこし描き・取り置き）
   const lead = h.nextElementSibling && h.nextElementSibling.classList.contains('lead') ? h.nextElementSibling : (h.parentElement.querySelector(':scope > .lead'));
-  if (t) t.textContent = h.textContent; liftHeading.v = view; liftHeading.t = h.textContent;
-  if (d) d.textContent = '';
+  m.set(view, h.textContent);
+  if (!warm) { if (t) t.textContent = h.textContent; if (d) d.textContent = ''; }
   const box = h.parentElement;
   h.remove(); if (lead) lead.remove();
   if (box && box !== $('#main') && box.matches('.vhead > div') && !box.children.length && !box.textContent.trim()) box.remove();
@@ -9027,10 +9095,10 @@ window.addEventListener('afterprint', () => { applyFit(); });
 
 // 表の行を1画面に収める: data-fit="最小,最大"（px）の間で、行の高さを変える。最小でも入らない時だけ中が動く（指で押す画面は、31px より低くしない）
 const rowH = {};     // 前に決めた行の高さ（画面ごと）。描き直した時に先に付けて、並べ直しを1回で済ませる
-function preRows() { document.querySelectorAll('#main .fill[data-fit]').forEach(w => { const v = rowH[w.dataset.fillId]; if (v) { w.style.setProperty('--rh', v); w.classList.add('fitted'); } }); }
+function preRows() { mqa('#main .fill[data-fit]').forEach(w => { const v = rowH[w.dataset.fillId]; if (v) { w.style.setProperty('--rh', v); w.classList.add('fitted'); } }); }
 function fitRows() {
   const big = viewW() >= 900 && viewH() >= 560;
-  document.querySelectorAll('#main .fill[data-fit]').forEach(w => {
+  mqa('#main .fill[data-fit]').forEach(w => {
     const n = w.querySelectorAll('tbody tr').length, th = w.querySelector('thead'), was = w.style.getPropertyValue('--rh'); if (!big || !n) { w.style.removeProperty('--rh'); w.classList.remove('fitted'); delete rowH[w.dataset.fillId]; return; }
     const [l0, h0] = w.dataset.fit.split(',').map(Number), padLo = isPad() ? Math.ceil(42 / FITZ) : 0;
     const lo = padLo || (window.matchMedia && matchMedia('(pointer: coarse)').matches ? Math.min(h0, Math.max(l0, 31)) : l0), hi = padLo ? Math.max(h0, padLo) : h0;
@@ -9041,16 +9109,16 @@ function fitRows() {
 // 画面の下まで使う領域（表など）は、ページ全体ではなく中だけをスクロールさせる
 function sizeFills() {
   const big = viewW() >= 700 && viewH() >= 560;
-  document.querySelectorAll('.fill').forEach(el => {
+  mqa('.fill').forEach(el => {
     if (!big) { el.style.maxHeight = ''; return; }
     const top = rectL(el).top + window.scrollY / FITZR;
     el.style.maxHeight = Math.max(el.classList.contains('hrow') ? 180 : 260, viewH() - top - 16) + 'px';
     if (el.classList.contains('hrow') || el.classList.contains('cgrid') || el.classList.contains('dgrid') || el.classList.contains('lvgrid') || el.classList.contains('ros-grid') || el.classList.contains('rgrid') || el.classList.contains('salgrid')) el.style.height = el.style.maxHeight;   // 本部ボード: 左右のパネルを同じ高さで画面の下まで
   });
   if (!big) return;
-  const xo = [...document.querySelectorAll('#main details[open] > :not(summary)')].reduce((t, d) => t + d.offsetHeight, 0);
+  const xo = [...mqa('#main details[open] > :not(summary)')].reduce((t, d) => t + d.offsetHeight, 0);
   const se = document.scrollingElement || document.documentElement;
-  const gr = document.querySelector('.hrow.fill, .cgrid.fill, .dgrid.fill, .lvgrid.fill, .ros-grid.fill, .rgrid.fill, .salgrid.fill');   // まだ数px はみ出すなら、その分だけ縮めて画面の中に収める
+  const gr = mq('.hrow.fill, .cgrid.fill, .dgrid.fill, .lvgrid.fill, .ros-grid.fill, .rgrid.fill, .salgrid.fill');   // まだ数px はみ出すなら、その分だけ縮めて画面の中に収める
   if (gr) {
     const over = (se.scrollHeight - se.clientHeight) / FITZR - xo;
     if (over > 0 && over < 200) { const h = Math.max(180, parseFloat(gr.style.maxHeight) - over) + 'px'; gr.style.maxHeight = h; gr.style.height = h; }
@@ -9062,7 +9130,7 @@ function sizeFills() {
     const over = (se.scrollHeight - se.clientHeight) / FITZR - xo;
     if (over <= 0) break;
     let pick = null, low = -Infinity, ph = 0;
-    for (const el of document.querySelectorAll('#main .fill')) {
+    for (const el of mqa('#main .fill')) {
       if (used.has(el) || !el.offsetParent || !el.style.maxHeight) continue;
       const r = rectL(el), b = r.top + r.height;
       if (b > low) { low = b; pick = el; ph = r.height; }
@@ -9175,7 +9243,18 @@ document.addEventListener('pointerdown', e => {
   st.tl = 1;
   followPointer(st, e.clientX, e.clientY);
   if (seg.querySelector('[data-tip]')) { clearTimeout(tipTimer); tipTimer = setTimeout(() => { if (st.drag) showTip(nearestItem(st, lensCenter(st))); }, 380); }
+  if (seg.closest('#nav') && e.pointerType === 'mouse' && item.dataset.act === 'go' && navPinnedNow() && !item.classList.contains('on')) navPress(st, item);
 });
+let navQ = null;      // 画面一覧の切り替えの予約。次の操作が来たら、先に済ませる
+const navLater = f => { navQ = f; requestAnimationFrame(() => setTimeout(() => { if (navQ === f) { navQ = null; f(); } }, 0)); };
+['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { if (navQ) { const f = navQ; navQ = null; f(); } }, true));
+// 画面一覧は、マウスで押した瞬間に切り替える。なぞって別の所で離した時だけ、そこを選び直す
+function navPress(st, item) {
+  const d = st.drag, on = st.seg.querySelector(':scope > .nav-on');
+  d.was = st.seg.querySelector('[data-seg].on');
+  st.seg.querySelectorAll('[data-seg].on').forEach(x => x.classList.remove('on')); item.classList.add('on'); if (on && motionOn()) navFlow(on, item);
+  navLater(() => { if (d.moved || d.went) return; d.went = item; ptrDown = 0; ACTIONS.go(item); });      // 一覧は作り直さないので、押している間に描き直してよい
+}
 function followPointer(st, cx, cy) {
   const d = st.drag, box = d.box, seg = st.seg;
   const items = segItems(seg);
@@ -9214,15 +9293,22 @@ function endLensDrag(e, cancel) {
     hideTip();
     try { st.seg.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
     st.tl = 0; st.settling = true;
+    if (cancel && !d.went && d.was) {
+      d.moved = true;
+      st.seg.querySelectorAll('[data-seg].on').forEach(x => x.classList.remove('on')); d.was.classList.add('on');
+      const nv = id === 'nav' && navPinnedNow() && motionOn() && st.seg.querySelector(':scope > .nav-on');
+      if (nv) navFlow(nv, d.was);
+    }
     const pos = lensCenter(st);
     const pick = cancel ? (st.seg.querySelector('[data-seg].on') || d.start) : (d.moved ? nearestItem(st, pos) : d.start);
     if (pick) {
       st.t = itemRect(pick);
       if (pick.dataset.tip) tipMuted = tipKey(pick);
-      if (!cancel && (!pick.classList.contains('on') || pick.dataset.act === 'go' || st.grid)) {
+      if (!cancel && d.went !== pick && (!pick.classList.contains('on') || pick.dataset.act === 'go' || st.grid)) {
+        d.went = pick;
         st.seg.querySelectorAll('[data-seg].on').forEach(x => x.classList.remove('on')); pick.classList.add('on');
         const nv = id === 'nav' && navPinnedNow() && motionOn() && st.seg.querySelector(':scope > .nav-on');
-        if (nv) { navFlow(nv, pick); requestAnimationFrame(() => setTimeout(() => pick.click(), 0)); }      // 印を先に動かしてから画面を作る（作っている間も印は止まらない）
+        if (nv) { navFlow(nv, pick); navLater(() => pick.click()); }      // 印を先に動かしてから画面を作る（作っている間も印は止まらない）
         else setTimeout(() => pick.click(), 0);      // 離したらすぐ反応する
       }
     }
@@ -9329,20 +9415,24 @@ window.addEventListener('pointercancel', () => { tapFrom = null; releasePtr(); }
 window.addEventListener('blur', () => { tapFrom = null; releasePtr(); });
 // トラックパッドのワンタップを取りこぼさない: 押した瞬間にボタンが少し縮むので、ふちを押すと指先から外れて「押していない」ことになる。離すまでに数ミリずれたときも同じ。
 // 押したボタンのすぐ近くで離したら、押したことにする。一瞬で離したときも、押した手ごたえ（少しへこんで戻る）を見せる
-let tapB = null;
+let tapB = null, tapP = null;
 const TAP_SEL = 'button, a[href], summary, label, [data-act], input[type=checkbox], input[type=radio]';
 window.addEventListener('pointerdown', e => {
   tapB = null; if (TIMER_MODE || MONITOR_MODE || !e.isPrimary || e.button || e.ctrlKey || e.pointerType !== 'mouse') return;
-  let b = e.target.closest && e.target.closest(TAP_SEL);
-  if (!b) b = [...document.querySelectorAll('.tapd')].find(x => { const r = x.getBoundingClientRect(), g = 2 + r.width * .03; return x.matches(TAP_SEL) && e.clientX > r.left - g && e.clientX < r.right + g && e.clientY > r.top - g && e.clientY < r.bottom + g; });      // 戻る途中（少し縮んでいる）のふち
+  let b = e.target.closest && e.target.closest(TAP_SEL), r0 = null;
+  if (tapP && (!b || (b !== tapP.b && b.contains(tapP.b))) && performance.now() - tapP.t <= 500 && tapP.b.isConnected && e.target && e.target.contains && e.target.contains(tapP.b)) {
+    const r = tapP.r, c = tapP.b.getBoundingClientRect();
+    if (c.width && c.height && e.clientX >= r.left - 1 && e.clientX <= r.right + 1 && e.clientY >= r.top - 1 && e.clientY <= r.bottom + 1 && Math.hypot((c.left + c.right - r.left - r.right) / 2, (c.top + c.bottom - r.top - r.bottom) / 2) < 3) { b = tapP.b; r0 = r; }
+  }
+  if (!b) b = [...document.querySelectorAll('.tapd, .pr')].find(x => { const r = x.getBoundingClientRect(), g = 2 + r.width * .03; return x.matches(TAP_SEL) && e.target && e.target.contains && e.target.contains(x) && e.clientX > r.left - g && e.clientX < r.right + g && e.clientY > r.top - g && e.clientY < r.bottom + g; });      // 戻る途中（少し縮んでいる）のふち
   if (!b || b.disabled) return;
   const g = b.closest('.seg'), l = g && g.querySelector(':scope > .lens'); if (l && l.offsetParent) return;      // 切り替えは、レンズの側で受けている
-  tapB = { b, x: e.clientX, y: e.clientY, t: performance.now(), r: b.getBoundingClientRect(), up: false, hit: false };
+  tapB = { b, x: e.clientX, y: e.clientY, t: performance.now(), r: r0 || b.getBoundingClientRect(), up: false, hit: false };
 }, true);
 window.addEventListener('pointerup', e => {
   const d = tapB; if (!d) return; const r = d.r, G = 8;
   if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 12 || e.clientX < r.left - G || e.clientX > r.right + G || e.clientY < r.top - G || e.clientY > r.bottom + G) { tapB = null; return; }
-  d.up = true; const quick = performance.now() - d.t < 90;
+  d.up = true; const now = performance.now(), quick = now - d.t < 90; tapP = { b: d.b, t: now, r: d.r };
   setTimeout(() => {
     if (tapB === d) tapB = null; const ok = d.b.isConnected && !d.b.disabled;
     if (ok && quick && d.b.offsetWidth < 420 && motionOn() && getComputedStyle(d.b).transform === 'none') { d.b.classList.add('tapd'); setTimeout(() => d.b.classList.remove('tapd'), 280); }
@@ -9809,10 +9899,11 @@ const yen = n => (Math.round(n) || 0).toLocaleString('ja-JP') + ' 円';
    ・画面の種類・大きさ・表示の設定が変わった時と、大会確定中は、今までどおり全部を作り直す
    ===================================================================== */
 // この中まで入ってくらべる箱（ここに無い物は、ひとかたまりで替える）
-const KEEP_BOX = '.withpv, .pv-main, .entbar, .hrow, .hpanel, .hp-b, .evgrid, .salgrid, .hubtop, .hubkinds, .hubone, .hubwrap, .hublist, .hisl, .hib, .hi-2, .heats, .pw, .pw > table, .pt tbody, .catcols, .cc, .cgrid, .ccol, .clist, .cwin, .dgrid, .dcol, .grid, .tablewrap:not(.ll), table.t:not(.pt), table.t:not(.pt) > tbody';
+const KEEP_BOX = '.withpv, .pv-main, .entbar, .hrow, .hpanel, .hp-b, .evgrid, .salgrid, .hubtop, .hubkinds, .hubone, .hubwrap, .hublist, .hisl, .hib, .hi-2, .heats, .pw, .pw > table, .pt tbody, .catcols, .cc, .cgrid, .ccol, .clist, .cwin, .dgrid, .dcol, .grid, .tablewrap:not(.ll), table.t:not(.pt), table.t:not(.pt) > tbody, .ros, .ros-grid, .ros-left, .ros-right, .ros-lwrap, .ros-list, .ros-twrap, .ros-tscroll, .ros-tbl, .ros-tbl tbody';
 const KEEP_ROW = '.hubrow, .hkw';      // 印だけを書きかえる行
 let KP = null, keepBusy = false, keepOff = false;      // KP: { sig, main, k: [枝] } ／ 枝: { r: 前の HTML, l: 画面の要素, k: 中の枝 }
-const keepSig = () => [view, PART, viewW(), viewH(), FITZ, document.documentElement.className.replace(/\b(refract|nomo)\b/g, '').trim(), JSON.stringify(navPref)].join('|');
+let warming = false;
+const keepSig = (v = view) => [v, PART, viewW(), viewH(), FITZ, document.documentElement.className.replace(/\b(refract|nomo)\b/g, '').trim(), JSON.stringify(navPref)].join('|');
 const keepTouch = el => { for (let e = el; e && e.id !== 'main'; e = e.parentElement) e._kd = 1; };      // 描き直しのほかで中身を直接変えた所に付ける印
 ['pointerdown', 'click', 'input', 'change', 'focusin', 'toggle', 'keydown'].forEach(t => document.addEventListener(t, e => { const m = e.target && e.target.closest && e.target.closest('#main'); if (m) keepTouch(e.target); }, true));
 const kpText = r => { for (const n of r.childNodes) if (n.nodeType === 3 && n.data.trim()) return true; return false; };
@@ -9839,7 +9930,7 @@ function kpSync(s, r) {
     if (r.matches('.pv') && s.r.isEqualNode(r)) return s;      // 印刷の見本は buildPreview が中だけを直す
     if (r.matches('.qx') && qxKeep(s, r)) return s;
     if (r.matches('.llw') && llKeep(s, r)) return s;
-    if (s.k && kpBox(r) && !s.k.some(x => x.l.isConnected && x.l.parentNode !== l)) { kpAttr(s.r, r, l); s.k = kpKids(l, s.k, [...r.children]); s.r = r; l._kd = 0; return s; }
+    if (s.k && kpBox(r) && !s.k.some(x => x.l.isConnected && x.l.parentNode !== l) && !(s.k.length && s.k.every(x => !x.l.isConnected))) { kpAttr(s.r, r, l); s.k = kpKids(l, s.k, [...r.children]); s.r = r; l._kd = 0; return s; }
     if (!l._kd && kpKidsSame(s.r, r)) { kpAttr(s.r, r, l); s.r = r; return s; }
     if (!s.k && r.matches(KEEP_ROW) && kpLike(s.r, r, l)) { kpWrite(s.r, r, l); s.r = r; return s; }
   }
@@ -9857,7 +9948,7 @@ function kpWrite(o, n, l) {
   if (l.tagName === 'INPUT') { if (o.hasAttribute('checked') !== n.hasAttribute('checked')) l.checked = n.hasAttribute('checked'); if (o.getAttribute('value') !== n.getAttribute('value')) l.value = n.getAttribute('value') || ''; }
   const a = o.childNodes, b = n.childNodes, c = l.childNodes; for (let i = 0; i < a.length; i++) kpWrite(a[i], b[i], c[i]);
 }
-const kpKey = r => r.dataset.row || r.dataset.key || r.id || (r.classList.contains('hubrow') ? r.querySelector('input').dataset.k : r.classList.contains('crow') ? 'c' + r.dataset.i : '');
+const kpKey = r => r.dataset.row || r.dataset.rkey || r.dataset.key || r.id || (r.classList.contains('hubrow') ? r.querySelector('input').dataset.k : r.classList.contains('crow') ? 'c' + r.dataset.i : '');
 function kpKids(box, old, nw) {
   let a = 0, b = old.length, c = nw.length; const out = new Array(c);
   while (a < b && a < c && kpSame(old[a], nw[a])) { out[a] = old[a]; a++; }
@@ -9874,18 +9965,59 @@ function kpKids(box, old, nw) {
 }
 // 画面の一部（1つの箱）だけを描き直す
 function keepPart(q, html) {
-  const l = document.querySelector('#main ' + q); if (!l) return; const t = document.createElement('template'); t.innerHTML = html; const r = t.content.firstElementChild; let hit = null;
+  const l = mq('#main ' + q); if (!l) return; const t = document.createElement('template'); t.innerHTML = html; const r = t.content.firstElementChild; let hit = null;
   const find = k => { for (const s of k) { if (hit) return; if (s.l === l) { hit = s; return; } if (s.k && s.l.contains(l)) find(s.k); } }; if (KP) find(KP.k); if (!hit || !hit.k) { l.replaceWith(document.importNode(r, true)); KP = null; return; }
   const o = hit.r; keepBusy = true; try { o.replaceWith(r); hit.r = o; kpAttr(o, r, l); if (l.getAttribute('style') !== r.getAttribute('style')) l.setAttribute('style', r.getAttribute('style') || ''); hit.k = kpKids(l, hit.k, [...r.children]); hit.r = r; } finally { keepBusy = false; }
+}
+/* ---------- 画面の取り置き ----------
+   ・離れる画面の部品を、くらべるための HTML（KP）と一緒に持っておく。戻ったら出して、keepPaint が違う所だけを直す
+   ・大きさ・表示の設定が変わったら捨てる。人数が大きく変わった時も捨てる（ほとんど作り直しになるため） */
+const HOLD = new Map();      // keepSig → { kp, f: 部品, n: 人数 }
+const holdTail = s => s.slice(s.indexOf('|')), holdN = () => state.entries.length + state.relays.length;
+function holdOut(main) {      // いま main に出ている画面をしまう
+  if (!KP || KP.main !== main || !main.firstChild) return;
+  main.querySelectorAll('.flash, .vi, .tapd').forEach(e => { e.classList.remove('flash', 'vi', 'tapd'); e.style.animationDelay = ''; });      // 1回だけの動きを、戻った時に繰り返さない
+  const f = document.createDocumentFragment(); while (main.firstChild) f.appendChild(main.firstChild);
+  HOLD.delete(KP.sig); HOLD.set(KP.sig, { kp: KP, f, n: holdN() });
+}
+function holdIn(main, sig) {      // 取り置きがあれば main に出す
+  const t = holdTail(sig), n = holdN(); for (const [k, h] of HOLD) if (holdTail(k) !== t || Math.abs(h.n - n) > 30) HOLD.delete(k);
+  const h = HOLD.get(sig); if (!h) return; HOLD.delete(sig); const pb = h.f.querySelector('#pv-body'); if (pb) pb.classList.add('wait'); main.replaceChildren(h.f); h.kp.main = main; KP = h.kp;
 }
 // 画面へ出す。前と同じ条件なら変わった所だけ、そうでなければ全部
 function keepPaint(main, html) {
   const tp = document.createElement('template'); tp.innerHTML = html; const top = tp.content, sig = keepSig(), can = !keepOff && !isPhone() && !isFinal() && !kpText(top); keepBusy = true;
   try {
+    if (can && KP && KP.main === main && KP.sig !== sig) { holdOut(main); KP = null; holdIn(main, sig); } else if (can && !KP && !warming) holdIn(main, sig);
+    if (!can) HOLD.clear();
     if (can && KP && KP.sig === sig && KP.main === main) { KP.k = kpKids(main, KP.k, [...top.children]); return true; }
     const l = document.importNode(top, true), lc = [...l.children]; KP = can ? { sig, main, k: [...top.children].map((r, i) => kpTie(r, lc[i])) } : null;
     main.replaceChildren(l); return false;
   } finally { keepBusy = false; }
+}
+/* ---------- 手の空いた時の先回り ----------
+   何も操作していない間に、まだ開いていない画面を1つずつ、見えない所で作って取り置く（初めて開く時も待たせない） */
+const WARM = ['program', 'entries', 'relays', 'flash', 'ranking', 'certs', 'prints', 'awards', 'schedule', 'roster', 'home', 'sales', 'settings', 'check', 'data'];
+const warmNg = new Set(); let warmT = 0, actAt = 0;
+['pointerdown', 'pointerup', 'keydown', 'wheel', 'touchstart', 'touchmove', 'input'].forEach(t => window.addEventListener(t, () => { actAt = performance.now(); }, { capture: true, passive: true }));
+document.addEventListener('scroll', () => { actAt = performance.now(); }, { capture: true, passive: true });
+window.addEventListener('pointermove', () => { const t = performance.now() - 900; if (t > actAt) actAt = t; }, { capture: true, passive: true });      // 動かしているだけの時は、止まって少し待てばよい
+const warmOk = () => !document.hidden && !keepOff && !ptrDown && !renderQueued && !renderHeld && !selOpen && !isPhone() && !isFinal() && !document.querySelector('.modal-bg, .pvfull, .askm') && !(typeof turnBusy === 'function' && turnBusy()) && performance.now() - actAt > (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) ? 2600 : 1300);
+function warmLater(ms) { if (TIMER_MODE || MONITOR_MODE) return; clearTimeout(warmT); warmT = setTimeout(() => { if (typeof requestIdleCallback === 'function') requestIdleCallback(warmStep); else warmStep(); }, ms); }
+const warmNext = () => WARM.find(v => v !== view && !warmNg.has(v) && hasView(v) && !HOLD.has(keepSig(v)));
+function warmStep() {
+  const v = warmNext(); if (!v) { warmT = 0; return; } if (!warmOk()) { warmLater(700); return; }
+  try { warmMake(v); } catch (e) { warmNg.add(v); console.warn('先回り', v, e); }
+  warmLater(260);
+}
+// 画面 v を、いまの画面と同じ場所・同じ幅の見えない箱の中で作り、取り置く
+function warmMake(v) {
+  const main = $('#main'), m = main.cloneNode(false), now = view, kp = KP, u = Object.assign({}, ui), lz = new Map(LZ), dl = dialAt;
+  m.setAttribute('aria-hidden', 'true'); m.inert = true;
+  m.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;z-index:-1;box-sizing:border-box;margin:0;contain:layout style;left:' + main.offsetLeft + 'px;top:' + main.offsetTop + 'px;width:' + main.offsetWidth + 'px;min-height:' + main.offsetHeight + 'px';
+  main.before(m); warming = true;
+  try { view = v; KP = null; drawMain(true); if (KP && KP.main === m) holdOut(m); }
+  finally { warming = false; view = now; KP = kp; m.remove(); for (const k of Object.keys(ui)) if (!(k in u)) delete ui[k]; Object.assign(ui, u); LZ.clear(); lz.forEach((x, k) => LZ.set(k, x)); dialAt = dl; }
 }
 
 /* =====================================================================
@@ -9894,6 +10026,8 @@ function keepPaint(main, html) {
    ・動きの間もボタンはすぐ押せる（待たせない）
    ===================================================================== */
 function motionOn() { return navPref.motion ? navPref.motion === 'on' : !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }      // 表示の設定で選ばなければ、パソコンの設定に合わせる
+let moC = null;
+const mo = () => moC || (moC = (s => ({ spring: s.getPropertyValue('--spring').trim(), st: parseFloat(s.getPropertyValue('--spring-t')) * 1000, out: s.getPropertyValue('--out').trim(), ot: parseFloat(s.getPropertyValue('--out-t')) * 1000 }))(getComputedStyle(document.documentElement)));
 let navWide = false, navSwapT = 0;
 const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2 8.5 6l-4 4"/></svg>';
 function navPinnedHtml() {
@@ -9974,8 +10108,32 @@ document.addEventListener('pointerover', e => {
 });
 document.addEventListener('pointerdown', e => { if (navWide && !(e.target.closest && e.target.closest('#nav, .modal-bg, [data-act="toggleNav"]'))) setNavWide(false); }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && navWide) setNavWide(false); });
-// 画面が切り替わったとき: 上から順に、ふわっと現れる。押した札は、描き直されても続きの動きをする
-let tapLast = null, viSeen = '', viAt = 0;
+// 押した手ごたえ: 短いタップでも、沈んだ見た目を 90ms は出す（:active だけだと、トラックパッドのタップでは見えない）
+let prEl = null, prAt = 0, prT = 0, prX = null, prId = -1, prP = null;
+const prOff = () => { clearTimeout(prT); prT = 0; prX = null; prP = null; if (prEl) { prEl.classList.remove('pr'); prEl = null; } };
+document.addEventListener('pointerdown', e => {
+  prOff(); if (!e.isPrimary || e.button > 0 || !motionOn()) return;
+  const b = e.target && e.target.closest && e.target.closest('button, label.btn, summary, a[data-act], .crow, .ros-pick'); if (!b || b.disabled || b.closest('.tmode')) return;
+  prId = e.pointerId;
+  const on = () => { prT = 0; prX = null; prEl = b; prAt = performance.now(); b.classList.add('pr'); };
+  if (e.pointerType === 'touch') { prP = { x: e.clientX, y: e.clientY }; prX = b; prT = setTimeout(on, 40); } else on();      // 指の時は、流し始めかもしれないので少し待つ
+}, true);
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' && prP && e.pointerId === prId && Math.hypot(e.clientX - prP.x, e.clientY - prP.y) > 8) prOff();
+  if (e.pointerType === 'mouse' && e.pointerId === prId && prEl && !prT && e.buttons === 0) prOff();      // 窓の外で離したあと戻った時に消す
+}, true);
+document.addEventListener('pointerup', e => {
+  if (e.pointerId !== prId || (!prEl && !prX)) return;
+  prP = null;
+  if (prX) { clearTimeout(prT); prEl = prX; prX = null; prAt = performance.now(); prEl.classList.add('pr'); prT = setTimeout(prOff, 90); return; }
+  const rem = 90 - (performance.now() - prAt);
+  if (rem > 0) { clearTimeout(prT); prT = setTimeout(prOff, rem); } else prOff();
+}, true);
+document.addEventListener('pointercancel', e => { if (e.pointerId === prId) prOff(); }, true);
+window.addEventListener('blur', prOff);
+document.addEventListener('visibilitychange', () => { if (document.hidden) prOff(); });
+// 画面が切り替わったとき: 静かに浮かび上がる。押した札は、描き直されても続きの動きをする
+let tapLast = null, viSeen = '';
 let lastBtn = null, lastAppBtn = null;      // 最後に押したボタン（窓の出どころ・✓を出す所）
 document.addEventListener('click', e => {
   if (!e.isTrusted && e.target && e.target.tagName === 'A' && e.target.hasAttribute('download')) return;      // 書き出しの仮想リンクで最後のボタンを上書きしない
@@ -9988,14 +10146,13 @@ document.addEventListener('click', e => {
 }, true);
 const ACT_KEYS = ['v', 'k', 'id', 'd', 'i', 'p', 'key'];
 function findAct(d) { return d && d.act ? [...document.querySelectorAll('#app [data-act="' + CSS.escape(d.act) + '"]')].find(e => ACT_KEYS.every(n => e.dataset[n] === d[n])) : null; }
+let viAn = null, slideDir = 0, slAn = null;
+// 前へ・次へ: 進む向きから入ってくる（どちらへ動いたかが分かる）。続けて押したら、前の動きはやめて新しい動きにする
+function slideIn(el, d) { if (!el || !el.animate || !motionOn()) return; if (slAn) slAn.cancel(); const m = mo(); slAn = el.animate([{ transform: 'translateX(' + d * 26 + 'px)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: m.ot, easing: m.out }); }
 function moveIn(main) {
-  if (!motionOn()) { viSeen = view; return; }
-  const age = performance.now() - viAt;
-  if (viSeen !== view || age < 300) {          // 現れる途中で描き直されたときは、続きから動かす
-    const t = viSeen === view ? age : 0; if (!t) viAt = performance.now(); viSeen = view; const L = []; for (const el of main.querySelectorAll('.card, .tablewrap, .bar, .notice, .hubtop, .hubkinds, .lv-top, .pv-side, .seg')) { if (L.length > 7) break; if (!L.some(x => x.contains(el)) && el.offsetParent) L.push(el); }
-    L.forEach((el, i) => { el.style.animationDelay = Math.round(i * 14 - t) + 'ms'; el.classList.add('vi'); });      // 変数（--i）で渡すと、中の全部の部品が計算し直しになる
-    setTimeout(() => L.forEach(el => { el.classList.remove('vi'); el.style.animationDelay = ''; }), 340 - t); return;
-  }
+  const fresh = viSeen !== view; viSeen = view; if (!motionOn()) { slideDir = 0; return; }
+  if (fresh) { slideDir = 0; if (viAn) viAn.cancel(); if (main.animate) viAn = main.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' }); return; }      // 上下左右には動かさない（よく使う操作なので、短く静かに）
+  if (slideDir) { const d = slideDir; slideDir = 0; slideIn(main.querySelector('.heats') || main.querySelector('.cstage'), d); }
   const t = tapLast; if (!t || t.el.isConnected || performance.now() - t.t > 350) return; tapLast = null;
   const el = findAct(t.d); if (el) { el.classList.add('tapd'); setTimeout(() => el.classList.remove('tapd'), 280); }
 }
@@ -10037,8 +10194,8 @@ function rollNums(root, quiet) {
     const k = el.dataset.roll, v = el.textContent, o = rollPrev.get(k);
     rollPrev.set(k, v);
     if (quiet || o === undefined || o === v || !motionOn() || !el.animate || !el.offsetParent) return;
-    const up = num(v) >= num(o);
-    el.animate([{ transform: 'translateY(' + (up ? 55 : -55) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2, .8, .25, 1)' });
+    const up = num(v) >= num(o), m = mo();
+    el.animate([{ transform: 'translateY(' + (up ? 55 : -55) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: m.ot, easing: m.out });
   });
 }
 // レンズのない切り替え: 選んだ印を前の場所から新しい場所へ滑らせる（描き直しで要素が入れ替わっても、同じ組の番号で追い直す）
@@ -10050,13 +10207,27 @@ function slStop() {
   cancelAnimationFrame(slRaf); slRaf = 0; clearTimeout(slTm); slTm = 0;
   if (slAct) { const a = slAct; slAct = null; try { a.a.cancel(); } catch (e) { /* 完了ずみ */ } a.done(); }
 }
+function slPos(m) {
+  const tf = getComputedStyle(m).transform, mw = m.offsetWidth, mh = m.offsetHeight;
+  if (tf && tf !== 'none') {
+    const q = tf.match(/^matrix\(([^)]+)\)$/);
+    if (q) { const v = q[1].split(',').map(Number); return { x: v[4], y: v[5], w: mw * v[0], h: mh * v[3] }; }
+    const q3 = tf.match(/^matrix3d\(([^)]+)\)$/);
+    if (q3) { const v = q3[1].split(',').map(Number); return { x: v[12], y: v[13], w: mw * v[0], h: mh * v[5] }; }
+  }
+  return { x: m.offsetLeft, y: m.offsetTop, w: mw, h: mh };
+}
 function slRun(p, seq) {
-  if (p.done || seq !== slSeq || !motionOn()) return;
+  if ((p.once && p.done) || p.end || seq !== slSeq || !motionOn()) return;
   const g = document.querySelectorAll(SLIDE_S[p.si])[p.gi], cur = g && g.offsetParent ? slOn(g) : null;
   if (!cur) return;
   const n = { x: cur.offsetLeft, y: cur.offsetTop, w: cur.offsetWidth, h: cur.offsetHeight };
   if (!n.w || !n.h || (Math.abs(n.x - p.r.x) < 1 && Math.abs(n.y - p.r.y) < 1 && Math.abs(n.w - p.r.w) < 1 && Math.abs(n.h - p.r.h) < 1)) return;
-  p.done = true; clearTimeout(slTm); slTm = 0;
+  const mo0 = mo(), dur = mo0.st, el = p.t0 ? Math.max(0, performance.now() - p.t0) : 0;
+  if (el >= dur) { p.end = true; return; }
+  if (!p.t0) p.t0 = performance.now();
+  p.done = true; p.g = g;
+  if (p.once) { clearTimeout(slTm); slTm = 0; }
   const cs = getComputedStyle(cur), bg = cs.backgroundColor;
   if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') return;
   const m = document.createElement('i'); m.className = 'slm'; m.setAttribute('aria-hidden', 'true');
@@ -10067,16 +10238,36 @@ function slRun(p, seq) {
   g.classList.add('slg'); g.appendChild(m);
   const from = 'translate(' + p.r.x + 'px,' + p.r.y + 'px) scale(' + (p.r.w / n.w) + ',' + (p.r.h / n.h) + ')', to = 'translate(' + n.x + 'px,' + n.y + 'px) scale(1,1)';
   let gone = false, fb = 0;
-  const done = () => {
+  const done = fin => {
     if (gone) return; gone = true; clearTimeout(fb);
+    if (fin) p.end = true;
     if (slAct && slAct.m === m) slAct = null;
     if (cur.isConnected) cur.style.setProperty('transition', 'none', 'important');      // 印を外す瞬間に背景が透明から再フェードしてちらつくのを防ぐ
     g.classList.remove('slg'); m.remove();
     if (cur.isConnected) { void cur.offsetWidth; cur.style.removeProperty('transition'); }
   };
-  const a = m.animate([{ transform: from }, { transform: to }], { duration: 260, easing: 'cubic-bezier(.3, 1.35, .45, 1)' });
-  slAct = { a, m, done }; a.onfinish = a.oncancel = done; fb = setTimeout(done, 400);
+  const a = m.animate([{ transform: from }, { transform: to }], { duration: dur, easing: mo0.spring });
+  if (el > 0) a.currentTime = el;
+  slAct = { a, m, g, done }; a.onfinish = () => done(true); a.oncancel = () => done(false); fb = setTimeout(() => done(true), Math.max(0, dur - el) + 140);
 }
+let slPend = null, slPRaf = 0, slPT0 = 0, slPTm = 0, slIn = false;
+function slDrop() {
+  slPend = null;
+  cancelAnimationFrame(slPRaf); slPRaf = 0; clearTimeout(slPT0); slPT0 = 0; clearTimeout(slPTm); slPTm = 0;
+}
+const slSame = (old, it) => { const c = old && [...old.classList].find(x => x !== 'on'); return c ? it.classList.contains(c) : !!(old && it.tagName === old.tagName); };      // old と同じ種類の札か
+function slOther(g, t) {
+  if (!g || !t || !t.closest || t.closest(SLIDE) !== g) return false;
+  let it = t; while (it && it.parentElement !== g) it = it.parentElement;
+  const btn = t.closest('button'), old = slOn(g);
+  return !!(it && old && !it.classList.contains('on') && !it.classList.contains('slm') && !(btn && btn.disabled) && slSame(old, it));
+}
+// 待っている操作を次の入力より先に実行する（同じ組の別の札の click だけは前の操作を捨てる）
+['pointerdown', 'click', 'keydown', 'input'].forEach(t => document.addEventListener(t, e => {
+  if (!slPend || slIn) return;
+  if ((t === 'click' || t === 'pointerdown') && slOther(slPend.g, e.target)) { if (t === 'click') slDrop(); return; }
+  slPend.run();
+}, true));
 document.addEventListener('click', e => {
   if (!motionOn() || !e.isTrusted) return;
   const g = e.target && e.target.closest && e.target.closest(SLIDE); if (!g) return;
@@ -10084,13 +10275,48 @@ document.addEventListener('click', e => {
   let it = e.target; while (it && it.parentElement !== g) it = it.parentElement;
   const btn = e.target.closest && e.target.closest('button');
   if (!it || it.classList.contains('on') || it.classList.contains('slm') || (btn && btn.disabled)) return;
-  slStop();
-  const old = slOn(g), si = old ? SLIDE_S.findIndex(s => g.matches(s)) : -1, gi = si >= 0 ? [...document.querySelectorAll(SLIDE_S[si])].indexOf(g) : -1;
+  const mid = slAct && slAct.m && slAct.m.isConnected && slAct.g === g ? slPos(slAct.m) : null;
+  const old = slOn(g), si = old && slSame(old, it) ? SLIDE_S.findIndex(s => g.matches(s)) : -1, gi = si >= 0 ? [...document.querySelectorAll(SLIDE_S[si])].indexOf(g) : -1;
   if (gi < 0) return;
-  const r = { x: old.offsetLeft, y: old.offsetTop, w: old.offsetWidth, h: old.offsetHeight }; if (!r.w || !r.h) return;
-  const seq = ++slSeq, p = { si, gi, r, t: performance.now(), done: false };
-  Promise.resolve().then(() => { if (seq !== slSeq) return; slRaf = requestAnimationFrame(() => slRun(p, seq)); });
-  slTm = setTimeout(() => slRun(p, seq), 120);
+  const r = mid && mid.w > 0 && mid.h > 0 ? mid : { x: old.offsetLeft, y: old.offsetTop, w: old.offsetWidth, h: old.offsetHeight };
+  if (!r.w || !r.h) return;
+  slStop();
+  const seq = ++slSeq;
+  if (g.matches('.tm-seg, .pm-r > div') || e.detail === 0) {
+    const p = { si, gi, r, t0: 0, done: false, once: true, end: false, g: null };
+    Promise.resolve().then(() => { if (seq !== slSeq) return; slRaf = requestAnimationFrame(() => slRun(p, seq)); });
+    slTm = setTimeout(() => slRun(p, seq), 120);
+    return;
+  }
+  e.preventDefault(); e.stopImmediatePropagation();
+  const setA = (el, v) => ['aria-selected', 'aria-pressed'].forEach(k => { const t = el.hasAttribute(k) ? el : el.querySelector('[' + k + ']'); if (t) t.setAttribute(k, v ? 'true' : 'false'); });
+  const p = { si, gi, r, t0: performance.now(), done: false, once: false, end: false, g };
+  old.style.setProperty('transition', 'none', 'important'); it.style.setProperty('transition', 'none', 'important');
+  old.classList.remove('on'); setA(old, false); it.classList.add('on'); setA(it, true);
+  if (typeof keepTouch === 'function') { keepTouch(old); keepTouch(it); }
+  slRun(p, seq);
+  void it.offsetWidth; old.style.removeProperty('transition'); it.style.removeProperty('transition');
+  const tgt = (e.target.closest && e.target.closest('button, a, [data-act]')) || it, td = tgt.dataset ? Object.assign({}, tgt.dataset) : null;
+  const cont = () => {
+    if (seq !== slSeq || !motionOn() || p.end) return;
+    const g2 = document.querySelectorAll(SLIDE_S[p.si])[p.gi];
+    if (g2 && (g2 !== p.g || (slAct && !slAct.m.isConnected))) { slStop(); slRun(p, seq); }
+  };
+  let ran = false;
+  const pend = { g, run: () => {
+    if (ran) return; ran = true;
+    if (slPend === pend) slDrop();
+    const el = tgt.isConnected ? tgt : findAct(td);
+    if (el) { slIn = true; try { el.click(); } finally { slIn = false; } }
+    cont();
+    if (seq === slSeq) { clearTimeout(slTm); slTm = setTimeout(cont, 60); }
+    if (g.closest('#main')) requestAnimationFrame(() => requestAnimationFrame(() => {      // 断られて描き直されなかった時に、選んだ印を戻す
+      if (!slPend && g.closest('#main') && old.isConnected && it.isConnected && typeof render === 'function') render();
+    }));
+  } };
+  slPend = pend;
+  slPRaf = requestAnimationFrame(() => { slPRaf = 0; slPT0 = setTimeout(pend.run, 0); });
+  slPTm = setTimeout(pend.run, 60);
 }, true);
 // 折りたたみ（details）: 見出しを押して開いたときだけ、中身を少し上からふわっと出す（画面の描き直し時には動かさない）
 let detHit = null;
@@ -10100,7 +10326,8 @@ document.addEventListener('toggle', e => {
   if (!motionOn() || !d || d.tagName !== 'DETAILS' || !d.open || !d.closest('#main')) return;
   if (!detHit || detHit.d !== d || performance.now() - detHit.t > 500) return;
   detHit = null;
-  [...d.children].forEach(el => { if (el.tagName !== 'SUMMARY' && el.animate) el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2, .8, .25, 1)' }); });
+  const m = mo();
+  [...d.children].forEach(el => { if (el.tagName !== 'SUMMARY' && el.animate) el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: m.ot, easing: m.out }); });
 }, true);
 
 // 上の帯（島）の形: 円4つと四角2つを transform だけで動かし、1枚の板がばねで伸び縮みして見えるようにする（描き直しが起きないので軽い）。ボタンは動かさない
@@ -10905,7 +11132,7 @@ VIEWS.certs = () => {
 };
 // プレビューの証書を、中央の枠いっぱい（縦横どちらも収まる大きさ）に
 function fitCertPrev() {
-  const stage = document.querySelector('.cstage'), box = stage && stage.querySelector('.cpaper-box');
+  const stage = mq('.cstage'), box = stage && stage.querySelector('.cpaper-box');
   if (!box) return;
   halfAlnum(box); fitLines(box);      // 紙と同じように、長い名前は枠に収まる大きさに
   const w = box.offsetWidth, h = box.offsetHeight; if (!w || !h) return;
@@ -10913,7 +11140,7 @@ function fitCertPrev() {
   box.style.transform = 'scale(' + k.toFixed(4) + ')';
   box.style.marginBottom = (h * k - h) + 'px'; box.style.marginRight = (w * k - w) + 'px';
   stage.classList.toggle('zoomed', z > 1.01);
-  const zb = document.querySelector('#cert-zoom'); if (zb) { zb.textContent = Math.round(z * 100) + '%'; zb.hidden = z <= 1.01; }
+  const zb = mq('#cert-zoom'); if (zb) { zb.textContent = Math.round(z * 100) + '%'; zb.hidden = z <= 1.01; }
   if (!stage.__pinch) bindPinch(stage, (f, x, y) => setCertZoom((ui.certZoom || 1) * f, x, y), () => openCertFull());   // ダブルクリック・ダブルタップで1枚を画面いっぱいに
 }
 // 記録証・賞状のプレビュー: ピンチ（Ctrl＋ホイール）で拡大・縮小（押した所を中心に）。ダブルクリックは openCertFull
@@ -11595,8 +11822,9 @@ const ACTIONS = {
       toast('自動の並びに戻しました', null, 7000, { label: '元に戻す', fn: undo });
   },
   progStep: t => {
+    slideDir = +t.dataset.d > 0 ? 1 : -1;
     const o = programOptions(), prev = ui.prog, i = o.indexOf(prev) + (+t.dataset.d);
-    if (!o[i]) return;
+    if (!o[i]) { slideDir = 0; return; }
     let missNotice = null;
     // 確定中・入れ替え中は未入力通知を出さない
     if (prev && prev !== o[i] && !isFinal() && !ui.progArrange) {
@@ -11639,10 +11867,11 @@ const ACTIONS = {
   },
   printFlash1: t => { ui.flash = t.dataset.p; printFlash(); },
   nextGo: () => {
+    slideDir = 1;
     const n = nextStep();
     if (n.seen) { printedMap()['seen:' + n.seen] = { at: Date.now() }; state.rev++; save(); }     // 印刷しない大会でも先へ進めるように、開いたことを覚える
-    if (n.act) { ACTIONS[n.act]({ dataset: { v: n.v || '' } }); return; }
-    if (!n.p) { ACTIONS.go({ dataset: { v: n.v } }); return; }
+    if (n.act) { slideDir = 0; ACTIONS[n.act]({ dataset: { v: n.v || '' } }); return; }
+    if (!n.p) { slideDir = 0; ACTIONS.go({ dataset: { v: n.v } }); return; }
     ui.prog = n.p; ui.progHeat = n.h; ui.progArrange = false; ui.progLane = '0'; ui.progLaneAll = '0'; ui._focusFirst = true; save();
     if (location.hash === '#program') render(); else location.hash = 'program';
   },
@@ -11765,7 +11994,7 @@ const ACTIONS = {
   printRank: () => printRanking(),
   printCert: t => printCerts(t.dataset.test === '1'),
   certSee: t => { ui.certPv = +t.dataset.i; render(); },
-  certStep: t => { ui.certPv = Math.max(1, (parseInt(ui.certPv, 10) || Math.max(1, parseInt(ui.certFrom, 10) || 1)) + (+t.dataset.d)); render(); },
+  certStep: t => { slideDir = +t.dataset.d > 0 ? 1 : -1; ui.certPv = Math.max(1, (parseInt(ui.certPv, 10) || Math.max(1, parseInt(ui.certFrom, 10) || 1)) + (+t.dataset.d)); render(); },
   certOne: t => { const i = +t.dataset.i; printDocs([docCerts(ui.certKind, ui.certTarget, certF(), i, i)], '1枚だけ印刷します'); },
   printAwards: () => printAwards(),
   exportXlsx: () => exportXlsx(),
@@ -12382,10 +12611,11 @@ function pvShell(inner) {
     '<button class="iconbtn sm" data-act="pvToggle" title="プレビューを隠す" aria-label="プレビューを隠す">' + icon('close') + '</button></div><div class="pv-body fill" data-fill-id="pv" id="pv-body"><div class="empty small">作成中…</div></div></aside></div>';
 }
 function schedulePreview() {
-  clearTimeout(pvTimer);
-  const pb = $('#pv-body'); if (!pb || pb._v !== view) { if (pvLazy) { pvLazy.stop(); pvLazy = null; } pvSrc = null; }      // 前の画面の紙を残さない（同じ画面なら、新しい紙ができるまで出しておく）
+  clearTimeout(pvTimer); clearTimeout(pvMoreT); pvMoreT = 0;
+  const pb = $('#pv-body'); if (!pb || pb._v !== view || pb !== pvIn) { if (pvLazy) { pvLazy.stop(); pvLazy = null; } pvSrc = null; pvIn = null; }      // 前の画面の紙を残さない（同じ画面なら、新しい紙ができるまで出しておく）
   if (!PV_VIEWS.includes(view) || !previewOn() || !$('#pv-body')) return;
-  pvTimer = setTimeout(buildPreview, motionOn() && viSeen !== view ? 230 : 110);      // 画面が変わったときは、現れる動きが終わってから作る（動きを止めない）
+  pvTimer = setTimeout(buildPreview, motionOn() && viSeen !== view ? 60 : 90);      // 画面が変わったときは、現れる動きが終わってから作る（動きを止めない）
+  if (pb.classList.contains('wait')) requestAnimationFrame(() => setTimeout(() => pb.classList.remove('wait'), 0));
 }
 // ---- 紙を1枚ずつ取り出す（右のプレビューと「紙の確認」で共通）。見える分だけ作るので、何百枚あっても軽い
 const MMPX = 96 / 25.4, CERT_CHUNK = 24;
@@ -12418,45 +12648,84 @@ function sheetSource(docs) {
 // 見えている紙（と、そのすぐ外）だけ中身を入れ、離れた紙は空に戻す
 function lazySheets(root, boxes, src) {
   const fill = b => { const i = +b.dataset.i, g = src.page ? src.page(i) : i; if (b.firstChild && b._pg === g) return; b.replaceChildren(src.get(i)); b._pg = g; };
-  let q = [], raf = 0; const run = () => { raf = 0; const t = performance.now(); while (q.length && performance.now() - t < 6) { const b = q.shift(); if (b._in && b.isConnected) fill(b); } if (q.length) raf = requestAnimationFrame(run); };
+  let q = [], raf = 0, dead = false; const run = () => { raf = 0; const t = performance.now(); while (q.length && performance.now() - t < 6) { const b = q.shift(); if (b._in && b.isConnected) fill(b); } if (q.length) raf = requestAnimationFrame(run); };
   const io = new IntersectionObserver(es => { es.forEach(e => { const b = e.target; b._in = e.isIntersecting; if (b._in) { if (!q.includes(b)) q.push(b); } else { b.textContent = ''; b._pg = null; } }); if (!raf) run(); }, { root, rootMargin: '60% 60%' });
   boxes.forEach(b => io.observe(b));
-  return { fill, stop: () => { io.disconnect(); q = []; cancelAnimationFrame(raf); } };
+  return { fill, add: b => { if (!dead) io.observe(b); }, stop: () => { dead = true; io.disconnect(); q = []; cancelAnimationFrame(raf); } };
 }
-let pvSrc = null, pvLazy = null;
+let pvSrc = null, pvLazy = null, pvIn = null, pvMoreT = 0;
+const pvBusy = () => { const s = navigator.scheduling; return !!(s && s.isInputPending && s.isInputPending()); };      // 押した・打ったが待っている
 function buildPreview() {
+  clearTimeout(pvMoreT); pvMoreT = 0;
   const body = $('#pv-body');
   if (!body) return;
+  if (pvBusy()) { pvTimer = setTimeout(buildPreview, 30); return; }
   updateFrameStyle();
   const src = sheetSource(viewDocs().filter(d => d && d.pages)), old = [...body.querySelectorAll('.sheetbox')].filter(b => b.firstChild && +b.dataset.i < src.n).map(b => +b.dataset.i), at0 = hubPvAt();
   // 紙は1コマに1つずつ作り、そろってから替える（動きを止めない）
-  const need = [...new Set([at0, at0 + 1, 0, 1].concat(old))].filter(i => i < src.n), step = () => { const t = performance.now(); while (need.length) { src.page(need.shift()); if (performance.now() - t > 5 && need.length) { pvTimer = setTimeout(step, 8); return; } } if (performance.now() - t > 5) pvTimer = setTimeout(() => putPreview(src), 8); else putPreview(src); };
+  const need = [...new Set([at0, at0 + 1, 0, 1].concat(old))].filter(i => i < src.n), step = () => { const t = performance.now(); while (need.length) { src.page(need.shift()); if ((performance.now() - t > 5 || pvBusy()) && need.length) { pvTimer = setTimeout(step, 8); return; } } if (performance.now() - t > 5) pvTimer = setTimeout(() => putPreview(src), 8); else putPreview(src); };
   step();
 }
 function putPreview(src) {
-  const body = $('#pv-body'); if (!body || !body.isConnected) return; if (pvLazy) { pvLazy.stop(); pvLazy = null; } pvSrc = src;
+  clearTimeout(pvMoreT); pvMoreT = 0;
+  const body = $('#pv-body'); if (!body || !body.isConnected) return; body.classList.remove('wait'); if (pvLazy) { pvLazy.stop(); pvLazy = null; } pvSrc = src; pvIn = body;
   const cnt = $('#pv-count'); if (cnt) cnt.textContent = src.n ? src.n + '枚' : '';
   const big = $('#pv-big'); if (big) big.disabled = !src.n;
   const se = document.scrollingElement || document.documentElement, size = () => se.scrollHeight + 'x' + se.clientWidth, was = size(), what = view + '|' + src.docs.map(d => d.key + '*' + d.pages).join(','), same = body._what === what; body._v = view; body._what = what;
   if (!src.n) { body.innerHTML = '<div class="empty small">印刷するものがありません。</div>'; if (size() !== was) { resetProgFit(); sizeFills(); if (view === 'program') fitProgram(); } return; }
   // 紙の枠は使い回し、数・大きさ・番号の違う所だけを直す
   const figs = [...body.children].filter(f => f.classList.contains('sheetf')), boxes = []; if (figs.length !== body.children.length) { body.textContent = ''; figs.length = 0; }
-  for (let i = 0; i < src.n; i++) {
+  if (figs.length > src.n) {
+    const st0 = body.scrollTop, sl0 = body.scrollLeft;
+    if (figs.length - src.n > 32) body.replaceChildren(...figs.slice(0, src.n)); else figs.slice(src.n).forEach(f => f.remove());
+    figs.length = src.n;
+    if (same) { body.scrollTop = st0; body.scrollLeft = sl0; }
+  }
+  const one = i => {
     const [w, h] = src.size(i), dw = (w * MMPX).toFixed(2), dh = (h * MMPX).toFixed(2), cap = src.n > 1 ? (i + 1) + ' / ' + src.n : ''; let f = figs[i];
     if (!f) { f = document.createElement('figure'); f.className = 'sheetf'; f.innerHTML = '<div class="sheetbox" data-i="' + i + '"></div>'; body.appendChild(f); }
     const b = f.firstChild; if (b.dataset.w !== dw || b.dataset.h !== dh) { b.dataset.w = dw; b.dataset.h = dh; }
     let c = b.nextElementSibling; if (cap && !c) { c = document.createElement('figcaption'); f.appendChild(c); } if (c && !cap) c.remove(); else if (c && c.textContent !== cap) c.textContent = cap;
-    boxes.push(b);
-  }
-  figs.slice(src.n).forEach(f => f.remove()); if (!same) { body.scrollTop = 0; body.scrollLeft = 0; }
-  pvLazy = lazySheets(body, boxes, src);
-  boxes.forEach((b, i) => { if (i < 2 || b.firstChild) pvLazy.fill(b); });
+    return b;
+  };
+  const at = hubPvAt(), n0 = Math.min(src.n, Math.max(24, at + 4));
+  for (let i = 0; i < n0; i++) boxes.push(one(i));
+  if (!same) { body.scrollTop = 0; body.scrollLeft = 0; }
+  const lazy = pvLazy = lazySheets(body, boxes, src);
+  boxes.forEach((b, i) => { if (i < 2 || b.firstChild) lazy.fill(b); });
   applyPvZoom();
   if (size() !== was) { resetProgFit(); sizeFills(); if (view === 'program') fitProgram(); }      // 紙を入れて画面の高さが変わった時だけ、合わせ直す
-  if (!same) { const at = hubPvAt(), f = at && body.children[at]; if (f) { pvLazy.fill(f.firstChild); if (getComputedStyle(body).flexDirection === 'row') body.scrollLeft = f.offsetLeft - body.firstChild.offsetLeft; else body.scrollTop = f.offsetTop - body.firstChild.offsetTop; } }
+  if (!same) { const f = at && body.children[at]; if (f) { lazy.fill(f.firstChild); if (getComputedStyle(body).flexDirection === 'row') body.scrollLeft = f.offsetLeft - body.firstChild.offsetLeft; else body.scrollTop = f.offsetTop - body.firstChild.offsetTop; } }
   bindPvGestures(body);
+  // 残りの枠は少しずつ足す
+  if (n0 < src.n) {
+    let i = n0;
+    const more = () => {
+      pvMoreT = 0;
+      if (!body.isConnected || pvSrc !== src) return;
+      if (pvBusy()) { pvMoreT = setTimeout(more, 8); return; }
+      const st = body.scrollTop, sl = body.scrollLeft, row = getComputedStyle(body).flexDirection === 'row', W = row ? 260 : body.clientWidth - 4, z = ui.pvZoom || 1, t = performance.now();
+      while (i < src.n) {
+        const b = one(i++);
+        pvSize(b, W, z);
+        lazy.add(b);
+        if (performance.now() - t >= 4) break;
+      }
+      if (!PV_GUT && !row && body.clientWidth - 4 !== W) applyPvZoom();
+      if (body.scrollTop !== st) body.scrollTop = st;
+      if (body.scrollLeft !== sl) body.scrollLeft = sl;
+      if (i < src.n) pvMoreT = setTimeout(more, 8);
+    };
+    pvMoreT = setTimeout(more, 8);
+  }
 }
 // ---- 右のプレビューの拡大・縮小（ピンチ／トラックパッドのピンチ／Ctrl＋ホイール）。押した位置を中心に拡大
+const PV_GUT = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('scrollbar-gutter', 'stable');
+function pvSize(b, W, z) {
+  const k = W / b.dataset.w * z, q = k.toFixed(4) + b.dataset.h;
+  if (b._k === q) return;
+  b._k = q; b.style.setProperty('--pvk', k.toFixed(4)); b.style.width = (b.dataset.w * k).toFixed(2) + 'px'; b.style.height = (b.dataset.h * k).toFixed(2) + 'px';
+}
 function applyPvZoom(cx, cy, prevZ) {
   const body = $('#pv-body'); if (!body) return;
   const z = ui.pvZoom || 1;
@@ -12465,10 +12734,10 @@ function applyPvZoom(cx, cy, prevZ) {
   const sl = body.scrollLeft, st = body.scrollTop, row = getComputedStyle(body).flexDirection === 'row';
   const put = () => {
     const W = row ? 260 : body.clientWidth - 4;      // 幅に合わせた大きさ（拡大率 1）
-    body.querySelectorAll('.sheetbox').forEach(b => { const k = W / b.dataset.w * z, q = k.toFixed(4) + b.dataset.h; if (b._k === q) return; b._k = q; b.style.setProperty('--pvk', k.toFixed(4)); b.style.width = (b.dataset.w * k).toFixed(2) + 'px'; b.style.height = (b.dataset.h * k).toFixed(2) + 'px'; });
+    body.querySelectorAll('.sheetbox').forEach(b => pvSize(b, W, z));
     return W;
   };
-  const W0 = put(); if (!row && body.clientWidth - 4 !== W0) put();   // スクロールバーが出て幅が変わったとき
+  const W0 = put(); if (!PV_GUT && !row && body.clientWidth - 4 !== W0) put();   // スクロールバーが出て幅が変わったとき
   body.classList.toggle('zoomed', z > 1.01);
   if (prevZ) { const f = z / prevZ; body.scrollLeft = (sl + ax) * f - ax; body.scrollTop = (st + ay) * f - ay; }
   const zb = $('#pv-zoom'); if (zb) { zb.textContent = Math.round(z * 100) + '%'; zb.hidden = Math.abs(z - 1) < 0.01; zb.parentNode.classList.toggle('z', !zb.hidden); }
@@ -13156,7 +13425,7 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('fullscreenchange', () => { if (!TIMER_MODE && !MONITOR_MODE) { const vp = $('#vp-body'); if (vp) vp.innerHTML = viewPrefsHtml('m-'); } });
-window.addEventListener('hashchange', () => { if (TIMER_MODE) return; const hl = !!ui.highlight; view = (location.hash || '#home').slice(1) || 'home'; if (!hasView(view)) view = 'home'; render(); if (!ui._focusKey && !hl) window.scrollTo(0, 0); const m = $('#main'); m.classList.remove('vin'); void m.offsetWidth; m.classList.add('vin'); });
+window.addEventListener('hashchange', () => { if (TIMER_MODE) return; const hl = !!ui.highlight; view = (location.hash || '#home').slice(1) || 'home'; if (!hasView(view)) view = 'home'; render(); if (!ui._focusKey && !hl) window.scrollTo(0, 0); });
 window.addEventListener('beforeunload', e => { if (saveError) { e.preventDefault(); e.returnValue = ''; } });
 window.addEventListener('error', e => { if (/^script error\.?$/i.test(e.message || '') && !e.filename && !e.lineno) return;     // ブラウザが差し込んだ物（iPhone の「共有」など）のエラー。このアプリの物は、必ず場所が付く
   toast('予期しないエラー: ' + (e.message || '') + '（データは保存されています。ページを再読み込みしてください）', 'err', 9000); });
@@ -14326,7 +14595,8 @@ function rosPaintLeftList() {
   if (!box) return;
   const list = rosterCurList(), pool = rosterPool();
   box.innerHTML = rosLeftListHtml(list, pool.length);
-  const all = document.querySelector('.ros-left [data-act="rosAll"]'); if (all) { all.textContent = rosAllLabel(); all.disabled = !rosUnchosen(list).length; }
+  if (typeof keepTouch === 'function') keepTouch(box);
+  const all = document.querySelector('.ros-left [data-act="rosAll"]'); if (all) { all.textContent = rosAllLabel(); all.disabled = !rosUnchosen(list).length; if (typeof keepTouch === 'function') keepTouch(all); }
   box.scrollTop = 0;
   rosSyncFade(box);
 }
@@ -14335,7 +14605,7 @@ function rosMoveHi(delta) {
   const btns = [...box.querySelectorAll('.ros-pick')];
   if (!btns.length) return;
   rosHi = (rosHi + delta + btns.length) % btns.length;
-  btns.forEach((b, i) => b.classList.toggle('hi', i === rosHi));
+  btns.forEach((b, i) => { const on = i === rosHi; if (b.classList.contains('hi') !== on) { b.classList.toggle('hi', on); if (typeof keepTouch === 'function') keepTouch(b); } });
   if (btns[rosHi]) btns[rosHi].scrollIntoView({ block: 'nearest' });
 }
 
@@ -14562,7 +14832,8 @@ Object.assign(ACTIONS, {
     rosFlushActive(); const key = t.dataset.key, i = +t.dataset.i, l = rosterState().lists[i]; if (rosBadKey(key) || !l || !l.sel[key]) return;
     const next = l.att[key] === 'in' ? 'out' : l.att[key] === 'out' ? '' : 'in'; rosterCommit('練習会の出欠', r => { const a = r.lists[i].att; if (next) a[key] = next; else delete a[key]; }, { render: false });
     t.textContent = next === 'in' ? '○' : next === 'out' ? '×' : ''; t.className = 'ros-pb' + (next ? ' ' + next : ''); t.setAttribute('aria-label', t.getAttribute('aria-label').replace(/\S+$/, next === 'in' ? '参加' : next === 'out' ? '欠席' : 'まだ'));
-    const all = document.querySelector('.ros-pall'), L = rosterCurList(); if (all) all.disabled = !rosChosen(L).some(p => !L.att[p.key]);
+    if (typeof keepTouch === 'function') keepTouch(t);
+    const all = document.querySelector('.ros-pall'), L = rosterCurList(); if (all) { all.disabled = !rosChosen(L).some(p => !L.att[p.key]); if (typeof keepTouch === 'function') keepTouch(all); }
   },
   rosPracAll: () => { rosFlushActive(); rosRememberScroll(); const L = rosChosen(rosterCurList()).map(p => p.key); rosterCommit('練習会の出欠', r => { const l = r.lists[r.cur]; L.forEach(k => { if (l.sel[k] && !l.att[k]) l.att[k] = 'in'; }); }); },
   rosterRead: () => {
@@ -15132,7 +15403,7 @@ function longList(id, rows, all, row, head) {
   if (L.want !== null) { L.top = L.want === 'end' ? L.y[L.n] : L.y[Math.max(0, Math.min(L.n, L.want))]; L.want = null; }
   const k = C.str(ui._focusKey), to = ui.highlight || (k.indexOf(id + ':') === 0 ? k.split(':')[1] : ''), i = to ? rows.findIndex(x => x.id === to) : -1, vh = L.vh || viewH() - 190;
   if (i >= 0 && (L.y[i] < L.top || L.y[i + 1] > L.top + vh)) L.top = L.y[i] - vh / 2 + L.h / 2;      // 「直す」などで開く行は、まん中に
-  L.top = Math.max(0, Math.min(L.top, Math.max(0, L.y[L.n] - vh))); [L.a, L.b] = llWin(L, L.w && L.w.isConnected || L.n <= LL_ALL ? 0 : 5);      // 画面を開いた時は見える分だけ。続きは次のコマから足す
+  L.cold = L.w && L.w.isConnected || L.n <= LL_ALL ? 0 : 1; if (L.cold) L.dir = 0; L.top = Math.max(0, Math.min(L.top, Math.max(0, L.y[L.n] - vh))); [L.a, L.b] = llWin(L, L.cold);      // 画面を開いた最初の1コマは見える行と前後1行だけ。続きは次のコマから足す
   return '<div class="llw" data-ll="' + id + '"><div class="tablewrap fill ll" data-fill-id="' + id + '" tabindex="-1"><div class="llh" style="height:' + Math.round(L.y[L.n] + 30) + 'px"><table class="t" style="margin-top:' + L.y[L.a].toFixed(1) + 'px"><thead><tr>' + head + '</tr></thead><tbody>' + llRows(L, L.a, L.b) + '</tbody></table></div></div>' +
     '<div class="llr" data-ll="' + id + '" aria-hidden="true"><i class="llt"></i></div><div class="llb" aria-hidden="true"><b></b></div></div>';
 }
@@ -15183,28 +15454,30 @@ function llSize(L) {
 }
 // 描いてすぐ（ほかの仕上げが大きさを測る前）: 前と同じ条件なら、覚えている列の幅を先に当てる
 function llPre() {
-  document.querySelectorAll('#main .llw').forEach(w => { const L = LL[w.dataset.ll], t = w.querySelector('table'); if (!L || !L.cw || t.classList.contains('lk') || L.cw.key !== L.sz + '|' + !!L.nor) return;
-    w.classList.toggle('nor', !!L.nor); t.classList.add('lk'); t.style.tableLayout = 'fixed'; t.style.width = L.cw.sum + 'px'; [...t.tHead.rows[0].cells].forEach((h, i) => { h.style.width = L.cw.ws[i].toFixed(2) + 'px'; }); });
+  mqa('#main .llw').forEach(w => { const L = LL[w.dataset.ll], t = w.querySelector('table'); if (!L || !L.cw || t.classList.contains('lk') || L.cw.key !== L.sz + '|' + !!L.nor) return;
+    w.classList.toggle('nor', !!L.nor); w.classList.toggle('sx', !!L.sx); t.classList.add('lk'); t.style.tableLayout = 'fixed'; t.style.width = L.cw.sum + 'px'; [...t.tHead.rows[0].cells].forEach((h, i) => { h.style.width = L.cw.ws[i].toFixed(2) + 'px'; }); });
 }
 // 描き終わったあと（render の最後）: 位置を戻し、帯を合わせる
 function llAfter() {
-  document.querySelectorAll('#main .llw').forEach(w => {
-    const L = LL[w.dataset.ll]; if (!L) return; L.w = w; L.el = w.querySelector('.ll'); L.hh = w.querySelector('.llh'); L.tbl = w.querySelector('table'); L.head = L.tbl.tHead; L.tb = L.tbl.tBodies[0]; L.rail = w.querySelector('.llr'); L.thumb = w.querySelector('.llt'); { const t = w.querySelector('.llb'); if (L.tip !== t) { L.tip = t; L.tx = null; L.rh = 0; } } L.on = 0; L.th2 = -1;
+  mqa('#main .llw').forEach(w => {
+    const L = LL[w.dataset.ll]; if (!L) return; if (L.w !== w || L.cold) { if (L.raf) { cancelAnimationFrame(L.raf); L.raf = 0; } clearTimeout(L.rt); L.rt = 0; L.hot = 0; } L.w = w; L.el = w.querySelector('.ll'); L.hh = w.querySelector('.llh'); L.tbl = w.querySelector('table'); L.head = L.tbl.tHead; L.tb = L.tbl.tBodies[0]; L.rail = w.querySelector('.llr'); L.thumb = w.querySelector('.llt'); { const t = w.querySelector('.llb'); if (L.tip !== t) { L.tip = t; L.tx = null; L.rh = 0; } } L.on = 0; L.th2 = -1;
     const big = !!L.el.style.maxHeight; w.classList.toggle('win', !big); L.big = big;
     L.nor = !big || L.all.length * L.h + 30 < parseFloat(L.el.style.maxHeight); w.classList.toggle('nor', L.nor);      // 絞り込む前から全部見えているなら、帯の場所は取らない
     llCols(L); const i = llAt(L, L.top), f = L.top - L.y[i]; llSize(L); L.top = L.y[i] + f; L.el.style.scrollPaddingTop = L.th + 2 + 'px';
-    L.ch = L.el.clientHeight; L.vh = big ? L.ch - L.th : viewH(); L.quiet = performance.now() + 120;
-    if (big) { L.el.scrollTop = L.top; } llSync(L);
+    L.ch = L.el.clientHeight; const sx = L.sx = L.tbl.offsetWidth > L.el.clientWidth + 1; L.vh = big ? L.ch - L.th : viewH(); L.quiet = performance.now() + 120;
+    if (big) { L.el.scrollTop = L.top; } llSync(L); w.classList.toggle('sx', sx);
   });
 }
 function llSync(L) {
   if (!L.el || !L.el.isConnected) return;
   const t0 = L.top; L.top = Math.max(0, L.big ? L.el.scrollTop : -rectL(L.hh).top); if (Math.abs(L.top - t0) > 1) L.dir = L.top < t0 ? -1 : 1;
-  for (let k = 0; k < 3; k++) {
+  if (!L.cold) for (let k = 0; k < 3; k++) {
     const i = llAt(L, L.top), j = llAt(L, L.top + L.vh); if (!((i - 4 < L.a && L.a > 0) || (j + 5 > L.b && L.b < L.n))) break;      // 見える所に足りない時は、すぐ足す
     const [wa, wb] = llWin(L); llAdd(L, i, wa, wb); L.hot = 1;
   }
-  llRail(L); if (!L.raf && llLack(L)) L.raf = llNext(L);
+  llRail(L);
+  if (warming) { L.cold = 0; return; }
+  if (L.cold) { L.cold = 0; if (!L.raf) L.raf = llNext(L); } else if (!L.raf && llLack(L)) L.raf = llNext(L);
   clearTimeout(L.it); L.it = setTimeout(() => llRest(L), 160);
 }
 // 行を足し引きして高さを測り、見えている行 i の位置がずれたら直す
@@ -15216,9 +15489,9 @@ function llRest(L) {
 }
 // 見える所の先は、1コマに数行ずつ前もって足しておく（動かしている間に大きな仕事をためない）
 const llLack = L => { if (L.n <= LL_ALL) return 0; const i = llAt(L, L.top), j = llAt(L, L.top + L.vh); return L.dir < 0 ? (i - LL_NEAR < L.a && L.a > 0 ? -1 : 0) : j + LL_NEAR > L.b && L.b < L.n ? 1 : 0; };      // 流している向きの先だけ
-const llNext = L => requestAnimationFrame(() => setTimeout(() => llFeed(L), 0));      // 先に画面を出してから足す（流し始めの1コマを遅らせない）
+const llNext = L => requestAnimationFrame(() => { L.rt = setTimeout(() => { L.rt = 0; llFeed(L); }, 0); });      // 先に画面を出してから足す（流し始めの1コマを遅らせない）
 function llFeed(L) {
-  L.raf = 0; if (!L.el || !L.el.isConnected) return; if (L.hot) { L.hot = 0; L.raf = llNext(L); return; } const s = llLack(L); if (!s) return; const [wa, wb] = llWin(L), i = llAt(L, L.top);
+  L.raf = 0; L.rt = 0; if (!L.el || !L.el.isConnected) return; if (L.hot) { L.hot = 0; L.raf = llNext(L); return; } const s = llLack(L); if (!s) return; const [wa, wb] = llWin(L), i = llAt(L, L.top);
   if (s > 0) llAdd(L, i, Math.max(L.a, Math.min(wa, L.a + LL_STEP)), Math.min(wb, L.b + LL_STEP)); else llAdd(L, i, Math.max(wa, L.a - LL_STEP), Math.min(L.b, Math.max(wb, L.b - LL_STEP)));
   if (llLack(L)) L.raf = llNext(L);
 }
@@ -15357,7 +15630,7 @@ const wlPad = H => 'padding-top:' + wlSum(H, 0, H.a).toFixed(1) + 'px;padding-bo
 function wlHtml(H) { wlSet(H); return '<div class="' + H.o.cls + ' win" data-wl="' + H.id + '" style="' + wlPad(H) + '">' + H.rows.slice(H.a * H.n, H.b * H.n).join('') + '</div>'; }
 const wlPut = H => keepPart('[data-wl="' + H.id + '"]', wlHtml(H));
 function wlFit(H, again) {      // 描いたあと: 列の数と行の高さを確かめ、位置を戻す
-  const w = document.querySelector('#main ' + H.o.box), l = w && w.querySelector(':scope > [data-wl]'); if (!l) return; const g = H.o.gap || 0;
+  const w = mq('#main ' + H.o.box), l = w && w.querySelector(':scope > [data-wl]'); if (!l) return; const g = H.o.gap || 0;
   if (H.fresh || H.go) { if (!H.go) H.top = 0; H.fresh = H.go = false; } H.vh = w.clientHeight || H.vh;
   const n = H.o.cols ? H.o.cols(w) : 1; if (n !== H.n) { H.n = n; H.h.clear(); if (!again) { wlPut(H); wlFit(H, 1); } return; }
   const r = l.children, was = H.h.size; let d = 0, ch = false; for (let i = H.a; i < H.b; i++) { const e = r[(i - H.a) * n]; if (!e) break; const h = e.offsetHeight + g, o = wlH(H, i); if (h > g && Math.abs(h - o) > .5) { if (i < H.va) d += h - o; ch = true; } if (h > g) H.h.set(i, h); }
